@@ -190,7 +190,9 @@ def _reported_earlier(story: dict) -> bool:
 # 他社の記事を集めて載せるだけのサイト（独立した報道として裏取りに数えない。11/2 まとめサイト2つだけの話題を確認済みとして2回投稿した）
 AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance square", "coingecko", "tradingview", "coinmarketcap", "kucoin",
                "investing.com", "yahoo", "msn", "smartnews", "gunosy", "livedoor", "goo",
-               "pluang")  # 投資アプリのニュース転載（11/11 傾向記事を速報として出した）
+               "pluang",  # 投資アプリのニュース転載（11/11 傾向記事を速報として出した）
+               # 11/29 AIの自動まとめ・用語集サイト（「Bybitが事後報告の公表を拒否」を裏取り済みとして出した。主要な報道では確認できず）
+               "mlq.ai", "wisevoter", "altcoin buzz", "traders union", "coingabbar", "coinstats", "bitget news", "phemex")
 
 
 def _verified(story: dict) -> bool:
