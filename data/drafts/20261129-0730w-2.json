@@ -1,0 +1,72 @@
+{
+  "id": "20261129-0730w-2",
+  "slot_key": "20261129-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-11-28T22:51:25.780575+00:00",
+  "text": "$ANTの株式先物で資金調達率が年率-29.1%まで深く沈み込んでる。\n\n米国市場が休みの中で、建玉は約2.6億ドルまで寄っている状態。\n07:49時点の価格は$91.77。\n\n現物が止まっている間にショート主導の偏りができているの、週明けの動きに影響しそう。",
+  "template": "${{f18.symbol}}の株式先物で資金調達率が年率{{f18.funding_annual}}まで深く沈み込んでる。\n\n米国市場が休みの中で、建玉は{{f18.oi}}まで寄っている状態。\n{{f18.asof_short}}の価格は{{f18.price}}。\n\n現物が止まっている間にショート主導の偏りができているの、週明けの動きに影響しそう。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:ANT:hip3_top",
+  "angle": "米国市場休止中にHIP-3株式先物ANTの建玉が2.59億ドルまで拡大し、資金調達率が年率-29.1%へ沈むショート主導の偏りを捉える切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f18"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+1.50%, 価格91.768, 建玉259993612USD, 24時間出来高43604608USD, 資金調達率(年率)-29.1%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$91.77",
+        "change_pct": "+1.50%",
+        "oi": "約2.6億ドル",
+        "volume": "約4,360万ドル",
+        "funding_annual": "-29.1%",
+        "asof": "日本時間11/29(日) 07:49時点",
+        "asof_short": "07:49時点"
+      },
+      "raw": {
+        "mark": 91.768,
+        "change_pct": 1.499,
+        "oi_usd": 259993612,
+        "vol_usd": 43604608,
+        "funding_annual_pct": -29.14
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-11-28T22:49:23.751972+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "20261129-0730w-1",
+  "slot_key": "20261129-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "posted",
+  "created_at": "2026-11-28T22:50:59.249597+00:00",
+  "text": "週末なのに$SP500の先物建玉が約4.4億ドルも維持されてる。\n\n07:49時点の騰落率は+0.06%とほぼ無風。現物が動かない時間にこれだけの資金が滞留してるのは、週明けへの期待値の表れかもな。\nコストも年率+5.5%で安定してるし、底堅い感じ。",
+  "template": "週末なのに${{f16.coin}}の先物建玉が{{f16.oi}}も維持されてる。\n\n{{f16.asof_short}}の騰落率は{{f16.change_pct}}とほぼ無風。現物が動かない時間にこれだけの資金が滞留してるのは、週明けへの期待値の表れかもな。\nコストも年率{{f16.funding_annual}}で安定してるし、底堅い感じ。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "現物市場休止中の週末においても、HIP-3のS&P500先物で4.42億ドルを超える建玉が維持されている資金流入の厚みに着目する切り口。",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 86,
+  "fact_ids": [
+    "f16"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.06%, 価格7294.8, 建玉442229961USD, 24時間出来高56397690USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,295",
+        "change_pct": "+0.06%",
+        "oi": "約4.4億ドル",
+        "volume": "約5,640万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/29(日) 07:49時点",
+        "asof_short": "07:49時点"
+      },
+      "raw": {
+        "mark": 7294.8,
+        "change_pct": 0.059,
+        "oi_usd": 442229961,
+        "vol_usd": 56397690,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-11-28T22:49:23.751943+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2126811290719129847",
+  "posted_at": "2026-11-28T22:51:40.819178+00:00"
+}

@@ -1,0 +1,115 @@
+{
+  "id": "20261129-0730w-3",
+  "slot_key": "20261129-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-11-28T22:51:37.586962+00:00",
+  "text": "$WLFIの先物が24時間で-53.47%と急落。\n\nHyperliquidで07:49時点、資金調達率が年率-137.9%まで極端に沈み込んでる。\nここまでショートが殺到してるのは、相当偏りが激しい状態かも。",
+  "template": "${{f7.symbol}}の先物が24時間で{{f7.change_pct}}と急落。\n\nHyperliquidで{{f7.asof_short}}、資金調達率が年率{{f7.funding_annual}}まで極端に沈み込んでる。\nここまでショートが殺到してるのは、相当偏りが激しい状態かも。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:WLFI:big_move",
+  "angle": "WLFIの24時間で-53.47%という急落と、資金調達率が年率-137.9%までショート過熱している極端な歪みを一言で言い切る切り口。",
+  "scores": {
+    "novelty": 19,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f7",
+    "f10"
+  ],
+  "facts": [
+    {
+      "key": "hl:WLFI:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: WLFI（無期限先物） 24時間騰落率-53.47%, 価格0.017002, 建玉7436772USD, 24時間出来高82715484USD, 資金調達率(年率)-137.9%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0170",
+        "change_pct": "-53.47%",
+        "oi": "約744万ドル",
+        "volume": "約8,272万ドル",
+        "funding_annual": "-137.9%",
+        "asof": "日本時間11/29(日) 07:49時点",
+        "asof_short": "07:49時点"
+      },
+      "raw": {
+        "mark": 0.017002,
+        "change_pct": -53.47,
+        "oi_usd": 7436772,
+        "vol_usd": 82715484,
+        "funding_annual_pct": -137.88
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-11-28T22:49:23.751772+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:WLFI:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: WLFI（無期限先物） 24時間騰落率-53.47%, 価格0.017002, 建玉7436772USD, 24時間出来高82715484USD, 資金調達率(年率)-137.9%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0170",
+        "change_pct": "-53.47%",
+        "oi": "約744万ドル",
+        "volume": "約8,272万ドル",
+        "funding_annual": "-137.9%",
+        "asof": "日本時間11/29(日) 07:49時点",
+        "asof_short": "07:49時点"
+      },
+      "raw": {
+        "mark": 0.017002,
+        "change_pct": -53.47,
+        "oi_usd": 7436772,
+        "vol_usd": 82715484,
+        "funding_annual_pct": -137.88
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-11-28T22:49:23.751825+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
