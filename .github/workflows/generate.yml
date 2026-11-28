@@ -70,7 +70,7 @@ jobs:
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_ADMIN_USER_ID: ${{ secrets.LINE_ADMIN_USER_ID }}
-        run: python -m aiedit.cli generate --slot "${{ inputs.slot || github.event.client_payload.slot || 'auto' }}" ${{ inputs.force && '--force' || '' }}
+        run: python -m aiedit.cli generate --slot "${{ inputs.slot || github.event.client_payload.slot || 'auto' }}" ${{ (inputs.force || github.event.client_payload.force) && '--force' || '' }}
       - name: Save data
         if: always()
         run: |

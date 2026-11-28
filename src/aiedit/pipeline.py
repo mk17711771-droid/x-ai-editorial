@@ -54,6 +54,35 @@ def slot_format(slot: dict) -> str:
     return fmt if fmt in ("long", "summary") and settings()["account"]["premium"] else "short"
 
 
+def replace_deleted_slot(draft: dict, now: datetime | None = None) -> bool:
+    """誤りで削除した投稿の枠が、まだ投稿の時間内なら、代わりの投稿を1回だけ作る。
+    11/26〜28 誤りの削除で1日に1件しか残らない日が続いた（11/26・11/27とも5件中4件削除）。空いた枠を埋めて件数を保つ。"""
+    key = str(draft.get("slot_key", ""))
+    sid = key.split("-", 1)[-1]
+    slot = next((x for x in settings()["slots"] if x["id"] == sid), None)
+    if not slot or sid in ("news", "newslong") or sid.startswith(("note", "news")):
+        return False
+    st = store.state()
+    if key in st.get("replaced_slots", []):
+        return False  # 代わりの投稿は1枠1回まで（代わりも削除になったら、それ以上は追わない）
+    base = slot_base(slot, now or now_jst())
+    if f"{base:%Y%m%d}-{sid}" != key or (now or now_jst()) > base + timedelta(minutes=settings()["slot_grace_minutes"]):
+        return False
+    try:
+        from . import health
+        r = health._gh("/dispatches", method="POST", json={"event_type": "generate",
+                                                           "client_payload": {"by": "replace_deleted", "slot": sid, "force": True}})
+        ok = r.status_code < 300
+    except Exception as e:  # noqa: BLE001 代わりが作れなくても削除は終わっている
+        log.warning("削除した枠の代わりの投稿を起動できませんでした: %s", e)
+        return False
+    if ok:
+        st["replaced_slots"] = (st.get("replaced_slots", []) + [key])[-50:]
+        store.save_state(st)
+        log.info("削除した枠 %s の代わりの投稿を起動しました", key)
+    return ok
+
+
 def slot_base(slot: dict, now: datetime | None = None) -> datetime:
     """枠の時刻（日本時間）。0時を過ぎてから深夜の枠を処理するときは、前日の枠として扱う。"""
     now = now or now_jst()
@@ -954,6 +983,7 @@ def delete_post(draft: dict) -> str:
     store.record_decision({"id": draft["id"], "action": "delete", "by": "admin", "at": now_utc().isoformat(),
                            "total": draft["total"], "scores": draft["scores"], "style": draft["style"],
                            "topic_key": draft["topic_key"], "text": draft["text"]})
+    replace_deleted_slot(draft)
     if not os.environ.get("QUIET_DELETE"):
         # 点検からの削除（tools の delete-post）はLINEで知らせない。管理者がLINEのボタンで消したときだけ確認を返す
         # （11/13 点検の削除・再試行でLINEを1日26通使い、無料枠の残りが49通になった）

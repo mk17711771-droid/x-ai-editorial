@@ -49,6 +49,7 @@ jobs:
       - name: Run
         env:
           PYTHONPATH: src
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # 削除した枠の代わりの投稿を起動する（repository_dispatch）
           TOOL: ${{ inputs.tool }}
           XC_USERS: ${{ inputs.args_users }}
           XC_QUERY: ${{ inputs.args_query }}

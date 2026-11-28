@@ -129,3 +129,25 @@ def test_big_move_called_calm():
     facts = {"f1": {"kind": "hl", "fields": {"change_pct": "+2.87%"}}, "f2": {"kind": "hl", "fields": {"change_pct": "+0.40%"}}}
     assert any("無風" in e for e in checks.check_template("値動きは{{f1.change_pct}}と無風", facts))
     assert not any("小動き" in e for e in checks.check_template("値動きは{{f2.change_pct}}の小動き", facts))
+
+
+def test_replace_deleted_slot_once_within_window(monkeypatch, tmp_path):
+    from datetime import datetime, timedelta
+    from aiedit import pipeline, store, health
+    from aiedit.common import JST
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    calls = []
+
+    class R:
+        status_code = 204
+    monkeypatch.setattr(health, "_gh", lambda *a, **k: calls.append(k) or R())
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "1000")
+    now = datetime(2026, 11, 27, 10, 40, tzinfo=JST)  # 金曜
+    base = pipeline.slot_base(slot, now)
+    d = {"slot_key": f"{base:%Y%m%d}-1000"}
+    assert pipeline.replace_deleted_slot(d, now) and calls[0]["json"]["client_payload"]["force"]
+    assert not pipeline.replace_deleted_slot(d, now)  # 2回目は起動しない
+    assert not pipeline.replace_deleted_slot({"slot_key": f"{base:%Y%m%d}-1000x"}, now)
+    late = base + timedelta(hours=3)
+    st = store.state(); st["replaced_slots"] = []; store.save_state(st)
+    assert not pipeline.replace_deleted_slot(d, late)

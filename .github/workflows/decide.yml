@@ -40,6 +40,7 @@ jobs:
       - name: Decide
         env:
           PYTHONPATH: src
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # 削除した枠の代わりの投稿を起動する（repository_dispatch）
           BOT_ENABLED: ${{ vars.BOT_ENABLED }}
           X_PREMIUM: ${{ vars.X_PREMIUM }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
