@@ -114,8 +114,9 @@ llm:
   fallback_models:
     # 11/26 llm-check（tools）で実際に呼んで確かめた順。モデルごとに無料枠が別なので、並べるほど1日に使える回数が増える。
     # 主モデル（flash-latest）は朝から429（1日の枠切れ）のことが多い → 同じ品質帯の別モデルを先に並べる。2.0/2.5系は404で使えない
-    - gemini-3-flash-preview
+    # 11/29〜試み: 3-flash-preview が書いた原稿は11件中7件が誤りで削除（主モデルは1件中0件）。3.5-flash を先に試す。12/3に削除の割合で判定
     - gemini-3.5-flash
+    - gemini-3-flash-preview
     - gemini-flash-lite-latest
     - gemini-3.5-flash-lite
     - gemini-3.1-flash-lite
