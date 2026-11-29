@@ -1,0 +1,160 @@
+{
+  "id": "20261129-1215w-2",
+  "slot_key": "20261129-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "superseded",
+  "created_at": "2026-11-29T03:24:12.055547+00:00",
+  "text": "$WLFIの先物が24時間で-49.23%と暴落してる。\n\n12:22時点で建玉も-23.9%減って完全な投げ売り状態。\n資金調達率も年率-36.0%まで沈んでるし、ロング清算がかなり走ったな。",
+  "template": "${{f14.symbol}}の先物が24時間で{{f14.change_pct}}と暴落してる。\n\n{{f14.asof_short}}で建玉も{{f14.oi_change_pct}}減って完全な投げ売り状態。\n資金調達率も年率{{f14.funding_annual}}まで沈んでるし、ロング清算がかなり走ったな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:WLFI:big_move",
+  "angle": "24時間で-49.23%と約半値まで暴落した$WLFIについて、建玉が23.9%減少する中で投げ売りとロング清算が進行している実態を数字で解説する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f5",
+    "f6",
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "hl:WLFI:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: WLFI（無期限先物） 24時間騰落率-49.23%, 価格0.01772, 建玉7245800USD, 24時間出来高96324224USD, 資金調達率(年率)-36.0%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0177",
+        "change_pct": "-49.23%",
+        "oi": "約725万ドル",
+        "volume": "約9,632万ドル",
+        "funding_annual": "-36.0%",
+        "asof": "日本時間11/29(日) 12:22時点",
+        "asof_short": "12:22時点"
+      },
+      "raw": {
+        "mark": 0.01772,
+        "change_pct": -49.231,
+        "oi_usd": 7245800,
+        "vol_usd": 96324224,
+        "funding_annual_pct": -36.04
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-11-29T03:22:44.411604+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:WLFI:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: WLFI（無期限先物） 24時間騰落率-49.23%, 価格0.01772, 建玉7245800USD, 24時間出来高96324224USD, 資金調達率(年率)-36.0%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0177",
+        "change_pct": "-49.23%",
+        "oi": "約725万ドル",
+        "volume": "約9,632万ドル",
+        "funding_annual": "-36.0%",
+        "asof": "日本時間11/29(日) 12:22時点",
+        "asof_short": "12:22時点"
+      },
+      "raw": {
+        "mark": 0.01772,
+        "change_pct": -49.231,
+        "oi_usd": 7245800,
+        "vol_usd": 96324224,
+        "funding_annual_pct": -36.04
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-11-29T03:22:44.411676+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:WLFI:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-23.9%: WLFI（無期限先物） 24時間騰落率-49.23%, 価格0.01772, 建玉7245800USD, 24時間出来高96324224USD, 資金調達率(年率)-36.0%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0177",
+        "change_pct": "-49.23%",
+        "oi": "約725万ドル",
+        "volume": "約9,632万ドル",
+        "funding_annual": "-36.0%",
+        "asof": "日本時間11/29(日) 12:22時点",
+        "asof_short": "12:22時点",
+        "oi_change_pct": "-23.9%"
+      },
+      "raw": {
+        "mark": 0.01772,
+        "change_pct": -49.231,
+        "oi_usd": 7245800,
+        "vol_usd": 96324224,
+        "funding_annual_pct": -36.04,
+        "oi_change_pct": -23.9
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-11-29T03:22:44.411919+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
