@@ -1,0 +1,119 @@
+{
+  "id": "20261129-1000w-2",
+  "slot_key": "20261129-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "superseded",
+  "created_at": "2026-11-29T01:30:19.558033+00:00",
+  "text": "半導体銘柄が伸び悩む週に、なぜ$PLTRやTSLAへ資金が集中したのか。\n\n【市場の潮流】\n直近1週間の米国市場では、従来の半導体セクターからAIの実需やアプリケーション領域を担う主要株へと資金の買い分けが進む動きが目立った。\n\n【数字で見る】（米国11/27(金)終値時点）\n・PLTR 価格$172.17, 1週間騰落率+12.03%（11/19(木)〜11/27(金)の終値）\n・TSLA 価格$400.00, 1週間騰落率+6.83%（11/19(木)〜11/27(金)の終値）\n・META 価格$628.96, 1週間騰落率+5.49%（11/19(木)〜11/27(金)の終値）\n\n【なぜ「歪み」なのか】\n半導体関連の指標に重さが残る中、PLTRが1週間で+12.03%の上昇を見せ、TSLAも+6.83%伸ばすなど、実需・活用領域の銘柄へ明確な資金シフトが起きている。ハードウェア中心の過熱感から、ソフトやプラットフォームを握るプレーヤーへと評価の軸が移っている可能性がある。単なる市場全体のリスクオンではなく、AI関連の中で「需要の実際の受け皿」が選別されている局面だと分析している。\n\n【次に見るポイント】\n①ソフトウェア・プラットフォーム銘柄への資金流入の継続性\n②実需銘柄の上昇に伴う半導体セクターの需給変化\n③週明けの現物市場における買い勢力の維持力",
+  "template": "半導体銘柄が伸び悩む週に、なぜ${{f10.symbol}}や${{f12.symbol}}へ資金が集中したのか。\n\n【市場の潮流】\n直近1週間の米国市場では、従来の半導体セクターからAIの実需やアプリケーション領域を担う主要株へと資金の買い分けが進む動きが目立った。\n\n【数字で見る】（{{f10.asof}}時点）\n・${{f10.symbol}} 価格{{f10.price}}, 1週間騰落率{{f10.week_change_pct}}（{{f10.period}}）\n・${{f12.symbol}} 価格{{f12.price}}, 1週間騰落率{{f12.week_change_pct}}（{{f12.period}}）\n・META 価格{{f14.price}}, 1週間騰落率{{f14.week_change_pct}}（{{f14.period}}）\n\n【なぜ「歪み」なのか】\n半導体関連の指標に重さが残る中、${{f10.symbol}}が1週間で{{f10.week_change_pct}}の上昇を見せ、${{f12.symbol}}も{{f12.week_change_pct}}伸ばすなど、実需・活用領域の銘柄へ明確な資金シフトが起きている。ハードウェア中心の過熱感から、ソフトやプラットフォームを握るプレーヤーへと評価の軸が移っている可能性がある。単なる市場全体のリスクオンではなく、AI関連の中で「需要の実際の受け皿」が選別されている局面だと分析している。\n\n【次に見るポイント】\n①ソフトウェア・プラットフォーム銘柄への資金流入の継続性\n②実需銘柄の上昇に伴う半導体セクターの需給変化\n③週明けの現物市場における買い勢力の維持力",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:PLTR:week_change",
+  "angle": "半導体から『AI実需・期待銘柄』への資金シフト。$PLTR(+12.03%)や$TSLA(+6.83%)、$META(+5.49%)が牽引する中で、半導体指数の弱さと対照的な動きを見せるこれらの銘柄の需給の強さを分析する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f10",
+    "f12",
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "stock:PLTR:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "PLTR 1週間の値動き+12.03%（11/19(木)→11/27(金)の終値）",
+      "fields": {
+        "symbol": "PLTR",
+        "week_change_pct": "+12.03%",
+        "price": "$172.17",
+        "basis": "5取引日前の終値比",
+        "period": "11/19(木)〜11/27(金)の終値",
+        "asof": "米国11/27(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 12.031
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/PLTR"
+      },
+      "asof": "2026-11-29T01:26:42.043937+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "stock:TSLA:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "TSLA 1週間の値動き+6.83%（11/19(木)→11/27(金)の終値）",
+      "fields": {
+        "symbol": "TSLA",
+        "week_change_pct": "+6.83%",
+        "price": "$400.00",
+        "basis": "5取引日前の終値比",
+        "period": "11/19(木)〜11/27(金)の終値",
+        "asof": "米国11/27(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 6.835
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-11-29T01:26:42.043900+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:META:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "META 1週間の値動き+5.49%（11/19(木)→11/27(金)の終値）",
+      "fields": {
+        "symbol": "META",
+        "week_change_pct": "+5.49%",
+        "price": "$628.96",
+        "basis": "5取引日前の終値比",
+        "period": "11/19(木)〜11/27(金)の終値",
+        "asof": "米国11/27(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 5.491
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-11-29T01:26:42.043797+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
