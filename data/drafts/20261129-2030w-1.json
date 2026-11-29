@@ -1,0 +1,196 @@
+{
+  "id": "20261129-2030w-1",
+  "slot_key": "20261129-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "posted",
+  "created_at": "2026-11-29T11:51:10.779462+00:00",
+  "text": "米国市場が休みの週末に、なぜ$SOXLの資金調達率が年率+135.4%という高い水準にあるのか。\n\n【いま起きてること】\n現物市場の取引が停止している週末においても、HyperliquidのHIP-3市場では半導体関連銘柄の先物にロングの資金が傾いており、極端な保有コストが支払われている。\n\n【数字で見る】（日本時間11/29(日) 20:49時点）\n・SOXL 先物価格$36.86, 24時間騰落率+1.96%, 建玉約1.1億ドル, 資金調達率年率+135.4%\n・SKHX 先物価格$851.82, 24時間騰落率+2.16%, 建玉約2.5億ドル, 資金調達率年率+98.2%\n・NVDA 先物価格$149.76, 24時間騰落率+1.44%, 建玉約3.6億ドル, 資金調達率年率+89.6%\n\n【なぜ「歪み」なのか】\n現物取引が存在しない週末セッションで、SOXLの資金調達率が年率+135.4%に達している。さらにSKHXが年率+98.2%、NVDAが年率+89.6%と、半導体銘柄全般でロング側がショート側に高額な調整金を支払う構造が見られる。週明けの現物市場再開を前に、オンチェーンデリバティブ市場で先回りの強気ポジションが固定化されている状態だと見ている。建玉もNVDAで約3.6億ドル規模が入っており、現物市場が再開した際の価格ギャップの埋め合わせやポジション調整に伴う変動に留意が必要だと分析している。\n\n【次に見るポイント】\n①週明けの現物市場オープン時における先物価格との乖離\n②SOXLの建玉約1.1億ドルにおける高コストポジションの維持状況\n③半導体銘柄全体でのロング偏重の解消ペース",
+  "template": "米国市場が休みの週末に、なぜ${{f8.symbol}}の資金調達率が年率{{f8.funding_annual}}という高い水準にあるのか。\n\n【いま起きてること】\n現物市場の取引が停止している週末においても、HyperliquidのHIP-3市場では半導体関連銘柄の先物にロングの資金が傾いており、極端な保有コストが支払われている。\n\n【数字で見る】（{{f8.asof}}）\n・${{f8.symbol}} 先物価格{{f8.price}}, 24時間騰落率{{f8.change_pct}}, 建玉{{f8.oi}}, 資金調達率{{f8.funding_annual}}\n・${{f10.symbol}} 先物価格{{f10.price}}, 24時間騰落率{{f10.change_pct}}, 建玉{{f10.oi}}, 資金調達率{{f10.funding_annual}}\n・{{f11.symbol}} 先物価格{{f11.price}}, 24時間騰落率{{f11.change_pct}}, 建玉{{f11.oi}}, 資金調達率{{f11.funding_annual}}\n\n【なぜ「歪み」なのか】\n現物取引が存在しない週末セッションで、${{f8.symbol}}の資金調達率が年率{{f8.funding_annual}}に達している。さらに${{f10.symbol}}が年率{{f10.funding_annual}}、{{f11.symbol}}が年率{{f11.funding_annual}}と、半導体銘柄全般でロング側がショート側に高額な調整金を支払う構造が見られる。週明けの現物市場再開を前に、オンチェーンデリバティブ市場で先回りの強気ポジションが固定化されている状態だと見ている。建玉も{{f11.symbol}}で{{f11.oi}}規模が入っており、現物市場が再開した際の価格ギャップの埋め合わせやポジション調整に伴う変動に留意が必要だと分析している。\n\n【次に見るポイント】\n①週明けの現物市場オープン時における先物価格との乖離\n②${{f8.symbol}}の建玉{{f8.oi}}における高コストポジションの維持状況\n③半導体銘柄全体でのロング偏重の解消ペース",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SOXL:funding_extreme",
+  "angle": "週末の現物市場休場中にもかかわらず、HIP-3市場で半導体関連先物（SOXL、SKHX、NVDA）へのロング偏重が強まり、SOXLの資金調達率が年率+135.4%まで高騰。来週の米国市場オープンに向けたデリバティブ空間での過熱感と需給の歪みを分析する。",
+  "scores": {
+    "novelty": 15,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 87,
+  "fact_ids": [
+    "f8",
+    "f10",
+    "f11",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SOXL（HIP-3株式等先物） 24時間騰落率+1.96%, 価格36.857, 建玉114843141USD, 24時間出来高18913753USD, 資金調達率(年率)+135.4%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.86",
+        "change_pct": "+1.96%",
+        "oi": "約1.1億ドル",
+        "volume": "約1,891万ドル",
+        "funding_annual": "+135.4%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 36.857,
+        "change_pct": 1.956,
+        "oi_usd": 114843141,
+        "vol_usd": 18913753,
+        "funding_annual_pct": 135.36
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-11-29T11:49:39.044025+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率+2.16%, 価格851.82, 建玉245592207USD, 24時間出来高24725026USD, 資金調達率(年率)+98.2%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$851.82",
+        "change_pct": "+2.16%",
+        "oi": "約2.5億ドル",
+        "volume": "約2,473万ドル",
+        "funding_annual": "+98.2%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 851.82,
+        "change_pct": 2.165,
+        "oi_usd": 245592207,
+        "vol_usd": 24725026,
+        "funding_annual_pct": 98.22
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-29T11:49:39.044080+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "hl:xyz:NVDA:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: NVDA（HIP-3株式等先物） 24時間騰落率+1.44%, 価格149.76, 建玉364345993USD, 24時間出来高35874806USD, 資金調達率(年率)+89.6%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$149.76",
+        "change_pct": "+1.44%",
+        "oi": "約3.6億ドル",
+        "volume": "約3,587万ドル",
+        "funding_annual": "+89.6%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 149.76,
+        "change_pct": 1.443,
+        "oi_usd": 364345993,
+        "vol_usd": 35874806,
+        "funding_annual_pct": 89.65
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-11-29T11:49:39.044105+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10144460452USD, 24時間出来高合計3240937163USD, うちHIP-3市場498647641USD, 上場銘柄数357",
+      "fields": {
+        "total_oi": "約101.4億ドル",
+        "total_volume": "約32.4億ドル",
+        "hip3_volume": "約5.0億ドル",
+        "hip3_volume_share": "15.4%",
+        "hip3_oi": "約42.3億ドル",
+        "hip3_oi_change_pct": "+0.9%",
+        "asof": "日本時間11/29(日) 20:49時点"
+      },
+      "raw": {
+        "total_oi": 10144460452,
+        "total_vol": 3240937163,
+        "hip3_vol": 498647641,
+        "hip3_oi": 4225913555,
+        "hip3_oi_change_pct": 0.89
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-11-29T11:49:39.044483+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2127008467315568664",
+  "posted_at": "2026-11-29T11:55:11.505784+00:00"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "20261129-2030w-2",
+  "slot_key": "20261129-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "superseded",
+  "created_at": "2026-11-29T11:53:44.196693+00:00",
+  "text": "現物市場が動かない週末に、オンチェーンの株式先物市場で何が起きているのか。\n\n【構造解説：休場期間の資金滞留】\n週末の市場休場下においても、HyperliquidのHIP-3市場では株式デリバティブ取引がアクティブに行われ、特定銘柄への資金集中が顕著となっている。\n\n【数字で見る】（日本時間11/29(日) 20:49時点）\n・全体の動向：HIP-3市場建玉約42.3億ドル（24時間変化+0.9%）\n・$SOXL（株式先物）：資金調達率(年率) +135.4%, 騰落率+1.96%, 建玉約1.1億ドル\n・ANT（株式先物）：資金調達率(年率) +82.5%, 騰落率+0.61%, 建玉約2.6億ドル\n・ナスダック100（株式先物）：資金調達率(年率) +19.4%, 騰落率+0.37%, 建玉約3.6億ドル\n\n【なぜ「歪み」なのか】\nデリバティブ市場における現物休場時の取引構造を検証すると、ロングポジションの偏重が顕著に現れている。SOXL先物では建玉約1.1億ドルを抱えつつ資金調達率が年率+135.4%と高い水準を示している。これは市場参加者が相応の保有コストを負担してでもポジションを保持し続けていることを意味する。ANTでも同様に年率+82.5%の過熱が見られ、オンチェーン上で株式リスクを常時取引したいという構造的需要が存在すると分析している。全体の建玉が約42.3億ドルの水準にあることは、時間外取引の代替手段としての役割が強まっている可能性を示唆している。\n\n【次に見るポイント】\n①週明けオープンに伴う高コストポジションの解消圧力\n②ナスダック100の建玉約3.6億ドルの推移と指数現物への影響\n③ANTにおける偏りの持続性",
+  "template": "現物市場が動かない週末に、オンチェーンの株式先物市場で何が起きているのか。\n\n【構造解説：休場期間の資金滞留】\n週末の市場休場下においても、HyperliquidのHIP-3市場では株式デリバティブ取引がアクティブに行われ、特定銘柄への資金集中が顕著となっている。\n\n【数字で見る】（{{f19.asof}}）\n・全体の動向：HIP-3市場建玉 {{f19.hip3_oi}}（24時間変化 {{f19.hip3_oi_change_pct}}）\n・${{f8.symbol}}（株式先物）：資金調達率(年率) {{f8.funding_annual}}, 騰落率 {{f8.change_pct}}, 建玉 {{f8.oi}}\n・${{f17.symbol}}（株式先物）：資金調達率(年率) {{f17.funding_annual}}, 騰落率 {{f17.change_pct}}, 建玉 {{f17.oi}}\n・${{f14.symbol}}（株式先物）：資金調達率(年率) {{f14.funding_annual}}, 騰落率 {{f14.change_pct}}, 建玉 {{f14.oi}}\n\n【なぜ「歪み」なのか】\nデリバティブ市場における現物休場時の取引構造を検証すると、ロングポジションの偏重が顕著に現れている。${{f8.symbol}}先物では建玉 {{f8.oi}} を抱えつつ資金調達率が年率 {{f8.funding_annual}} と高い水準を示している。これは市場参加者が相応の保有コストを負担してでもポジションを保持し続けていることを意味する。${{f17.symbol}}でも同様に年率 {{f17.funding_annual}} の過熱が見られ、オンチェーン上で株式リスクを常時取引したいという構造的需要が存在すると分析している。全体の建玉が {{f19.hip3_oi}} の水準にあることは、時間外取引の代替手段としての役割が強まっている可能性を示唆している。\n\n【次に見るポイント】\n①週明けオープンに伴う高コストポジションの解消圧力\n②${{f14.symbol}}の建玉 {{f14.oi}} の推移と指数現物への影響\n③${{f17.symbol}}における偏りの持続性",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "hl:market:overview",
+  "angle": "Hyperliquid全体の建玉が100億ドル規模で推移する中、株式先物（HIP-3）の建玉が約5億ドルに迫る拡大を見せている。指数のXYZ100や新規銘柄ANT、SOXLへの資金集中と高FR化から、伝統金融とデリバティブの接点で起きている資金シフトを解明する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 17
+  },
+  "total": 84,
+  "fact_ids": [
+    "f19",
+    "f8",
+    "f17",
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10144460452USD, 24時間出来高合計3240937163USD, うちHIP-3市場498647641USD, 上場銘柄数357",
+      "fields": {
+        "total_oi": "約101.4億ドル",
+        "total_volume": "約32.4億ドル",
+        "hip3_volume": "約5.0億ドル",
+        "hip3_volume_share": "15.4%",
+        "hip3_oi": "約42.3億ドル",
+        "hip3_oi_change_pct": "+0.9%",
+        "asof": "日本時間11/29(日) 20:49時点"
+      },
+      "raw": {
+        "total_oi": 10144460452,
+        "total_vol": 3240937163,
+        "hip3_vol": 498647641,
+        "hip3_oi": 4225913555,
+        "hip3_oi_change_pct": 0.89
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-11-29T11:49:39.044483+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "hl:xyz:SOXL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SOXL（HIP-3株式等先物） 24時間騰落率+1.96%, 価格36.857, 建玉114843141USD, 24時間出来高18913753USD, 資金調達率(年率)+135.4%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.86",
+        "change_pct": "+1.96%",
+        "oi": "約1.1億ドル",
+        "volume": "約1,891万ドル",
+        "funding_annual": "+135.4%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 36.857,
+        "change_pct": 1.956,
+        "oi_usd": 114843141,
+        "vol_usd": 18913753,
+        "funding_annual_pct": 135.36
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-11-29T11:49:39.044025+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+0.61%, 価格91.864, 建玉260640563USD, 24時間出来高33179842USD, 資金調達率(年率)+82.5%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$91.86",
+        "change_pct": "+0.61%",
+        "oi": "約2.6億ドル",
+        "volume": "約3,318万ドル",
+        "funding_annual": "+82.5%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 91.864,
+        "change_pct": 0.606,
+        "oi_usd": 260640563,
+        "vol_usd": 33179842,
+        "funding_annual_pct": 82.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-11-29T11:49:39.044295+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.37%, 価格26733.0, 建玉361113171USD, 24時間出来高94527651USD, 資金調達率(年率)+19.4%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,733",
+        "change_pct": "+0.37%",
+        "oi": "約3.6億ドル",
+        "volume": "約9,453万ドル",
+        "funding_annual": "+19.4%",
+        "asof": "日本時間11/29(日) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 26733.0,
+        "change_pct": 0.368,
+        "oi_usd": 361113171,
+        "vol_usd": 94527651,
+        "funding_annual_pct": 19.43
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-11-29T11:49:39.044221+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
