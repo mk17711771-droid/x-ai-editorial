@@ -1,0 +1,117 @@
+{
+  "id": "20261129-2300w-2",
+  "slot_key": "20261129-2300w",
+  "slot_theme": "23:13 週末の夜: 週明けの米国市場の前に、HIP-3株式先物が示している方向（金曜終値との差・資金調達率の偏り）",
+  "status": "superseded",
+  "created_at": "2026-11-29T14:43:31.233020+00:00",
+  "text": "周りが静かな週末に$SNDKの建玉だけが+19.7%跳ね上がってる。\n\n23:37時点の市場で建玉約5,608万ドル、資金調達率は年率+85.0%。\n現物が止まっている時間帯に半導体株へ投機資金が集中する歪み、週明けどう出るか。",
+  "template": "周りが静かな週末に${{f16.symbol}}の建玉だけが{{f16.oi_change_pct}}跳ね上がってる。\n\n{{f12.asof_short}}の市場で建玉{{f12.oi}}、資金調達率は年率{{f12.funding_annual}}。\n現物が止まっている時間帯に半導体株へ投機資金が集中する歪み、週明けどう出るか。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:SNDK:oi_change",
+  "angle": "半導体メモリ関連の$SNDKで建玉が19.7%急増し、資金調達率も年率+85.0%へ。週明けのセクター反発を先取りするかのように、特定の半導体銘柄へピンポイントで投機資金が流れ込む「歪み」が生じている。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f12",
+    "f16"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SNDK:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SNDK（HIP-3株式等先物） 24時間騰落率+4.25%, 価格88.902, 建玉56078150USD, 24時間出来高28916640USD, 資金調達率(年率)+85.0%",
+      "fields": {
+        "coin": "SNDK",
+        "symbol": "SNDK",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$88.90",
+        "change_pct": "+4.25%",
+        "oi": "約5,608万ドル",
+        "volume": "約2,892万ドル",
+        "funding_annual": "+85.0%",
+        "asof": "日本時間11/29(日) 23:37時点",
+        "asof_short": "23:37時点"
+      },
+      "raw": {
+        "mark": 88.902,
+        "change_pct": 4.251,
+        "oi_usd": 56078150,
+        "vol_usd": 28916640,
+        "funding_annual_pct": 84.96
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SNDK",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+      },
+      "asof": "2026-11-29T14:37:25.971245+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:SNDK:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+19.7%: SNDK（HIP-3株式等先物） 24時間騰落率+4.25%, 価格88.902, 建玉56078150USD, 24時間出来高28916640USD, 資金調達率(年率)+85.0%",
+      "fields": {
+        "coin": "SNDK",
+        "symbol": "SNDK",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$88.90",
+        "change_pct": "+4.25%",
+        "oi": "約5,608万ドル",
+        "volume": "約2,892万ドル",
+        "funding_annual": "+85.0%",
+        "asof": "日本時間11/29(日) 23:37時点",
+        "asof_short": "23:37時点",
+        "oi_change_pct": "+19.7%"
+      },
+      "raw": {
+        "mark": 88.902,
+        "change_pct": 4.251,
+        "oi_usd": 56078150,
+        "vol_usd": 28916640,
+        "funding_annual_pct": 84.96,
+        "oi_change_pct": 19.67
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SNDK",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+      },
+      "asof": "2026-11-29T14:37:25.971344+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
