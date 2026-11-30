@@ -1,0 +1,201 @@
+{
+  "id": "20261130-2030-2",
+  "slot_key": "20261130-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "superseded",
+  "created_at": "2026-11-30T11:32:53.006579+00:00",
+  "text": "AI関連の先物市場で、$ZHIPUとZMのロング勢が極端なコストを支払い続けている。\n\n【いま起きてること】\nHyperliquidのHIP-3市場で、特定のAI銘柄に対して「下落しても買い向かう」ロングの偏りが鮮明だ。一方で、出来高上位の銘柄にはショートの圧力がかかっており、資金の逃げ場が限定されている可能性がある。\n\n【数字で見る】（20:26時点）\n・ZHIPU：資金調達率年率+232.8%、24時間騰落率-2.30%\n・ZM：資金調達率年率+114.6%、24時間騰落率+2.04%\n・ANTH：資金調達率年率-86.7%、建玉約7,149万ドル\n・ANT：資金調達率年率-11.9%、出来高約1.4億ドル\n\n【なぜ「歪み」なのか】\nZHIPUは価格が-2.30%と下落しているのに、資金調達率は年率+232.8%とロング過熱の状態にある。ZMも同様に年率+114.6%と高い保有コストが発生しており、デリバティブ市場では強気派が引くに引けない状況にあるようだ。その裏で、ANTHには年率-86.7%のショートが溜まっており、AIセクター内でのロングとショートのぶつかり合いが激化している。特にZHIPUの出来高約892万ドルに対して、ロングの支払うコストがこれほど高いのは、需給のバランスが著しく崩れている証拠だと見ている。\n\n【次に見るポイント】\n①ZHIPUの価格$44.68維持とFRの低下ペース\n②ANTHの上昇に伴うショート勢の耐え時\n③ANTの建玉約2.7億ドルの増減によるトレンド確認",
+  "template": "AI関連の先物市場で、`${{f12.symbol}}`と`${{f14.symbol}}`のロング勢が極端なコストを支払い続けている。\n\n【いま起きてること】\nHyperliquidのHIP-3市場で、特定のAI銘柄に対して「下落しても買い向かう」ロングの偏りが鮮明だ。一方で、出来高上位の銘柄にはショートの圧力がかかっており、資金の逃げ場が限定されている可能性がある。\n\n【数字で見る】（{{f12.asof_short}}時点）\n・ZHIPU：資金調達率年率{{f12.funding_annual}}、24時間騰落率{{f12.change_pct}}\n・ZM：資金調達率年率{{f14.funding_annual}}、24時間騰落率{{f14.change_pct}}\n・ANTH：資金調達率年率{{f15.funding_annual}}、建玉約{{f15.oi}}\n・ANT：資金調達率年率{{f25.funding_annual}}、出来高約{{f25.volume}}\n\n【なぜ「歪み」なのか】\nZHIPUは価格が{{f12.change_pct}}と下落しているのに、資金調達率は年率{{f12.funding_annual}}とロング過熱の状態にある。ZMも同様に年率{{f14.funding_annual}}と高い保有コストが発生しており、デリバティブ市場では強気派が引くに引けない状況にあるようだ。その裏で、ANTHには年率{{f15.funding_annual}}のショートが溜まっており、AIセクター内でのロングとショートのぶつかり合いが激化している。特にZHIPUの出来高約{{f12.volume}}に対して、ロングの支払うコストがこれほど高いのは、需給のバランスが著しく崩れている証拠だと見ている。\n\n【次に見るポイント】\n①ZHIPUの価格{{f12.price}}維持とFRの低下ペース\n②ANTHの上昇に伴うショート勢の耐え時\n③ANTの建玉約{{f25.oi}}の増減によるトレンド確認",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "hl:xyz:ZHIPU:funding_extreme",
+  "angle": "AI関連銘柄における「資金調達率の二極化」を分析。ロング過熱のZHIPU（年率+232.8%）と、ショートが溜まるANTH（年率-86.7%）を対比させ、AIトレードの選別が進んでいる実態を数字で示す。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f12",
+    "f15",
+    "f25",
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ZHIPU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: ZHIPU（HIP-3株式等先物） 24時間騰落率-2.30%, 価格44.677, 建玉5772889USD, 24時間出来高8921899USD, 資金調達率(年率)+232.8%",
+      "fields": {
+        "coin": "ZHIPU",
+        "symbol": "ZHIPU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$44.68",
+        "change_pct": "-2.30%",
+        "oi": "約577万ドル",
+        "volume": "約892万ドル",
+        "funding_annual": "+232.8%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点"
+      },
+      "raw": {
+        "mark": 44.677,
+        "change_pct": -2.296,
+        "oi_usd": 5772889,
+        "vol_usd": 8921899,
+        "funding_annual_pct": 232.82
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ZHIPU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+      },
+      "asof": "2026-11-30T11:26:57.405999+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:io:ANTH:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: ANTH（HIP-3株式等先物） 24時間騰落率+5.65%, 価格1702.2, 建玉71493683USD, 24時間出来高9824846USD, 資金調達率(年率)-86.7%",
+      "fields": {
+        "coin": "ANTH",
+        "symbol": "ANTH",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$1,702",
+        "change_pct": "+5.65%",
+        "oi": "約7,149万ドル",
+        "volume": "約982万ドル",
+        "funding_annual": "-86.7%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点"
+      },
+      "raw": {
+        "mark": 1702.2,
+        "change_pct": 5.648,
+        "oi_usd": 71493683,
+        "vol_usd": 9824846,
+        "funding_annual_pct": -86.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "io:ANTH",
+        "dex": "io"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/io:ANTH"
+      },
+      "asof": "2026-11-30T11:26:57.406071+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+5.59%, 価格96.78, 建玉272493454USD, 24時間出来高141088484USD, 資金調達率(年率)-11.9%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$96.78",
+        "change_pct": "+5.59%",
+        "oi": "約2.7億ドル",
+        "volume": "約1.4億ドル",
+        "funding_annual": "-11.9%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点"
+      },
+      "raw": {
+        "mark": 96.78,
+        "change_pct": 5.586,
+        "oi_usd": 272493454,
+        "vol_usd": 141088484,
+        "funding_annual_pct": -11.85
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-11-30T11:26:57.406376+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    },
+    {
+      "key": "hl:xyz:ZM:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: ZM（HIP-3株式等先物） 24時間騰落率+2.04%, 価格90.728, 建玉353332USD, 24時間出来高9694427USD, 資金調達率(年率)+114.6%",
+      "fields": {
+        "coin": "ZM",
+        "symbol": "ZM",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$90.73",
+        "change_pct": "+2.04%",
+        "oi": "約35万ドル",
+        "volume": "約969万ドル",
+        "funding_annual": "+114.6%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点"
+      },
+      "raw": {
+        "mark": 90.728,
+        "change_pct": 2.045,
+        "oi_usd": 353332,
+        "vol_usd": 9694427,
+        "funding_annual_pct": 114.62
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ZM",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ZM"
+      },
+      "asof": "2026-11-30T11:26:57.406047+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/io:ANTH"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ZM"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

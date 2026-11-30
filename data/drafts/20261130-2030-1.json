@@ -1,0 +1,257 @@
+{
+  "id": "20261130-2030-1",
+  "slot_key": "20261130-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-11-30T11:31:52.063173+00:00",
+  "text": "$SKHXが+9.81%と急騰する中で、なぜ売り側が年率-384.7%もの異常なコストを支払わされているのか。\n\n【いま起きてること】\n米国株の現物が+14.52%と大幅に上昇した流れを受け、Hyperliquidの先物市場でも強い買いが入っている。しかし、その裏でショート側の保有コストが限界突破しており、需給の歪みが極限まで達している。\n\n【数字で見る】（20:26時点）\n・SKHX（先物）：24時間騰落率+9.81%\n・SKHX（資金調達率）：年率-384.7%\n・SKHX（建玉）：約2.6億ドル\n・KORU（先物）：24時間騰落率+15.14%\n・SKHY（先物）：建玉24時間変化-16.4%\n\n【なぜ「歪み」なのか】\n現物が+14.52%、先物が+9.81%と力強く上昇している局面で、ショート側が年率-384.7%もの支払いを強いられているのは極めて異例だ。通常、これだけの上昇局面ではロング側がコストを払うのが一般的だが、あえてこの高コストを飲んでまで売り向かう勢力が滞留している。あるいは、急激な踏み上げによってショートポジションが解消できず、マイナスの資金調達率が膨れ上がっている可能性があると分析している。建玉も約2.6億ドルと巨額であり、この「ねじれ」が解消される際のボラティリティには警戒が必要だ。\n\n【次に見るポイント】\n①年率-384.7%のコストに耐えきれなくなったショートの投げ\n②約2.6億ドル規模の建玉が急減するかどうかの推移\n③関連するSKHYの建玉変化-16.4%との相関",
+  "template": "${{f4.symbol}}が{{f4.change_pct}}と急騰する中で、なぜ売り側が年率{{f4.funding_annual}}もの異常なコストを支払わされているのか。\n\n【いま起きてること】\n米国株の現物が{{f4.us_change_pct}}と大幅に上昇した流れを受け、Hyperliquidの先物市場でも強い買いが入っている。しかし、その裏でショート側の保有コストが限界突破しており、需給の歪みが極限まで達している。\n\n【数字で見る】（{{f4.asof_short}}時点）\n・SKHX（先物）：24時間騰落率{{f4.change_pct}}\n・SKHX（資金調達率）：年率{{f4.funding_annual}}\n・SKHX（建玉）：{{f4.oi}}\n・KORU（先物）：24時間騰落率{{f8.change_pct}}\n・SKHY（先物）：建玉24時間変化{{f19.oi_change_pct}}\n\n【なぜ「歪み」なのか】\n現物が{{f4.us_change_pct}}、先物が{{f4.change_pct}}と力強く上昇している局面で、ショート側が年率{{f4.funding_annual}}もの支払いを強いられているのは極めて異例だ。通常、これだけの上昇局面ではロング側がコストを払うのが一般的だが、あえてこの高コストを飲んでまで売り向かう勢力が滞留している。あるいは、急激な踏み上げによってショートポジションが解消できず、マイナスの資金調達率が膨れ上がっている可能性があると分析している。建玉も{{f4.oi}}と巨額であり、この「ねじれ」が解消される際のボラティリティには警戒が必要だ。\n\n【次に見るポイント】\n①年率{{f4.funding_annual}}のコストに耐えきれなくなったショートの投げ\n②{{f4.oi}}規模の建玉が急減するかどうかの推移\n③関連するSKHYの建玉変化{{f19.oi_change_pct}}との相関",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SKHX:funding_extreme",
+  "angle": "株価が急騰しているにもかかわらず、SKハイニックス（SKHX）の先物市場で年率-384.7%という異常なショート過熱が発生している「歪み」を解説。現物の上昇とデリバティブ側のヘッジ圧力の乖離を深掘りする。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 94,
+  "fact_ids": [
+    "f4",
+    "f11",
+    "f21",
+    "f8",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SKHX:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+9.81%, 価格928.77, 建玉258171787USD, 24時間出来高441624729USD, 資金調達率(年率)-384.7%（照合: 米国株の前日比+14.52%）",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$928.77",
+        "change_pct": "+9.81%",
+        "oi": "約2.6億ドル",
+        "volume": "約4.4億ドル",
+        "funding_annual": "-384.7%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点",
+        "us_change_pct": "+14.52%"
+      },
+      "raw": {
+        "mark": 928.77,
+        "change_pct": 9.811,
+        "oi_usd": 258171787,
+        "vol_usd": 441624729,
+        "funding_annual_pct": -384.67,
+        "us_change_pct": 14.516
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T11:26:57.405688+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率+9.81%, 価格928.77, 建玉258171787USD, 24時間出来高441624729USD, 資金調達率(年率)-384.7%（照合: 米国株の前日比+14.52%）",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$928.77",
+        "change_pct": "+9.81%",
+        "oi": "約2.6億ドル",
+        "volume": "約4.4億ドル",
+        "funding_annual": "-384.7%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点",
+        "us_change_pct": "+14.52%"
+      },
+      "raw": {
+        "mark": 928.77,
+        "change_pct": 9.811,
+        "oi_usd": 258171787,
+        "vol_usd": 441624729,
+        "funding_annual_pct": -384.67,
+        "us_change_pct": 14.516
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T11:26:57.405971+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+9.81%, 価格928.77, 建玉258171787USD, 24時間出来高441624729USD, 資金調達率(年率)-384.7%（照合: 米国株の前日比+14.52%）",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$928.77",
+        "change_pct": "+9.81%",
+        "oi": "約2.6億ドル",
+        "volume": "約4.4億ドル",
+        "funding_annual": "-384.7%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点",
+        "us_change_pct": "+14.52%"
+      },
+      "raw": {
+        "mark": 928.77,
+        "change_pct": 9.811,
+        "oi_usd": 258171787,
+        "vol_usd": 441624729,
+        "funding_annual_pct": -384.67,
+        "us_change_pct": 14.516
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T11:26:57.406273+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "hl:xyz:KORU:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: KORU（HIP-3株式等先物） 24時間騰落率+15.14%, 価格7.1175, 建玉11466685USD, 24時間出来高21009559USD, 資金調達率(年率)+8.7%（照合: 米国株の前日比+14.04%）",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7.12",
+        "change_pct": "+15.14%",
+        "oi": "約1,147万ドル",
+        "volume": "約2,101万ドル",
+        "funding_annual": "+8.7%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点",
+        "us_change_pct": "+14.04%"
+      },
+      "raw": {
+        "mark": 7.1175,
+        "change_pct": 15.136,
+        "oi_usd": 11466685,
+        "vol_usd": 21009559,
+        "funding_annual_pct": 8.67,
+        "us_change_pct": 14.042
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-11-30T11:26:57.405876+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SKHY:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-16.4%: SKHY（HIP-3株式等先物） 24時間騰落率+7.66%, 価格127.96, 建玉126414461USD, 24時間出来高130616500USD, 資金調達率(年率)+9.8%",
+      "fields": {
+        "coin": "SKHY",
+        "symbol": "SKHY",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$127.96",
+        "change_pct": "+7.66%",
+        "oi": "約1.3億ドル",
+        "volume": "約1.3億ドル",
+        "funding_annual": "+9.8%",
+        "asof": "日本時間11/30(月) 20:26時点",
+        "asof_short": "20:26時点",
+        "oi_change_pct": "-16.4%"
+      },
+      "raw": {
+        "mark": 127.96,
+        "change_pct": 7.656,
+        "oi_usd": 126414461,
+        "vol_usd": 130616500,
+        "funding_annual_pct": 9.78,
+        "oi_change_pct": -16.41
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHY"
+      },
+      "asof": "2026-11-30T11:26:57.406214+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHY"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2127365254992847234",
+  "posted_at": "2026-11-30T11:32:56.206964+00:00"
+}
