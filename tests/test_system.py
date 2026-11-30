@@ -152,6 +152,7 @@ def test_approve_posts_once(wired, isolated):
 def test_recheck_blocks_stale_draft(wired, isolated, monkeypatch):
     d = pipeline.generate()[0]
     monkeypatch.setattr(collect_hyperliquid, "refresh_change_pct", lambda ref: -1.0)
+    monkeypatch.setattr(collect_hyperliquid, "refresh_fact", lambda f: None)  # 実際のAPIを呼ばない（11/30 本物の429でテストが揺れた）
     assert pipeline.publish(d["id"], "approve") == "stale"
     assert wired == []
 

@@ -229,7 +229,11 @@ def promote_text(meta: dict, url: str) -> str:
     # 銘柄名（NVDA・HYPEなど）が入った文を優先する（11/13 「価格は$168.89となり…」と主語のない1行目になった）
     # 「ETHに関しても…」のように前の文を受ける書き出しは、1行目だけでは意味が通らない（11/14 19:36）
     numeric = [x for x in numeric if not re.search(r"^.{0,12}(に関しても|についても|も同様|も、)", x)] or numeric
-    hook = next((x for x in numeric if re.search(r"[A-Z]{2,}|エヌビディア|ハイパーリキッド|Hyperliquid", x)), numeric[0] if numeric else "")
+    # 一番通じる主役（top_names: SOXL・QQQ・ナスダック100・S&P500など）の文を最優先（11/28 SOXLの1行目の紹介は132表示、紹介の中央値30）
+    from .checks import read_list
+    top = [t.strip().upper() for t in read_list("top_names.txt") if t.strip()]
+    hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in top)), "") or \
+        next((x for x in numeric if re.search(r"[A-Z]{2,}|エヌビディア|ハイパーリキッド|Hyperliquid", x)), numeric[0] if numeric else "")
     hook = re.sub(r"^(また|さらに|一方で|一方|そして|なお)、", "", hook)
     lead = sentences[0] if sentences else ""
     fallback = "Xでは書ききれない数字と図を、記事にまとめました。"
