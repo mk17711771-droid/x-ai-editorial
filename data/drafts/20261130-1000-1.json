@@ -1,0 +1,120 @@
+{
+  "id": "20261130-1000-1",
+  "slot_key": "20261130-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-11-30T01:40:36.392633+00:00",
+  "text": "$LITが24時間で+11.89%と急跳ね。\n\nHyperliquidの無期限先物で、建玉も+18.7%伸びて約9,096万ドルまで入ってる。10:37時点の資金調達率は年率+11.0%。\n\n単なるショートカバーじゃなく新規買いも巻き込んでる動きっぽいな。",
+  "template": "${{f17.symbol}}が24時間で{{f17.change_pct}}と急跳ね。\n\nHyperliquidの無期限先物で、建玉も{{f17.oi_change_pct}}伸びて{{f17.oi}}まで入ってる。{{f17.asof_short}}の資金調達率は{{f17.funding_annual}}。\n\n単なるショートカバーじゃなく新規買いも巻き込んでる動きっぽいな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:LIT:big_move",
+  "angle": "24時間で+11.89%と2桁急騰したLITにおいて、建玉も+18.7%増加し9096万ドルへ膨張。騰落率と建玉増加が同時に起きた急変動の構造を解説する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 15,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 16
+  },
+  "total": 81,
+  "fact_ids": [
+    "f7",
+    "f17"
+  ],
+  "facts": [
+    {
+      "key": "hl:LIT:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: LIT（無期限先物） 24時間騰落率+11.89%, 価格2.8301, 建玉90963987USD, 24時間出来高19913076USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "LIT",
+        "symbol": "LIT",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$2.83",
+        "change_pct": "+11.89%",
+        "oi": "約9,096万ドル",
+        "volume": "約1,991万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間11/30(月) 10:37時点",
+        "asof_short": "10:37時点"
+      },
+      "raw": {
+        "mark": 2.8301,
+        "change_pct": 11.893,
+        "oi_usd": 90963987,
+        "vol_usd": 19913076,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "LIT",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/LIT"
+      },
+      "asof": "2026-11-30T01:37:46.292799+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:LIT:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+18.7%: LIT（無期限先物） 24時間騰落率+11.89%, 価格2.8301, 建玉90963987USD, 24時間出来高19913076USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "LIT",
+        "symbol": "LIT",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$2.83",
+        "change_pct": "+11.89%",
+        "oi": "約9,096万ドル",
+        "volume": "約1,991万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間11/30(月) 10:37時点",
+        "asof_short": "10:37時点",
+        "oi_change_pct": "+18.7%"
+      },
+      "raw": {
+        "mark": 2.8301,
+        "change_pct": 11.893,
+        "oi_usd": 90963987,
+        "vol_usd": 19913076,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 18.74
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "LIT",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/LIT"
+      },
+      "asof": "2026-11-30T01:37:46.293109+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/LIT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/LIT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2127216681604784354",
+  "posted_at": "2026-11-30T01:42:33.574010+00:00"
+}
