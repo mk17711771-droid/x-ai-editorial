@@ -1722,7 +1722,8 @@ def test_rank_candidates_prefers_familiar_names_over_score():
              {"fact_ids": ["c"], "total": 90, "topic_key": "hl:NVDA:funding"},
              {"fact_ids": ["b"], "total": 85, "topic_key": "hl:SOXL:funding"}]
     order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
-    assert order == ["SOXL", "NVDA", "CXMT"]
+    # 11/30 効果測定: big_names（NVDAなど）は中央値69でその他（78）より弱い → top_names だけを優先し、残りは点数順
+    assert order == ["SOXL", "CXMT", "NVDA"]
 
 
 def test_unlabeled_dual_prices():

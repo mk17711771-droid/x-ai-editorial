@@ -210,7 +210,10 @@ def scoreboard_text() -> str:
             rows.append((p["posted_at_jst"], h.get("impressions") or 0, p["text"].split("\n")[0][:60], p.get("format", "short")))
     if not rows:
         return ""
-    days = sorted({r[0][:10] for r in rows})
+    # 24時間後の数字がまだ出そろっていない日は「確定した日」にしない（11/30 11/29が1件だけで「合計40」と出た）
+    pending_days = {p["posted_at_jst"][:10] for p in store.posts()
+                    if not p.get("deleted") and not (metrics.get(p.get("tweet_id")) or {}).get("24h")}
+    days = sorted({r[0][:10] for r in rows} - pending_days) or sorted({r[0][:10] for r in rows})
     last = days[-1]
     today = [r for r in rows if r[0][:10] == last]
     prev = [r for r in rows if len(days) > 1 and r[0][:10] == days[-2]]
@@ -218,7 +221,17 @@ def scoreboard_text() -> str:
     med = statistics.median([r[1] for r in recent])
     top = sorted(recent, key=lambda r: -r[1])[:5]
     low = sorted(recent, key=lambda r: r[1])[:3]
-    out = [f"- 直近の確定した日（{last[5:]}）: {len(today)}件・合計{sum(r[1] for r in today)}表示"
+    # 1か月の効果測定（毎日自動で計算し直す）: 主役・時間帯・形式ごとの中央値。次の日の選び方に使う（11/30 管理者の指示: 毎日分析して次の日に生かす）
+    top_set = {n.upper() for n in checks.read_list("top_names.txt")}
+    seg: dict[str, list[int]] = {}
+    for r in rows[-150:]:
+        first = r[2].upper()
+        subj = "一番通じる主役（SOXL・指数など）" if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", first) for t in top_set) or re.search("ナスダック|S&P", r[2]) else "それ以外の主役"
+        seg.setdefault(subj, []).append(r[1])
+        seg.setdefault(f"{int(r[0][11:13]):02d}時台", []).append(r[1])
+    seg_line = "・".join(f"{k} {statistics.median(v):.0f}（{len(v)}件）" for k, v in sorted(seg.items()) if len(v) >= 3)
+    out = [f"- 直近1か月の中央値: {seg_line}。中央値の高い主役・型を選ぶ。"] if seg_line else []
+    out += [f"- 直近の確定した日（{last[5:]}）: {len(today)}件・合計{sum(r[1] for r in today)}表示"
            + (f"（前の日 {sum(r[1] for r in prev)}表示）" if prev else "") + "。今日はこの合計を超えるのが目標。",
            f"- 直近2週間の1件あたりの中央値: {med:.0f}表示。これを下回りそうな地味な切り口は選ばない。",
            "- 表示が取れた1行目（この型・主役・数字の強さに寄せる。文は真似しない）:"]
@@ -351,7 +364,8 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         first = facts_by_id.get((c.get("fact_ids") or [""])[0], {})
         stock_led = slot["kind"] != "stock" or first.get("kind") == "stock"
         sym = _cand_symbol(c, facts_by_id).upper()
-        tier = 2 if sym in top else 1 if sym in big else 0
+        # 11/30 1か月の効果測定（130件）: 主役が top_names は中央値168、big_names は69、その他は78。big_names を優先する理由がないので top_names だけを上げる
+        tier = 1 if sym in top else 0
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 
