@@ -1,0 +1,117 @@
+{
+  "id": "20261130-1215-3",
+  "slot_key": "20261130-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "superseded",
+  "created_at": "2026-11-30T03:53:36.127132+00:00",
+  "text": "$KORUのHIP-3先物が12:51時点に+9.21%と急伸、休場中もハイテク株の買い圧力が強いと見ている。\n①出来高が約1,738万ドルを記録\n②建玉が約1,259万ドルまで入る\n③広範な指数SP500も+0.66%と底堅い",
+  "template": "${{f8.symbol}}のHIP-3先物が{{f8.asof_short}}に{{f8.change_pct}}と急伸、休場中もハイテク株の買い圧力が強いと見ている。\n①出来高が{{f8.volume}}を記録\n②建玉が{{f8.oi}}まで入る\n③広範な指数{{f21.symbol}}も{{f21.change_pct}}と底堅い",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:KORU:big_move",
+  "angle": "韓国株3倍ブル（KORU）が先物市場で+9.21%と跳ねている現状から、米国市場の休場中も続くハイテク株へのリバウンド圧力を分析する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f8",
+    "f21"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:KORU:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: KORU（HIP-3株式等先物） 24時間騰落率+9.21%, 価格6.7963, 建玉12593277USD, 24時間出来高17384503USD, 資金調達率(年率)+5.5%（照合: 米国株の前日比+14.04%）",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$6.80",
+        "change_pct": "+9.21%",
+        "oi": "約1,259万ドル",
+        "volume": "約1,738万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 12:51時点",
+        "asof_short": "12:51時点",
+        "us_change_pct": "+14.04%"
+      },
+      "raw": {
+        "mark": 6.7963,
+        "change_pct": 9.206,
+        "oi_usd": 12593277,
+        "vol_usd": 17384503,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": 14.042
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-11-30T03:51:06.933837+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.66%, 価格7348.4, 建玉460152840USD, 24時間出来高205995577USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,348",
+        "change_pct": "+0.66%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 12:51時点",
+        "asof_short": "12:51時点"
+      },
+      "raw": {
+        "mark": 7348.4,
+        "change_pct": 0.664,
+        "oi_usd": 460152840,
+        "vol_usd": 205995577,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-11-30T03:51:06.934138+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
