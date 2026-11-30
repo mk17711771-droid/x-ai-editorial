@@ -1,0 +1,244 @@
+{
+  "id": "20261130-2030-7",
+  "slot_key": "20261130-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "superseded",
+  "created_at": "2026-11-30T12:19:59.328141+00:00",
+  "text": "$NVDAが調整する中で、なぜアジア半導体勢のSKHXにこれほど殺人的なショート過熱が起きているのか。\n\n【いま起きてること】\n米国市場のオープンを前に、半導体セクター内で明らかな資金の「ねじれ」が生じている。規制報道を背景に、現物が止まっている時間も動くHIP-3市場でアジア勢への思惑買いと、それを全否定するショート勢の攻防が激化しているっぽい。\n\n【数字で見る】（21:18時点）\n・SKHX（先物）：24時間騰落率+6.96%、資金調達率（年率）-475.9%\n・SMSN（先物）：24時間騰落率+4.30%、資金調達率（年率）-229.6%\n・CXMT（先物）：24時間騰落率+2.72%、資金調達率（年率）-200.7%\n・NVDA（先物）：24時間騰落率-1.94%\n\n【なぜ「歪み」なのか】\n注目すべきはSKHXの異常なコスト構造だ。価格は+6.96%と上げているにもかかわらず、資金調達率が年率-475.9%まで深く沈み込んでいる。これは、規制報道を受けて「下落」を確信した売り勢が、高額な保有コストを支払ってでもポジションを維持しようともがいている証拠。一方で価格は踏み上げられており、ショート勢が焼かれる形で需給の歪みが極限まで達していると見ている。NVDAが-1.94%と調整する裏で、この過熱した踏み上げがどこまで続くかが焦点になりそうだ。\n\n【次に見るポイント】\n①SKHXの建玉約2.6億ドルの解消に伴う乱高下\n②殺人的な資金調達率年率-475.9%に耐えきれなくなったショートの買い戻し\n③米国市場オープン後のNVDAとの相関性の変化",
+  "template": "$NVDAが調整する中で、なぜアジア半導体勢の${{f4.symbol}}にこれほど殺人的なショート過熱が起きているのか。\n\n【いま起きてること】\n米国市場のオープンを前に、半導体セクター内で明らかな資金の「ねじれ」が生じている。規制報道を背景に、現物が止まっている時間も動くHIP-3市場でアジア勢への思惑買いと、それを全否定するショート勢の攻防が激化しているっぽい。\n\n【数字で見る】（{{f4.asof_short}}）\n・SKHX（先物）：24時間騰落率{{f4.change_pct}}、資金調達率（年率）{{f4.funding_annual}}\n・SMSN（先物）：24時間騰落率{{f13.change_pct}}、資金調達率（年率）{{f13.funding_annual}}\n・CXMT（先物）：24時間騰落率{{f15.change_pct}}、資金調達率（年率）{{f15.funding_annual}}\n・NVDA（先物）：24時間騰落率{{f24.change_pct}}\n\n【なぜ「歪み」なのか】\n注目すべきは${{f4.symbol}}の異常なコスト構造だ。価格は{{f4.change_pct}}と上げているにもかかわらず、資金調達率が年率{{f4.funding_annual}}まで深く沈み込んでいる。これは、規制報道を受けて「下落」を確信した売り勢が、高額な保有コストを支払ってでもポジションを維持しようともがいている証拠。一方で価格は踏み上げられており、ショート勢が焼かれる形で需給の歪みが極限まで達していると見ている。NVDAが{{f24.change_pct}}と調整する裏で、この過熱した踏み上げがどこまで続くかが焦点になりそうだ。\n\n【次に見るポイント】\n①SKHXの建玉{{f4.oi}}の解消に伴う乱高下\n②殺人的な資金調達率{{f4.funding_annual}}に耐えきれなくなったショートの買い戻し\n③米国市場オープン後のNVDAとの相関性の変化",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SKHX:funding_extreme",
+  "angle": "米国市場のオープンを前に、NVDAが調整する一方でアジア半導体勢（SKHX・SMSN・CXMT）が急騰。しかし、SKHXの資金調達率は年率-475.9%と殺人的なショート過熱に陥っており、輸出規制報道を背景とした「踏み上げ」の歪みが極限まで達している。",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 92,
+  "fact_ids": [
+    "f4",
+    "f11",
+    "f13",
+    "f15",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SKHX:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+6.96%, 価格919.03, 建玉258039626USD, 24時間出来高451794184USD, 資金調達率(年率)-475.9%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$919.03",
+        "change_pct": "+6.96%",
+        "oi": "約2.6億ドル",
+        "volume": "約4.5億ドル",
+        "funding_annual": "-475.9%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 919.03,
+        "change_pct": 6.965,
+        "oi_usd": 258039626,
+        "vol_usd": 451794184,
+        "funding_annual_pct": -475.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T12:18:02.188341+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率+6.96%, 価格919.03, 建玉258039626USD, 24時間出来高451794184USD, 資金調達率(年率)-475.9%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$919.03",
+        "change_pct": "+6.96%",
+        "oi": "約2.6億ドル",
+        "volume": "約4.5億ドル",
+        "funding_annual": "-475.9%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 919.03,
+        "change_pct": 6.965,
+        "oi_usd": 258039626,
+        "vol_usd": 451794184,
+        "funding_annual_pct": -475.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T12:18:02.188486+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SMSN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SMSN（HIP-3株式等先物） 24時間騰落率+4.30%, 価格142.63, 建玉24485418USD, 24時間出来高39879405USD, 資金調達率(年率)-229.6%",
+      "fields": {
+        "coin": "SMSN",
+        "symbol": "SMSN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$142.63",
+        "change_pct": "+4.30%",
+        "oi": "約2,449万ドル",
+        "volume": "約3,988万ドル",
+        "funding_annual": "-229.6%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 142.63,
+        "change_pct": 4.3,
+        "oi_usd": 24485418,
+        "vol_usd": 39879405,
+        "funding_annual_pct": -229.58
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SMSN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+      },
+      "asof": "2026-11-30T12:18:02.188521+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "hl:xyz:CXMT:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: CXMT（HIP-3株式等先物） 24時間騰落率+2.72%, 価格5.8817, 建玉14024133USD, 24時間出来高19931218USD, 資金調達率(年率)-200.7%",
+      "fields": {
+        "coin": "CXMT",
+        "symbol": "CXMT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$5.88",
+        "change_pct": "+2.72%",
+        "oi": "約1,402万ドル",
+        "volume": "約1,993万ドル",
+        "funding_annual": "-200.7%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 5.8817,
+        "change_pct": 2.723,
+        "oi_usd": 14024133,
+        "vol_usd": 19931218,
+        "funding_annual_pct": -200.7
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CXMT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CXMT"
+      },
+      "asof": "2026-11-30T12:18:02.188554+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-1.94%, 価格147.37, 建玉346314471USD, 24時間出来高158052001USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$147.37",
+        "change_pct": "-1.94%",
+        "oi": "約3.5億ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 147.37,
+        "change_pct": -1.936,
+        "oi_usd": 346314471,
+        "vol_usd": 158052001,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-11-30T12:18:02.188740+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CXMT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

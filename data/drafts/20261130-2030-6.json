@@ -1,0 +1,204 @@
+{
+  "id": "20261130-2030-6",
+  "slot_key": "20261130-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-11-30T12:19:40.128853+00:00",
+  "text": "米国株が休んでいる間に、なぜ指数先物の建玉が約4.6億ドル規模で維持されているのか。\n\n【いま起きてること】\n現物市場が止まっている中でも、HyperliquidのHIP-3市場では指数先物への資金流入が続いている。個別銘柄のボラティリティを避け、指数へ資金を一時退避させる動きが数字に表れている。\n\n【数字で見る】（日本時間21:18時点）\n・$SP500：24時間騰落率+0.24%、建玉約4.6億ドル\n・ナスダック100：24時間騰落率+0.64%、建玉約3.4億ドル\n・NVDA：24時間騰落率-1.94%、建玉約3.5億ドル\n\n【なぜ「歪み」なのか】\n半導体の主役であるNVDAが-1.94%と調整を見せる中で、指数側は+0.24%や+0.64%と底堅く推移している。特筆すべきは出来高で、ナスダック100の約3.8億ドルは極めて高い流動性を示している。個別株の変動リスクを嫌気したレバレッジ資金が、より広範な指数へとシフトしている可能性があると見ている。資金調達率が年率+5.5%と安定している点も、パニック的な売りではなく冷静なポジション移行を裏付けているっぽい。\n\n【次に見るポイント】\n①指数先物の建玉約4.6億ドルが維持されるか\n②NVDAの-1.94%の下落が指数に波及するタイミング\n③現物市場再開時の先物価格との乖離修正",
+  "template": "米国株が休んでいる間に、なぜ指数先物の建玉が{{f23.oi}}規模で維持されているのか。\n\n【いま起きてること】\n現物市場が止まっている中でも、HyperliquidのHIP-3市場では指数先物への資金流入が続いている。個別銘柄のボラティリティを避け、指数へ資金を一時退避させる動きが数字に表れている。\n\n【数字で見る】（日本時間{{f23.asof_short}}）\n・${{f23.symbol}}：24時間騰落率{{f23.change_pct}}、建玉{{f23.oi}}\n・${{f22.symbol}}：24時間騰落率{{f22.change_pct}}、建玉{{f22.oi}}\n・$NVDA：24時間騰落率{{f24.change_pct}}、建玉{{f24.oi}}\n\n【なぜ「歪み」なのか】\n半導体の主役であるNVDAが{{f24.change_pct}}と調整を見せる中で、指数側は{{f23.change_pct}}や{{f22.change_pct}}と底堅く推移している。特筆すべきは出来高で、{{f22.coin}}の{{f22.volume}}は極めて高い流動性を示している。個別株の変動リスクを嫌気したレバレッジ資金が、より広範な指数へとシフトしている可能性があると見ている。資金調達率が年率{{f23.funding_annual}}と安定している点も、パニック的な売りではなく冷静なポジション移行を裏付けているっぽい。\n\n【次に見るポイント】\n①指数先物の建玉{{f23.oi}}が維持されるか\n②NVDAの{{f24.change_pct}}の下落が指数に波及するタイミング\n③現物市場再開時の先物価格との乖離修正",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "米国株の休場中も、HIP-3の指数先物（SP500・XYZ100）には巨額の流動性が維持されている。個別銘柄のボラティリティが激化する中で、なぜ指数先物が「避難先」として機能し、安定した資金調達率を維持しているのかを分析する。",
+  "scores": {
+    "novelty": 14,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 80,
+  "fact_ids": [
+    "f23",
+    "f22",
+    "f5",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.24%, 価格7324.9, 建玉461987112USD, 24時間出来高230591399USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,325",
+        "change_pct": "+0.24%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.3億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 7324.9,
+        "change_pct": 0.245,
+        "oi_usd": 461987112,
+        "vol_usd": 230591399,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-11-30T12:18:02.188724+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.64%, 価格26944.0, 建玉339766631USD, 24時間出来高377454810USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,944",
+        "change_pct": "+0.64%",
+        "oi": "約3.4億ドル",
+        "volume": "約3.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 26944.0,
+        "change_pct": 0.642,
+        "oi_usd": 339766631,
+        "vol_usd": 377454810,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-11-30T12:18:02.188709+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.64%, 価格26944.0, 建玉339766631USD, 24時間出来高377454810USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,944",
+        "change_pct": "+0.64%",
+        "oi": "約3.4億ドル",
+        "volume": "約3.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 26944.0,
+        "change_pct": 0.642,
+        "oi_usd": 339766631,
+        "vol_usd": 377454810,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-11-30T12:18:02.188362+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-1.94%, 価格147.37, 建玉346314471USD, 24時間出来高158052001USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$147.37",
+        "change_pct": "-1.94%",
+        "oi": "約3.5億ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間11/30(月) 21:18時点",
+        "asof_short": "21:18時点"
+      },
+      "raw": {
+        "mark": 147.37,
+        "change_pct": -1.936,
+        "oi_usd": 346314471,
+        "vol_usd": 158052001,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-11-30T12:18:02.188740+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2127377371393147239",
+  "posted_at": "2026-11-30T12:21:05.034631+00:00"
+}
