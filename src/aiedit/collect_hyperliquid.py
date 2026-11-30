@@ -144,8 +144,8 @@ def _fact(m: dict, category: str, summary: str, extra_fields: dict | None = None
     if "us_change_pct" in m:
         # 照合に使った米国株の前日比（検証の記録）
         raw["us_change_pct"] = round(m["us_change_pct"], 3)
-        fields["us_change_pct"] = fmt.pct(m["us_change_pct"])
-        summary += f"（照合: 米国株の前日比{m['us_change_pct']:+.2f}%）"
+        # 照合用の数字なので原稿の材料（fields）には出さない。いつの終値か書けず、今の24時間の動きと対比されて誤りになった
+        # （11/28 07:37「現物の+15.96%」、11/30 20:32「米国株の現物が+14.52%」＝金曜の終値を月曜夜の24時間と対比）
     raw.update(extra_raw or {})
     return {
         "key": f"hl:{m['coin']}:{category}",

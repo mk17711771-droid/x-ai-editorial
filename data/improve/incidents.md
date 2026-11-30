@@ -189,3 +189,4 @@
 - 11/26〜28 誤りの削除で空いた枠がそのまま空き、1日に1件しか残らない日が続いた → 削除した枠がまだ投稿の時間内（枠の時刻＋2時間）なら、代わりの投稿を1回だけ自動で起動する（pipeline.replace_deleted_slot・generate の client_payload.force・decide/tools に GITHUB_TOKEN）＋テスト。
 - 11/29 01:40 Bybitの「事後報告の公表を拒否」の速報: 裏取りがAIまとめ・用語集サイト（MLQ.ai・Wisevoter）中心で主要報道では確認できず、本文も「中央集権の闇…分散型の数字に説得力」と特定の取引所を持ち上げる書き方 → 削除。AGGREGATORS に追加（裏取りに数えない）。lessons に「取引所どうしの優劣を語らない」。
 - 11/30 テスト test_recheck_blocks_stale_draft が本物のHyperliquid APIを呼び、429で失敗することがあった → テストで refresh_fact を差し替えて外部に出ないようにした。
+- 11/30 20:32 夜の長文 $SKHX: 照合用の us_change_pct（前の米国の取引日＝金曜の前日比+14.52%）を「米国株の現物が上昇した流れを受け」と今の24時間の先物と対比（期間違い・時点なし）→ 削除。us_change_pct を原稿の材料（fields・summary）から外し、照合だけに使う＋テスト。

@@ -151,3 +151,11 @@ def test_replace_deleted_slot_once_within_window(monkeypatch, tmp_path):
     late = base + timedelta(hours=3)
     st = store.state(); st["replaced_slots"] = []; store.save_state(st)
     assert not pipeline.replace_deleted_slot(d, late)
+
+
+def test_us_change_not_exposed_to_writer():
+    from aiedit import collect_hyperliquid
+    m = {"coin": "xyz:SKHX", "dex": "xyz", "mark": 928.77, "change_pct": 9.81, "oi_usd": 2.6e8, "vol_usd": 4.4e8,
+         "funding_annual_pct": -384.7, "us_change_pct": 14.52}
+    f = collect_hyperliquid._fact(m, "funding_extreme", "SKHX")
+    assert "us_change_pct" not in f["fields"] and "14.52" not in f["summary"] and f["raw"]["us_change_pct"] == 14.52
