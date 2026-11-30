@@ -1,0 +1,104 @@
+{
+  "id": "20261201-news0140-1",
+  "slot_key": "20261201-news0140",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-11-30T16:45:21.126930+00:00",
+  "text": "【速報】「Hyperliquid、NVDLの無期限先物を追加」\n\nオンチェーンでio:NVDLの取引が開始された。\n\n$NVDA先物は01:40時点に騰落率-0.94%、資金調達率は年率+5.5%。\n\n建玉約3.4億ドルという巨大な流動性が、新市場にどう流れるか監視だな。",
+  "template": "【速報】「{{f1.headline}}」\n\nオンチェーンでio:NVDLの取引が開始された。\n\n${{f26.symbol}}先物は{{f26.asof_short}}に騰落率{{f26.change_pct}}、資金調達率は年率{{f26.funding_annual}}。\n\n建玉{{f26.oi}}という巨大な流動性が、新市場にどう流れるか監視だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-nvdl-perp",
+  "angle": "Hyperliquidのオンチェーン上でエヌビディアのレバレッジ型商品を対象とした新市場「io:NVDL」が取引開始となった速報と、既存のNVDA先物の出来高・資金調達率の反応をあわせて伝える。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f1",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-nvdl-perp",
+      "kind": "hl",
+      "asof": "2026-11-30T16:37:02.040074+00:00",
+      "expires_at": "2026-12-02T04:37:02.040089+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-11-30T16:35:14Z",
+      "summary": "Hyperliquidのオンチェーン上で、新たな市場「io:NVDL」が取引可能になったことが確認された。エヌビディアのレバレッジ型商品を対象とした無期限先物として追加されている。",
+      "fields": {
+        "headline": "Hyperliquid、NVDLの無期限先物を追加",
+        "what": "Hyperliquid上で「io:NVDL」の取引が開始された",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-0.94%, 価格150.08, 建玉344132379USD, 24時間出来高227199889USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$150.08",
+        "change_pct": "-0.94%",
+        "oi": "約3.4億ドル",
+        "volume": "約2.3億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/1(火) 01:40時点",
+        "asof_short": "01:40時点"
+      },
+      "raw": {
+        "mark": 150.08,
+        "change_pct": -0.937,
+        "oi_usd": 344132379,
+        "vol_usd": 227199889,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-11-30T16:40:59.758292+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2127443886679163248",
+  "posted_at": "2026-11-30T16:45:23.522068+00:00"
+}
