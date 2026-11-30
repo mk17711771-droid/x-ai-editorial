@@ -168,3 +168,9 @@ def test_no_kyujo_on_trading_weekday(monkeypatch):
     assert any("休場" in e for e in errs)
     monkeypatch.setenv("AIEDIT_NOW", "2026-11-26T15:00:00+00:00")  # 感謝祭
     assert not any("休場" in e for e in checks.check_text("米国株の休場中に$SKHXが急騰。", "hl:SKHX:x", "short"))
+
+
+def test_inflow_continuing_needs_change_data():
+    from aiedit import checks
+    facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"oi": "約4.6億ドル", "change_pct": "+0.24%"}}}
+    assert any("建玉・出来高" in e for e in checks.check_template("指数先物への資金流入が続いている。建玉{{f1.oi}}", facts))

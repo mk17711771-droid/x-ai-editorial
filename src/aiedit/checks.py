@@ -412,6 +412,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 「規模が一段と拡大」と書いたが、11/8の約146億ドルから減っていた）
     plain = PLACEHOLDER.sub("", template)
     if re.search(r"(建玉|オープンインタレスト|規模|出来高|ポジション|ショート|ロング|売り|買い)[^。\n]{0,25}(拡大|増加|膨らん|急増|伸び|積み上が|膨張)", plain) or \
+            re.search(r"資金(の)?(流入|流出)が(続|加速|強ま|止ま)", plain) or \
             re.search(r"(拡大|増加|膨らん|急増|積み上が)[^。\n]{0,10}(建玉|オープンインタレスト)", plain):
         # 変化の材料は、建玉・出来高を出している材料と同じもの（11/27 07:55 SKHXの建玉を「積み上がっている」と書き、MUの騰落率で通っていた）
         pairs = PLACEHOLDER.findall(template)
@@ -710,7 +711,7 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         if ny.weekday() < 5 and (ny.hour, ny.minute) >= (9, 30) and ny.hour < 16:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
     # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
-    if re.search(r"米国[^。\n]{0,6}(休場|市場が休み|休み)|休場中", text):
+    if re.search(r"米国[^。\n]{0,6}(休場|市場が休み|休み|休ん)|休場中", text):
         from zoneinfo import ZoneInfo
         from .common import now_utc as _now2
         nyd = _now2().astimezone(ZoneInfo("America/New_York"))
