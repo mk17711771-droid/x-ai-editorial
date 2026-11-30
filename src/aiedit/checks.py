@@ -524,6 +524,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     return errors
 
 
+# 米国市場の休場日（月-日）。毎年見直す（2026: 感謝祭 11/26・クリスマス 12/25・元日 1/1 など）
+US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "09-07", "11-26", "12-25"}
+
+
 # レバレッジ型ETFと元の指数（3倍・逆3倍などは値動きの差が当然。差を「歪み」と言わない）
 LEVERAGED = {"SOXL": "SOXX", "SOXS": "SOXX", "TQQQ": "QQQ", "SQQQ": "QQQ", "UPRO": "SPY", "SPXL": "SPY", "SPXU": "SPY",
              "NVDL": "NVDA", "TSLL": "TSLA", "FNGU": "QQQ"}
@@ -705,6 +709,13 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         ny = _now().astimezone(ZoneInfo("America/New_York"))
         if ny.weekday() < 5 and (ny.hour, ny.minute) >= (9, 30) and ny.hour < 16:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
+    # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
+    if re.search(r"米国[^。\n]{0,6}(休場|市場が休み|休み)|休場中", text):
+        from zoneinfo import ZoneInfo
+        from .common import now_utc as _now2
+        nyd = _now2().astimezone(ZoneInfo("America/New_York"))
+        if nyd.weekday() < 5 and f"{nyd:%m-%d}" not in US_HOLIDAYS:
+            errors.append("米国市場は休場ではない（平日の取引開始前・取引後）。「休場」と書かない")
     # 1行目が資金調達率の投稿は1日2件まで（11/23 朝から3本続けて「資金調達率が年率◯%」で始まった。単調になりフォロワーが減った疑い）
     first_line = text.strip().split("\n")[0]
     if "資金調達率" in first_line and not str(topic_key).startswith("news:"):

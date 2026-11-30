@@ -159,3 +159,12 @@ def test_us_change_not_exposed_to_writer():
          "funding_annual_pct": -384.7, "us_change_pct": 14.52}
     f = collect_hyperliquid._fact(m, "funding_extreme", "SKHX")
     assert "us_change_pct" not in f["fields"] and "14.52" not in f["summary"] and f["raw"]["us_change_pct"] == 14.52
+
+
+def test_no_kyujo_on_trading_weekday(monkeypatch):
+    from aiedit import checks
+    monkeypatch.setenv("AIEDIT_NOW", "2026-11-30T12:15:00+00:00")  # 月曜 21:15 JST（NY 7:15）
+    errs = checks.check_text("米国株の休場中に$SKHXが急騰。", "hl:SKHX:x", "short")
+    assert any("休場" in e for e in errs)
+    monkeypatch.setenv("AIEDIT_NOW", "2026-11-26T15:00:00+00:00")  # 感謝祭
+    assert not any("休場" in e for e in checks.check_text("米国株の休場中に$SKHXが急騰。", "hl:SKHX:x", "short"))
