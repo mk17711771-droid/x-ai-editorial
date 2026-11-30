@@ -1,0 +1,118 @@
+{
+  "id": "20261130-2300-1",
+  "slot_key": "20261130-2300",
+  "slot_theme": "23:13 米国市場オープン前後のHyperliquid（株式先物・暗号資産）",
+  "status": "posted",
+  "created_at": "2026-11-30T14:08:18.657281+00:00",
+  "text": "年率-358.8%という強烈なコストを払ってまで、売りを仕掛けてる層がいる。\n\nHyperliquidの市場で、$ZHIPUのショートが完全に過熱状態だな。\nCXMTも価格は+1.81%とプラスなのに、資金調達率は年率-318.8%まで売られてる。\n\n特定のセクターを狙い撃ちしたような歪みが気になる。",
+  "template": "年率{{f12.funding_annual}}という強烈なコストを払ってまで、売りを仕掛けてる層がいる。\n\n{{f12.venue}}の市場で、$ZHIPUのショートが完全に過熱状態だな。\nCXMTも価格は{{f13.change_pct}}とプラスなのに、資金調達率は年率{{f13.funding_annual}}まで売られてる。\n\n特定のセクターを狙い撃ちしたような歪みが気になる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:ZHIPU:funding_extreme",
+  "angle": "中国AI・半導体関連の$ZHIPUや$CXMTのHIP-3先物において、資金調達率が年率-300%を超える異常なショート過熱が発生。現物市場のオープンを前に、これら特定のセクターに極端な売り圧力が集中している異変を数字で追う。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 93,
+  "fact_ids": [
+    "f12",
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ZHIPU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: ZHIPU（HIP-3株式等先物） 24時間騰落率-5.72%, 価格44.077, 建玉5684125USD, 24時間出来高8691973USD, 資金調達率(年率)-358.8%",
+      "fields": {
+        "coin": "ZHIPU",
+        "symbol": "ZHIPU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$44.08",
+        "change_pct": "-5.72%",
+        "oi": "約568万ドル",
+        "volume": "約869万ドル",
+        "funding_annual": "-358.8%",
+        "asof": "日本時間11/30(月) 23:07時点",
+        "asof_short": "23:07時点"
+      },
+      "raw": {
+        "mark": 44.077,
+        "change_pct": -5.722,
+        "oi_usd": 5684125,
+        "vol_usd": 8691973,
+        "funding_annual_pct": -358.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ZHIPU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+      },
+      "asof": "2026-11-30T14:07:14.083498+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:CXMT:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: CXMT（HIP-3株式等先物） 24時間騰落率+1.81%, 価格5.8542, 建玉13637011USD, 24時間出来高20361197USD, 資金調達率(年率)-318.8%",
+      "fields": {
+        "coin": "CXMT",
+        "symbol": "CXMT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$5.85",
+        "change_pct": "+1.81%",
+        "oi": "約1,364万ドル",
+        "volume": "約2,036万ドル",
+        "funding_annual": "-318.8%",
+        "asof": "日本時間11/30(月) 23:07時点",
+        "asof_short": "23:07時点"
+      },
+      "raw": {
+        "mark": 5.8542,
+        "change_pct": 1.805,
+        "oi_usd": 13637011,
+        "vol_usd": 20361197,
+        "funding_annual_pct": -318.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CXMT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CXMT"
+      },
+      "asof": "2026-11-30T14:07:14.083516+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CXMT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2127404817739911492",
+  "posted_at": "2026-11-30T14:10:08.759559+00:00"
+}

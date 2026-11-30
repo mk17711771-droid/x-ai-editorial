@@ -1,0 +1,158 @@
+{
+  "id": "20261130-2300-2",
+  "slot_key": "20261130-2300",
+  "slot_theme": "23:13 米国市場オープン前後のHyperliquid（株式先物・暗号資産）",
+  "status": "superseded",
+  "created_at": "2026-11-30T14:09:04.332449+00:00",
+  "text": "$SKHXの出来高が約4.6億ドルに達している。\n\n23:07時点に価格が+5.77%と推移する中で、資金調達率は年率-153.8%とショート過熱。\n\n価格の動きに逆らって売りポジションを保持してる層が多そうだな。\nこの歪み、踏み上げの予兆かも。",
+  "template": "$SKHXの出来高が{{f5.volume}}に達している。\n\n{{f5.asof_short}}に価格が{{f5.change_pct}}と推移する中で、資金調達率は年率{{f5.funding_annual}}とショート過熱。\n\n価格の動きに逆らって売りポジションを保持してる層が多そうだな。\nこの歪み、踏み上げの予兆かも。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SKHX:volume_top",
+  "angle": "半導体大手の$SKHX（SKハイニックス先物）が+5.77%と力強く上昇する一方で、資金調達率は年率-153.8%とショート過熱を示している。価格の上昇に逆行して売りポジションが積み上がる「踏み上げ」の予兆とも取れる歪みを指摘する。",
+  "scores": {
+    "novelty": 14,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f5",
+    "f14",
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SKHX:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+5.77%, 価格916.26, 建玉250423043USD, 24時間出来高458221579USD, 資金調達率(年率)-153.8%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$916.26",
+        "change_pct": "+5.77%",
+        "oi": "約2.5億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "-153.8%",
+        "asof": "日本時間11/30(月) 23:07時点",
+        "asof_short": "23:07時点"
+      },
+      "raw": {
+        "mark": 916.26,
+        "change_pct": 5.773,
+        "oi_usd": 250423043,
+        "vol_usd": 458221579,
+        "funding_annual_pct": -153.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T14:07:14.083347+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率+5.77%, 価格916.26, 建玉250423043USD, 24時間出来高458221579USD, 資金調達率(年率)-153.8%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$916.26",
+        "change_pct": "+5.77%",
+        "oi": "約2.5億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "-153.8%",
+        "asof": "日本時間11/30(月) 23:07時点",
+        "asof_short": "23:07時点"
+      },
+      "raw": {
+        "mark": 916.26,
+        "change_pct": 5.773,
+        "oi_usd": 250423043,
+        "vol_usd": 458221579,
+        "funding_annual_pct": -153.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T14:07:14.083533+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+5.77%, 価格916.26, 建玉250423043USD, 24時間出来高458221579USD, 資金調達率(年率)-153.8%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$916.26",
+        "change_pct": "+5.77%",
+        "oi": "約2.5億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "-153.8%",
+        "asof": "日本時間11/30(月) 23:07時点",
+        "asof_short": "23:07時点"
+      },
+      "raw": {
+        "mark": 916.26,
+        "change_pct": 5.773,
+        "oi_usd": 250423043,
+        "vol_usd": 458221579,
+        "funding_annual_pct": -153.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-11-30T14:07:14.083685+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
