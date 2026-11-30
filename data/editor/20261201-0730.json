@@ -1,0 +1,70 @@
+[
+  {
+    "fact_ids": [
+      "f4",
+      "f41"
+    ],
+    "topic_key": "stock:QQQ:quote",
+    "angle": "米国株市場で$QQQが前日比+1.10%と反発する中、オンチェーンHIP-3のナスダック100先物（XYZ100）の出来高が4.3億ドル規模まで拡大している資金流入の勢いを解説する。",
+    "scores": {
+      "novelty": 18,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 93,
+    "reason": "最優先銘柄であるナスダック100（$QQQ）を主軸にし、現物の反発とデリバティブの出来高急増を客観的数値で紐づけられているため。"
+  },
+  {
+    "fact_ids": [
+      "f16",
+      "f4"
+    ],
+    "topic_key": "stock:GOOGL:big_move",
+    "angle": "Alphabet（$GOOGL）が前日比+7.35%と急騰し、ナスダック100全体の反発を強力に牽引している市場の資金集中に着目する。",
+    "scores": {
+      "novelty": 19,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "大きな名前である$GOOGLの7%を超える急騰という明確な歪み・モメンタムを提示でき、読者の関心も高いため。"
+  },
+  {
+    "fact_ids": [
+      "f11",
+      "f5"
+    ],
+    "topic_key": "stock:MU:big_move",
+    "angle": "マイクロン（$MU）が前日比+6.73%の大幅高となり、半導体セクター（SOXX +2.86%）の上昇を主導している異変を追う。",
+    "scores": {
+      "novelty": 18,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 17
+    },
+    "total": 91,
+    "reason": "半導体株反発の具体的な柱となった$MUの+6.73%という数値をフックにし、セクター全体の強さを提示できるため。"
+  },
+  {
+    "fact_ids": [
+      "f5",
+      "f43"
+    ],
+    "topic_key": "stock:SOXX:quote",
+    "angle": "SOXXが前日比+2.86%と反発する中で、HIP-3の$SOXL先物も24時間出来高が2.9億ドル超に膨らんでいる過熱感を解説。",
+    "scores": {
+      "novelty": 15,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 17
+    },
+    "total": 90,
+    "reason": "看板銘柄である$SOXL/SOXXを扱い、現物の急騰と先物出来高の双方を定量的にカバーできているため。"
+  }
+]

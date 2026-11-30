@@ -1,0 +1,103 @@
+{
+  "id": "20261201-0730-3",
+  "slot_key": "20261201-0730",
+  "slot_theme": "07:42 朝の短文: 前夜の米国株・HIP-3株式先物でいちばん極端な数字1つを、大きな名前（$SOXL・ナスダック100・S&P500・$NVDAなど）で1行目に言い切る。2〜3段落",
+  "status": "superseded",
+  "created_at": "2026-11-30T22:53:44.068134+00:00",
+  "text": "$MUが前日比+6.73%の急騰を見せて半導体セクターを引っ張っているな。\n\n米国11/30終値でMUは$690.46まで買われ、高値は$703.50をつけた。\n\nセクター全体のSOXXも前日比+2.86%の$137.91まで上昇しており、強さが波及している形。",
+  "template": "$MUが前日比{{f11.change_pct}}の急騰を見せて半導体セクターを引っ張っているな。\n\n{{f11.asof}}で$MUは{{f11.price}}まで買われ、高値は{{f11.high}}をつけた。\n\nセクター全体の$SOXXも前日比{{f5.change_pct}}の{{f5.price}}まで上昇しており、強さが波及している形。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:MU:big_move",
+  "angle": "マイクロン（$MU）が前日比+6.73%の大幅高となり、半導体セクター（SOXX +2.86%）の上昇を主導している異変を追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 91,
+  "fact_ids": [
+    "f11",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格690.46, 前日比+6.73%, 前日終値646.95, 高値703.4982, 安値669.84",
+      "fields": {
+        "symbol": "MU",
+        "price": "$690.46",
+        "change_pct": "+6.73%",
+        "prev_close": "$646.95",
+        "high": "$703.50",
+        "low": "$669.84",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 690.46,
+        "change_pct": 6.725,
+        "prev_close": 646.95
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-11-30T22:52:56.618778+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格137.91, 前日比+2.86%, 前日終値134.07, 高値139.99, 安値136.26",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$137.91",
+        "change_pct": "+2.86%",
+        "prev_close": "$134.07",
+        "high": "$139.99",
+        "low": "$136.26",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 137.91,
+        "change_pct": 2.864,
+        "prev_close": 134.07
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-11-30T22:52:55.444223+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

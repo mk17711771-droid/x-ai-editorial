@@ -1,0 +1,103 @@
+{
+  "id": "20261201-0730-2",
+  "slot_key": "20261201-0730",
+  "slot_theme": "07:42 朝の短文: 前夜の米国株・HIP-3株式先物でいちばん極端な数字1つを、大きな名前（$SOXL・ナスダック100・S&P500・$NVDAなど）で1行目に言い切る。2〜3段落",
+  "status": "superseded",
+  "created_at": "2026-11-30T22:53:41.325746+00:00",
+  "text": "$GOOGLが米国11/30終値で+7.35%と急騰して、ナスダック100全体の反発を強く引っ張ってるな。\n\n価格は$295.16まで伸びて、QQQも米国11/30終値で+1.10%と連れ高になってる。\n\nメガテックへの資金の集中ぶりが数字に出てる感じがする。",
+  "template": "${{f16.symbol}}が{{f16.asof}}で{{f16.change_pct}}と急騰して、ナスダック100全体の反発を強く引っ張ってるな。\n\n価格は{{f16.price}}まで伸びて、{{f4.symbol}}も{{f4.asof}}で{{f4.change_pct}}と連れ高になってる。\n\nメガテックへの資金の集中ぶりが数字に出てる感じがする。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:GOOGL:big_move",
+  "angle": "Alphabet（$GOOGL）が前日比+7.35%と急騰し、ナスダック100全体の反発を強力に牽引している市場の資金集中に着目する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f16",
+    "f4"
+  ],
+  "facts": [
+    {
+      "key": "stock:GOOGL:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】GOOGL 価格295.16, 前日比+7.35%, 前日終値274.96, 高値296, 安値278.3",
+      "fields": {
+        "symbol": "GOOGL",
+        "price": "$295.16",
+        "change_pct": "+7.35%",
+        "prev_close": "$274.96",
+        "high": "$296.00",
+        "low": "$278.30",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 295.16,
+        "change_pct": 7.346,
+        "prev_close": 274.96
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "GOOGL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2026-11-30T22:52:57.350898+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格658.15, 前日比+1.10%, 前日終値650.99, 高値661.76, 安値653.39",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$658.15",
+        "change_pct": "+1.10%",
+        "prev_close": "$650.99",
+        "high": "$661.76",
+        "low": "$653.39",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 658.15,
+        "change_pct": 1.1,
+        "prev_close": 650.99
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-11-30T22:52:55.337044+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
