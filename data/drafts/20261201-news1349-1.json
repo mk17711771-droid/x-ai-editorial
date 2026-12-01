@@ -1,0 +1,149 @@
+{
+  "id": "20261201-news1349-1",
+  "slot_key": "20261201-news1349",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-01T04:52:46.065010+00:00",
+  "text": "trade[XYZ]が月間取引量が1200億ドルに到達し過去最高を記録一方で、$SOXLの建玉は13:50時点に-53.0%と激減してる。\n\n価格は+6.41%と上がってるのに建玉だけ抜けるねじれ。プラットフォーム全体の活況を横目に、利確が先行してる感じだな。",
+  "template": "{{f1.who}}が{{f1.what}}一方で、${{f19.symbol}}の建玉は{{f25.asof_short}}に{{f19.oi_change_pct}}と激減してる。\n\n価格は{{f25.change_pct}}と上がってるのに建玉だけ抜けるねじれ。プラットフォーム全体の活況を横目に、利確が先行してる感じだな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:tradexyz-november-volume-records",
+  "angle": "trade[XYZ]全体の月間取引量が過去最高を記録する猛勢の一方で、半導体レバレッジ先物$SOXLでは建玉が24時間で-53.0%も激減しており、急速なポジション手仕舞い・利確が起きているねじれを突く切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 93,
+  "fact_ids": [
+    "f1",
+    "f25",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "news:tradexyz-november-volume-records",
+      "kind": "hl",
+      "asof": "2026-12-01T04:46:25.005857+00:00",
+      "expires_at": "2026-12-02T16:46:25.005872+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-01T04:44:42.000Z",
+      "summary": "trade[XYZ]が11月の実績を発表し、月間取引量が1200億ドル（年率換算1.4兆ドル）に到達した。11月6日にはピーク時の日次取引量が99億ドル、オープンインタレスト（未決済建玉）が46億ドルをそれぞれ記録している。また、30日間のアクティブトレーダー数は16.65万人、累計取引量は7827億ドルに達した。",
+      "fields": {
+        "headline": "【過去最高】trade[XYZ]、11月取引量が1200億ドル突破",
+        "what": "月間取引量が1200億ドルに到達し過去最高を記録",
+        "status": "確定",
+        "who": "trade[XYZ]"
+      },
+      "raw": {},
+      "source": {
+        "name": "@tradexyz（公式）",
+        "url": "https://x.com/tradexyz/status/2127624910126076102"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+6.41%, 価格41.472, 建玉60606056USD, 24時間出来高297011861USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$41.47",
+        "change_pct": "+6.41%",
+        "oi": "約6,061万ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/1(火) 13:50時点",
+        "asof_short": "13:50時点"
+      },
+      "raw": {
+        "mark": 41.472,
+        "change_pct": 6.407,
+        "oi_usd": 60606056,
+        "vol_usd": 297011861,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-01T04:50:00.367718+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    },
+    {
+      "key": "hl:xyz:SOXL:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-53.0%: SOXL（HIP-3株式等先物） 24時間騰落率+6.41%, 価格41.472, 建玉60606056USD, 24時間出来高297011861USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$41.47",
+        "change_pct": "+6.41%",
+        "oi": "約6,061万ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/1(火) 13:50時点",
+        "asof_short": "13:50時点",
+        "oi_change_pct": "-53.0%"
+      },
+      "raw": {
+        "mark": 41.472,
+        "change_pct": 6.407,
+        "oi_usd": 60606056,
+        "vol_usd": 297011861,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -53.0
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-01T04:50:00.367584+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "@tradexyz（公式）",
+      "url": "https://x.com/tradexyz/status/2127624910126076102"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2127626950663667897",
+  "posted_at": "2026-12-01T04:52:49.325706+00:00"
+}
