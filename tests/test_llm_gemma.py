@@ -185,3 +185,9 @@ def test_rank_prefers_top_with_extreme_number():
     cands = [{"fact_ids": [k], "total": t, "topic_key": f"hl:{k}:x"} for k, t in (("d", 99), ("a", 95), ("c", 90), ("b", 80))]
     order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
     assert order[0] == "SOXL" and order[-1] == "ABC"
+
+
+def test_news_what_spliced_with_ippou_rejected():
+    from aiedit import checks
+    facts = {"f1": {"fields": {"who": "trade[XYZ]", "what": "月間取引量が過去最高を記録", "headline": "x"}}}
+    assert any("埋め込んで" in e for e in checks.check_template("{{f1.who}}が{{f1.what}}一方で、建玉は減った。", facts))

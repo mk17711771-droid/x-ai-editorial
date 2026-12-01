@@ -341,7 +341,8 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append("速報の内部の項目（status）を本文に書いている")
     # 速報の見出し（headline）・説明（what）は、文として置くか「」で囲む。助詞でつないで文の途中に埋め込まない
     # （11/14 20:51「ビットコインが{{who}}の急落で{{headline}}となる中」で日本語が崩れた）
-    if re.search(r"(?<!「)\{\{\s*f\d+\.(headline|what)\s*\}\}(?!」)\s*(となる|となり|が|を|は|で|の|に|と)", template):
+    # 12/1 13:52「{{who}}が{{what}}一方で」→「過去最高を記録一方で」（一方で・中で・のに・ながら等でつないだ）
+    if re.search(r"(?<!「)\{\{\s*f\d+\.(headline|what)\s*\}\}(?!」)\s*(となる|となり|が|を|は|で|の|に|と|一方|中|なか|のに|ながら|ものの|けど|裏)", template):
         errors.append("速報の見出し・説明を文の途中に助詞でつないで埋め込んでいる（文として置くか「」で囲む）")
     if re.search(r"\{\{\s*f\d+\.what\s*\}\}\s*(が|を|は)", template):
         errors.append("速報の説明文（what）を名詞のように「〜が・〜を」で埋め込んでいる（文として使う）")

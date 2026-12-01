@@ -495,6 +495,12 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         errors = checks.check_template(tmpl, usable)
         if not errors and str(topic_key).startswith("news:"):
             errors = checks.news_fact_missing(tmpl, usable)
+            # 速報に添える市場の数字が、直近12時間に投稿した切り口と同じなら使わない（12/1 10:23 と 13:52 で $SOXL の建玉-52%・-53% を2回）
+            recent_topics = {str(p.get("topic_key")) for p in store.recent_posts(12)}
+            dup = [fid for fid, _ in checks.PLACEHOLDER.findall(tmpl)
+                   if str((usable.get(fid) or {}).get("key", "")) in recent_topics]
+            if not errors and dup:
+                errors = [f"速報に添えた市場の数字（{usable[dup[0]]['key']}）は直近12時間に投稿済みの切り口。別の数字にする"]
         if not errors:
             errors = checks.trader_asof_missing(tmpl, usable)
         text = checks.render(tmpl, usable) if not errors else tmpl
