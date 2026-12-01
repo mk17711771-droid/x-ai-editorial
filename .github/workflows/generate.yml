@@ -30,7 +30,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50  # 速報は直前の速報から30分あけるため、待ち時間の分を足す（12/1）
     # 初期設定が終わり、リポジトリ変数 BOT_ENABLED を true にするまでは動かない
     if: vars.BOT_ENABLED == 'true'
     steps:

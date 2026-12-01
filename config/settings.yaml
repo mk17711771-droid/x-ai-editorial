@@ -171,6 +171,8 @@ research:
 
 # 速報の見張り（Hyperliquid・trade[XYZ]・HIP-3・株式Perpを扱うサービス）
 news_watch:
+  # 12/1 速報どうしの間隔。2時間あけていたため、OURA停止（23:44）のあとに来たフィデリティのHyperliquidファンド登録（23:56・重要度5）を3時間以内に出せなかった
+  news_gap_minutes: 30
   min_importance: 4              # 1〜5。4以上を速報として扱う
   max_posts_per_day: 5            # 熱い話題の速報・続報（通常の投稿とは別枠）
   official_accounts: []          # 公式アカウントは Cloudflare Worker が10分おきに確認する（直近11分の投稿だけ読むので、新しい投稿がなければ無料）

@@ -103,6 +103,11 @@ def slot_key(slot: dict) -> str:
 
 # ---------------------------------------------------------------- 生成
 
+def news_gap_minutes() -> int:
+    """速報どうしの最小間隔（分）。settings の news_watch.news_gap_minutes。"""
+    return int((settings().get("news_watch") or {}).get("news_gap_minutes", 30))
+
+
 def recent_news_post(minutes: int) -> bool:
     return any(str(p.get("slot_key", "")).split("-")[-1].startswith("news")
                for p in store.recent_posts(minutes / 60))
@@ -586,10 +591,18 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         log.info("枠 %s は生成済みです", key)
         return []
 
-    if slot["id"] == "news" and recent_news_post(minutes=120):
-        # 速報を短時間に連発しない（同じ出来事の言い換えが続いて単調になる）。速報は未投稿のまま残し、間隔をあけて出す
-        log.info("直近2時間以内に速報を出したため、今回は見送ります")
-        return []
+    if slot["id"] == "news" and recent_news_post(minutes=news_gap_minutes()):
+        # 速報を短時間に連発しない。ただし見送ると3時間の鮮度を逃す（12/1 フィデリティの件）ので、残りの間隔だけ待ってから出す
+        last = max((datetime.fromisoformat(p["posted_at"]) for p in store.recent_posts(news_gap_minutes() / 60)
+                    if str(p.get("slot_key", "")).split("-")[-1].startswith("news")), default=None)
+        wait = (timedelta(minutes=news_gap_minutes()) - (now_utc() - last)).total_seconds() if last else 0
+        if 0 < wait <= news_gap_minutes() * 60 and not os.environ.get("AIEDIT_NOW"):
+            log.info("直前に速報を出したため、%d秒待ってから出します", wait)
+            import time
+            time.sleep(wait)
+        elif wait > 0:
+            log.info("直前に速報を出したため、今回は見送ります")
+            return []
     if slot["kind"] == "stock" and us_close_stale():
         # 週明けの月曜（米国の取引開始前）・祝日明けは、米国株の材料が2日以上前の終値しかない。
         # 24時間動いているHIP-3の株式先物を主役にする（11/9 月曜は朝・昼・夜の米国株の枠が期間の違う対比で全滅・削除）
