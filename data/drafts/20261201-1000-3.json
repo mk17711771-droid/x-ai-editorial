@@ -1,0 +1,72 @@
+{
+  "id": "20261201-1000-3",
+  "slot_key": "20261201-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-01T01:23:29.490755+00:00",
+  "text": "年率-562.6%。Hyperliquidの$WLFI無期限先物でショートが過熱しすぎだな。\n\n10:22時点に価格は-3.64%、建玉は約771万ドルが入ってる。\n\n高額なコストを払ってまでポジションを張る売り勢の偏りがえぐい。",
+  "template": "年率{{f12.funding_annual}}。Hyperliquidの${{f12.coin}}無期限先物でショートが過熱しすぎだな。\n\n{{f12.asof_short}}に価格は{{f12.change_pct}}、建玉は{{f12.oi}}が入ってる。\n\n高額なコストを払ってまでポジションを張る売り勢の偏りがえぐい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:WLFI:funding_extreme",
+  "angle": "WLFIの無期限先物で資金調達率が年率-562.6%という極端な異常値に沈んでいる事実に焦点を当て、ショート過熱による過度の歪みを追う切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f12"
+  ],
+  "facts": [
+    {
+      "key": "hl:WLFI:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: WLFI（無期限先物） 24時間騰落率-3.64%, 価格0.013254, 建玉7709058USD, 24時間出来高22776343USD, 資金調達率(年率)-562.6%",
+      "fields": {
+        "coin": "WLFI",
+        "symbol": "WLFI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0133",
+        "change_pct": "-3.64%",
+        "oi": "約771万ドル",
+        "volume": "約2,278万ドル",
+        "funding_annual": "-562.6%",
+        "asof": "日本時間12/1(火) 10:22時点",
+        "asof_short": "10:22時点"
+      },
+      "raw": {
+        "mark": 0.013254,
+        "change_pct": -3.642,
+        "oi_usd": 7709058,
+        "vol_usd": 22776343,
+        "funding_annual_pct": -562.6
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "WLFI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/WLFI"
+      },
+      "asof": "2026-12-01T01:22:06.348459+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/WLFI"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
