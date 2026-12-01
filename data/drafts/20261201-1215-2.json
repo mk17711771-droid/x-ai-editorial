@@ -1,0 +1,146 @@
+{
+  "id": "20261201-1215-2",
+  "slot_key": "20261201-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で",
+  "status": "superseded",
+  "created_at": "2026-12-01T03:49:35.785581+00:00",
+  "text": "$MUが米国11/30終値で+6.73%と急伸し、半導体セクターの買い戻しが本格化していると見ている。\n\n理由は3つ。\n①現物SOXXも+2.86%（米国11/30終値）と追随\n②HIP-3のSOXL先物も+6.91%と堅調\n③出来高も約2.9億ドル規模に到達",
+  "template": "${{f10.symbol}}が{{f10.asof}}で{{f10.change_pct}}と急伸し、半導体セクターの買い戻しが本格化していると見ている。\n\n理由は3つ。\n①現物{{f4.symbol}}も{{f4.change_pct}}（{{f4.asof}}）と追随\n②HIP-3のSOXL先物も{{f42.change_pct}}と堅調\n③出来高も{{f42.volume}}規模に到達",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:MU:big_move",
+  "angle": "$MU の急伸を筆頭とした半導体セクターの全面高を、現物とHIP-3先物の両面から分析します。",
+  "scores": {
+    "novelty": 17,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 90,
+  "fact_ids": [
+    "f10",
+    "f4",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格690.46, 前日比+6.73%, 前日終値646.95, 高値703.4982, 安値669.84",
+      "fields": {
+        "symbol": "MU",
+        "price": "$690.46",
+        "change_pct": "+6.73%",
+        "prev_close": "$646.95",
+        "high": "$703.50",
+        "low": "$669.84",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 690.46,
+        "change_pct": 6.725,
+        "prev_close": 646.95
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-01T03:48:15.857305+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格137.91, 前日比+2.86%, 前日終値134.07, 高値139.99, 安値136.26",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$137.91",
+        "change_pct": "+2.86%",
+        "prev_close": "$134.07",
+        "high": "$139.99",
+        "low": "$136.26",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 137.91,
+        "change_pct": 2.864,
+        "prev_close": 134.07
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-01T03:48:15.381210+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+6.91%, 価格41.373, 建玉61742662USD, 24時間出来高293139798USD, 資金調達率(年率)+24.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$41.37",
+        "change_pct": "+6.91%",
+        "oi": "約6,174万ドル",
+        "volume": "約2.9億ドル",
+        "funding_annual": "+24.0%",
+        "asof": "日本時間12/1(火) 12:48時点",
+        "asof_short": "12:48時点"
+      },
+      "raw": {
+        "mark": 41.373,
+        "change_pct": 6.91,
+        "oi_usd": 61742662,
+        "vol_usd": 293139798,
+        "funding_annual_pct": 23.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-01T03:48:21.621474+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}

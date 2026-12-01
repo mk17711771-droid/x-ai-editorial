@@ -1,0 +1,130 @@
+{
+  "id": "20261201-1215-1",
+  "slot_key": "20261201-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で",
+  "status": "posted",
+  "created_at": "2026-12-01T03:49:20.017863+00:00",
+  "text": "$GOOGLが米国11/30終値で+7.35%と急伸、AI大手への資金回帰が進むと見ている。\n\n理由はこの3つ。\n①安値$278.30から高値$296.00まで買い優勢\n②指数QQQの+1.10%を大きく上回る強さ\n③出遅れテックの歪み修正",
+  "template": "${{f15.symbol}}が{{f15.asof}}で{{f15.change_pct}}と急伸、AI大手への資金回帰が進むと見ている。\n\n理由はこの3つ。\n①安値{{f15.low}}から高値{{f15.high}}まで買い優勢\n②指数{{f3.symbol}}の{{f3.change_pct}}を大きく上回る強さ\n③出遅れテックの歪み修正",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:GOOGL:big_move",
+  "angle": "$GOOGL の7%超の急騰を主役に、AI・テック株への資金回帰という「歪みの解消」を数字で示します。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 92,
+  "fact_ids": [
+    "f15",
+    "f3",
+    "f34"
+  ],
+  "facts": [
+    {
+      "key": "stock:GOOGL:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】GOOGL 価格295.16, 前日比+7.35%, 前日終値274.96, 高値296, 安値278.3",
+      "fields": {
+        "symbol": "GOOGL",
+        "price": "$295.16",
+        "change_pct": "+7.35%",
+        "prev_close": "$274.96",
+        "high": "$296.00",
+        "low": "$278.30",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 295.16,
+        "change_pct": 7.346,
+        "prev_close": 274.96
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "GOOGL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2026-12-01T03:48:16.251972+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格658.15, 前日比+1.10%, 前日終値650.99, 高値661.76, 安値653.39",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$658.15",
+        "change_pct": "+1.10%",
+        "prev_close": "$650.99",
+        "high": "$661.76",
+        "low": "$653.39",
+        "asof": "米国11/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 658.15,
+        "change_pct": 1.1,
+        "prev_close": 650.99
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-01T03:48:15.292746+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "news:8832954",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・CNBC・12/01 04:25）: What's behind the surge in cybersecurity stocks. Plus, chip names extend their rebound",
+      "fields": {
+        "source": "CNBC",
+        "time": "12/1(火) 04:25"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/investingclub/2026/11/30/whats-behind-the-surge-in-cybersecurity-stocks-plus-chip-names-extend-their-rebound.html"
+      },
+      "asof": "2026-11-30T19:25:53+00:00",
+      "confidence": "headline",
+      "id": "f34"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/11/30/whats-behind-the-surge-in-cybersecurity-stocks-plus-chip-names-extend-their-rebound.html"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2127611185763611079",
+  "posted_at": "2026-12-01T03:50:10.691689+00:00"
+}
