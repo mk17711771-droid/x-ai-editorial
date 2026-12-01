@@ -1,0 +1,74 @@
+{
+  "id": "20261201-2300-2",
+  "slot_key": "20261201-2300",
+  "slot_theme": "23:13 米国市場オープン前後のHyperliquid（株式先物・暗号資産）",
+  "status": "superseded",
+  "created_at": "2026-12-01T13:54:21.560366+00:00",
+  "text": "米国市場のオープンを前に、$AVGOの建玉が24時間で+126.6%まで急増している。\n\n・24時間騰落率：+4.17%\n・現在価格：$331.96\n・建玉：約1,075万ドル\n\n半導体セクターへの大口の資金流入と新しいポジションの偏りが数字にはっきりと表れている。",
+  "template": "米国市場のオープンを前に、${{f18.symbol}}の建玉が24時間で{{f18.oi_change_pct}}まで急増している。\n\n・24時間騰落率：{{f18.change_pct}}\n・現在価格：{{f18.price}}\n・建玉：{{f18.oi}}\n\n半導体セクターへの大口の資金流入と新しいポジションの偏りが数字にはっきりと表れている。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:AVGO:oi_change",
+  "angle": "ブロードコム（$AVGO）の建玉が24時間で+126.6%と倍増以上に急増。米国市場のオープンを前に、半導体大手への大口の資金流入と新たなポジション構築の動きが数字に表れています。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f18"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:AVGO:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+126.6%: AVGO（HIP-3株式等先物） 24時間騰落率+4.17%, 価格331.96, 建玉10750252USD, 24時間出来高7699120USD, 資金調達率(年率)+27.3%",
+      "fields": {
+        "coin": "AVGO",
+        "symbol": "AVGO",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$331.96",
+        "change_pct": "+4.17%",
+        "oi": "約1,075万ドル",
+        "volume": "約770万ドル",
+        "funding_annual": "+27.3%",
+        "asof": "日本時間12/1(火) 22:51時点",
+        "asof_short": "22:51時点",
+        "oi_change_pct": "+126.6%"
+      },
+      "raw": {
+        "mark": 331.96,
+        "change_pct": 4.174,
+        "oi_usd": 10750252,
+        "vol_usd": 7699120,
+        "funding_annual_pct": 27.33,
+        "oi_change_pct": 126.55
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:AVGO",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+      },
+      "asof": "2026-12-01T13:51:24.153856+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
