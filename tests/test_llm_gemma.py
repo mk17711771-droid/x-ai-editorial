@@ -174,3 +174,14 @@ def test_inflow_continuing_needs_change_data():
     from aiedit import checks
     facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"oi": "約4.6億ドル", "change_pct": "+0.24%"}}}
     assert any("建玉・出来高" in e for e in checks.check_template("指数先物への資金流入が続いている。建玉{{f1.oi}}", facts))
+
+
+def test_rank_prefers_top_with_extreme_number():
+    from aiedit import pipeline
+    facts = {"a": {"kind": "hl", "fields": {"coin": "xyz:SP500"}, "raw": {"change_pct": 0.1, "funding_annual_pct": 5}},
+             "b": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"funding_annual_pct": 135}},
+             "c": {"kind": "hl", "fields": {"coin": "xyz:CXMT"}, "raw": {"funding_annual_pct": -318}},
+             "d": {"kind": "hl", "fields": {"coin": "xyz:ABC"}, "raw": {"change_pct": 0.5}}}
+    cands = [{"fact_ids": [k], "total": t, "topic_key": f"hl:{k}:x"} for k, t in (("d", 99), ("a", 95), ("c", 90), ("b", 80))]
+    order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
+    assert order[0] == "SOXL" and order[-1] == "ABC"

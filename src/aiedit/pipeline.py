@@ -353,6 +353,17 @@ def needs_human(w: dict) -> bool:
     return any(f["confidence"] == "headline" and f["id"] in used for f in w["facts"])
 
 
+def _is_extreme(fact: dict) -> bool:
+    """数字が極端か（資金調達率が年率±50%以上・騰落率±3%以上・建玉の24時間変化±15%以上）。"""
+    r = fact.get("raw") or {}
+    def v(k):
+        try:
+            return abs(float(r.get(k) or 0))
+        except (TypeError, ValueError):
+            return 0.0
+    return v("funding_annual_pct") >= 50 or v("change_pct") >= 3 or v("oi_change_pct") >= 15
+
+
 def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict, repeat: str | None = None) -> list[dict]:
     """書く順番: 直近と同じ切り口は後回し → 米国株の枠は米国株が主役 → 主役の通じやすさ（top_names > big_names > その他）→ 点数。
     11/18: 大きな名前の並べ替えを、このあと点数順で並べ直して消していた（$CXMT・$KIOXIA が主役になった）。
@@ -364,8 +375,10 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         first = facts_by_id.get((c.get("fact_ids") or [""])[0], {})
         stock_led = slot["kind"] != "stock" or first.get("kind") == "stock"
         sym = _cand_symbol(c, facts_by_id).upper()
-        # 11/30 1か月の効果測定（130件）: 主役が top_names は中央値168、big_names は69、その他は78。big_names を優先する理由がないので top_names だけを上げる
-        tier = 1 if sym in top else 0
+        # 12/1 効果測定（126件）: 一番通じる主役×極端な数字 226・一番通じる主役×小さい数字 80・その他×極端 78・その他×小さい 55。
+        # 主役だけでなく「数字の極端さ」との組み合わせで並べる（11/29 $SP500 建玉「維持」40・$XYZ100 +1.03% 58 は top_names でも弱かった）
+        ext = any(_is_extreme(facts_by_id.get(fid) or {}) for fid in (c.get("fact_ids") or [])[:2])
+        tier = (2 if ext else 1) if sym in top else (1 if ext else 0)
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 
