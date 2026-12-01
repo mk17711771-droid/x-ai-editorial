@@ -1,0 +1,60 @@
+{
+  "id": "20261201-news2341-1",
+  "slot_key": "20261201-news2341",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-01T14:44:33.168514+00:00",
+  "text": "trade[XYZ]の強制決済、流石に強引すぎる。\n「trade[XYZ]、OURAの取引を停止し48.749ドルで全決済」と公式から出たな。\n理由が伏せられたままの幕引き、裏で相当な歪みがあった可能性が高い。\n$OURA の詳細、続報を注視したい。",
+  "template": "{{f1.who}}の強制決済、流石に強引すぎる。\n「{{f1.headline}}」と公式から出たな。\n理由が伏せられたままの幕引き、裏で相当な歪みがあった可能性が高い。\n$OURA の詳細、続報を注視したい。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "news:tradexyz-oura-halt-settlement",
+  "angle": "【速報】trade[XYZ]が $OURA の取引を一時停止し全ポジションを強制決済。プラットフォーム側の異例の措置と、その背後にある市場の異変を整理する。",
+  "scores": {
+    "novelty": 20,
+    "interest": 17,
+    "evidence": 15,
+    "utility": 18,
+    "insight": 16
+  },
+  "total": 86,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "news:tradexyz-oura-halt-settlement",
+      "kind": "hl",
+      "asof": "2026-12-01T14:37:07.845855+00:00",
+      "expires_at": "2026-12-03T02:37:07.845870+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-01T14:34:22.000Z",
+      "summary": "trade[XYZ]公式アカウントは、xyz:OURAの取引を一時停止し、すべてのポジションを48.749ドルで決済したと発表した。本件に関する詳細な理由は現時点で公式から発表されていないが、市場参加者の間で注目を集めている。",
+      "fields": {
+        "headline": "trade[XYZ]、xyz:OURAの取引を停止し48.749ドルで全決済",
+        "what": "xyz:OURAの取引停止および全ポジションの48.749ドルでの決済",
+        "status": "確定",
+        "who": "trade[XYZ]"
+      },
+      "raw": {},
+      "source": {
+        "name": "@tradexyz（公式）",
+        "url": "https://x.com/tradexyz/status/2127773302429294641"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "@tradexyz（公式）",
+      "url": "https://x.com/tradexyz/status/2127773302429294641"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "tweet_id": "2127775869531816069",
+  "posted_at": "2026-12-01T14:44:34.257267+00:00"
+}
