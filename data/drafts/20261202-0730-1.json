@@ -1,0 +1,112 @@
+{
+  "id": "20261202-0730-1",
+  "slot_key": "20261202-0730",
+  "slot_theme": "07:42 朝の短文: 前夜の米国株・HIP-3株式先物でいちばん極端な数字1つを、大きな名前（$SOXL・ナスダック100・S&P500・$NVDAなど）で1行目に言い切る。2〜3段落",
+  "status": "posted",
+  "created_at": "2026-12-01T23:09:19.865806+00:00",
+  "text": "年率+448.1%はさすがに踏み込みすぎじゃないか。\n\n$AMD現物が米国12/1終値で+8.40%と急騰する中、HyperliquidのSKHX先物に買いが殺到してる。\n\n半導体への熱狂がそのままデリバティブの歪みになって現れてるな。",
+  "template": "年率{{f41.funding_annual}}はさすがに踏み込みすぎじゃないか。\n\n${{f8.symbol}}現物が{{f8.asof}}で{{f8.change_pct}}と急騰する中、{{f41.venue}}の{{f41.symbol}}先物に買いが殺到してる。\n\n半導体への熱狂がそのままデリバティブの歪みになって現れてるな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "$AMD が前日比+8.40%と急騰する中で、関連の深いSKHX（SKハイニックス）先物の資金調達率が年率+448.1%まで異常過熱している歪みを指摘する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 93,
+  "fact_ids": [
+    "f8",
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格463.7, 前日比+8.40%, 前日終値427.78, 高値467.6599, 安値434.68",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$463.70",
+        "change_pct": "+8.40%",
+        "prev_close": "$427.78",
+        "high": "$467.66",
+        "low": "$434.68",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 463.7,
+        "change_pct": 8.397,
+        "prev_close": 427.78
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-01T23:08:37.526763+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+2.03%, 価格968.41, 建玉195360280USD, 24時間出来高474332086USD, 資金調達率(年率)+448.1%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$968.41",
+        "change_pct": "+2.03%",
+        "oi": "約2.0億ドル",
+        "volume": "約4.7億ドル",
+        "funding_annual": "+448.1%",
+        "asof": "日本時間12/2(水) 08:08時点",
+        "asof_short": "08:08時点"
+      },
+      "raw": {
+        "mark": 968.41,
+        "change_pct": 2.028,
+        "oi_usd": 195360280,
+        "vol_usd": 474332086,
+        "funding_annual_pct": 448.12
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-01T23:08:48.619296+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2127903303832846719",
+  "posted_at": "2026-12-01T23:10:57.062927+00:00"
+}
