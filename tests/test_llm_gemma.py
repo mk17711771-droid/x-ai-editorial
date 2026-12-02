@@ -198,3 +198,10 @@ def test_small_move_called_surge():
     facts = {"f1": {"kind": "stock", "fields": {"change_pct": "+1.80%"}}, "f2": {"kind": "hl", "fields": {"change_pct": "+11.65%"}}}
     assert any("急騰" in e for e in checks.check_template("現物は{{f1.change_pct}}の急騰", facts))
     assert not any("急伸" in e for e in checks.check_template("先物が{{f2.change_pct}}と急伸", facts))
+
+
+def test_different_listings_not_merged():
+    from aiedit import news_watch
+    assert news_watch.different_listing("【速報】Hyperliquid、半導体ブル型「io:SOXL」の市場を追加", "Hyperliquid、xyz:INTCの無期限先物を追加")
+    assert not news_watch.different_listing("Hyperliquid、io:SOXLを追加", "Hyperliquidがio:SOXLの取引を開始")
+    assert not news_watch.different_listing("フィデリティ、Hyperliquidファンドを登録", "Hyperliquid、xyz:INTCを追加")

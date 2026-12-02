@@ -87,6 +87,22 @@ def _corroborate(items: list[dict]) -> list[dict]:
 INCIDENT = re.compile(r"ハッキング|ハック|流出|不正|盗難|exploit|hack", re.I)
 
 
+LISTING_WORDS = re.compile(r"上場|追加|取り扱い|取扱|ローンチ|開始|lists?|listing|launch", re.I)
+
+
+def _tickers(text: str) -> set[str]:
+    return {t.split(":")[-1].upper() for t in re.findall(r"(?:[a-z]{2,6}:)?[A-Z][A-Z0-9]{1,9}", text or "")
+            if t.split(":")[-1].upper() not in {"HIP", "HYPE", "XYZ", "CEO", "ETF", "USD", "US", "AI"}}
+
+
+def different_listing(a: str, b: str) -> bool:
+    """両方が新規上場の見出しで、対象の銘柄が違えば別の出来事（12/2 io:SOXL の上場を以前の別銘柄の上場の続報として見送った）。"""
+    if not (LISTING_WORDS.search(a or "") and LISTING_WORDS.search(b or "")):
+        return False
+    ta, tb = _tickers(a), _tickers(b)
+    return bool(ta and tb and not (ta & tb))
+
+
 def same_incident(text: str, known: dict[str, dict], days: int = KNOWN_STORY_DAYS) -> str | None:
     """過去に投稿した事件と同じ当事者の事件の話か（11/19 10/30のバイナンスのハッキングの後日談「アブダビ裁判所が凍結命令」を
     新しい速報として自動で出そうとした。数字も6.5億ドル/65億ドルと食い違っていた）。"""
@@ -298,7 +314,8 @@ def run(payload: dict | None = None) -> dict:
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
             ref = f"{(prev_f or {}).get('fields', {}).get('headline', '')} {(prev_f or {}).get('summary', '')} {prev_h}"
-            if not (_tokens(text) & _tokens(ref)) and similarity(s.get("headline", ""), ref) < 0.3:
+            if (not (_tokens(text) & _tokens(ref)) and similarity(s.get("headline", ""), ref) < 0.3) \
+                    or different_listing(s.get("headline", ""), ref):
                 import hashlib
                 s["story_key"] = "story-" + hashlib.sha1(s.get("headline", "").encode()).hexdigest()[:8] + "x"
         # 既に扱った話題と同じ出来事なら、同じ story_key にそろえる（同じニュースを別の話題として二度投稿しない）
@@ -306,11 +323,13 @@ def run(payload: dict | None = None) -> dict:
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
             same = next((k for k, f in known_keys.items()
-                         if similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
+                         if not different_listing(s.get("headline", ""), f["fields"].get("headline", ""))
+                         and similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
                          or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
                              and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}"))), None)
             if not same:  # まだ裏取り前（確認中）で知らせた話題とも比べる（11/1 同じKrakenの件を別の名前で2回知らせた）
                 same = next((k for k, h in handled.items() if h.get("headline")
+                             and not different_listing(s.get("headline", ""), h["headline"])
                              and now_utc() - datetime.fromisoformat(h["at"]) < timedelta(days=SAME_EVENT_DAYS)
                              and same_event(text, h["headline"])), None)
             if not same:  # 事件（ハッキング・流出など）の後日談は、日がたっても同じ事件の続報として扱う（自動では出さない）
