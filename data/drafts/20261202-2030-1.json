@@ -1,0 +1,192 @@
+{
+  "id": "20261202-2030-1",
+  "slot_key": "20261202-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-02T12:10:16.330776+00:00",
+  "text": "現物は+1.80%の急騰。だがオンチェーンの先物市場には、まだ「弱気の歪み」が張り付いているっぽい。\n\n【いまの市場構造】\n米国市場の終値では主要指数が揃って上昇したが、デリバティブ市場の反応は一様ではない。特にS&P500の先物市場において、現物価格の強さに逆行するようなポジションの偏りが見て取れる。\n\n【数字で見る】（21:09時点）\n・$QQQ（現物）：価格$670.01（米国12/1終値）\n・SPY（現物）：価格$739.05（米国12/1終値）\n・SP500（先物）：資金調達率年率-5.5%\n・ナスダック100（先物）：出来高約4.2億ドル\n\n【なぜ「歪み」なのか】\n現物市場のQQQが+1.80%と値を伸ばす裏で、SP500の先物FRが年率-5.5%というマイナス圏にあるのは、明らかに需給がねじれている。出来高約3.5億ドルを伴いながらも売り方がコストを支払ってポジションを維持している状態だ。個人的には、この「弱気派の粘り」が限界を迎えたとき、現物の買いに先物の踏み上げが加わる二段構えの上昇シナリオを想定している。一方で、ナスダック100の先物はFR年率+2.5%と順相関にあり、指数間でも温度差が生じているのが今の市場の面白いところだ。\n\n【次に見るポイント】\n①SP500の先物価格$7,399が現物へ収束する速度\n②資金調達率年率-5.5%のマイナス幅が縮小するタイミング\n③建玉約4.8億ドルが維持されたまま現物市場がオープンするか",
+  "template": "現物は{{f4.change_pct}}の急騰。だがオンチェーンの先物市場には、まだ「弱気の歪み」が張り付いているっぽい。\n\n【いまの市場構造】\n米国市場の終値では主要指数が揃って上昇したが、デリバティブ市場の反応は一様ではない。特にS&P500の先物市場において、現物価格の強さに逆行するようなポジションの偏りが見て取れる。\n\n【数字で見る】（{{f42.asof_short}}）\n・${{f4.symbol}}（現物）：価格{{f4.price}}（{{f4.asof}}）\n・${{f3.symbol}}（現物）：価格{{f3.price}}（{{f3.asof}}）\n・${{f42.symbol}}（先物）：資金調達率{{f42.funding_annual}}\n・${{f41.symbol}}（先物）：出来高{{f41.volume}}\n\n【なぜ「歪み」なのか】\n現物市場の${{f4.symbol}}が{{f4.change_pct}}と値を伸ばす裏で、${{f42.symbol}}の先物FRが{{f42.funding_annual}}というマイナス圏にあるのは、明らかに需給がねじれている。出来高{{f42.volume}}を伴いながらも売り方がコストを支払ってポジションを維持している状態だ。個人的には、この「弱気派の粘り」が限界を迎えたとき、現物の買いに先物の踏み上げが加わる二段構えの上昇シナリオを想定している。一方で、ナスダック100の先物はFR{{f41.funding_annual}}と順相関にあり、指数間でも温度差が生じているのが今の市場の面白いところだ。\n\n【次に見るポイント】\n①${{f42.symbol}}の先物価格{{f42.price}}が現物へ収束する速度\n②資金調達率{{f42.funding_annual}}のマイナス幅が縮小するタイミング\n③建玉{{f42.oi}}が維持されたまま現物市場がオープンするか",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:QQQ:quote",
+  "angle": "ナスダック100（QQQ）が+1.80%と最高値圏へ急伸する裏で、HyperliquidのSP500先物のFRが-5.5%とマイナス圏に沈む『弱気の残滓』に注目。現物主導の上昇に対し、デリバティブ市場が抱える慎重姿勢の歪みを分析する。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f3",
+    "f4",
+    "f42",
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格739.05, 前日比+0.84%, 前日終値732.92, 高値740.24, 安値733.44",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$739.05",
+        "change_pct": "+0.84%",
+        "prev_close": "$732.92",
+        "high": "$740.24",
+        "low": "$733.44",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 739.05,
+        "change_pct": 0.836,
+        "prev_close": 732.92
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-02T12:09:12.271247+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格670.01, 前日比+1.80%, 前日終値658.15, 高値671.01, 安値659.5",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$670.01",
+        "change_pct": "+1.80%",
+        "prev_close": "$658.15",
+        "high": "$671.01",
+        "low": "$659.50",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 670.01,
+        "change_pct": 1.802,
+        "prev_close": 658.15
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-02T12:09:12.325327+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.15%, 価格7398.7, 建玉481949232USD, 24時間出来高350211424USD, 資金調達率(年率)-5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,399",
+        "change_pct": "+0.15%",
+        "oi": "約4.8億ドル",
+        "volume": "約3.5億ドル",
+        "funding_annual": "-5.5%",
+        "asof": "日本時間12/2(水) 21:09時点",
+        "asof_short": "21:09時点"
+      },
+      "raw": {
+        "mark": 7398.7,
+        "change_pct": 0.149,
+        "oi_usd": 481949232,
+        "vol_usd": 350211424,
+        "funding_annual_pct": -5.5
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-02T12:09:17.097437+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.01%, 価格27322.0, 建玉293333762USD, 24時間出来高416997937USD, 資金調達率(年率)+2.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,322",
+        "change_pct": "-0.01%",
+        "oi": "約2.9億ドル",
+        "volume": "約4.2億ドル",
+        "funding_annual": "+2.5%",
+        "asof": "日本時間12/2(水) 21:09時点",
+        "asof_short": "21:09時点"
+      },
+      "raw": {
+        "mark": 27322.0,
+        "change_pct": -0.011,
+        "oi_usd": 293333762,
+        "vol_usd": 416997937,
+        "funding_annual_pct": 2.52
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-02T12:09:17.097418+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2128099764335956473",
+  "posted_at": "2026-12-02T12:11:36.921525+00:00"
+}
