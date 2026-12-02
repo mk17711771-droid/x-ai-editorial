@@ -1,0 +1,143 @@
+{
+  "id": "20261202-1215-1",
+  "slot_key": "20261202-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で",
+  "status": "posted",
+  "created_at": "2026-12-02T03:47:14.093691+00:00",
+  "text": "$SOXXが米国12/1終値に+5.04%と上昇した裏で、個別銘柄の温度差を警戒している。\n\n理由はこの3点。\n① AVGOが前日比+5.41%と急伸\n② 一方でNVDAは前日比+2.70%にとどまる\n③ セクター内の資金の偏りが強まっている",
+  "template": "${{f5.symbol}}が{{f5.asof}}に{{f5.change_pct}}と上昇した裏で、個別銘柄の温度差を警戒している。\n\n理由はこの3点。\n① {{f8.symbol}}が前日比{{f8.change_pct}}と急伸\n② 一方で{{f6.symbol}}は前日比{{f6.change_pct}}にとどまる\n③ セクター内の資金の偏りが強まっている",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:SOXX:big_move",
+  "angle": "半導体株ETF（$SOXX）が前日比+5.04%と急騰する中で、銘柄ごとの上昇率の差とデリバティブの偏りを注視すべきと見ている。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 93,
+  "fact_ids": [
+    "f5",
+    "f6",
+    "f8"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格144.86, 前日比+5.04%, 前日終値137.91, 高値145.72, 安値139.72",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$144.86",
+        "change_pct": "+5.04%",
+        "prev_close": "$137.91",
+        "high": "$145.72",
+        "low": "$139.72",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 144.86,
+        "change_pct": 5.04,
+        "prev_close": 137.91
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-02T03:44:29.010217+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:NVDA:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "NVDA 価格156.67, 前日比+2.70%, 前日終値152.55, 高値159.98, 安値155.5701",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$156.67",
+        "change_pct": "+2.70%",
+        "prev_close": "$152.55",
+        "high": "$159.98",
+        "low": "$155.57",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 156.67,
+        "change_pct": 2.701,
+        "prev_close": 152.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-02T03:44:29.122672+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:AVGO:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AVGO 価格341.86, 前日比+5.41%, 前日終値324.3, 高値346.06, 安値330",
+      "fields": {
+        "symbol": "AVGO",
+        "price": "$341.86",
+        "change_pct": "+5.41%",
+        "prev_close": "$324.30",
+        "high": "$346.06",
+        "low": "$330.00",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 341.86,
+        "change_pct": 5.415,
+        "prev_close": 324.3
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AVGO"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-02T03:44:29.329845+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2127972909163639290",
+  "posted_at": "2026-12-02T03:47:32.244964+00:00"
+}

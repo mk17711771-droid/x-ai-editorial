@@ -1,0 +1,140 @@
+{
+  "id": "20261202-1215-2",
+  "slot_key": "20261202-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で",
+  "status": "superseded",
+  "created_at": "2026-12-02T03:47:28.051270+00:00",
+  "text": "$PLTRが米国12/1終値で+7.22%と急騰する一方で、私はAI関連内の資金移動を警戒してる。\n\n理由は明確。\n①MSFTが-2.41%と下落し、大手から中堅へのシフトが鮮明\n②PLTRが高値$182.37まで買われる一方で、ハイテク大手の重さが目立つ\n③NVDAは+2.70%と堅調だが、ソフトウェア側で明暗が分かれ始めた",
+  "template": "$PLTRが{{f21.asof}}で{{f21.change_pct}}と急騰する一方で、私はAI関連内の資金移動を警戒してる。\n\n理由は明確。\n①{{f15.symbol}}が{{f15.change_pct}}と下落し、大手から中堅へのシフトが鮮明\n②{{f21.symbol}}が高値{{f21.high}}まで買われる一方で、ハイテク大手の重さが目立つ\n③{{f6.symbol}}は{{f6.change_pct}}と堅調だが、ソフトウェア側で明暗が分かれ始めた",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:PLTR:big_move",
+  "angle": "$PLTRが前日比+7.22%と急騰する一方で、ハイテク大手の$MSFTが-2.41%と下落しており、AI・ソフトウェア関連内での資金移動を警戒している。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f21",
+    "f15",
+    "f6"
+  ],
+  "facts": [
+    {
+      "key": "stock:PLTR:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】PLTR 価格180.55, 前日比+7.22%, 前日終値168.39, 高値182.37, 安値170.65",
+      "fields": {
+        "symbol": "PLTR",
+        "price": "$180.55",
+        "change_pct": "+7.22%",
+        "prev_close": "$168.39",
+        "high": "$182.37",
+        "low": "$170.65",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 180.55,
+        "change_pct": 7.221,
+        "prev_close": 168.39
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "PLTR"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/PLTR"
+      },
+      "asof": "2026-12-02T03:44:30.748832+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格475.46, 前日比-2.41%, 前日終値487.2, 高値484.8, 安値471.96",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$475.46",
+        "change_pct": "-2.41%",
+        "prev_close": "$487.20",
+        "high": "$484.80",
+        "low": "$471.96",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 475.46,
+        "change_pct": -2.41,
+        "prev_close": 487.2
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-02T03:44:30.095351+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "stock:NVDA:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "NVDA 価格156.67, 前日比+2.70%, 前日終値152.55, 高値159.98, 安値155.5701",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$156.67",
+        "change_pct": "+2.70%",
+        "prev_close": "$152.55",
+        "high": "$159.98",
+        "low": "$155.57",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 156.67,
+        "change_pct": 2.701,
+        "prev_close": 152.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-02T03:44:29.122672+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

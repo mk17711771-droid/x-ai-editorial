@@ -1,0 +1,146 @@
+{
+  "id": "20261202-1215-3",
+  "slot_key": "20261202-1215",
+  "slot_theme": "12:26 いま一番話題の大きな出来事（AI・米国株・半導体・暗号資産・国内の規制など。確認済みニュースの材料があるときはそれを最優先）について、1行目は大きな名前と一番強い数字1つを入れて、自分の見方を1つはっきり言い切る（「私は〜を警戒している」「〜だと見ている」。売買は勧めない）。続けて理由を①②③の3行で、数字は材料から。材料のニュースがなければ、大きな名前の銘柄の異変を同じ形（見方→理由①②③）で",
+  "status": "superseded",
+  "created_at": "2026-12-02T03:47:30.194965+00:00",
+  "text": "メモリ関連の上昇が続く中で、$MUが米国12/1終値で+5.96%を記録した一方、SKHXの資金調達率が年率-45.2%まで沈み込んでいる歪みを警戒している。\n\n理由はこの3点。\n①MUの前日終値$690.46からの上昇圧力\n②SKHXの約4.0億ドルの24時間出来高\n③価格$970.98に逆行するショートの過熱",
+  "template": "メモリ関連の上昇が続く中で、$MUが{{f11.asof}}で{{f11.change_pct}}を記録した一方、SKHXの資金調達率が年率{{f40.funding_annual}}まで沈み込んでいる歪みを警戒している。\n\n理由はこの3点。\n①MUの前日終値{{f11.prev_close}}からの上昇圧力\n②SKHXの{{f40.volume}}の24時間出来高\n③価格{{f40.price}}に逆行するショートの過熱",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:MU:big_move",
+  "angle": "$MUが前日比+5.96%と連動上昇を見せる一方で、HIP-3のSKハイニックス先物（SKHX）の資金調達率が年率-45.2%までショート過熱しており、メモリ関連の上昇持続性を注意深く見ている。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f11",
+    "f40",
+    "f8"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格731.58, 前日比+5.96%, 前日終値690.46, 高値738.3, 安値686.64",
+      "fields": {
+        "symbol": "MU",
+        "price": "$731.58",
+        "change_pct": "+5.96%",
+        "prev_close": "$690.46",
+        "high": "$738.30",
+        "low": "$686.64",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 731.58,
+        "change_pct": 5.955,
+        "prev_close": 690.46
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-02T03:44:29.654634+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率-1.49%, 価格970.98, 建玉201308757USD, 24時間出来高402285550USD, 資金調達率(年率)-45.2%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$970.98",
+        "change_pct": "-1.49%",
+        "oi": "約2.0億ドル",
+        "volume": "約4.0億ドル",
+        "funding_annual": "-45.2%",
+        "asof": "日本時間12/2(水) 12:44時点",
+        "asof_short": "12:44時点"
+      },
+      "raw": {
+        "mark": 970.98,
+        "change_pct": -1.487,
+        "oi_usd": 201308757,
+        "vol_usd": 402285550,
+        "funding_annual_pct": -45.22
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-02T03:44:34.176138+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    },
+    {
+      "key": "stock:AVGO:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AVGO 価格341.86, 前日比+5.41%, 前日終値324.3, 高値346.06, 安値330",
+      "fields": {
+        "symbol": "AVGO",
+        "price": "$341.86",
+        "change_pct": "+5.41%",
+        "prev_close": "$324.30",
+        "high": "$346.06",
+        "low": "$330.00",
+        "asof": "米国12/1終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 341.86,
+        "change_pct": 5.415,
+        "prev_close": 324.3
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AVGO"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-02T03:44:29.329845+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

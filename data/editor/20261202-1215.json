@@ -1,0 +1,74 @@
+[
+  {
+    "fact_ids": [
+      "f5",
+      "f6",
+      "f8"
+    ],
+    "topic_key": "stock:SOXX:big_move",
+    "angle": "半導体株ETF（$SOXX）が前日比+5.04%と急騰する中で、銘柄ごとの上昇率の差とデリバティブの偏りを注視すべきと見ている。",
+    "scores": {
+      "novelty": 18,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 93,
+    "reason": "直近で主役にしていないSOXXの+5.04%という強い上昇を主軸にし、個別株（AVGO+5.41%、NVDA+2.70%）の足並みの差を踏まえた見方を提示できるため評価が高い。"
+  },
+  {
+    "fact_ids": [
+      "f21",
+      "f15",
+      "f6"
+    ],
+    "topic_key": "stock:PLTR:big_move",
+    "angle": "$PLTRが前日比+7.22%と急騰する一方で、ハイテク大手の$MSFTが-2.41%と下落しており、AI・ソフトウェア関連内での資金移動を警戒している。",
+    "scores": {
+      "novelty": 19,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "大型AI銘柄のPLTR急騰とMSFT反落の鮮やかな対比から、市場内の二極化という明確な見方を伝えられる。"
+  },
+  {
+    "fact_ids": [
+      "f11",
+      "f40",
+      "f8"
+    ],
+    "topic_key": "stock:MU:big_move",
+    "angle": "$MUが前日比+5.96%と連動上昇を見せる一方で、HIP-3のSKハイニックス先物（SKHX）の資金調達率が年率-45.2%までショート過熱しており、メモリ関連の上昇持続性を注意深く見ている。",
+    "scores": {
+      "novelty": 18,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "MU現物の強気な値動きとHIP-3上の同業（SKHX）先物のショート偏向という乖離に着目した独自の切り口。"
+  },
+  {
+    "fact_ids": [
+      "f15",
+      "f3",
+      "f18"
+    ],
+    "topic_key": "stock:MSFT:quote",
+    "angle": "S&P500（$SPY）が前日比+0.84%と最高値圏で推移する中、$MSFTが-2.41%と単体で下落しており、大手ハイテクの買い支え力の一服を警戒している。",
+    "scores": {
+      "novelty": 17,
+      "interest": 17,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 88,
+    "reason": "指数の堅調さと大手銘柄（MSFT）の逆行安という歪みを提示し、市場の局所的な過熱に警鐘を鳴らす構成。"
+  }
+]
