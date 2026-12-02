@@ -1,0 +1,74 @@
+{
+  "id": "20261202-1000-3",
+  "slot_key": "20261202-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-02T01:00:58.118551+00:00",
+  "text": "$AMZNのHIP-3株式先物で、24時間の建玉が+114.1%と急増。\n\n09:59時点の価格変化は+1.23%にとどまるが、出来高は約9,123万ドルまで膨らんでいる。\n\n価格の静けさに対してポジションだけが膨れ上がる歪み。大口の動きが気になる。",
+  "template": "${{f19.symbol}}のHIP-3株式先物で、24時間の建玉が{{f19.oi_change_pct}}と急増。\n\n{{f19.asof_short}}の価格変化は{{f19.change_pct}}にとどまるが、出来高は{{f19.volume}}まで膨らんでいる。\n\n価格の静けさに対してポジションだけが膨れ上がる歪み。大口の動きが気になる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:AMZN:oi_change",
+  "angle": "アマゾン（AMZN）の建玉が24時間で+114.1%と倍増している異変を主役に、大手テック株への急激な資金流入の動きを可視化する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 16
+  },
+  "total": 90,
+  "fact_ids": [
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:AMZN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+114.1%: AMZN（HIP-3株式等先物） 24時間騰落率+1.23%, 価格263.03, 建玉68366836USD, 24時間出来高91233684USD, 資金調達率(年率)-0.1%",
+      "fields": {
+        "coin": "AMZN",
+        "symbol": "AMZN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$263.03",
+        "change_pct": "+1.23%",
+        "oi": "約6,837万ドル",
+        "volume": "約9,123万ドル",
+        "funding_annual": "-0.1%",
+        "asof": "日本時間12/2(水) 09:59時点",
+        "asof_short": "09:59時点",
+        "oi_change_pct": "+114.1%"
+      },
+      "raw": {
+        "mark": 263.03,
+        "change_pct": 1.228,
+        "oi_usd": 68366836,
+        "vol_usd": 91233684,
+        "funding_annual_pct": -0.14,
+        "oi_change_pct": 114.1
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:AMZN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:AMZN"
+      },
+      "asof": "2026-12-02T00:59:17.617620+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AMZN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "20261202-1000-1",
+  "slot_key": "20261202-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-02T00:59:49.141199+00:00",
+  "text": "$SOXLのHIP-3先物が+11.65%と急伸。\n\n09:59時点で価格$44.81、出来高は約2.6億ドルに到達。\n\n現物市場の半導体買い戻しを受けて、オンチェーン側にも強い熱気が波及してる。建玉約4,357万ドルで資金調達率年率+5.6%なら過熱感もまだ落ち着いてる感じだな。",
+  "template": "${{f13.symbol}}のHIP-3先物が{{f13.change_pct}}と急伸。\n\n{{f13.asof_short}}で価格{{f13.price}}、出来高は{{f13.volume}}に到達。\n\n現物市場の半導体買い戻しを受けて、オンチェーン側にも強い熱気が波及してる。建玉{{f13.oi}}で資金調達率{{f13.funding_annual}}なら過熱感もまだ落ち着いてる感じだな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXL:big_move",
+  "angle": "米国株の半導体買い戻しを受け、HIP-3の$SOXL先物も+11.65%と急伸。現物市場の熱気がオンチェーンのレバレッジ市場に波及している様子を伝える。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 15
+  },
+  "total": 88,
+  "fact_ids": [
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: SOXL（HIP-3株式等先物） 24時間騰落率+11.65%, 価格44.809, 建玉43568281USD, 24時間出来高263758656USD, 資金調達率(年率)+5.6%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$44.81",
+        "change_pct": "+11.65%",
+        "oi": "約4,357万ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "+5.6%",
+        "asof": "日本時間12/2(水) 09:59時点",
+        "asof_short": "09:59時点"
+      },
+      "raw": {
+        "mark": 44.809,
+        "change_pct": 11.646,
+        "oi_usd": 43568281,
+        "vol_usd": 263758656,
+        "funding_annual_pct": 5.56,
+        "us_change_pct": 15.328
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-02T00:59:17.617380+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2127931000877412700",
+  "posted_at": "2026-12-02T01:01:00.563604+00:00"
+}
