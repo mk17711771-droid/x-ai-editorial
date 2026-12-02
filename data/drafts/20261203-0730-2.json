@@ -1,0 +1,101 @@
+{
+  "id": "20261203-0730-2",
+  "slot_key": "20261203-0730",
+  "slot_theme": "07:42 朝の短文: 前夜の米国株・HIP-3株式先物でいちばん極端な数字1つを、大きな名前（$SOXL・ナスダック100・S&P500・$NVDAなど）で1行目に言い切る。2〜3段落",
+  "status": "superseded",
+  "created_at": "2026-12-02T22:49:04.434360+00:00",
+  "text": "【速報】「フィデリティ、デラウェア州でHyperliquidファンドを登録」\n\nフィデリティのHyperliquidファンド登録で、伝統金融の参入が現実味を帯びてきた。\nだが$NVDAの先物は07:47時点に-2.56%と下落。\n建玉約3.3億ドルの中で起きているこの逆行。ニュースに流されない売りが強い証拠かもな。",
+  "template": "【速報】「{{f1.headline}}」\n\nフィデリティのHyperliquidファンド登録で、伝統金融の参入が現実味を帯びてきた。\nだが$NVDAの先物は{{f44.asof_short}}に{{f44.change_pct}}と下落。\n建玉{{f44.oi}}の中で起きているこの逆行。ニュースに流されない売りが強い証拠かもな。",
+  "style": "速報型",
+  "format": "short",
+  "topic_key": "news:fidelity-hyperliquid-fund-delaware",
+  "angle": "【速報】フィデリティによるHyperliquidファンド設立申請という歴史的転換点と、その裏でのNVDA先物の動きを紐解く。",
+  "scores": {
+    "novelty": 20,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 20
+  },
+  "total": 98,
+  "fact_ids": [
+    "f1",
+    "f44"
+  ],
+  "facts": [
+    {
+      "key": "news:fidelity-hyperliquid-fund-delaware",
+      "kind": "hl",
+      "asof": "2026-12-01T14:56:20.861635+00:00",
+      "expires_at": "2026-12-03T02:56:20.861650+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-01T14:08:11Z",
+      "summary": "フィデリティがデラウェア州の企業登録においてHyperliquidファンドの設立を申請したことが判明した。これは将来的なHYPE関連ETFのローンチに向けた最初のステップと見られている。伝統的金融大手によるオンチェーンエコシステムへの参入の動きとして注目を集めている。",
+      "fields": {
+        "headline": "フィデリティ、デラウェア州でHyperliquidファンドを登録",
+        "what": "フィデリティがデラウェア州でHyperliquidファンドを登録し、ETFローンチへ向けた初期段階に入った",
+        "status": "申請・計画段階",
+        "who": "Fidelity"
+      },
+      "raw": {},
+      "source": {
+        "name": "Crypto Briefing・CoinGape・bloomingbit・Pluang",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5GRTItR2Y0WXJidVdMOWx4RlZ1Wks2YWNTV0VLLUhZb09zQV9NXzBVeDd5d3doM1NRWExSaDNlcG43bW5OWHpZLThZTlhUdjdBdy0yWHViN2kxUWlWc19xZlNoY19VMFNQbVlvbVJVLUw3RndFYUlB?oc=5"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-2.56%, 価格151.2, 建玉328753025USD, 24時間出来高191925785USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$151.20",
+        "change_pct": "-2.56%",
+        "oi": "約3.3億ドル",
+        "volume": "約1.9億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/3(木) 07:47時点",
+        "asof_short": "07:47時点"
+      },
+      "raw": {
+        "mark": 151.2,
+        "change_pct": -2.565,
+        "oi_usd": 328753025,
+        "vol_usd": 191925785,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-02T22:47:58.472812+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Crypto Briefing・CoinGape・bloomingbit・Pluang",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5GRTItR2Y0WXJidVdMOWx4RlZ1Wks2YWNTV0VLLUhZb09zQV9NXzBVeDd5d3doM1NRWExSaDNlcG43bW5OWHpZLThZTlhUdjdBdy0yWHViN2kxUWlWc19xZlNoY19VMFNQbVlvbVJVLUw3RndFYUlB?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

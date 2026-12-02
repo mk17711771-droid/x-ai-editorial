@@ -1,0 +1,112 @@
+{
+  "id": "20261203-0730-1",
+  "slot_key": "20261203-0730",
+  "slot_theme": "07:42 朝の短文: 前夜の米国株・HIP-3株式先物でいちばん極端な数字1つを、大きな名前（$SOXL・ナスダック100・S&P500・$NVDAなど）で1行目に言い切る。2〜3段落",
+  "status": "posted",
+  "created_at": "2026-12-02T22:48:44.143536+00:00",
+  "text": "$NVDAが米国12/2終値で-3.16%と下げてる裏で、先物市場に資金が集中してる。\n\n株式先物（HIP-3）では24時間出来高が約1.9億ドルに到達。\n\n07:47時点で建玉も約3.3億ドルという規模。現物の投げ売りを先物側が吸収してるような歪みを感じるな。",
+  "template": "$NVDAが{{f6.asof}}で{{f6.change_pct}}と下げてる裏で、先物市場に資金が集中してる。\n\n{{f44.market}}では24時間出来高が{{f44.volume}}に到達。\n\n{{f44.asof_short}}で建玉も{{f44.oi}}という規模。現物の投げ売りを先物側が吸収してるような歪みを感じるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:NVDA:big_move",
+  "angle": "$NVDAが前日比-3.16%と急落する中で、HyperliquidのHIP-3先物市場に1.9億ドルを超える資金が集中している異変を追う。",
+  "scores": {
+    "novelty": 16,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f6",
+    "f44"
+  ],
+  "facts": [
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格151.72, 前日比-3.16%, 前日終値156.67, 高値153.43, 安値149.22",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$151.72",
+        "change_pct": "-3.16%",
+        "prev_close": "$156.67",
+        "high": "$153.43",
+        "low": "$149.22",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 151.72,
+        "change_pct": -3.159,
+        "prev_close": 156.67
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-02T22:47:53.842425+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-2.56%, 価格151.2, 建玉328753025USD, 24時間出来高191925785USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$151.20",
+        "change_pct": "-2.56%",
+        "oi": "約3.3億ドル",
+        "volume": "約1.9億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/3(木) 07:47時点",
+        "asof_short": "07:47時点"
+      },
+      "raw": {
+        "mark": 151.2,
+        "change_pct": -2.565,
+        "oi_usd": 328753025,
+        "vol_usd": 191925785,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-02T22:47:58.472812+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2128260198557208738",
+  "posted_at": "2026-12-02T22:49:07.415883+00:00"
+}
