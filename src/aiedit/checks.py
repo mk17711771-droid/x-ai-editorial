@@ -392,6 +392,15 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         others = [x for x in (_pct(i) for i in {i for i, _ in PLACEHOLDER.findall(template)} if i != fid) if x is not None]
         if mine is not None and mine < 0 and others and mine <= min(others):
             errors.append(f"いちばん大きく下げた銘柄（{fid}）を「強さ・底堅さ」と書いている")
+    # 「急騰・急落・爆騰・暴落」と書けるのは騰落率が±3%以上のときだけ（12/2 21:11 +1.80%を「急騰」）
+    for m in re.finditer(r"\{\{\s*(f\d+)\.(?:change_pct|week_change_pct)\s*\}\}[^。\n]{0,6}(急騰|急落|爆騰|暴落|急伸|急反発)", template):
+        try:
+            v = float(str((facts.get(m.group(1), {}).get("fields") or {}).get(
+                "week_change_pct" if "week_change" in m.group(0) else "change_pct", "")).replace("%", "").replace("+", ""))
+        except ValueError:
+            continue
+        if abs(v) < 3:
+            errors.append(f"{v:+.2f}%の値動きを「{m.group(2)}」と書いている（±3%未満は大きな動きではない）")
     # 「無風・小動き・横ばい」と書けるのは騰落率が±1.5%以内のときだけ（11/28 23:35 +2.87%を「無風」）
     for m in re.finditer(r"\{\{\s*(f\d+)\.change_pct\s*\}\}[^。\n]{0,8}(無風|小動き|横ばい|動いていない|静か)", template):
         try:

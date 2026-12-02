@@ -191,3 +191,10 @@ def test_news_what_spliced_with_ippou_rejected():
     from aiedit import checks
     facts = {"f1": {"fields": {"who": "trade[XYZ]", "what": "月間取引量が過去最高を記録", "headline": "x"}}}
     assert any("埋め込んで" in e for e in checks.check_template("{{f1.who}}が{{f1.what}}一方で、建玉は減った。", facts))
+
+
+def test_small_move_called_surge():
+    from aiedit import checks
+    facts = {"f1": {"kind": "stock", "fields": {"change_pct": "+1.80%"}}, "f2": {"kind": "hl", "fields": {"change_pct": "+11.65%"}}}
+    assert any("急騰" in e for e in checks.check_template("現物は{{f1.change_pct}}の急騰", facts))
+    assert not any("急伸" in e for e in checks.check_template("先物が{{f2.change_pct}}と急伸", facts))
