@@ -229,10 +229,17 @@ def promote_text(meta: dict, url: str) -> str:
     # 銘柄名（NVDA・HYPEなど）が入った文を優先する（11/13 「価格は$168.89となり…」と主語のない1行目になった）
     # 「ETHに関しても…」のように前の文を受ける書き出しは、1行目だけでは意味が通らない（11/14 19:36）
     numeric = [x for x in numeric if not re.search(r"^.{0,12}(に関しても|についても|も同様|も、)", x)] or numeric
+    # 「〜も+1.80%」のように前の文を受ける「も」で始まる文は1行目にしない（12/2 21:36「QQQ（QQQ）も+1.80%」）
+    numeric = [x for x in numeric if not re.search(r"^.{0,30}?(）|[A-Za-z0-9])\s*も[+\-−\d約]", x)] or numeric
+    # 「QQQ（QQQ）」のように同じ名前を括弧で繰り返さない
+    numeric = [re.sub(r"(?<![A-Za-z0-9])([A-Z0-9]{2,6})（\1）", r"\1", x) for x in numeric]
     # 一番通じる主役（top_names: SOXL・QQQ・ナスダック100・S&P500など）の文を最優先（11/28 SOXLの1行目の紹介は132表示、紹介の中央値30）
     from .checks import read_list
     top = [t.strip().upper() for t in read_list("top_names.txt") if t.strip()]
-    hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in top)), "") or \
+    # タイトルの主役（top_names）の文を最優先、次に一番通じる主役の文（12/2 タイトルはSOXLなのにQQQの文が選ばれた）
+    title_top = [t for t in top if re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", str(meta.get("title", "")).upper())]
+    hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in title_top)), "") or \
+        next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in top)), "") or \
         next((x for x in numeric if re.search(r"[A-Z]{2,}|エヌビディア|ハイパーリキッド|Hyperliquid", x)), numeric[0] if numeric else "")
     hook = re.sub(r"^(また|さらに|一方で|一方|そして|なお)、", "", hook)
     lead = sentences[0] if sentences else ""
