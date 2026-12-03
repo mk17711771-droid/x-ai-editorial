@@ -205,3 +205,9 @@ def test_different_listings_not_merged():
     assert news_watch.different_listing("【速報】Hyperliquid、半導体ブル型「io:SOXL」の市場を追加", "Hyperliquid、xyz:INTCの無期限先物を追加")
     assert not news_watch.different_listing("Hyperliquid、io:SOXLを追加", "Hyperliquidがio:SOXLの取引を開始")
     assert not news_watch.different_listing("フィデリティ、Hyperliquidファンドを登録", "Hyperliquid、xyz:INTCを追加")
+
+
+def test_money_concentrating_needs_change():
+    from aiedit import checks
+    facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"oi": "約3.3億ドル", "volume": "約1.9億ドル"}}}
+    assert any("建玉・出来高" in e for e in checks.check_template("先物市場に資金が集中してる。出来高{{f1.volume}}", facts))
