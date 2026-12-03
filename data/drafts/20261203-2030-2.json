@@ -1,0 +1,266 @@
+{
+  "id": "20261203-2030-2",
+  "slot_key": "20261203-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-03T11:35:41.894783+00:00",
+  "text": "S&P500現物が横ばいで持ちこたえる裏で、なぜHIP-3の先物市場には先回りしたヘッジ売りが先行しているのか。\n\n【いま起きてること】\n全般的な指数が底堅く推移する中で、$GOOGLのような主力銘柄の軟調さが目立つ。これに呼応するように、Hyperliquidのデリバティブ側では弱気なポジション構築が強まっている。\n\n【数字で見る】（日本時間12/3(木) 20:32時点）\n・SPY（現物）：$738.86（-0.03%）\n・GOOGL（現物）：$291.63（-2.78%（米国12/2終値））\n・SP500（先物）：価格$7,335、資金調達率年率-11.7%、建玉約5.4億ドル、出来高約3.6億ドル、24時間騰落率-0.76%\n・ナスダック100（先物）：価格$27,133、資金調達率年率-15.5%、建玉約3.6億ドル、出来高約5.4億ドル、24時間騰落率-0.50%\n\n【なぜ「歪み」なのか】\n現物のSPYが-0.03%（米国12/2終値）と小幅な値動きにとどまる一方で、HIP-3のSP500先物やナスダック100先物は資金調達率がマイナス圏まで深く沈み込んでいる。これは、現物市場が耐えている局面で、デリバティブ側が先行して下落への備えを急いでいる状態だ。個人的には、この先物主導のショートの偏りが、現物の動向次第でどのように巻き戻されるかに注目している。\n\n【次に見るポイント】\n①SP500先物の資金調達率年率-11.7%のマイナス幅の変化\n②ナスダック100先物における約3.6億ドルの水準と出来高の推移\n③メガキャップの現物価格と先物の値動きの乖離が縮小するタイミング",
+  "template": "S&P500現物が横ばいで持ちこたえる裏で、なぜHIP-3の先物市場には先回りしたヘッジ売りが先行しているのか。\n\n【いま起きてること】\n全般的な指数が底堅く推移する中で、$GOOGLのような主力銘柄の軟調さが目立つ。これに呼応するように、Hyperliquidのデリバティブ側では弱気なポジション構築が強まっている。\n\n【数字で見る】（{{f42.asof}}）\n・SPY（現物）：{{f2.price}}（{{f2.change_pct}}）\n・$GOOGL（現物）：{{f15.price}}（{{f15.change_pct}}（{{f15.asof}}））\n・{{f42.coin}}（先物）：価格{{f42.price}}、資金調達率{{f42.funding_annual}}、建玉{{f42.oi}}、出来高{{f42.volume}}、24時間騰落率{{f42.change_pct}}\n・{{f40.coin}}（先物）：価格{{f40.price}}、資金調達率{{f40.funding_annual}}、建玉{{f40.oi}}、出来高{{f40.volume}}、24時間騰落率{{f40.change_pct}}\n\n【なぜ「歪み」なのか】\n現物のSPYが{{f2.change_pct}}（{{f2.asof}}）と小幅な値動きにとどまる一方で、HIP-3の{{f42.coin}}先物や{{f40.coin}}先物は資金調達率がマイナス圏まで深く沈み込んでいる。これは、現物市場が耐えている局面で、デリバティブ側が先行して下落への備えを急いでいる状態だ。個人的には、この先物主導のショートの偏りが、現物の動向次第でどのように巻き戻されるかに注目している。\n\n【次に見るポイント】\n①{{f42.coin}}先物の資金調達率{{f42.funding_annual}}のマイナス幅の変化\n②{{f40.coin}}先物における{{f40.oi}}の水準と出来高の推移\n③メガキャップの現物価格と先物の値動きの乖離が縮小するタイミング",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SPY:quote",
+  "angle": "S&P500現物(SPY -0.03%)が横ばいで耐える裏でGOOGL(-2.78%)などメガキャップの売りが目立つ中、HIP-3のSP500先物(年率-11.7%)やXYZ100先物(年率-15.5%)で先物主導のヘッジ売りが先行する構造を分析。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f2",
+    "f15",
+    "f14",
+    "f18",
+    "f42",
+    "f40"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格738.86, 前日比-0.03%, 前日終値739.05, 高値741.32, 安値736.7525",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$738.86",
+        "change_pct": "-0.03%",
+        "prev_close": "$739.05",
+        "high": "$741.32",
+        "low": "$736.75",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 738.86,
+        "change_pct": -0.026,
+        "prev_close": 739.05
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-03T11:31:59.177426+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "stock:GOOGL:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "GOOGL 価格291.63, 前日比-2.78%, 前日終値299.975, 高値299.935, 安値290.8",
+      "fields": {
+        "symbol": "GOOGL",
+        "price": "$291.63",
+        "change_pct": "-2.78%",
+        "prev_close": "$299.98",
+        "high": "$299.94",
+        "low": "$290.80",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 291.63,
+        "change_pct": -2.782,
+        "prev_close": 299.975
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "GOOGL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2026-12-03T11:32:00.622332+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格476.54, 前日比+0.23%, 前日終値475.46, 高値478.22, 安値468.065",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$476.54",
+        "change_pct": "+0.23%",
+        "prev_close": "$475.46",
+        "high": "$478.22",
+        "low": "$468.06",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 476.54,
+        "change_pct": 0.227,
+        "prev_close": 475.46
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-03T11:32:00.515145+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "stock:AAPL:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AAPL 価格350.95, 前日比-0.07%, 前日終値351.19, 高値352.305, 安値349.46",
+      "fields": {
+        "symbol": "AAPL",
+        "price": "$350.95",
+        "change_pct": "-0.07%",
+        "prev_close": "$351.19",
+        "high": "$352.31",
+        "low": "$349.46",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 350.95,
+        "change_pct": -0.068,
+        "prev_close": 351.19
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AAPL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AAPL"
+      },
+      "asof": "2026-12-03T11:32:00.953840+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.76%, 価格7335.4, 建玉536368306USD, 24時間出来高358732042USD, 資金調達率(年率)-11.7%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,335",
+        "change_pct": "-0.76%",
+        "oi": "約5.4億ドル",
+        "volume": "約3.6億ドル",
+        "funding_annual": "-11.7%",
+        "asof": "日本時間12/3(木) 20:32時点",
+        "asof_short": "20:32時点"
+      },
+      "raw": {
+        "mark": 7335.4,
+        "change_pct": -0.759,
+        "oi_usd": 536368306,
+        "vol_usd": 358732042,
+        "funding_annual_pct": -11.73
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-03T11:32:10.125573+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.50%, 価格27133.0, 建玉360733365USD, 24時間出来高544656724USD, 資金調達率(年率)-15.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,133",
+        "change_pct": "-0.50%",
+        "oi": "約3.6億ドル",
+        "volume": "約5.4億ドル",
+        "funding_annual": "-15.5%",
+        "asof": "日本時間12/3(木) 20:32時点",
+        "asof_short": "20:32時点"
+      },
+      "raw": {
+        "mark": 27133.0,
+        "change_pct": -0.502,
+        "oi_usd": 360733365,
+        "vol_usd": 544656724,
+        "funding_annual_pct": -15.5
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-03T11:32:10.125523+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AAPL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite",
+  "has_image": true,
+  "tweet_id": "2128453605586010478",
+  "posted_at": "2026-12-03T11:37:39.214863+00:00"
+}

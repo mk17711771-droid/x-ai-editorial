@@ -1,0 +1,266 @@
+{
+  "id": "20261203-2030-1",
+  "slot_key": "20261203-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "stale",
+  "created_at": "2026-12-03T11:33:35.094526+00:00",
+  "text": "半導体セクターが現物市場で値を下げる中で、なぜ$SKHXの先物だけが急上昇しているのか。\n\n【いま起きてること】\nINTCやARMを筆頭に半導体セクターが軟調に推移する一方で、HyperliquidのHIP-3株式先物市場では個別銘柄の動きに強い温度差が生じている。\n\n【数字で見る】（日本時間12/3(木) 20:32時点）\n・SKHX（先物）：価格$1,005、24時間騰落率+4.74%、資金調達率年率-62.6%\n・SOXX（現物）：価格$141.16、前日比-2.55%\n・INTC（現物）：価格$60.50、前日比-3.26%（米国12/2終値）\n・ARM（現物）：価格$173.82、前日比-3.15%（米国12/2終値）\n\n【なぜ「歪み」なのか】\nSOXXが-2.55%（米国12/2終値）と下落し、INTCやARMなどの現物株が売られている裏で、SKHXの先物は+4.74%と逆行高を見せている。しかも資金調達率が年率-62.6%という深いマイナス圏に沈んでおり、ショートポジションが強烈に過熱している状態だ。個人的には、この売り方のコスト負担が限界を迎えたときに、ショートカバーを巻き込んだ急ピッチな上昇が起きる可能性があると見ている。現物の下落トレンドと、デリバティブ側の需給の偏りがいかに乖離しているかがよく分かる局面だ。\n\n【次に見るポイント】\n①SKHXの資金調達率のマイナス幅がさらに拡大するかどうか\n②現物市場における半導体セクターの下げ止まりの兆候\n③建玉約1.8億ドルの規模が維持されたまま取引が推移するか",
+  "template": "半導体セクターが現物市場で値を下げる中で、なぜ$SKHXの先物だけが急上昇しているのか。\n\n【いま起きてること】\nINTCやARMを筆頭に半導体セクターが軟調に推移する一方で、HyperliquidのHIP-3株式先物市場では個別銘柄の動きに強い温度差が生じている。\n\n【数字で見る】（{{f41.asof}}）\n・${{f41.symbol}}（先物）：価格{{f41.price}}、24時間騰落率{{f41.change_pct}}、資金調達率{{f41.funding_annual}}\n・${{f4.symbol}}（現物）：価格{{f4.price}}、前日比{{f4.change_pct}}\n・${{f12.symbol}}（現物）：価格{{f12.price}}、前日比{{f12.change_pct}}（{{f12.asof}}）\n・${{f11.symbol}}（現物）：価格{{f11.price}}、前日比{{f11.change_pct}}（{{f11.asof}}）\n\n【なぜ「歪み」なのか】\nSOXXが{{f4.change_pct}}（{{f4.asof}}）と下落し、INTCやARMなどの現物株が売られている裏で、SKHXの先物は{{f41.change_pct}}と逆行高を見せている。しかも資金調達率が{{f41.funding_annual}}という深いマイナス圏に沈んでおり、ショートポジションが強烈に過熱している状態だ。個人的には、この売り方のコスト負担が限界を迎えたときに、ショートカバーを巻き込んだ急ピッチな上昇が起きる可能性があると見ている。現物の下落トレンドと、デリバティブ側の需給の偏りがいかに乖離しているかがよく分かる局面だ。\n\n【次に見るポイント】\n①SKHXの資金調達率のマイナス幅がさらに拡大するかどうか\n②現物市場における半導体セクターの下げ止まりの兆候\n③建玉{{f41.oi}}の規模が維持されたまま取引が推移するか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SOXX:quote",
+  "angle": "INTC(-3.26%)やARM(-3.15%)を筆頭に半導体セクター(SOXX -2.55%)が現物市場で下落する中、HIP-3のSKHX先物が資金調達率年率-62.6%のショート過熱下で急上昇(+4.74%)している足元の需給乖離を解説。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f4",
+    "f12",
+    "f11",
+    "f8",
+    "f41",
+    "f43"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格141.16, 前日比-2.55%, 前日終値144.86, 高値143.68, 安値139.15",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$141.16",
+        "change_pct": "-2.55%",
+        "prev_close": "$144.86",
+        "high": "$143.68",
+        "low": "$139.15",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 141.16,
+        "change_pct": -2.554,
+        "prev_close": 144.86
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-03T11:31:59.409148+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格60.5, 前日比-3.26%, 前日終値62.54, 高値61.74, 安値58.82",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$60.50",
+        "change_pct": "-3.26%",
+        "prev_close": "$62.54",
+        "high": "$61.74",
+        "low": "$58.82",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 60.5,
+        "change_pct": -3.262,
+        "prev_close": 62.54
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-03T11:32:00.309087+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:ARM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ARM 価格173.82, 前日比-3.15%, 前日終値179.48, 高値179.52, 安値172.96",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$173.82",
+        "change_pct": "-3.15%",
+        "prev_close": "$179.48",
+        "high": "$179.52",
+        "low": "$172.96",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 173.82,
+        "change_pct": -3.154,
+        "prev_close": 179.48
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-03T11:32:00.204550+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:TSM:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "TSM 価格370.61, 前日比-2.04%, 前日終値378.32, 高値375.7, 安値365.5101",
+      "fields": {
+        "symbol": "TSM",
+        "price": "$370.61",
+        "change_pct": "-2.04%",
+        "prev_close": "$378.32",
+        "high": "$375.70",
+        "low": "$365.51",
+        "asof": "米国12/2終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 370.61,
+        "change_pct": -2.038,
+        "prev_close": 378.32
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSM"
+      },
+      "asof": "2026-12-03T11:31:59.876113+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+4.74%, 価格1005.2, 建玉175567719USD, 24時間出来高369654222USD, 資金調達率(年率)-62.6%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$1,005",
+        "change_pct": "+4.74%",
+        "oi": "約1.8億ドル",
+        "volume": "約3.7億ドル",
+        "funding_annual": "-62.6%",
+        "asof": "日本時間12/3(木) 20:32時点",
+        "asof_short": "20:32時点"
+      },
+      "raw": {
+        "mark": 1005.2,
+        "change_pct": 4.74,
+        "oi_usd": 175567719,
+        "vol_usd": 369654222,
+        "funding_annual_pct": -62.64
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-03T11:32:10.125548+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+0.75%, 価格41.525, 建玉40356334USD, 24時間出来高248346950USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$41.52",
+        "change_pct": "+0.75%",
+        "oi": "約4,036万ドル",
+        "volume": "約2.5億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/3(木) 20:32時点",
+        "asof_short": "20:32時点"
+      },
+      "raw": {
+        "mark": 41.525,
+        "change_pct": 0.75,
+        "oi_usd": 40356334,
+        "vol_usd": 248346950,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-03T11:32:10.125596+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "problems": [
+    "SOXL の騰落率が変化（+0.75% → -1.08%）"
+  ]
+}
