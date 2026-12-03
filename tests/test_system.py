@@ -1954,3 +1954,27 @@ def test_fast_calls_use_lite_model_first(monkeypatch):
     monkeypatch.setattr(llm, "env", lambda *a, **k: "k")
     assert llm.generate_json("s", "u", fast=True) == {"ok": 1} and tried[-1] == "gemini-flash-lite-latest"
     assert llm.generate_json("s", "u") == {"ok": 1} and tried[-1] == "gemini-flash-latest"
+
+
+def test_new_listing_not_merged_into_previous_listing(monkeypatch, isolated):
+    """12/2・12/3: io:SOXL・xyz:RBLX の新規上場を、前の別銘柄（INTC・WULF）の上場の続報として見送った。"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-03T15:00:00+00:00")
+    monkeypatch.setattr(news_watch, "_dispatch_news_slot", lambda: True)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "_reported_earlier", lambda s: False)
+    monkeypatch.setattr(news_watch, "same_event", lambda a, b: True)  # 本番では上場の見出しどうしが「同じ出来事」と判定された
+    store.write_json("news_facts.json", [{"key": "news:hyperliquid-lists-wulf-perpetual", "kind": "hl", "status": "posted",
+                                          "asof": "2026-12-03T13:46:00+00:00", "summary": "Hyperliquid上で新市場 xyz:WULF の取引が始まった",
+                                          "fields": {"headline": "Hyperliquid、新市場「xyz:WULF」の無期限先物を上場"}}])
+    store.write_json("news/stories.json", {"hyperliquid-lists-wulf-perpetual": {
+        "at": "2026-12-03T13:46:00+00:00", "posted_or_queued": True, "notified": True, "posts": 1,
+        "headline": "Hyperliquid、新市場「xyz:WULF」の無期限先物を上場", "last_post_at": "2026-12-03T13:46:00+00:00"}})
+    monkeypatch.setattr(llm, "generate_json", lambda s, u, **k: {"stories": [
+        {"story_key": "hyperliquid-lists-wulf-perpetual", "headline": "Hyperliquid、新市場「xyz:RBLX」の無期限先物を上場",
+         "summary_ja": "Hyperliquid上で新しい市場 xyz:RBLX の取引が始まった", "importance": 4, "buzz_fit": 4, "in_scope": True,
+         "fresh": True, "first_reported_at": "2026-12-03T14:56:00Z", "sources": ["Hyperliquid（オンチェーン）"]}]})
+    res = news_watch.run({"items": [{"title": "New market xyz:RBLX", "source": "Hyperliquid"}]})
+    assert res["stories"] and res["stories"][0]["story_key"] != "hyperliquid-lists-wulf-perpetual"
+    assert "投稿を始めました" in res["actions"][0]

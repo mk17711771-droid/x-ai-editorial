@@ -335,11 +335,12 @@ def run(payload: dict | None = None) -> dict:
         if s.get("story_key") not in known_keys:
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
+            # 「A and B or C」だと C（同じ出来事の判定）が別銘柄の上場の除外をすり抜けた（12/3 xyz:RBLX を xyz:WULF の続報にした）
             same = next((k for k, f in known_keys.items()
                          if not different_listing(s.get("headline", ""), f["fields"].get("headline", ""))
-                         and similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
-                         or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
-                             and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}"))), None)
+                         and (similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
+                              or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
+                                  and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}")))), None)
             if not same:  # まだ裏取り前（確認中）で知らせた話題とも比べる（11/1 同じKrakenの件を別の名前で2回知らせた）
                 same = next((k for k, h in handled.items() if h.get("headline")
                              and not different_listing(s.get("headline", ""), h["headline"])
