@@ -211,3 +211,12 @@ def test_money_concentrating_needs_change():
     from aiedit import checks
     facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"oi": "約3.3億ドル", "volume": "約1.9億ドル"}}}
     assert any("建玉・出来高" in e for e in checks.check_template("先物市場に資金が集中してる。出来高{{f1.volume}}", facts))
+
+
+def test_big_institution_needs_major_outlet():
+    from aiedit import news_watch
+    s = {"headline": "ブラックロック比較、Hyperliquid収益がイーサリアムの3.6倍に", "sources": ["CryptoPotato", "Iolite（アイオライト）"]}
+    assert not news_watch._verified(s)
+    s["sources"].append("CoinDesk")
+    assert news_watch._verified(s)
+    assert news_watch._verified({"headline": "Hyperliquid、新機能を発表", "sources": ["CryptoPotato", "Iolite"]})

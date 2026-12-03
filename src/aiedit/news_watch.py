@@ -211,13 +211,26 @@ AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance square", "coingecko", "trad
                "mlq.ai", "wisevoter", "altcoin buzz", "traders union", "coingabbar", "coinstats", "bitget news", "phemex")
 
 
+BIG_INSTITUTIONS = re.compile(r"ブラックロック|フィデリティ|インターコンチネンタル|JPモルガン|ゴールドマン|日銀|金融庁|ナスダック|バンガード|ステート・ストリート|モルガン・スタンレー|"
+                              r"(?<![A-Za-z])(?:(?i:BlackRock|Fidelity|JPMorgan|Goldman Sachs|Nasdaq|Vanguard|Morgan Stanley)|ICE|SEC|CFTC|FRB|Fed|CME)(?![A-Za-z])")
+MAJOR_OUTLETS = ("bloomberg", "reuters", "ロイター", "coindesk", "the block", "theblock", "wall street journal", "wsj", "financial times", "ft.com",
+                 "cnbc", "decrypt", "日経", "nikkei", "coinpost", "cointelegraph", "fortune", "forbes", "axios", "barron")
+
+
 def _verified(story: dict) -> bool:
     outlets = {s.strip() for s in story.get("sources", []) if s and s.strip()
                and not any(a in s.lower() for a in AGGREGATORS)}
     # 「公式」はAIの判断ではなく、出典が公式アカウント・オンチェーン（こちらが直接取った一次情報）のときだけ認める
     # （11/3 AIが報道1社の話題を official=true とし、創業者の発言を未確認のまま投稿した）
     official = any(("（公式）" in s or "（オンチェーン）" in s) for s in story.get("sources", []) if s)
-    return official or len(outlets) >= 2
+    if official:
+        return True
+    # 大手の機関（ブラックロック・フィデリティ・ICE・SEC など）が何かをした／言ったという話は、主要な報道が1つ以上あるときだけ
+    # （12/3 17:54「ブラックロック比較、Hyperliquid収益がイーサリアムの3.6倍」: CryptoPotato・Iolite だけで、主要な報道でも元の資料でも確認できず削除）
+    text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
+    if BIG_INSTITUTIONS.search(text) and not any(t in o.lower() for o in outlets for t in MAJOR_OUTLETS):
+        return False
+    return len(outlets) >= 2
 
 
 def _notify(story: dict, action: str) -> None:
