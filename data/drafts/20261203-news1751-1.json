@@ -1,0 +1,95 @@
+{
+  "id": "20261203-news1751-1",
+  "slot_key": "20261203-news1751",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-03T08:54:04.257725+00:00",
+  "text": "【確定】ブラックロック比較、Hyperliquid収益がイーサリアムの3.6倍に。\n\nブラックロックがHyperliquidとイーサリアムを比較して、その収益の差をレポートで公開した。\n\n日本時間12/3(木) 17:51時点で建玉も約105.9億ドルという規模に到達。",
+  "template": "【確定】{{f1.headline}}。\n\nブラックロックがHyperliquidとイーサリアムを比較して、その収益の差をレポートで公開した。\n\n{{f27.asof}}で建玉も{{f27.total_oi}}という規模に到達。\n\n「単なるDEX」という認識と、この収益力の乖離が今の面白い歪みだな。\n\n$HYPE",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:blackrock-hyperliquid-revenue-ethereum-comparison",
+  "angle": "ブラックロックがHyperliquidの収益性をイーサリアムと比較した最新レポートを公開。オンチェーン収益がETHの数倍に達する「稼ぐ力」が伝統金融の巨人に捕捉された事実と、建玉105億ドルを超えた市場の現状を数字で示す。",
+  "scores": {
+    "novelty": 20,
+    "interest": 20,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f1",
+    "f27"
+  ],
+  "facts": [
+    {
+      "key": "news:blackrock-hyperliquid-revenue-ethereum-comparison",
+      "kind": "hl",
+      "asof": "2026-12-03T08:47:59.508514+00:00",
+      "expires_at": "2026-12-04T20:47:59.508524+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-03T08:28:24Z",
+      "summary": "ブラックロックの比較レポートにより、Hyperliquidの収益がイーサリアムの約3.6倍に達していることが明らかになった。一方で、その裏側にあるデータ構造や評価の仕組みについての議論も浮上している。複数のメディアや市場関係者の間で注目を集めるトピックとなっている。",
+      "fields": {
+        "headline": "ブラックロック比較、Hyperliquid収益がイーサリアムの3.6倍に",
+        "what": "ブラックロックの比較でHyperliquidの収益がイーサリアムの3.6倍に達したことが判明",
+        "status": "確定",
+        "who": "BlackRock / Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "CryptoPotato・Traders Union・Iolite（アイオライト）・Yahoo!ファイナンス",
+        "url": "https://cryptopotato.com/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10591554209USD, 24時間出来高合計12403442722USD, うちHIP-3市場3719205001USD, 上場銘柄数341",
+      "fields": {
+        "total_oi": "約105.9億ドル",
+        "total_volume": "約124.0億ドル",
+        "hip3_volume": "約37.2億ドル",
+        "hip3_volume_share": "30.0%",
+        "hip3_oi": "約41.8億ドル",
+        "hip3_oi_change_pct": "+1.2%",
+        "asof": "日本時間12/3(木) 17:51時点"
+      },
+      "raw": {
+        "total_oi": 10591554209,
+        "total_vol": 12403442722,
+        "hip3_vol": 3719205001,
+        "hip3_oi": 4175640224,
+        "hip3_oi_change_pct": 1.22
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-03T08:51:42.191445+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CryptoPotato・Traders Union・Iolite（アイオライト）・Yahoo!ファイナンス",
+      "url": "https://cryptopotato.com/"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "tweet_id": "2128412442783080515",
+  "posted_at": "2026-12-03T08:54:05.125031+00:00"
+}
