@@ -1,0 +1,75 @@
+{
+  "id": "20261203-1000-1",
+  "slot_key": "20261203-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-03T01:17:46.401427+00:00",
+  "text": "$SOXSの資金調達率が年率-169.4%。\n\n半導体ベアの先物で、ここまでショート過熱してるのはさすがに歪みすぎだろ。\n\n10:13時点で出来高も約999万ドルと活発だし、売り方が多額のコストを払って粘ってるっぽいな。\nこの需給のねじれ、解消されるときが怖いわ。",
+  "template": "${{f15.symbol}}の資金調達率が年率{{f15.funding_annual}}。\n\n半導体ベアの先物で、ここまでショート過熱してるのはさすがに歪みすぎだろ。\n\n{{f15.asof_short}}時点で出来高も{{f15.volume}}と活発だし、売り方が多額のコストを払って粘ってるっぽいな。\nこの需給のねじれ、解消されるときが怖いわ。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXS:funding_extreme",
+  "angle": "半導体市場が調整局面にある中で、半導体ベア3倍ETFの$SOXS先物において資金調達率が年率-169.4%まで低下。下落を確信するショート勢の過熱が数字に現れている。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f15"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXS:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SOXS（HIP-3株式等先物） 24時間騰落率+4.43%, 価格44.96, 建玉4544053USD, 24時間出来高9985606USD, 資金調達率(年率)-169.4%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$44.96",
+        "change_pct": "+4.43%",
+        "oi": "約454万ドル",
+        "volume": "約999万ドル",
+        "funding_annual": "-169.4%",
+        "asof": "日本時間12/3(木) 10:13時点",
+        "asof_short": "10:13時点"
+      },
+      "raw": {
+        "mark": 44.96,
+        "change_pct": 4.432,
+        "oi_usd": 4544053,
+        "vol_usd": 9985606,
+        "funding_annual_pct": -169.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-03T01:13:46.938116+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2128297864023732380",
+  "posted_at": "2026-12-03T01:18:47.528943+00:00"
+}
