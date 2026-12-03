@@ -87,6 +87,8 @@ def generate_json(system: str, user: str, fast: bool = False, light: bool = Fals
                     raise RuntimeError(f"Gemini APIエラー {r.status_code}（モデル: {model}）: {r.text[:500]}")
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 out = _loads(text)
+                if isinstance(out, list) and len(out) == 1 and isinstance(out[0], dict):
+                    out = out[0]  # 軽量モデルが {…} を [ {…} ] で包んで返すことがある（12/4 4:26 の枠が AttributeError で落ちた）
                 global LAST_MODEL
                 LAST_MODEL = model  # どのモデルが書いたかを下書きに残し、モデルごとの質（削除・破棄の多さ）を比べる（11/26 削除が続いた）
                 if model != models[0]:

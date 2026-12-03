@@ -335,6 +335,8 @@ def run_editor(slot: dict, facts: list[dict], exclude: set[str] | None = None, m
         user += ("\n\n# 日本でいま検索が急増している言葉（Googleトレンド）。アカウントの範囲内の話題（暗号資産・米国株・半導体・取引所の事件など）が"
                  "あれば旬として切り口に使う（範囲は「数字が取れて伸びる話題なら広く」: config/buzz_patterns.md の前提。芸能・スポーツ・市場と無関係な話題は無視）。数字・事実は投稿に使わない\n" + hot)
     out = llm.generate_json(with_playbook(llm.prompt("editor")), user)
+    if isinstance(out, list):  # 候補の配列だけが返ってきたとき（12/4 4:26 の書き手と同じ形の崩れ）
+        out = {"candidates": [c for c in out if isinstance(c, dict)]}
     ids = {f["id"] for f in facts}
     cands = []
     for c in out.get("candidates", []):
@@ -485,6 +487,8 @@ def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | N
 def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_id: dict[str, dict],
                 topic_key: str, fmt: str, feedback: list[str]) -> dict | None:
     out = llm.generate_json(system, user)
+    if isinstance(out, list):  # 案の配列だけが返ってきた（12/4 4:26）。案の一覧として扱う
+        out = {"variants": [v for v in out if isinstance(v, dict)], "best": 0}
     variants = out.get("variants", [])
     best = out.get("best", 0)
     order = ([best] if isinstance(best, int) and 0 <= best < len(variants) else []) + list(range(len(variants)))

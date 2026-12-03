@@ -234,3 +234,15 @@ def test_btc_crash_day_is_top_tier():
              "b": {"kind": "hl", "fields": {"coin": "xyz:SP500"}, "raw": {"funding_annual_pct": -11.7, "change_pct": -0.76}}}
     cands = [{"fact_ids": ["b"], "total": 95, "topic_key": "hl:SP500:x"}, {"fact_ids": ["a"], "total": 80, "topic_key": "hl:BTC:x"}]
     assert pipeline._cand_symbol(pipeline.rank_candidates(cands, facts, {"kind": "hl"})[0], facts) == "BTC"
+
+
+def test_writer_handles_list_output(monkeypatch):
+    from aiedit import pipeline, llm
+    monkeypatch.setattr(llm, "generate_json", lambda *a, **k: [{"template": "x", "style": "s"}])
+    # _write_once は配列を案の一覧として受け取り、AttributeError で落ちない
+    try:
+        pipeline._write_once({"kind": "hl", "id": "1000"}, "sys", "user", [], {}, "hl:X:y", "short", [])
+    except AttributeError as e:
+        raise AssertionError(e)
+    except Exception:
+        pass
