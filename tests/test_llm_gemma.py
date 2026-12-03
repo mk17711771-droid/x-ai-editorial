@@ -220,3 +220,9 @@ def test_big_institution_needs_major_outlet():
     s["sources"].append("CoinDesk")
     assert news_watch._verified(s)
     assert news_watch._verified({"headline": "Hyperliquid、新機能を発表", "sources": ["CryptoPotato", "Iolite"]})
+
+
+def test_fukuramu_form_caught():
+    from aiedit import checks
+    facts = {"f2": {"id": "f2", "kind": "hl", "fields": {"oi": "約20.7億ドル", "volume": "約75.4億ドル"}}}
+    assert any("建玉・出来高" in e for e in checks.check_template("建玉{{f2.oi}}と出来高{{f2.volume}}が膨らむ中で", facts))
