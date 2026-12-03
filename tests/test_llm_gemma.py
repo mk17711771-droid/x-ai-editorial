@@ -226,3 +226,11 @@ def test_fukuramu_form_caught():
     from aiedit import checks
     facts = {"f2": {"id": "f2", "kind": "hl", "fields": {"oi": "約20.7億ドル", "volume": "約75.4億ドル"}}}
     assert any("建玉・出来高" in e for e in checks.check_template("建玉{{f2.oi}}と出来高{{f2.volume}}が膨らむ中で", facts))
+
+
+def test_btc_crash_day_is_top_tier():
+    from aiedit import pipeline
+    facts = {"a": {"kind": "hl", "fields": {"coin": "BTC"}, "raw": {"change_pct": -9.98}},
+             "b": {"kind": "hl", "fields": {"coin": "xyz:SP500"}, "raw": {"funding_annual_pct": -11.7, "change_pct": -0.76}}}
+    cands = [{"fact_ids": ["b"], "total": 95, "topic_key": "hl:SP500:x"}, {"fact_ids": ["a"], "total": 80, "topic_key": "hl:BTC:x"}]
+    assert pipeline._cand_symbol(pipeline.rank_candidates(cands, facts, {"kind": "hl"})[0], facts) == "BTC"

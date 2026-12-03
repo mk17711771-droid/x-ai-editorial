@@ -384,6 +384,10 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # 主役だけでなく「数字の極端さ」との組み合わせで並べる（11/29 $SP500 建玉「維持」40・$XYZ100 +1.03% 58 は top_names でも弱かった）
         ext = any(_is_extreme(facts_by_id.get(fid) or {}) for fid in (c.get("fact_ids") or [])[:2])
         tier = (2 if ext else 1) if sym in top else (1 if ext else 0)
+        # BTC・ETH が±7%以上動いた日（大きな急落・急騰の日）は一番通じる主役と同じ扱い（12/3 BTC -9.98%。急落の日は表示が一番伸びる）
+        if sym in ("BTC", "ETH") and any(abs(float(((facts_by_id.get(fid) or {}).get("raw") or {}).get("change_pct") or 0)) >= 7
+                                          for fid in (c.get("fact_ids") or [])[:1]):
+            tier = 2
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 
