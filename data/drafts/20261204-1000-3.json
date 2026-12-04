@@ -1,0 +1,74 @@
+{
+  "id": "20261204-1000-3",
+  "slot_key": "20261204-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-04T01:20:41.389758+00:00",
+  "text": "NATGASのHIP-3先物で、建玉が24時間で+122.1%も急増してるのか。\n\n価格は+5.60%と上昇しているのに、資金調達率が年率-105.8%まで深く沈み込んでる。\n\n日本時間12/4(金) 10:18時点でのこの極端なショートの偏り、どこまで耐えられるか見ておく。",
+  "template": "NATGASのHIP-3先物で、建玉が24時間で{{f20.oi_change_pct}}も急増してるのか。\n\n価格は{{f20.change_pct}}と上昇しているのに、資金調達率が年率{{f20.funding_annual}}まで深く沈み込んでる。\n\n{{f20.asof}}時点でのこの極端なショートの偏り、どこまで耐えられるか見ておく。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:NATGAS:oi_change",
+  "angle": "HIP-3コモディティ市場のNATGAS（天然ガス）先物で建玉が+122.1%増加する中、資金調達率が年率-105.8%まで落ち込みショートに資金が偏っている歪みを追う。",
+  "scores": {
+    "novelty": 19,
+    "interest": 15,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 18
+  },
+  "total": 88,
+  "fact_ids": [
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NATGAS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+122.1%: NATGAS（HIP-3株式等先物） 24時間騰落率+5.60%, 価格3.7128, 建玉28587169USD, 24時間出来高19409778USD, 資金調達率(年率)-105.8%",
+      "fields": {
+        "coin": "NATGAS",
+        "symbol": "NATGAS",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$3.71",
+        "change_pct": "+5.60%",
+        "oi": "約2,859万ドル",
+        "volume": "約1,941万ドル",
+        "funding_annual": "-105.8%",
+        "asof": "日本時間12/4(金) 10:18時点",
+        "asof_short": "10:18時点",
+        "oi_change_pct": "+122.1%"
+      },
+      "raw": {
+        "mark": 3.7128,
+        "change_pct": 5.6,
+        "oi_usd": 28587169,
+        "vol_usd": 19409778,
+        "funding_annual_pct": -105.78,
+        "oi_change_pct": 122.1
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NATGAS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+      },
+      "asof": "2026-12-04T01:18:15.049375+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
