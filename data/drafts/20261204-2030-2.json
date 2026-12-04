@@ -1,0 +1,146 @@
+{
+  "id": "20261204-2030-2",
+  "slot_key": "20261204-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-04T11:53:51.856529+00:00",
+  "text": "同じ関連セクターでありながら、なぜ現物市場で$COINが前日比-9.92%と独歩安を見せているのか。\n\n【市場の現状】\n暗号資産関連の米国株市場において、銘柄ごとの選別色が強まっている。指数の先物市場が穏やかな値動きを見せる一方で、主要な関連プラットフォーム銘柄であるHOODと大きく値動きが離れる現象が発生している。\n\n【数字で比較】（米国12/3終値 / 20:46時点）\n・COIN（現物）：価格$97.38（前日比-9.92%）\n・HOOD（現物）：価格$73.20（前日比-2.94%）\n・ナスダック100（株式先物）：価格$27,128（資金調達率年率-5.0%）\n\n【歪みの背景】\nHOODの前日比が-2.94%であるのに対し、COINは-9.92%と下落幅が顕著になっている。株式先物市場（ナスダック100）の資金調達率年率が-5.0%と落ち着いた水準にあることから、マクロなデリバティブ主導の全面安ではなく、現物市場特有の需給偏向が先行していると分析している。個人的には、この銘柄間の温度差がどこで修正されるかに注目している。\n\n【次に見るポイント】\n① COIN現物価格が前日終値$108.10方向へ戻せるか\n② HOOD現物価格$73.20（米国12/3終値）のサポート維持\n③ 先物ナスダック100の資金調達率年率-5.0%の推移",
+  "template": "同じ関連セクターでありながら、なぜ現物市場で${{f22.symbol}}が前日比{{f22.change_pct}}と独歩安を見せているのか。\n\n【市場の現状】\n暗号資産関連の米国株市場において、銘柄ごとの選別色が強まっている。指数の先物市場が穏やかな値動きを見せる一方で、主要な関連プラットフォーム銘柄である${{f23.symbol}}と大きく値動きが離れる現象が発生している。\n\n【数字で比較】（{{f22.asof}} / {{f40.asof_short}}）\n・{{f22.symbol}}（現物）：価格{{f22.price}}（前日比{{f22.change_pct}}）\n・{{f23.symbol}}（現物）：価格{{f23.price}}（前日比{{f23.change_pct}}）\n・{{f40.symbol}}（株式先物）：価格{{f40.price}}（資金調達率年率{{f40.funding_annual}}）\n\n【歪みの背景】\n{{f23.symbol}}の前日比が{{f23.change_pct}}であるのに対し、{{f22.symbol}}は{{f22.change_pct}}と下落幅が顕著になっている。株式先物市場（{{f40.symbol}}）の資金調達率年率が{{f40.funding_annual}}と落ち着いた水準にあることから、マクロなデリバティブ主導の全面安ではなく、現物市場特有の需給偏向が先行していると分析している。個人的には、この銘柄間の温度差がどこで修正されるかに注目している。\n\n【次に見るポイント】\n① {{f22.symbol}}現物価格が前日終値{{f22.prev_close}}方向へ戻せるか\n② {{f23.symbol}}現物価格{{f23.price}}（{{f23.asof}}）のサポート維持\n③ 先物{{f40.symbol}}の資金調達率年率{{f40.funding_annual}}の推移",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:COIN:big_move",
+  "angle": "米国株市場が反発する中でCOINが前日比-9.92%と独歩安を見せる異変に着目し、暗号資産関連株と全体市場の温度差を紐解く。",
+  "scores": {
+    "novelty": 15,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 84,
+  "fact_ids": [
+    "f22",
+    "f23",
+    "f40"
+  ],
+  "facts": [
+    {
+      "key": "stock:COIN:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】COIN 価格97.38, 前日比-9.92%, 前日終値108.1, 高値101.6928, 安値95.43",
+      "fields": {
+        "symbol": "COIN",
+        "price": "$97.38",
+        "change_pct": "-9.92%",
+        "prev_close": "$108.10",
+        "high": "$101.69",
+        "low": "$95.43",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 97.38,
+        "change_pct": -9.917,
+        "prev_close": 108.1
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "COIN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-04T11:46:04.440912+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "stock:HOOD:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "HOOD 価格73.2, 前日比-2.94%, 前日終値75.42, 高値74.276, 安値69.6001",
+      "fields": {
+        "symbol": "HOOD",
+        "price": "$73.20",
+        "change_pct": "-2.94%",
+        "prev_close": "$75.42",
+        "high": "$74.28",
+        "low": "$69.60",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 73.2,
+        "change_pct": -2.943,
+        "prev_close": 75.42
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "HOOD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/HOOD"
+      },
+      "asof": "2026-12-04T11:46:04.562017+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.04%, 価格27128.0, 建玉345702098USD, 24時間出来高1026953153USD, 資金調達率(年率)-5.0%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,128",
+        "change_pct": "+0.04%",
+        "oi": "約3.5億ドル",
+        "volume": "約10.3億ドル",
+        "funding_annual": "-5.0%",
+        "asof": "日本時間12/4(金) 20:46時点",
+        "asof_short": "20:46時点"
+      },
+      "raw": {
+        "mark": 27128.0,
+        "change_pct": 0.037,
+        "oi_usd": 345702098,
+        "vol_usd": 1026953153,
+        "funding_annual_pct": -4.96
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-04T11:46:08.093797+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

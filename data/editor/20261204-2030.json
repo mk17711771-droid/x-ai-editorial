@@ -1,0 +1,80 @@
+[
+  {
+    "fact_ids": [
+      "f4",
+      "f5",
+      "f10",
+      "f13",
+      "f40"
+    ],
+    "topic_key": "stock:QQQ:quote",
+    "angle": "ナスダック100（QQQ +0.89%）や半導体株（SOXX +4.35%）が大幅反発する一方、HIP-3のXYZ100先物では資金調達率が年率-5.0%とマイナス圏に留まる『現物高・先物ヘッジ』のねじれ構造を考察。",
+    "scores": {
+      "novelty": 16,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 91,
+    "reason": "一番読まれる主要指数QQQとSOXXの力強い反発に対し、デリバティブ側の慎重姿勢（マイナスFR）という歪みを数値で明確に示せるため。"
+  },
+  {
+    "fact_ids": [
+      "f5",
+      "f10",
+      "f13",
+      "f15",
+      "f17",
+      "f40"
+    ],
+    "topic_key": "stock:SOXX:big_move",
+    "angle": "大型ハイテク株の中でMETA（-2.91%）やMSFT（-1.98%）が軟調な反面、ASML（+4.33%）やINTC（+4.23%）など半導体銘柄へ資金が集中する明確なセクター循環と歪みを解剖。",
+    "scores": {
+      "novelty": 16,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 89,
+    "reason": "メガキャップ全体の押し下げと半導体株の全面高という市場内部の明暗を具体的な前日比データで多角的に解説できるため。"
+  },
+  {
+    "fact_ids": [
+      "f3",
+      "f15",
+      "f17",
+      "f42"
+    ],
+    "topic_key": "stock:SPY:quote",
+    "angle": "S&P500（SPY +0.04%）が横ばい圏で足踏みする裏で、主要銘柄の下落圧力とHIP-3 SP500先物におけるヘッジ売り（年率-7.0%）の偏りを追う。",
+    "scores": {
+      "novelty": 15,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 87,
+    "reason": "主役であるS&P500の停滞理由をハイテク内部の引きつり合いと先物FRの歪みから読み解く実用的な切り口であるため。"
+  },
+  {
+    "fact_ids": [
+      "f22",
+      "f23",
+      "f40"
+    ],
+    "topic_key": "stock:COIN:big_move",
+    "angle": "米国株市場が反発する中でCOINが前日比-9.92%と独歩安を見せる異変に着目し、暗号資産関連株と全体市場の温度差を紐解く。",
+    "scores": {
+      "novelty": 15,
+      "interest": 17,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 16
+    },
+    "total": 84,
+    "reason": "-9.92%という2桁近い急落数値が読者の関心を惹きつけやすく、他ハイテク株とのギャップを際立たせられるため。"
+  }
+]

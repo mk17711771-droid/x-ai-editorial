@@ -1,0 +1,186 @@
+{
+  "id": "20261204-2030-1",
+  "slot_key": "20261204-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-04T11:52:07.844182+00:00",
+  "text": "$SPYが前日比+0.04%と小幅な推移にとどまる一方で、なぜHIP-3のSP500先物では約6.3億ドルの出来高が観測されているのか。\n\n【市場の現状】\n現物のS&P500ETFが落ち着いた動きを見せる一方で、METAやMSFTといった主要構成銘柄には下落圧力がかかっている。これに対してHyperliquidのSP500先物市場では、大きな商いを伴いながら警戒感の強いポジション管理が進んでいる状態だ。\n\n【数字で見る】\n・現物SPY：$739.18（前日比+0.04%、米国12/3終値）\n・現物META：$627.51（前日比-2.91%、米国12/3終値）\n・現物MSFT：$467.11（前日比-1.98%、米国12/3終値）\n・先物SP500：出来高約6.3億ドル（日本時間12/4(金) 20:46時点）\n・先物SP500：資金調達率年率-7.0%（日本時間12/4(金) 20:46時点）\n\n【ねじれの構造】\n全般的な指数を示す現物SPYは+0.04%と表面的には膠着状態を保っているが、METAが-2.91%、MSFTが-1.98%と個別株主力が揃って軟調な推移となっている。\nその裏でHIP-3の先物市場では、出来高が約6.3億ドルという水準にあり、資金調達率も年率-7.0%と売り手がコストを負担する環境にある。指数の見た目の静けさとは裏腹に、先物側では個別株の下振れを意識したヘッジの圧力がかかっていると見ている。\n\n【次に見るポイント】\n① 先物SP500の建玉約5.9億ドルの水準推移\n② 年率-7.0%となっている資金調達率の変化\n③ METAやMSFTなどの大型株の下落がどこで底打つか",
+  "template": "$SPYが前日比{{f3.change_pct}}と小幅な推移にとどまる一方で、なぜHIP-3の{{f42.coin}}先物では{{f42.volume}}の出来高が観測されているのか。\n\n【市場の現状】\n現物のS&P500ETFが落ち着いた動きを見せる一方で、$METAや$MSFTといった主要構成銘柄には下落圧力がかかっている。これに対してHyperliquidの{{f42.coin}}先物市場では、大きな商いを伴いながら警戒感の強いポジション管理が進んでいる状態だ。\n\n【数字で見る】\n・現物$SPY：{{f3.price}}（前日比{{f3.change_pct}}、{{f3.asof}}）\n・現物$META：{{f17.price}}（前日比{{f17.change_pct}}、{{f17.asof}}）\n・現物$MSFT：{{f15.price}}（前日比{{f15.change_pct}}、{{f15.asof}}）\n・先物{{f42.coin}}：出来高{{f42.volume}}（{{f42.asof}}）\n・先物{{f42.coin}}：資金調達率年率{{f42.funding_annual}}（{{f42.asof}}）\n\n【ねじれの構造】\n全般的な指数を示す現物$SPYは{{f3.change_pct}}と表面的には膠着状態を保っているが、$METAが{{f17.change_pct}}、$MSFTが{{f15.change_pct}}と個別株主力が揃って軟調な推移となっている。\nその裏でHIP-3の先物市場では、出来高が{{f42.volume}}という水準にあり、資金調達率も年率{{f42.funding_annual}}と売り手がコストを負担する環境にある。指数の見た目の静けさとは裏腹に、先物側では個別株の下振れを意識したヘッジの圧力がかかっていると見ている。\n\n【次に見るポイント】\n① 先物{{f42.coin}}の建玉{{f42.oi}}の水準推移\n② 年率{{f42.funding_annual}}となっている資金調達率の変化\n③ $METAや$MSFTなどの大型株の下落がどこで底打つか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SPY:quote",
+  "angle": "S&P500（SPY +0.04%）が横ばい圏で足踏みする裏で、主要銘柄の下落圧力とHIP-3 SP500先物におけるヘッジ売り（年率-7.0%）の偏りを追う。",
+  "scores": {
+    "novelty": 15,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 87,
+  "fact_ids": [
+    "f3",
+    "f15",
+    "f17",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格739.18, 前日比+0.04%, 前日終値738.86, 高値740.735, 安値732.98",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$739.18",
+        "change_pct": "+0.04%",
+        "prev_close": "$738.86",
+        "high": "$740.74",
+        "low": "$732.98",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 739.18,
+        "change_pct": 0.043,
+        "prev_close": 738.86
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-04T11:46:01.958045+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格467.11, 前日比-1.98%, 前日終値476.54, 高値470.31, 安値465.51",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$467.11",
+        "change_pct": "-1.98%",
+        "prev_close": "$476.54",
+        "high": "$470.31",
+        "low": "$465.51",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 467.11,
+        "change_pct": -1.979,
+        "prev_close": 476.54
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-04T11:46:03.574976+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "stock:META:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "META 価格627.51, 前日比-2.91%, 前日終値646.3, 高値636.97, 安値625",
+      "fields": {
+        "symbol": "META",
+        "price": "$627.51",
+        "change_pct": "-2.91%",
+        "prev_close": "$646.30",
+        "high": "$636.97",
+        "low": "$625.00",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 627.51,
+        "change_pct": -2.907,
+        "prev_close": 646.3
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "META"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-04T11:46:03.815132+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.37%, 価格7362.4, 建玉590507594USD, 24時間出来高626024310USD, 資金調達率(年率)-7.0%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,362",
+        "change_pct": "+0.37%",
+        "oi": "約5.9億ドル",
+        "volume": "約6.3億ドル",
+        "funding_annual": "-7.0%",
+        "asof": "日本時間12/4(金) 20:46時点",
+        "asof_short": "20:46時点"
+      },
+      "raw": {
+        "mark": 7362.4,
+        "change_pct": 0.374,
+        "oi_usd": 590507594,
+        "vol_usd": 626024310,
+        "funding_annual_pct": -6.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-04T11:46:08.093868+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2128820084147913151",
+  "posted_at": "2026-12-04T11:53:54.516532+00:00"
+}
