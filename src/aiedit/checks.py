@@ -424,6 +424,14 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             if st_syms and hl_syms and not (st_syms & hl_syms):
                 errors.append(f"現物（{'・'.join(sorted(st_syms))}）と先物（{'・'.join(sorted(hl_syms))}）の別々の銘柄を1つの文で比べている")
                 break
+    # 同じ速報の見出し（headline）と説明（what）がほぼ同じ内容なら、両方を書かない（12/5 1:15 HPCの意見書の速報で同じことを2回言った）
+    for fid in {f for f, fld in PLACEHOLDER.findall(template) if fld == "headline"} & {f for f, fld in PLACEHOLDER.findall(template) if fld == "what"}:
+        flds = (facts.get(fid) or {}).get("fields") or {}
+        a, b = str(flds.get("headline", "")), str(flds.get("what", ""))
+        ga, gb = {a[i:i + 2] for i in range(len(a) - 1)}, {b[i:i + 2] for i in range(len(b) - 1)}
+        if ga and gb and len(ga & gb) / min(len(ga), len(gb)) >= 0.3:  # 2文字ずつの重なり（言い換えでも拾う）
+            errors.append(f"速報の見出しと説明（{fid}）がほぼ同じ内容。どちらか一方だけを書き、空いた行で数字や背景を伝える")
+            break
     # 見出しが「〜を発表」で終わるのに、後ろに「と発表」を重ねない（12/4 17:00「…として発表」と発表。）
     for m in re.finditer(r"\{\{\s*(f\d+)\.(headline|what)\s*\}\}」?\s*と(発表|報道|報じ)", template):
         v = str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), ""))
