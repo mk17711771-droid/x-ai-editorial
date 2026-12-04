@@ -409,6 +409,19 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             continue
         if abs(v) > 1.5:
             errors.append(f"{v:+.2f}%の値動きを「{m.group(2)}」と書いている（±1.5%を超える動きは小さくない）")
+    # 1つの文で「現物の{{A}}」と「先物の{{B}}」を比べるとき、A と B が別の銘柄なら誤った対比（12/4 7:30 AMDの現物+7.14%とSKHXの先物を「現物の上げ幅を上回る」）
+    for sent in re.split(r"(?<=[。\n])", template):
+        if "現物" in sent and "先物" in sent and any(w in sent for w in CONTRAST + ("上回", "下回", "一方", "裏で", "なのに")):
+            syms = {}
+            for fid, _ in PLACEHOLDER.findall(sent):
+                f = facts.get(fid) or {}
+                sym = str((f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or "").split(":")[-1].upper()
+                if sym:
+                    syms.setdefault(f.get("kind"), set()).add(sym)
+            st_syms, hl_syms = syms.get("stock", set()), syms.get("hl", set())
+            if st_syms and hl_syms and not (st_syms & hl_syms):
+                errors.append(f"現物（{'・'.join(sorted(st_syms))}）と先物（{'・'.join(sorted(hl_syms))}）の別々の銘柄を1つの文で比べている")
+                break
     # 比率が「落ち込んだ・上昇した」は、変化の材料があるときだけ（11/26 23:27「買い比率が7%まで落ち込んでる」: 朝は0%で、実際は上がっていた）
     # 値動き（反発・急落など）は、価格か騰落率の材料を使うときだけ（同じ投稿の「$BTCの反発の裏で」に価格の材料がなかった）
     fields_all = {f for _, f in PLACEHOLDER.findall(template)}
@@ -423,6 +436,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     plain = PLACEHOLDER.sub("", template)
     if re.search(r"(建玉|オープンインタレスト|規模|出来高|ポジション|ショート|ロング|売り|買い)[^。\n]{0,25}(拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張)", plain) or \
             re.search(r"資金(の)?(流入|流出)が(続|加速|強ま|止ま)|資金が(集中|殺到|流れ込)", plain) or \
+            re.search(r"(ポジション|ロング|ショート)[^。\n]{0,10}(構築|積み増し|形成)?が?(加速|強まって|膨らん)", plain) or \
             re.search(r"(拡大|増加|膨らん|急増|積み上が)[^。\n]{0,10}(建玉|オープンインタレスト)", plain):
         # 変化の材料は、建玉・出来高を出している材料と同じもの（11/27 07:55 SKHXの建玉を「積み上がっている」と書き、MUの騰落率で通っていた）
         pairs = PLACEHOLDER.findall(template)

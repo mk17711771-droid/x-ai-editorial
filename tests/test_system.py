@@ -1423,7 +1423,8 @@ def test_trimmed_short_post_keeps_stale_close_asof(monkeypatch):
     monkeypatch.setattr(pipeline.store, "append_jsonl", lambda *a, **k: None)
     fb = []
     assert pipeline._write_once({"id": "1215"}, "", "", list(by.values()), by, "t", "short", fb) is None
-    assert any("長すぎる" in e for e in fb) and any("時点" in e for e in fb)
+    # 12/4〜 この原稿（SOXXの現物とNVDAの先物の対比）は「別々の銘柄の比較」の検出で先に止まる
+    assert any("別々の銘柄" in e for e in fb) or (any("長すぎる" in e for e in fb) and any("時点" in e for e in fb))
 
 
 def test_news_tracking_one_partys_position_pnl_skipped(isolated, monkeypatch):
