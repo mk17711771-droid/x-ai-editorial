@@ -1,0 +1,147 @@
+{
+  "id": "20261204-news1700-1",
+  "slot_key": "20261204-news1700",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-04T08:00:44.255624+00:00",
+  "text": "「Hyperliquid、耐量子暗号への移行を優先事項として発表」と発表。\n\n$BTC無期限先物が24時間で-9.88%と下落する中、HYPEの資金調達率は年率+87.4%で推移してる。\n\n市場全体が冷え込む中で本拠地銘柄への買い意欲が残る、この対比は気になるな。",
+  "template": "「{{f1.headline}}」と発表。\n\n${{f2.coin}}無期限先物が24時間で{{f2.change_pct}}と下落する中、{{f5.coin}}の資金調達率は年率{{f5.funding_annual}}で推移してる。\n\n市場全体が冷え込む中で本拠地銘柄への買い意欲が残る、この対比は気になるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-post-quantum-transition",
+  "angle": "Hyperliquidが耐量子暗号移行の最優先推進を発表する中、BTCが24時間で-9.88%急落し建玉24億ドルに達する一方、HYPE先物は資金調達率+87.4%で買い偏向が続く対比に注目する切り口。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f1",
+    "f2",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-post-quantum-transition",
+      "kind": "hl",
+      "asof": "2026-12-04T07:56:27.160831+00:00",
+      "expires_at": "2026-12-05T19:56:27.160843+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-04T07:45:42.000Z",
+      "summary": "Hyperliquidは、将来の量子コンピューターによるリスクに備え、耐量子暗号への移行を最優先事項として進めることを公式に発表した。L1ブロックチェーンの設計段階から暗号依存度を最小限に抑えており、今回の移行作業を簡素化できる構造になっている。",
+      "fields": {
+        "headline": "Hyperliquid、耐量子暗号への移行を優先事項として発表",
+        "what": "Hyperliquidが耐量子暗号への移行を最優先課題として公式発表した。",
+        "status": "計画段階",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "@HyperliquidX（公式）",
+        "url": "https://x.com/HyperliquidX/status/2128757622732197970"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-9.88%, 価格50600.0, 建玉2411926474USD, 24時間出来高15682965340USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$50,600",
+        "change_pct": "-9.88%",
+        "oi": "約24.1億ドル",
+        "volume": "約156.8億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/4(金) 17:00時点",
+        "asof_short": "17:00時点"
+      },
+      "raw": {
+        "mark": 50600.0,
+        "change_pct": -9.884,
+        "oi_usd": 2411926474,
+        "vol_usd": 15682965340,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-04T08:00:08.802358+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:HYPE:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: HYPE（無期限先物） 24時間騰落率+4.32%, 価格63.9741, 建玉1183229045USD, 24時間出来高1221266994USD, 資金調達率(年率)+87.4%",
+      "fields": {
+        "coin": "HYPE",
+        "symbol": "HYPE",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$63.97",
+        "change_pct": "+4.32%",
+        "oi": "約11.8億ドル",
+        "volume": "約12.2億ドル",
+        "funding_annual": "+87.4%",
+        "asof": "日本時間12/4(金) 17:00時点",
+        "asof_short": "17:00時点"
+      },
+      "raw": {
+        "mark": 63.9741,
+        "change_pct": 4.32,
+        "oi_usd": 1183229045,
+        "vol_usd": 1221266994,
+        "funding_annual_pct": 87.44
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "HYPE",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/HYPE"
+      },
+      "asof": "2026-12-04T08:00:08.802532+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "@HyperliquidX（公式）",
+      "url": "https://x.com/HyperliquidX/status/2128757622732197970"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/HYPE"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2128761417604215241",
+  "posted_at": "2026-12-04T08:00:47.329178+00:00"
+}
