@@ -1,0 +1,75 @@
+{
+  "id": "20261204-2300-5",
+  "slot_key": "20261204-2300",
+  "slot_theme": "23:13 米国市場オープン前後のHyperliquid（株式先物・暗号資産）",
+  "status": "superseded",
+  "created_at": "2026-12-04T15:18:33.183217+00:00",
+  "text": "$ARMが-9.19%と急落する一方で、HIP-3の先物建玉が+41.3%も急増してる。\n\n価格が$160.47まで下がる中で、ここまで明確に売りポジションが積み上がってるのは気になるな。\n\n単なる連れ安じゃなくて、オンチェーンで仕掛けられてるっぽい。",
+  "template": "$ARMが{{f21.change_pct}}と急落する一方で、HIP-3の先物建玉が{{f21.oi_change_pct}}も急増してる。\n\n価格が{{f21.price}}まで下がる中で、ここまで明確に売りポジションが積み上がってるのは気になるな。\n\n単なる連れ安じゃなくて、オンチェーンで仕掛けられてるっぽい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:ARM:oi_change",
+  "angle": "$ARMが-9.19%と急落する中で、HIP-3の先物建玉が+41.3%と急増。単なる連れ安ではなく、明確な「攻めの売り」がオンチェーン上で観測されている。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f21"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ARM:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+41.3%: ARM（HIP-3株式等先物） 24時間騰落率-9.19%, 価格160.47, 建玉2836792USD, 24時間出来高8719246USD, 資金調達率(年率)-4.4%",
+      "fields": {
+        "coin": "ARM",
+        "symbol": "ARM",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$160.47",
+        "change_pct": "-9.19%",
+        "oi": "約284万ドル",
+        "volume": "約872万ドル",
+        "funding_annual": "-4.4%",
+        "asof": "日本時間12/5(土) 00:13時点",
+        "asof_short": "00:13時点",
+        "oi_change_pct": "+41.3%"
+      },
+      "raw": {
+        "mark": 160.47,
+        "change_pct": -9.185,
+        "oi_usd": 2836792,
+        "vol_usd": 8719246,
+        "funding_annual_pct": -4.37,
+        "us_change_pct": -11.023,
+        "oi_change_pct": 41.35
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ARM",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ARM"
+      },
+      "asof": "2026-12-04T15:13:00.785587+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ARM"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite"
+}
