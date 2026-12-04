@@ -1,0 +1,66 @@
+{
+  "id": "20261204-1215-2",
+  "slot_key": "20261204-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-04T03:25:22.557252+00:00",
+  "text": "$QQQが米国12/3終値で$672.16となり、前日比+0.89%と堅調に値を伸ばしてる。\n\nナスダック100の現物がしっかり買い支えられる中で、ハイテク市場全体への資金流入がどこまで続くのか。\n\nこの底堅さが、今後のデリバティブ側にどう影響するか見ておく。",
+  "template": "$QQQが{{f5.asof}}で{{f5.price}}となり、前日比{{f5.change_pct}}と堅調に値を伸ばしてる。\n\nナスダック100の現物がしっかり買い支えられる中で、ハイテク市場全体への資金流入がどこまで続くのか。\n\nこの底堅さが、今後のデリバティブ側にどう影響するか見ておく。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:QQQ:quote",
+  "angle": "ナスダック100指数の堅調な値動きを軸に、ハイテク市場全体の資金の流入状況を読み解く",
+  "scores": {
+    "novelty": 14,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 80,
+  "fact_ids": [
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格672.16, 前日比+0.89%, 前日終値666.26, 高値675.47, 安値663.42",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$672.16",
+        "change_pct": "+0.89%",
+        "prev_close": "$666.26",
+        "high": "$675.47",
+        "low": "$663.42",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 672.16,
+        "change_pct": 0.885,
+        "prev_close": 666.26
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-04T03:24:59.749026+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
