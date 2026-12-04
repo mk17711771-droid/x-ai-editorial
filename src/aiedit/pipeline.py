@@ -212,7 +212,8 @@ def scoreboard_text() -> str:
     for p in store.posts():
         h = (metrics.get(p.get("tweet_id")) or {}).get("24h")
         if h and not p.get("deleted"):
-            rows.append((p["posted_at_jst"], h.get("impressions") or 0, p["text"].split("\n")[0][:60], p.get("format", "short")))
+            rows.append((p["posted_at_jst"], h.get("impressions") or 0, p["text"].split("\n")[0][:60], p.get("format", "short"),
+                         h.get("profile_clicks") or 0))
     if not rows:
         return ""
     # 24時間後の数字がまだ出そろっていない日は「確定した日」にしない（11/30 11/29が1件だけで「合計40」と出た）
@@ -242,6 +243,10 @@ def scoreboard_text() -> str:
            "- 表示が取れた1行目（この型・主役・数字の強さに寄せる。文は真似しない）:"]
     out += [f"  ・{r[1]}表示（{r[0][5:16]}・{r[3]}）「{r[2]}」" for r in top]
     out += ["- 表示が取れなかった1行目（この型は避ける）:"] + [f"  ・{r[1]}表示「{r[2]}」" for r in low]
+    # 表示だけでなくフォローの入口（プロフィールクリック）も見る（12/4 表示は増えてもフォロワーが動かない。参考記事の「表示ではなく予約の数を見る」）
+    pc = sorted([r for r in rows if r[4] > 0], key=lambda r: -r[4])[:3]
+    if pc:
+        out += ["- プロフィールを見に来た人が多かった1行目（フォローの入口。この型を増やす）:"] + [f"  ・プロフィールクリック{r[4]}（{r[1]}表示）「{r[2]}」" for r in pc]
     return "\n".join(out)
 
 
