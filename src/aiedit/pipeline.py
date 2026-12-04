@@ -659,6 +659,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     top_names = {n.upper() for n in checks.read_list("top_names.txt")}
     recent_top = {s.lstrip("$") for p in store.recent_posts(cfg["limits"].get("top_symbol_cooldown_hours", 20))
                   for s in checks.CASHTAG.findall(p["text"])}
+    # BTC・ETH が±7%以上動いている日は、一番通じる主役と同じ間隔でよい（checks.BIG_MOVE_SYMS と同じ）
+    checks.BIG_MOVE_SYMS.clear()
+    checks.BIG_MOVE_SYMS.update(sym for f in facts_by_id.values()
+                                for sym in [str((f.get("fields") or {}).get("coin") or "").upper()]
+                                if sym in ("BTC", "ETH") and abs(float((f.get("raw") or {}).get("change_pct") or 0)) >= 7)
+    top_names = top_names | checks.BIG_MOVE_SYMS
     recent_syms = {s for s in recent_syms if s.upper() not in top_names or s in recent_top}
     stale = lambda c: c.get("topic_key") in recent_topics or (slot["id"] != "news" and _cand_symbol(c, facts_by_id) in recent_syms)  # noqa: E731
     if cands and all(stale(c) for c in cands):

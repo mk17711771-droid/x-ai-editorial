@@ -1979,3 +1979,16 @@ def test_new_listing_not_merged_into_previous_listing(monkeypatch, isolated):
     res = news_watch.run({"items": [{"title": "New market xyz:RBLX", "source": "Hyperliquid"}]})
     assert res["stories"] and res["stories"][0]["story_key"] != "hyperliquid-lists-wulf-perpetual"
     assert "投稿を始めました" in res["actions"][0]
+
+
+def test_btc_big_move_day_shortens_symbol_cooldown(isolated, monkeypatch):
+    """12/4: BTCが2日続けて約-10%なのに、昼の速報で$BTCを使ったため夜の枠で30時間待ちになるところだった。"""
+    from aiedit import checks
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-04T12:00:00+00:00")
+    store.record_post({"tweet_id": "1", "draft_id": "d", "slot_key": "20261204-news1700", "posted_at": "2026-12-04T00:00:00+00:00",
+                       "posted_at_jst": "2026-12-04 09:00", "text": "$BTC が急落"})
+    checks.BIG_MOVE_SYMS.clear()
+    assert any("直近に投稿済み" in e for e in checks.check_text("$BTCが-9.88%。", "hl:BTC:big_move", "short"))
+    checks.BIG_MOVE_SYMS.add("BTC")
+    assert not any("直近に投稿済み" in e for e in checks.check_text("$BTCが-9.88%。", "hl:BTC:big_move", "short"))
+    checks.BIG_MOVE_SYMS.clear()

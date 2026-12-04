@@ -422,6 +422,11 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             if st_syms and hl_syms and not (st_syms & hl_syms):
                 errors.append(f"現物（{'・'.join(sorted(st_syms))}）と先物（{'・'.join(sorted(hl_syms))}）の別々の銘柄を1つの文で比べている")
                 break
+    # 見出しが「〜を発表」で終わるのに、後ろに「と発表」を重ねない（12/4 17:00「…として発表」と発表。）
+    for m in re.finditer(r"\{\{\s*(f\d+)\.(headline|what)\s*\}\}」?\s*と(発表|報道|報じ)", template):
+        v = str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), ""))
+        if re.search(r"(発表|報道|報じ\w*|明らかに)[。．]?$", v):
+            errors.append("見出しが「発表」で終わっているのに「と発表」を重ねている（語の重複）")
     # 比率が「落ち込んだ・上昇した」は、変化の材料があるときだけ（11/26 23:27「買い比率が7%まで落ち込んでる」: 朝は0%で、実際は上がっていた）
     # 値動き（反発・急落など）は、価格か騰落率の材料を使うときだけ（同じ投稿の「$BTCの反発の裏で」に価格の材料がなかった）
     fields_all = {f for _, f in PLACEHOLDER.findall(template)}
@@ -551,6 +556,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
 
 # 米国市場の休場日（月-日）。毎年見直す（2026: 感謝祭 11/26・クリスマス 12/25・元日 1/1 など）
 US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "09-07", "11-26", "12-25"}
+
+
+# 大きく動いている暗号資産（BTC・ETH が±7%以上）。pipeline が材料を集めたあとに入れる
+BIG_MOVE_SYMS: set[str] = set()
 
 
 # レバレッジ型ETFと元の指数（3倍・逆3倍などは値動きの差が当然。差を「歪み」と言わない）
@@ -802,6 +811,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     # （11/19 20時台: 前夜21:10の$QQQから23.5時間で弾かれ、$SKHXが主役になった）
     top = {n.upper() for n in read_list("top_names.txt")}
     recent_top = {t for p in store.recent_posts(cfg.get("top_symbol_cooldown_hours", 20)) for t in CASHTAG.findall(p["text"])}
+    # BTC・ETH が±7%以上動いている日（急落・急騰の日）は、一番通じる主役と同じ間隔（10時間）でよい（12/4 BTCが2日続けて約-10%）
+    top = top | BIG_MOVE_SYMS
     recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in top or t in recent_top}
     if tags & recent_tags:
         errors.append(f"主役の銘柄{'・'.join(sorted(tags & recent_tags))}を直近に投稿済み（別の銘柄を主役にする）")

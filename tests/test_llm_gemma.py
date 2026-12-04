@@ -254,3 +254,9 @@ def test_spot_vs_futures_different_symbols_rejected():
              "f2": {"id": "f2", "kind": "hl", "fields": {"symbol": "SKHX", "funding_annual": "+146.9%"}}}
     errs = checks.check_template("現物の{{f1.symbol}}が{{f1.change_pct}}と上昇した一方で、先物の{{f2.symbol}}は年率{{f2.funding_annual}}。強気なポジション構築が加速している。", facts)
     assert any("別々の銘柄" in e for e in errs) and any("建玉・出来高" in e for e in errs)
+
+
+def test_headline_happyo_dup_rejected():
+    from aiedit import checks
+    facts = {"f1": {"fields": {"headline": "Hyperliquid、耐量子暗号への移行を優先事項として発表"}}}
+    assert any("と発表" in e for e in checks.check_template("「{{f1.headline}}」と発表。", facts))
