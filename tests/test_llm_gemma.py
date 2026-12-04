@@ -260,3 +260,9 @@ def test_headline_happyo_dup_rejected():
     from aiedit import checks
     facts = {"f1": {"fields": {"headline": "Hyperliquid、耐量子暗号への移行を優先事項として発表"}}}
     assert any("と発表" in e for e in checks.check_template("「{{f1.headline}}」と発表。", facts))
+
+
+def test_hl_change_not_called_kabuka():
+    from aiedit import checks
+    facts = {"f15": {"id": "f15", "kind": "hl", "fields": {"venue": "Hyperliquid", "symbol": "ARM", "change_pct": "-5.62%"}}}
+    assert any("現物・株価" in e for e in checks.check_template("${{f15.symbol}}の株価が{{f15.change_pct}}と下落", facts))

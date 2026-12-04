@@ -348,11 +348,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         errors.append("速報の説明文（what）を名詞のように「〜が・〜を」で埋め込んでいる（文として使う）")
     # 「現物」の値動きは、米国株の材料（kind=stock）を使うときだけ。Hyperliquidの先物の騰落率を「現物価格」と書かない
     # （11/27 10:30「現物価格は{{AMD先物のchange_pct}}の小動きなのに、デリバティブ側だけ」: 両方とも先物の数字だった）
-    for m in list(re.finditer(r"現物[^。\n]{0,12}\{\{\s*(f\d+)\.(?:week_)?change_pct\s*\}\}", template)) + \
-            list(re.finditer(r"\{\{\s*(f\d+)\.(?:week_)?change_pct\s*\}\}[^。\n]{0,15}現物", template)):
-        f = facts.get(m.group(1), {})
+    # 12/4 23:23「$ARMの株価が{{HIP-3先物の騰落率}}」も同じ（株価＝現物の値動き）
+    for m in list(re.finditer(r"(現物|株価)[^。\n]{0,12}\{\{\s*(f\d+)\.(?:week_)?change_pct\s*\}\}", template)) + \
+            list(re.finditer(r"\{\{\s*(f\d+)\.(?:week_)?change_pct\s*\}\}[^。\n]{0,15}(現物|株価)", template)):
+        fid = next(g for g in m.groups() if g and g.startswith("f"))
+        f = facts.get(fid, {})
         if f.get("kind") == "hl" or f.get("fields", {}).get("venue") == "Hyperliquid":
-            errors.append(f"Hyperliquidの先物の騰落率（{m.group(1)}）を「現物」の値動きとして書いている")
+            errors.append(f"Hyperliquidの先物の騰落率（{fid}）を「現物・株価」の値動きとして書いている")
     # 絞り込みで数人だけ残った上位トレーダー（strict_n など）の売買・ポジションを追わない（個人の特定につながる。集計だけ扱う）
     # （11/27 21:15「絞り込まれた2人のポジション移動」）
     for sent in re.split(r"(?<=[。\n])", template):
