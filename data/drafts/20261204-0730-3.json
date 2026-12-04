@@ -1,0 +1,109 @@
+{
+  "id": "20261204-0730-3",
+  "slot_key": "20261204-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "superseded",
+  "created_at": "2026-12-04T00:13:37.261767+00:00",
+  "text": "マイクロンが+5.78%と値を上げる中で、メモリ関連のHIP-3先物にどのような需給の偏りが起きているのか。\n\n【いま起きてること】\nマイクロン現物が堅調な値動きを見せる一方で、Hyperliquidのメモリ関連先物市場では、デリバティブ側特有のポジションの偏りが現れている。\n\n【数字で見る】（日本時間12/4(金) 09:13時点）\n・MU（現物）：$761.10（+5.78%）\n・SKHX（先物）：価格$1,052、24時間騰落率+7.89%、建玉約2.0億ドル、出来高約4.7億ドル、資金調達率年率-93.4%\n\n【なぜ「歪み」なのか】\n現物のMUが前日比+5.78%（米国12/3終値）と大きく上昇する局面において、SKHXのHIP-3先物は資金調達率が年率-93.4%と深く沈み込んでいる。現物価格が買われている一方で、先物側ではショートのコスト負担を伴うポジションが構築されている状態だ。個人的には、この現物とデリバティブの温度差がどのようなタイミングで収束していくのかに注目している。\n\n【次に見るポイント】\n①SKHXの資金調達率年率-93.4%のマイナス幅の推移\n②建玉約2.0億ドルの規模と出来高の変化\n③MUの現物価格と先物側の値動きの乖離",
+  "template": "マイクロンが{{f12.change_pct}}と値を上げる中で、メモリ関連のHIP-3先物にどのような需給の偏りが起きているのか。\n\n【いま起きてること】\nマイクロン現物が堅調な値動きを見せる一方で、Hyperliquidのメモリ関連先物市場では、デリバティブ側特有のポジションの偏りが現れている。\n\n【数字で見る】（{{f44.asof}}）\n・MU（現物）：{{f12.price}}（{{f12.change_pct}}）\n・SKHX（先物）：価格{{f44.price}}、24時間騰落率{{f44.change_pct}}、建玉{{f44.oi}}、出来高{{f44.volume}}、資金調達率年率{{f44.funding_annual}}\n\n【なぜ「歪み」なのか】\n現物のMUが前日比{{f12.change_pct}}（{{f12.asof}}）と大きく上昇する局面において、SKHXのHIP-3先物は資金調達率が年率{{f44.funding_annual}}と深く沈み込んでいる。現物価格が買われている一方で、先物側ではショートのコスト負担を伴うポジションが構築されている状態だ。個人的には、この現物とデリバティブの温度差がどのようなタイミングで収束していくのかに注目している。\n\n【次に見るポイント】\n①SKHXの資金調達率年率{{f44.funding_annual}}のマイナス幅の推移\n②建玉{{f44.oi}}の規模と出来高の変化\n③MUの現物価格と先物側の値動きの乖離",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:MU:big_move",
+  "angle": "マイクロン（MU）が+5.78%と値を上げる中で、メモリ関連のHIP-3先物にどのような需給の偏りが起きているのかを追う。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f12",
+    "f44"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格761.1, 前日比+5.78%, 前日終値719.51, 高値774.8, 安値736.01",
+      "fields": {
+        "symbol": "MU",
+        "price": "$761.10",
+        "change_pct": "+5.78%",
+        "prev_close": "$719.51",
+        "high": "$774.80",
+        "low": "$736.01",
+        "asof": "米国12/3終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 761.1,
+        "change_pct": 5.78,
+        "prev_close": 719.51
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-04T00:12:57.327705+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+7.89%, 価格1052.0, 建玉202344032USD, 24時間出来高466746651USD, 資金調達率(年率)-93.4%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$1,052",
+        "change_pct": "+7.89%",
+        "oi": "約2.0億ドル",
+        "volume": "約4.7億ドル",
+        "funding_annual": "-93.4%",
+        "asof": "日本時間12/4(金) 09:13時点",
+        "asof_short": "09:13時点"
+      },
+      "raw": {
+        "mark": 1052.0,
+        "change_pct": 7.891,
+        "oi_usd": 202344032,
+        "vol_usd": 466746651,
+        "funding_annual_pct": -93.44
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-04T00:13:07.221618+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
