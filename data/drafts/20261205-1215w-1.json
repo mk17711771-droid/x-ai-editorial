@@ -1,0 +1,75 @@
+{
+  "id": "20261205-1215w-1",
+  "slot_key": "20261205-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "posted",
+  "created_at": "2026-12-05T03:31:24.508442+00:00",
+  "text": "$XYZ100の資金調達率が年率+96.5%まで跳ね上がってる。\n12:29時点で出来高も約6.2億ドルを突破。\n価格は-1.02%と冴えないのに、先物市場にこれだけの資金が入ってる。\n現物が止まってる週末にこの偏りが出るのは、相当な歪みだな。",
+  "template": "${{f25.coin}}の資金調達率が年率{{f25.funding_annual}}まで跳ね上がってる。\n{{f25.asof_short}}で出来高も{{f25.volume}}を突破。\n価格は{{f25.change_pct}}と冴えないのに、先物市場にこれだけの資金が入ってる。\n現物が止まってる週末にこの偏りが出るのは、相当な歪みだな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:hip3_top",
+  "angle": "週末の米市場クローズ後もナスダック100連動先物（XYZ100）の出来高が6.16億ドルを突破。資金調達率が年率+96.5%まで偏る中、米株時間外のデリバティブ熱量を数値化する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 89,
+  "fact_ids": [
+    "f25"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.02%, 価格26818.0, 建玉349145199USD, 24時間出来高616484618USD, 資金調達率(年率)+96.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,818",
+        "change_pct": "-1.02%",
+        "oi": "約3.5億ドル",
+        "volume": "約6.2億ドル",
+        "funding_annual": "+96.5%",
+        "asof": "日本時間12/5(土) 12:29時点",
+        "asof_short": "12:29時点"
+      },
+      "raw": {
+        "mark": 26818.0,
+        "change_pct": -1.015,
+        "oi_usd": 349145199,
+        "vol_usd": 616484618,
+        "funding_annual_pct": 96.47
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-05T03:29:44.566487+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2129056307785142335",
+  "posted_at": "2026-12-05T03:32:34.668580+00:00"
+}
