@@ -1,0 +1,207 @@
+{
+  "id": "20261205-1000w-3",
+  "slot_key": "20261205-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "superseded",
+  "created_at": "2026-12-05T01:06:12.002913+00:00",
+  "text": "ナスダック100先物が週間-0.24%と踏みとどまる裏で、メガキャップの明暗が激しく分かれているのはなぜか。\n\n【いま起きてること】\n$XYZ100が小幅な値動きにとどまる一方で、個別株の主力が大きく揺れている。特にMSFTの急落をGOOGLの上昇が相殺するような、セクター内の歪んだ力学が表面化している。\n\n【数字で見る】\n・ナスダック100（HIP-3先物）：週間騰落率-0.24%、価格$26,583（日本時間12/5(土) 10:03時点）\n・MSFT（現物）：週間騰落率-8.69%、価格$450.00（米国12/4(金)終値）\n・NVDA（現物）：週間騰落率-7.76%、価格$138.81（米国12/4(金)終値）\n・GOOGL（現物）：週間騰落率+3.79%、価格$285.39（米国12/4(金)終値）\n・ナスダック100（HIP-3先物）：資金調達率年率-111.2%、建玉約3.5億ドル\n\n【なぜ「歪み」なのか】\n指数全体としては-0.24%という微小な変化に収まっているが、中身を見るとMSFTが-8.69%、NVDAが-7.76%と大型ハイテク株が軒並み大きく値を下げている。その下落圧力をGOOGLの+3.79%という上昇が何とか支えている構造だ。HIP-3の先物市場でも資金調達率が年率-111.2%まで深く沈み込んでおり、指数を守ろうとする買い手と、個別株の失速を警戒して売りを重ねる層との間で激しいせめぎ合いが起きていると見ている。\n\n【次に見るポイント】\n① ナスダック100先物の年率-111.2%という資金調達率が収束に向かうか\n② 建玉約3.5億ドルの規模が維持されるか\n③ 週明けの米国市場でメガキャップの強弱が逆転するか",
+  "template": "ナスダック100先物が週間{{f6.week_change_pct}}と踏みとどまる裏で、メガキャップの明暗が激しく分かれているのはなぜか。\n\n【いま起きてること】\n${{f6.symbol}}が小幅な値動きにとどまる一方で、個別株の主力が大きく揺れている。特にMSFTの急落をGOOGLの上昇が相殺するような、セクター内の歪んだ力学が表面化している。\n\n【数字で見る】\n・{{f6.coin}}（HIP-3先物）：週間騰落率{{f6.week_change_pct}}、価格{{f6.price}}（{{f6.asof}}）\n・MSFT（現物）：週間騰落率{{f11.week_change_pct}}、価格{{f11.price}}（{{f11.asof}}）\n・NVDA（現物）：週間騰落率{{f12.week_change_pct}}、価格{{f12.price}}（{{f12.asof}}）\n・GOOGL（現物）：週間騰落率{{f15.week_change_pct}}、価格{{f15.price}}（{{f15.asof}}）\n・{{f6.coin}}（HIP-3先物）：資金調達率年率{{f44.funding_annual}}、建玉{{f44.oi}}\n\n【なぜ「歪み」なのか】\n指数全体としては{{f6.week_change_pct}}という微小な変化に収まっているが、中身を見るとMSFTが{{f11.week_change_pct}}、NVDAが{{f12.week_change_pct}}と大型ハイテク株が軒並み大きく値を下げている。その下落圧力をGOOGLの{{f15.week_change_pct}}という上昇が何とか支えている構造だ。HIP-3の先物市場でも資金調達率が年率{{f44.funding_annual}}まで深く沈み込んでおり、指数を守ろうとする買い手と、個別株の失速を警戒して売りを重ねる層との間で激しいせめぎ合いが起きていると見ている。\n\n【次に見るポイント】\n① {{f6.coin}}先物の年率{{f44.funding_annual}}という資金調達率が収束に向かうか\n② 建玉{{f6.oi}}の規模が維持されるか\n③ 週明けの米国市場でメガキャップの強弱が逆転するか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:XYZ100:week_change",
+  "angle": "「ナスダック100（XYZ100）が週間-0.24%と踏みとどまる裏で、メガキャップの明暗が激しく分かれているのはなぜか？」MSFTの急落（-8.6%）をGOOGL（+3.7%）が支える歪な構造を数字で解剖する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 91,
+  "fact_ids": [
+    "f6",
+    "f11",
+    "f12",
+    "f15",
+    "f44"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-0.24%: XYZ100（HIP-3株式等先物）",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,583",
+        "change_pct": "-3.76%",
+        "oi": "約3.5億ドル",
+        "volume": "約6.4億ドル",
+        "funding_annual": "-112.4%",
+        "asof": "日本時間12/5(土) 10:03時点",
+        "asof_short": "10:03時点",
+        "week_change_pct": "-0.24%"
+      },
+      "raw": {
+        "mark": 26583.0,
+        "change_pct": -3.761,
+        "oi_usd": 346871641,
+        "vol_usd": 635416845,
+        "funding_annual_pct": -112.41,
+        "week_change_pct": -0.244
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-05T01:03:21.118142+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:MSFT:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "MSFT 1週間の値動き-8.69%（11/27(金)→12/4(金)の終値）",
+      "fields": {
+        "symbol": "MSFT",
+        "week_change_pct": "-8.69%",
+        "price": "$450.00",
+        "basis": "5取引日前の終値比",
+        "period": "11/27(金)〜12/4(金)の終値",
+        "asof": "米国12/4(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -8.694
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-05T01:03:21.687325+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:NVDA:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "NVDA 1週間の値動き-7.76%（11/27(金)→12/4(金)の終値）",
+      "fields": {
+        "symbol": "NVDA",
+        "week_change_pct": "-7.76%",
+        "price": "$138.81",
+        "basis": "5取引日前の終値比",
+        "period": "11/27(金)〜12/4(金)の終値",
+        "asof": "米国12/4(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -7.761
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-05T01:03:21.687011+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:GOOGL:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "GOOGL 1週間の値動き+3.79%（11/27(金)→12/4(金)の終値）",
+      "fields": {
+        "symbol": "GOOGL",
+        "week_change_pct": "+3.79%",
+        "price": "$285.39",
+        "basis": "5取引日前の終値比",
+        "period": "11/27(金)〜12/4(金)の終値",
+        "asof": "米国12/4(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 3.793
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2026-12-05T01:03:21.687359+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-3.76%, 価格26584.0, 建玉347282609USD, 24時間出来高634461760USD, 資金調達率(年率)-111.2%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,584",
+        "change_pct": "-3.76%",
+        "oi": "約3.5億ドル",
+        "volume": "約6.3億ドル",
+        "funding_annual": "-111.2%",
+        "asof": "日本時間12/5(土) 10:03時点",
+        "asof_short": "10:03時点"
+      },
+      "raw": {
+        "mark": 26584.0,
+        "change_pct": -3.758,
+        "oi_usd": 347282609,
+        "vol_usd": 634461760,
+        "funding_annual_pct": -111.16
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-05T01:03:17.252158+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

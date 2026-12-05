@@ -1,0 +1,149 @@
+{
+  "id": "20261205-1000w-1",
+  "slot_key": "20261205-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "posted",
+  "created_at": "2026-12-05T01:04:23.603344+00:00",
+  "text": "$ETHが1週間で-15.60%と大きく売り込まれる相場で、なぜ米金融大手のFidelityはHyperliquidのETF申請に踏み切ったのか。\n\n【相場の現状】\n主要な暗号資産全体に強い下落圧力がかかる中で、「フィデリティ、HyperliquidとNEARのETFを申請」と報じられている。大手が相場の急落局面で見せるこの積極的な動きは、短期の価格下落と長期的なオンチェーン資産評価のギャップを鮮明に示している。\n\n【数字で見る】\n（時点: 日本時間12/5(土) 10:03時点）\n・ETH先物価格：$1,390（24時間比-13.74%）\n・ETH1週間騰落率：-15.60%\n・ETH先物建玉：約10.4億ドル\n・ETH先物出来高：約23.8億ドル\n・ETH資金調達率：年率+11.0%\n\n【なぜ「歪み」なのか】\nETHの価格が1週間で-15.60%と下落し、直近24時間でも-13.74%と売りが先行する展開となっている。しかしデリバティブ市場に目を向けると、建玉は約10.4億ドルが維持され、出来高も約23.8億ドルと分厚い商いが続いている状態だ。\n資金調達率が年率+11.0%とプラス圏を保っている点からも、単なるパニック売りではなく底値を探る買い手が一定数残っていることが窺える。目先の価格変動に市場が揺れる裏で、Fidelityが新商品の申請に動いたのは、Hyperliquidというプラットフォームが持つ高い流動性と技術基盤を評価した「逆張り」の布石である可能性があると見ている。\n\n【次に見るポイント】\n① ETHの建玉約10.4億ドルが相場変動下で維持されるか\n② 資金調達率年率+11.0%のプラス幅の変化\n③ FidelityのETF申請手続きに関する追報",
+  "template": "${{f3.symbol}}が1週間で{{f3.week_change_pct}}と大きく売り込まれる相場で、なぜ米金融大手の{{f22.who}}はHyperliquidのETF申請に踏み切ったのか。\n\n【相場の現状】\n主要な暗号資産全体に強い下落圧力がかかる中で、「{{f22.headline}}」と報じられている。大手が相場の急落局面で見せるこの積極的な動きは、短期の価格下落と長期的なオンチェーン資産評価のギャップを鮮明に示している。\n\n【数字で見る】\n（時点: {{f3.asof}}）\n・${{f3.symbol}}先物価格：{{f3.price}}（24時間比{{f3.change_pct}}）\n・${{f3.symbol}}1週間騰落率：{{f3.week_change_pct}}\n・${{f3.symbol}}先物建玉：{{f3.oi}}\n・${{f3.symbol}}先物出来高：{{f3.volume}}\n・${{f3.symbol}}資金調達率：年率{{f3.funding_annual}}\n\n【なぜ「歪み」なのか】\n${{f3.symbol}}の価格が1週間で{{f3.week_change_pct}}と下落し、直近24時間でも{{f3.change_pct}}と売りが先行する展開となっている。しかしデリバティブ市場に目を向けると、建玉は{{f3.oi}}が維持され、出来高も{{f3.volume}}と分厚い商いが続いている状態だ。\n資金調達率が年率{{f3.funding_annual}}とプラス圏を保っている点からも、単なるパニック売りではなく底値を探る買い手が一定数残っていることが窺える。目先の価格変動に市場が揺れる裏で、{{f22.who}}が新商品の申請に動いたのは、Hyperliquidというプラットフォームが持つ高い流動性と技術基盤を評価した「逆張り」の布石である可能性があると見ている。\n\n【次に見るポイント】\n① ${{f3.symbol}}の建玉{{f3.oi}}が相場変動下で維持されるか\n② 資金調達率年率{{f3.funding_annual}}のプラス幅の変化\n③ {{f22.who}}のETF申請手続きに関する追報",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:ETH:week_change",
+  "angle": "「ETHが週間-15.60%と売られる中で、なぜ米金融大手フィデリティはHyperliquid ETFを申請したのか？」暴落局面で動いた大手の「逆張り」参入と、オンチェーン資産への評価の歪みを考察する。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 94,
+  "fact_ids": [
+    "f3",
+    "f22",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:ETH:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-15.60%: ETH（無期限先物）",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,390",
+        "change_pct": "-13.74%",
+        "oi": "約10.4億ドル",
+        "volume": "約23.8億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/5(土) 10:03時点",
+        "asof_short": "10:03時点",
+        "week_change_pct": "-15.60%"
+      },
+      "raw": {
+        "mark": 1389.8,
+        "change_pct": -13.741,
+        "oi_usd": 1042599847,
+        "vol_usd": 2377921642,
+        "funding_annual_pct": 10.95,
+        "week_change_pct": -15.596
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-05T01:03:20.524039+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "news:fidelity-hyperliquid-near-etf-filing",
+      "kind": "hl",
+      "asof": "2026-12-04T23:25:54.195731+00:00",
+      "expires_at": "2026-12-06T11:25:54.195746+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-04T21:46:00Z",
+      "summary": "米金融大手のフィデリティ（Fidelity）が、暗号資産NEARおよびHyperliquidを対象としたETF（上場投資信託）の申請書類を提出したことが明らかになった。市場の急落局面における動きであり、大手資産運用会社によるオルタナティブ資産への本格的な参入として注目を集めている。",
+      "fields": {
+        "headline": "フィデリティ、HyperliquidとNEARのETFを申請",
+        "what": "フィデリティがHyperliquid等のETFを新たに申請した。",
+        "status": "申請中",
+        "who": "Fidelity"
+      },
+      "raw": {},
+      "source": {
+        "name": "The Block・PrimeXBT",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLVB0WEljZjM5RkZEY21RdkgxNlZ1dDJTQmlrTTRwelB6MXBFWjZ1NEoyQ0tLY0ZsZzZhNV9BVk1XV0pVV0FMbm5OeURZdlNyNnRpSmttUmFTNXlDd3lVd05qdHRyN2tHUUJSTENIV3RLX2ZEZGVXOGdxZ1duZ3hSeHFCOGJBN2tGdnJpUnoyTlA1c3ZnTVlrT09JRlNGbEFjcFdxYVdmOUhzTVFTMHF4N2ZVZzJrTlFWak9UZQ?oc=5"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:ETH:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ETH（無期限先物） 24時間騰落率-13.75%, 価格1389.6, 建玉1042501105USD, 24時間出来高2377870022USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,390",
+        "change_pct": "-13.75%",
+        "oi": "約10.4億ドル",
+        "volume": "約23.8億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/5(土) 10:03時点",
+        "asof_short": "10:03時点"
+      },
+      "raw": {
+        "mark": 1389.6,
+        "change_pct": -13.754,
+        "oi_usd": 1042501105,
+        "vol_usd": 2377870022,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-05T01:03:17.251638+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    {
+      "name": "The Block・PrimeXBT",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLVB0WEljZjM5RkZEY21RdkgxNlZ1dDJTQmlrTTRwelB6MXBFWjZ1NEoyQ0tLY0ZsZzZhNV9BVk1XV0pVV0FMbm5OeURZdlNyNnRpSmttUmFTNXlDd3lVd05qdHRyN2tHUUJSTENIV3RLX2ZEZGVXOGdxZ1duZ3hSeHFCOGJBN2tGdnJpUnoyTlA1c3ZnTVlrT09JRlNGbEFjcFdxYVdmOUhzTVFTMHF4N2ZVZzJrTlFWak9UZQ?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2129019483423494232",
+  "posted_at": "2026-12-05T01:06:15.026532+00:00"
+}
