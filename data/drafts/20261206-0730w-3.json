@@ -1,0 +1,72 @@
+{
+  "id": "20261206-0730w-3",
+  "slot_key": "20261206-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-12-05T22:59:38.516956+00:00",
+  "text": "Anthropic（$ANT）の建玉、約4.7億ドルってえぐくないか。\n\n週末のHIP-3市場で、S&P500先物と肩を並べるレベルの資金がここに集まってる。\n\n07:57時点の価格は+2.70%、出来高も約1.2億ドルと分厚い。\n\nこの熱量が週明けの市場にどう影響するか、かなり気になってる。",
+  "template": "Anthropic（$ANT）の建玉、{{f24.oi}}ってえぐくないか。\n\n週末のHIP-3市場で、S&P500先物と肩を並べるレベルの資金がここに集まってる。\n\n{{f24.asof_short}}の価格は{{f24.change_pct}}、出来高も{{f24.volume}}と分厚い。\n\nこの熱量が週明けの市場にどう影響するか、かなり気になってる。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:ANT:hip3_top",
+  "angle": "未上場AI大手Anthropicの先物（$ANT）において、建玉が4億7000万ドル規模まで膨らみSP500先物に匹敵する資金が滞留している異変を指摘する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 18
+  },
+  "total": 87,
+  "fact_ids": [
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+2.70%, 価格128.48, 建玉470792959USD, 24時間出来高123399691USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$128.48",
+        "change_pct": "+2.70%",
+        "oi": "約4.7億ドル",
+        "volume": "約1.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/6(日) 07:57時点",
+        "asof_short": "07:57時点"
+      },
+      "raw": {
+        "mark": 128.48,
+        "change_pct": 2.702,
+        "oi_usd": 470792959,
+        "vol_usd": 123399691,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-05T22:57:02.722885+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
