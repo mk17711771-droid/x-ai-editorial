@@ -274,3 +274,8 @@ def test_news_headline_and_what_repeated():
                                "what": "CMEの無期限先物訴訟でHPCがCFTCを支持する意見書を提出した"}}}
     assert any("ほぼ同じ内容" in e for e in checks.check_template("「{{f1.headline}}」と報じられている。CMEとの訴訟で「{{f1.what}}」という動き。", facts))
     assert not any("ほぼ同じ内容" in e for e in checks.check_template("「{{f1.headline}}」", facts))
+
+
+def test_note_template_headings_with_three_allowed():
+    from aiedit import checks
+    assert checks.check_template("### 3行でまとめると\n- この記事でわかること3つ", {}) == []

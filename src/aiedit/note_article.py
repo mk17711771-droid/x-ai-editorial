@@ -159,6 +159,23 @@ def write(theme: str | None = None) -> dict | None:
         body_t = "\n".join(lines_b)
         body_t = fix_enumeration_counts(body_t)
         errors = checks.check_template(title_t + "\n" + body_t, by_id)
+        if errors and not checks.check_template(title_t, by_id):
+            # 記事は人が公開前に読むので、1文の誤りで記事全体を捨てず、同じ誤りを出している文だけを外す
+            # （12/5 土曜の記事が「建玉が拡大」の1文で全体ごと作れなかった）
+            dropped_bad = []
+            paras = []
+            for para in body_t.split("\n"):
+                keep = []
+                for sent in re.split(r"(?<=。)", para):
+                    if sent and set(checks.check_template(sent, by_id)) & set(errors):
+                        dropped_bad.append(sent[:40])
+                        continue
+                    keep.append(sent)
+                paras.append("".join(keep))
+            if dropped_bad:
+                body_t = "\n".join(paras)
+                log.info("誤りのある文だけを外しました: %s", dropped_bad[:5])
+                errors = checks.check_template(title_t + "\n" + body_t, by_id)
         if errors:
             continue
         title = checks.render(title_t, by_id)
