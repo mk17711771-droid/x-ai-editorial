@@ -1,0 +1,195 @@
+{
+  "id": "20261205-2030w-2",
+  "slot_key": "20261205-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "superseded",
+  "created_at": "2026-12-05T11:48:21.584243+00:00",
+  "text": "半導体セクターに売り圧力がかかる中で、なぜエヌビディア（$NVDA）のHIP-3先物出来高が約4.6億ドルまで高まる一方で、ブロードコム（AVGO）の建玉は-44.3%とポジション解消が進んでいるのか。\n\n【半導体市場の現状】\n週末の先物市場で半導体関連銘柄が軒並み下落している。しかし銘柄ごとに取引の動向を細かく確認すると、売買が激しく交錯する銘柄と、ポジションが閉じられている銘柄に二極化している状態だ。\n\n【数字で見る】（時点: 日本時間12/5(土) 20:44時点）\n・NVDA先物出来高：約4.6億ドル（24時間騰落率-7.61%）\n・AVGO先物建玉変化：-44.3%（建玉約596万ドル）\n・SOXL先物資金調達率：年率+82.0%（24時間騰落率-7.16%）\n・HIP-3全体建玉変化：-6.5%（建玉約39.8億ドル）\n\n【二極化の構造】\nNVDAの先物価格が-7.61%と下落しながらも出来高が約4.6億ドルという水準に達しているのは、下値を拾う動きとヘッジ目的の売りが真っ向からぶつかり合っていると見ている。\n一方でAVGOは価格が-4.60%と下げる中で建玉が-44.3%と減少しており、リスク回避のための手仕舞い売りが優勢な状況が窺える。\nさらにレバレッジ型のSOXLでは資金調達率が年率+82.0%と高いプラス水準にあり、下落局面でも買いポジションのコスト負担を受容する参加者が残っている。セクター一律の売りではなく、銘柄ごとの思惑が交錯する需給の温度差が生じていると分析している。\n\n【次に見るポイント】\n①約2.9億ドル規模にあるNVDA先物の建玉推移\n② AVGO先物の建玉約596万ドルからの解消ペース鈍化\n③ SOXL先物の年率+82.0%となっている資金調達率の変化",
+  "template": "半導体セクターに売り圧力がかかる中で、なぜ${{f25.symbol}}のHIP-3先物出来高が{{f25.volume}}まで高まる一方で、${{f19.symbol}}の建玉は{{f19.oi_change_pct}}とポジション解消が進んでいるのか。\n\n【半導体市場の現状】\n週末の先物市場で半導体関連銘柄が軒並み下落している。しかし銘柄ごとに取引の動向を細かく確認すると、売買が激しく交錯する銘柄と、ポジションが閉じられている銘柄に二極化している状態だ。\n\n【数字で見る】（時点: {{f25.asof}}）\n・NVDA先物出来高：{{f25.volume}}（24時間騰落率 {{f25.change_pct}}）\n・AVGO先物建玉変化：{{f19.oi_change_pct}}（建玉 {{f19.oi}}）\n・SOXL先物資金調達率：年率{{f26.funding_annual}}（24時間騰落率 {{f26.change_pct}}）\n・HIP-3全体建玉変化：{{f27.hip3_oi_change_pct}}（建玉 {{f27.hip3_oi}}）\n\n【二極化の構造】\n${{f25.symbol}}の先物価格が{{f25.change_pct}}と下落しながらも出来高が{{f25.volume}}という水準に達しているのは、下値を拾う動きとヘッジ目的の売りが真っ向からぶつかり合っていると見ている。\n一方で${{f19.symbol}}は価格が{{f19.change_pct}}と下げる中で建玉が{{f19.oi_change_pct}}と減少しており、リスク回避のための手仕舞い売りが優勢な状況が窺える。\nさらにレバレッジ型の${{f26.symbol}}では資金調達率が年率{{f26.funding_annual}}と高いプラス水準にあり、下落局面でも買いポジションのコスト負担を受容する参加者が残っている。セクター一律の売りではなく、銘柄ごとの思惑が交錯する需給の温度差が生じていると分析している。\n\n【次に見るポイント】\n① {{f25.oi}}規模にあるNVDA先物の建玉推移\n② AVGO先物の建玉{{f19.oi}}からの解消ペース鈍化\n③ SOXL先物の年率{{f26.funding_annual}}となっている資金調達率の変化",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:NVDA:hip3_top",
+  "angle": "半導体急落局面で$NVDA先物の出来高が約4.5億ドルまで急増する一方、$AVGOの建玉が-44.3%とポジション解消が進む半導体セクター内の需給の温度差を紐解く。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f25",
+    "f19",
+    "f26",
+    "f27"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-7.61%, 価格133.63, 建玉292249611USD, 24時間出来高459753343USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$133.63",
+        "change_pct": "-7.61%",
+        "oi": "約2.9億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 133.63,
+        "change_pct": -7.606,
+        "oi_usd": 292249611,
+        "vol_usd": 459753343,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-05T11:44:47.671986+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    },
+    {
+      "key": "hl:xyz:AVGO:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-44.3%: AVGO（HIP-3株式等先物） 24時間騰落率-4.60%, 価格315.79, 建玉5962058USD, 24時間出来高10838401USD, 資金調達率(年率)+5.7%",
+      "fields": {
+        "coin": "AVGO",
+        "symbol": "AVGO",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$315.79",
+        "change_pct": "-4.60%",
+        "oi": "約596万ドル",
+        "volume": "約1,084万ドル",
+        "funding_annual": "+5.7%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点",
+        "oi_change_pct": "-44.3%"
+      },
+      "raw": {
+        "mark": 315.79,
+        "change_pct": -4.595,
+        "oi_usd": 5962058,
+        "vol_usd": 10838401,
+        "funding_annual_pct": 5.74,
+        "oi_change_pct": -44.3
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:AVGO",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+      },
+      "asof": "2026-12-05T11:44:47.671863+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率-7.16%, 価格37.966, 建玉26930629USD, 24時間出来高243733817USD, 資金調達率(年率)+82.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$37.97",
+        "change_pct": "-7.16%",
+        "oi": "約2,693万ドル",
+        "volume": "約2.4億ドル",
+        "funding_annual": "+82.0%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 37.966,
+        "change_pct": -7.158,
+        "oi_usd": 26930629,
+        "vol_usd": 243733817,
+        "funding_annual_pct": 82.01
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-05T11:44:47.672004+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9535350249USD, 24時間出来高合計25501744445USD, うちHIP-3市場4199940111USD, 上場銘柄数356",
+      "fields": {
+        "total_oi": "約95.4億ドル",
+        "total_volume": "約255.0億ドル",
+        "hip3_volume": "約42.0億ドル",
+        "hip3_volume_share": "16.5%",
+        "hip3_oi": "約39.8億ドル",
+        "hip3_oi_change_pct": "-6.5%",
+        "asof": "日本時間12/5(土) 20:44時点"
+      },
+      "raw": {
+        "total_oi": 9535350249,
+        "total_vol": 25501744445,
+        "hip3_vol": 4199940111,
+        "hip3_oi": 3976117157,
+        "hip3_oi_change_pct": -6.49
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-05T11:44:47.672120+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

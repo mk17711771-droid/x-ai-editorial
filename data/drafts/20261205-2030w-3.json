@@ -1,0 +1,150 @@
+{
+  "id": "20261205-2030w-3",
+  "slot_key": "20261205-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "superseded",
+  "created_at": "2026-12-05T11:49:27.224723+00:00",
+  "text": "週末で現物市場が休む中、なぜ$SP500先物の出来高が約4.9億ドルまで集まっているのか。\n\n【相場の現状】\n暗号資産市場でボラティリティが高まる週末において、オンチェーン上のデリバティブ市場に資金の避難やヘッジの動きが見られる。現物市場が動かない時間帯にもかかわらず、主要指数先物には大きな商いが集中している状況だ。\n\n【数字で見る】（日本時間12/5(土) 20:44時点）\n・SP500先物出来高：約4.9億ドル（24時間騰落率：-1.26%）\n・SP500先物建玉：約4.8億ドル（資金調達率：年率+5.5%）\n・ナスダック100先物出来高：約5.5億ドル（24時間騰落率：-1.39%）\n・ナスダック100先物建玉：約3.5億ドル（資金調達率：年率+6.3%）\n・HIP-3全体出来高：約42.0億ドル\n\n【なぜ「歪み」なのか】\n伝統金融市場が閉じている週末に、HyperliquidのHIP-3全体で約42.0億ドルという高い出来高が記録されている。\nSP500先物は-1.26%、ナスダック100先物は-1.39%とそれぞれ小幅なマイナスで推移しているが、資金調達率はそれぞれ年率+5.5%、年率+6.3%とプラス圏を維持している。売り圧力がかかる局面でありながら買い手側が手数料を支払う状態が続いており、週末の価格変動に対して過度なパニック売りではなく慎重なポジション調整が行われていると見ている。\n\n【次に見るポイント】\n① SP500先物の出来高約4.9億ドルと建玉約4.8億ドルの推移\n② 資金調達率年率+5.5%がプラスを維持できるか\n③ ナスダック100先物の建玉約3.5億ドルの市場シェア",
+  "template": "週末で現物市場が休む中、なぜ${{f24.coin}}先物の出来高が{{f24.volume}}まで集まっているのか。\n\n【相場の現状】\n暗号資産市場でボラティリティが高まる週末において、オンチェーン上のデリバティブ市場に資金の避難やヘッジの動きが見られる。現物市場が動かない時間帯にもかかわらず、主要指数先物には大きな商いが集中している状況だ。\n\n【数字で見る】（{{f24.asof}}）\n・{{f24.coin}}先物出来高：{{f24.volume}}（24時間騰落率：{{f24.change_pct}}）\n・{{f24.coin}}先物建玉：{{f24.oi}}（資金調達率：年率{{f24.funding_annual}}）\n・{{f23.coin}}先物出来高：{{f23.volume}}（24時間騰落率：{{f23.change_pct}}）\n・{{f23.coin}}先物建玉：{{f23.oi}}（資金調達率：年率{{f23.funding_annual}}）\n・HIP-3全体出来高：{{f27.hip3_volume}}\n\n【なぜ「歪み」なのか】\n伝統金融市場が閉じている週末に、HyperliquidのHIP-3全体で{{f27.hip3_volume}}という高い出来高が記録されている。\n${{f24.coin}}先物は{{f24.change_pct}}、${{f23.coin}}先物は{{f23.change_pct}}とそれぞれ小幅なマイナスで推移しているが、資金調達率はそれぞれ年率{{f24.funding_annual}}、{{f23.funding_annual}}とプラス圏を維持している。売り圧力がかかる局面でありながら買い手側が手数料を支払う状態が続いており、週末の価格変動に対して過度なパニック売りではなく慎重なポジション調整が行われていると見ている。\n\n【次に見るポイント】\n① {{f24.coin}}先物の出来高{{f24.volume}}と建玉{{f24.oi}}の推移\n② 資金調達率年率{{f24.funding_annual}}がプラスを維持できるか\n③ {{f23.coin}}先物の建玉{{f23.oi}}の市場シェア",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "週末のリスクオフ相場でHIP-3全体の規模が約42億ドルに迫る中、S&P500先物とナスダック100先物に流れるヘッジ資金の規模を数字で追う。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f24",
+    "f23",
+    "f27"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-1.26%, 価格7270.3, 建玉483366404USD, 24時間出来高486818712USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,270",
+        "change_pct": "-1.26%",
+        "oi": "約4.8億ドル",
+        "volume": "約4.9億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 7270.3,
+        "change_pct": -1.258,
+        "oi_usd": 483366404,
+        "vol_usd": 486818712,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-05T11:44:47.671969+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.39%, 価格26761.0, 建玉351737614USD, 24時間出来高548221801USD, 資金調達率(年率)+6.3%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,761",
+        "change_pct": "-1.39%",
+        "oi": "約3.5億ドル",
+        "volume": "約5.5億ドル",
+        "funding_annual": "+6.3%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 26761.0,
+        "change_pct": -1.386,
+        "oi_usd": 351737614,
+        "vol_usd": 548221801,
+        "funding_annual_pct": 6.27
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-05T11:44:47.671950+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9535350249USD, 24時間出来高合計25501744445USD, うちHIP-3市場4199940111USD, 上場銘柄数356",
+      "fields": {
+        "total_oi": "約95.4億ドル",
+        "total_volume": "約255.0億ドル",
+        "hip3_volume": "約42.0億ドル",
+        "hip3_volume_share": "16.5%",
+        "hip3_oi": "約39.8億ドル",
+        "hip3_oi_change_pct": "-6.5%",
+        "asof": "日本時間12/5(土) 20:44時点"
+      },
+      "raw": {
+        "total_oi": 9535350249,
+        "total_vol": 25501744445,
+        "hip3_vol": 4199940111,
+        "hip3_oi": 3976117157,
+        "hip3_oi_change_pct": -6.49
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-05T11:44:47.672120+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

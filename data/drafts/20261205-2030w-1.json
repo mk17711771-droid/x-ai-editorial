@@ -1,0 +1,183 @@
+{
+  "id": "20261205-2030w-1",
+  "slot_key": "20261205-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "posted",
+  "created_at": "2026-12-05T11:47:20.366683+00:00",
+  "text": "ビットコインの急落に巻き込まれる形で、なぜマイクロストラテジー（$MSTR）の先物市場で約7,312万ドルもの商いが集まっているのか。\n\n【市場で起きていること】\n暗号資産市場全体にパニック的な売りが広がり、「ビットコインが急落し2024年2月以来の安値を記録、清算額が37.5億ドルに到達」と報じられている。現物市場が休みの週末にもかかわらず、その波及がデリバティブ市場を経由して関連銘柄の先物へダイレクトに及んでいる。\n\n【数字で見る】\n（日本時間12/5(土) 20:44時点）\n・BTC先物価格：$43,844（24時間比-14.45%）\n・BTC先物出来高：約142.2億ドル\n・MSTR先物価格：$59.31（24時間比-15.23%）\n・MSTR先物出来高：約7,312万ドル\n・MSTR資金調達率：年率-267.5%\n\n【歪みの構造】\nBTCが24時間で-14.45%と急落し、出来高約142.2億ドルという激しい売り圧力がかかる中、その余波は株式無期限先物であるMSTRへ波及している。MSTRの価格は$59.31まで売り込まれ、-15.23%の下落を記録した。\n注目すべきは、MSTRの先物市場で資金調達率が年率-267.5%という極端なマイナス圏へ沈み込んでいる点だ。売り手がコストを負担してでもショートポジションを維持する偏りが起きている。現物株の取引が止まっている週末に、オンチェーンのHIP-3市場だけで売りの注文が過剰に偏る需給が生まれていると見ている。\n\n【次に見るポイント】\n① 年率-267.5%まで沈んだMSTRの資金調達率が戻るか\n② MSTRの建玉約2,501万ドルの水準推移\n③ 暗号資産全体の急落が来週の米国株現物オープン時にどう影響するか",
+  "template": "ビットコインの急落に巻き込まれる形で、なぜマイクロストラテジー（${{f12.symbol}}）の先物市場で{{f12.volume}}もの商いが集まっているのか。\n\n【市場で起きていること】\n暗号資産市場全体にパニック的な売りが広がり、「{{f1.what}}」と報じられている。現物市場が休みの週末にもかかわらず、その波及がデリバティブ市場を経由して関連銘柄の先物へダイレクトに及んでいる。\n\n【数字で見る】\n（{{f12.asof}}）\n・BTC先物価格：{{f2.price}}（24時間比{{f2.change_pct}}）\n・BTC先物出来高：{{f2.volume}}\n・MSTR先物価格：{{f12.price}}（24時間比{{f12.change_pct}}）\n・MSTR先物出来高：{{f12.volume}}\n・MSTR資金調達率：年率{{f12.funding_annual}}\n\n【歪みの構造】\n${{f2.symbol}}が24時間で{{f2.change_pct}}と急落し、出来高{{f2.volume}}という激しい売り圧力がかかる中、その余波は株式無期限先物である${{f12.symbol}}へ波及している。MSTRの価格は{{f12.price}}まで売り込まれ、{{f12.change_pct}}の下落を記録した。\n注目すべきは、MSTRの先物市場で資金調達率が年率{{f12.funding_annual}}という極端なマイナス圏へ沈み込んでいる点だ。売り手がコストを負担してでもショートポジションを維持する偏りが起きている。現物株の取引が止まっている週末に、オンチェーンのHIP-3市場だけで売りの注文が過剰に偏る需給が生まれていると見ている。\n\n【次に見るポイント】\n① 年率{{f12.funding_annual}}まで沈んだMSTRの資金調達率が戻るか\n② MSTRの建玉{{f12.oi}}の水準推移\n③ 暗号資産全体の急落が来週の米国株現物オープン時にどう影響するか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:MSTR:funding_extreme",
+  "angle": "ビットコイン急落の波及が株式先物に向かい、$MSTRの資金調達率が年率-267.5%までショートに極端に傾いている歪みと需給構造を解説する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f12",
+    "f1",
+    "f2",
+    "f27"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MSTR:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: MSTR（HIP-3株式等先物） 24時間騰落率-15.23%, 価格59.31, 建玉25011184USD, 24時間出来高73124902USD, 資金調達率(年率)-267.5%",
+      "fields": {
+        "coin": "MSTR",
+        "symbol": "MSTR",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$59.31",
+        "change_pct": "-15.23%",
+        "oi": "約2,501万ドル",
+        "volume": "約7,312万ドル",
+        "funding_annual": "-267.5%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 59.31,
+        "change_pct": -15.225,
+        "oi_usd": 25011184,
+        "vol_usd": 73124902,
+        "funding_annual_pct": -267.53,
+        "us_change_pct": -9.245
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MSTR",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+      },
+      "asof": "2026-12-05T11:44:47.671684+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "news:bitcoin-crash-dec-2026",
+      "kind": "hl",
+      "asof": "2026-12-05T02:15:49.127317+00:00",
+      "expires_at": "2026-12-06T14:15:49.127328+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-05T01:55:25Z",
+      "summary": "ビットコインが一時4万2000ドル（約675万円）まで急落し、2024年2月以来の安値を更新した。市場全体の急変動に伴い、直近24時間の暗号資産全体の清算額は37.5億ドルに達している。Hyperliquidなどの市場でもクジラによるショートポジションの増加などが観測されている。",
+      "fields": {
+        "headline": "ビットコイン一時4.2万ドル(675万円)まで急落、2024年2月以来の安値｜24時間の清算は37.5億ドル",
+        "what": "ビットコインが急落し2024年2月以来の安値を記録、清算額が37.5億ドルに到達",
+        "status": "確定",
+        "who": "暗号資産市場全体"
+      },
+      "raw": {},
+      "source": {
+        "name": "CRYPTO TIMES・Crypto Briefing・TradingView",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-14.45%, 価格43844.0, 建玉2194709235USD, 24時間出来高14217451070USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$43,844",
+        "change_pct": "-14.45%",
+        "oi": "約21.9億ドル",
+        "volume": "約142.2億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/5(土) 20:44時点",
+        "asof_short": "20:44時点"
+      },
+      "raw": {
+        "mark": 43844.0,
+        "change_pct": -14.454,
+        "oi_usd": 2194709235,
+        "vol_usd": 14217451070,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-05T11:44:47.671415+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9535350249USD, 24時間出来高合計25501744445USD, うちHIP-3市場4199940111USD, 上場銘柄数356",
+      "fields": {
+        "total_oi": "約95.4億ドル",
+        "total_volume": "約255.0億ドル",
+        "hip3_volume": "約42.0億ドル",
+        "hip3_volume_share": "16.5%",
+        "hip3_oi": "約39.8億ドル",
+        "hip3_oi_change_pct": "-6.5%",
+        "asof": "日本時間12/5(土) 20:44時点"
+      },
+      "raw": {
+        "total_oi": 9535350249,
+        "total_vol": 25501744445,
+        "hip3_vol": 4199940111,
+        "hip3_oi": 3976117157,
+        "hip3_oi_change_pct": -6.49
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-05T11:44:47.672120+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+    },
+    {
+      "name": "CRYPTO TIMES・Crypto Briefing・TradingView",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2129181367233544344",
+  "posted_at": "2026-12-05T11:49:31.264995+00:00"
+}
