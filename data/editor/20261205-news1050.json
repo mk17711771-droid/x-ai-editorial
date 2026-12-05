@@ -1,0 +1,83 @@
+[
+  {
+    "fact_ids": [
+      "f24"
+    ],
+    "topic_key": "hl:xyz:NVDA:hip3_top",
+    "angle": "エヌビディアの「決算報告書の提出遅れ」と「内部統制の不備」という衝撃的なニュースを受け、HIP-3先物市場で$NVDAが-11.16%と急落。現物市場の閉場後も、オンチェーン先物が先行してリスクを織り込んでいます。",
+    "scores": {
+      "novelty": 20,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 96,
+    "reason": "最重要銘柄のネガティブニュースに対し、HIP-3先物が2桁の下落で即座に反応している「歪み」の鮮度が極めて高い。"
+  },
+  {
+    "fact_ids": [
+      "f11"
+    ],
+    "topic_key": "hl:xyz:MSTR:funding_extreme",
+    "angle": "$BTC暴落に連動し$MSTR先物も-17.02%の急落。資金調達率が年率-375.6%まで深く沈み込んでおり、価格の下落以上にショートの過熱が異常なレベルに達しています。",
+    "scores": {
+      "novelty": 18,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "ビットコイン暴落の裏で、レバレッジ銘柄の先物市場に起きている極端な需給の偏りを具体的な数字で示せている。"
+  },
+  {
+    "fact_ids": [
+      "f1"
+    ],
+    "topic_key": "hl:BTC:volume_top",
+    "angle": "ビットコインが24時間で-16.78%と暴落し、4万3000ドル台まで急落。Hyperliquidでの出来高が134億ドル（約2兆円）を超える異常事態となっており、パニック的な売りと買い戻しが交錯しています。",
+    "scores": {
+      "novelty": 17,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 15
+    },
+    "total": 89,
+    "reason": "Googleトレンドでも「暴落」が急増する中、オンチェーンDEXでの圧倒的な出来高という独自の数字で市場の激しさを伝えている。"
+  },
+  {
+    "fact_ids": [
+      "f5",
+      "f21"
+    ],
+    "topic_key": "hl:xyz:ANT:volume_top",
+    "angle": "全面安の市場で$ANTが+2.22%と唯一の逆行高。資金調達率が年率+178.6%まで跳ね上がっており、リスクオフの流れに抗ってロングが殺到する異様な需給の歪みが発生しています。",
+    "scores": {
+      "novelty": 19,
+      "interest": 15,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 89,
+    "reason": "全体が崩れる中で「1つだけ逆」という違和感を突いた切り口であり、FRの異常値がそれを裏付けている。"
+  },
+  {
+    "fact_ids": [
+      "f23"
+    ],
+    "topic_key": "hl:xyz:SP500:hip3_top",
+    "angle": "米国株の急落を受け、HIP-3の$SP500先物も出来高5.5億ドルを伴い下落。指標銘柄として資金が流出しており、デリバティブ市場でも弱気姿勢が鮮明になっています。",
+    "scores": {
+      "novelty": 15,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 15
+    },
+    "total": 84,
+    "reason": "指数の動きを主役にするルールに合致しており、実需の出来高を伴った下落である点を評価。"
+  }
+]
