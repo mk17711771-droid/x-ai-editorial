@@ -1207,7 +1207,7 @@ def test_stray_dollar_before_non_price_removed():
     from aiedit import checks
     facts = {"f1": {"fields": {"change_pct": "+5.53%", "asof": "米国11/3終値", "price": "$145.45", "symbol": "COIN"}}}
     out = checks.render("前日比${{f1.change_pct}}、QQQ（${{f1.asof}}）、価格{{f1.price}}、${{f1.symbol}}", facts)
-    assert out == "前日比+5.53%、QQQ（米国11/3終値）、価格$145.45、$COIN"
+    assert out == "前日比+5.53%、QQQ（米国11/3終値）、価格$145.45、コインベース（$COIN）"
 
 
 def test_leveraged_etf_vs_underlying_rejected():
@@ -1992,3 +1992,24 @@ def test_btc_big_move_day_shortens_symbol_cooldown(isolated, monkeypatch):
     checks.BIG_MOVE_SYMS.add("BTC")
     assert not any("直近に投稿済み" in e for e in checks.check_text("$BTCが-9.88%。", "hl:BTC:big_move", "short"))
     checks.BIG_MOVE_SYMS.clear()
+
+
+def test_add_ja_names_first_mention_only():
+    """12/5: ティッカーだけでは何の会社か伝わらない（$SKHX が1行目の投稿は中央値66.5）。最初の1回に社名を添える。"""
+    from aiedit import checks
+    t = checks.add_ja_names("$SKHXの先物で年率+320.3%。\n\nSKHXの建玉は約1億ドル。")
+    assert t.startswith("SKハイニックス（$SKHX）の先物")
+    assert t.count("SKハイニックス") == 1
+    # 社名がすでにある・括弧の中・速報の見出しの中は書き換えない
+    assert checks.add_ja_names("$SKHX（SKハイニックス株の先物）") == "$SKHX（SKハイニックス株の先物）"
+    assert checks.add_ja_names("SK Hynix（SKHX）") == "SK Hynix（SKHX）"
+    assert checks.add_ja_names("「NVDAの先物を追加」。$NVDA先物は-0.5%。") == "「NVDAの先物を追加」。エヌビディア（$NVDA）先物は-0.5%。"
+    # 別の語の一部（EMU・COINBASE）には付けない
+    assert checks.add_ja_names("EMU圏とCOINBASE") == "EMU圏とCOINBASE"
+
+
+def test_render_adds_ja_name():
+    from aiedit import checks
+    facts = {"f1": {"fields": {"coin": "xyz:SKHX", "symbol": "SKHX", "funding_annual": "+320.3%"}}}
+    out = checks.render("${{f1.symbol}}の資金調達率が{{f1.funding_annual}}。", facts)
+    assert "SKハイニックス（$SKHX）" in out

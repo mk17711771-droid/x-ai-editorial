@@ -131,11 +131,32 @@ def render(template: str, facts: dict[str, dict]) -> str:
         wrong, _, right = ln.partition("\t")
         if wrong and right:
             text = text.replace(wrong, right)
+    text = add_ja_names(text)
     # 時点の重複（「米国11/20終値が-14.01%（米国11/20終値）」）を1つにする（11/21 note記事）
     text = re.sub(r"(米国\d{1,2}/\d{1,2}(?:\([月火水木金土日]\))?終値)([^。\n]{0,30}?)（\1）", r"\1\2", text)
     # Markdownの記号（`コード`・**太字**）はXではそのまま表示されてしまうので外す
     text = text.replace("`", "").replace("**", "")
     return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def add_ja_names(text: str) -> str:
+    """ティッカーだけでは何の会社か伝わらない（管理者の指示 12/4「知らない人にも分かる言葉で」）。
+    本文で最初に出てくるティッカーに日本語の社名を添える（「$SKHXの先物」→「SKハイニックス（$SKHX）の先物」）。
+    社名がすでに本文にあるとき・括弧の中のティッカー（「SK Hynix（SKHX）」）は何もしない。社名は config/ticker_ja.txt。
+    12/5 の分析: 1行目の主役が $SKHX の投稿は24時間表示の中央値 66.5（$SOXL 214・S&P500 220）。"""
+    for ln in read_list("ticker_ja.txt"):
+        tk, _, ja = ln.partition("\t")
+        tk, ja = tk.strip(), ja.strip()
+        if not tk or not ja or ja in text:
+            continue
+        for m in re.finditer(rf"(?<![A-Za-z0-9:$])\$?{re.escape(tk)}(?![A-Za-z0-9])", text):
+            before = text[:m.start()]
+            # 速報の見出し（「」の中）は書き換えない。括弧の中のティッカーは、すでに名前の言い換えなのでそのまま
+            if before.count("「") > before.count("」") or before[-1:] in ("（", "("):
+                continue
+            text = before + f"{ja}（{m.group(0)}）" + text[m.end():]
+            break
+    return text
 
 
 def normalize_cashtags(text: str, limit: int = 1) -> str:
