@@ -515,8 +515,16 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
             errors = checks.news_fact_missing(tmpl, usable)
             # 速報に添える市場の数字が、直近12時間に投稿した切り口と同じなら使わない（12/1 10:23 と 13:52 で $SOXL の建玉-52%・-53% を2回）
             recent_topics = {str(p.get("topic_key")) for p in store.recent_posts(12)}
+            # ただし速報そのものの銘柄（見出し・説明に出てくる銘柄）の数字は、いちばん関係が深いので使ってよい
+            # （12/5 11時「ビットコイン一時4.2万ドルまで急落」の速報が、朝の通常の投稿でBTCの数字を使っていたため2回とも破棄された）
+            news_text = " ".join(str((f.get("fields") or {}).get(k, "")) for f in usable.values()
+                                 for k in ("headline", "what") if (f.get("fields") or {}).get(k)).upper()
+            news_text += " BTC" if re.search(r"ビットコイン", news_text) else ""
+            news_text += " ETH" if re.search(r"イーサリアム|イーサ", news_text) else ""
+            news_text += " HYPE" if re.search(r"HYPERLIQUID|ハイパーリキッド", news_text) else ""
             dup = [fid for fid, _ in checks.PLACEHOLDER.findall(tmpl)
-                   if str((usable.get(fid) or {}).get("key", "")) in recent_topics]
+                   if str((usable.get(fid) or {}).get("key", "")) in recent_topics
+                   and str(((usable.get(fid) or {}).get("fields") or {}).get("coin", "")).split(":")[-1].upper() not in news_text]
             if not errors and dup:
                 errors = [f"速報に添えた市場の数字（{usable[dup[0]]['key']}）は直近12時間に投稿済みの切り口。別の数字にする"]
         if not errors:
