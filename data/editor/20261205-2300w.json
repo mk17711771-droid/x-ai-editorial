@@ -1,0 +1,67 @@
+[
+  {
+    "fact_ids": [
+      "f24"
+    ],
+    "topic_key": "hl:xyz:SP500:hip3_top",
+    "angle": "週末の現物市場閉場中、S&P500のHIP-3先物市場で建玉が4.7億ドル規模まで拡大し、週明けを控えた資金流入の動きを捉える切り口。",
+    "scores": {
+      "novelty": 18,
+      "interest": 19,
+      "evidence": 18,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 91,
+    "reason": "最優先主役であるS&P500の先物データであり、直近トピックと重ならず資金の集積度を具体的な数字で提示できるため最高評価。"
+  },
+  {
+    "fact_ids": [
+      "f23"
+    ],
+    "topic_key": "hl:xyz:NVDA:hip3_top",
+    "angle": "エヌビディア先物が24時間で-4.34%と軟調な推移を見せる一方、資金調達率が年率+326.4%とロング過熱が続く価格と需給のねじれを追う切り口。",
+    "scores": {
+      "novelty": 16,
+      "interest": 20,
+      "evidence": 19,
+      "utility": 18,
+      "insight": 17
+    },
+    "total": 90,
+    "reason": "投資家の関心が最も高いNVDAを主役に据え、価格下落と高い資金調達率の乖離という違和感を明確に示せる。"
+  },
+  {
+    "fact_ids": [
+      "f18"
+    ],
+    "topic_key": "hl:xyz:AVGO:oi_change",
+    "angle": "大手半導体株ブロードコム（$AVGO）の先物市場で、24時間で建玉が-45.7%と急激に減少しているポジション調整の異変に着目する切り口。",
+    "scores": {
+      "novelty": 19,
+      "interest": 17,
+      "evidence": 18,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 89,
+    "reason": "「量の異変」である建玉の24時間急減を扱っており、主要半導体銘柄の撤退行動を客観的数字で示せる点が優れる。"
+  },
+  {
+    "fact_ids": [
+      "f14",
+      "f25"
+    ],
+    "topic_key": "hl:xyz:SOXL:funding_extreme",
+    "angle": "SOXL先物が-5.20%と下落する中で、資金調達率が年率+620.2%に跳ね上がっている個人投資家に人気の銘柄の需給偏向を解説する切り口。",
+    "scores": {
+      "novelty": 12,
+      "interest": 20,
+      "evidence": 19,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 85,
+    "reason": "一番通じる主役SOXLと極端な数字（FR+620.2%）の組み合わせだが、直近トピックで頻出しているため新規性を減点。"
+  }
+]
