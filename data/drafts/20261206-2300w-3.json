@@ -1,0 +1,72 @@
+{
+  "id": "20261206-2300w-3",
+  "slot_key": "20261206-2300w",
+  "slot_theme": "23:13 週末の夜: 週明けの米国市場の前に、HIP-3株式先物が示している方向（金曜終値との差・資金調達率の偏り）",
+  "status": "superseded",
+  "created_at": "2026-12-06T14:13:13.520845+00:00",
+  "text": "$HYPEの先物市場で出来高約5.0億ドルという大きな商いが集まってる。\n\n23:08時点で24時間騰落率は+7.74%。\n建玉も約11.8億ドルと分厚いポジションが維持されている状態だな。\n\n資金調達率は年率+11.0%の水準だし、過剰なロングというより強い需給を感じる。",
+  "template": "${{f3.coin}}の先物市場で出来高{{f3.volume}}という大きな商いが集まってる。\n\n{{f3.asof_short}}で24時間騰落率は{{f3.change_pct}}。\n建玉も{{f3.oi}}と分厚いポジションが維持されている状態だな。\n\n資金調達率は{{f3.funding_annual}}の水準だし、過剰なロングというより強い需給を感じる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:HYPE:volume_top",
+  "angle": "暗号資産市場全体の戻り歩調の中で、HYPEが24時間で+7.74%急騰し建玉11.77億ドル・出来高4.95億ドルを記録している異変を捉える切り口。",
+  "scores": {
+    "novelty": 15,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 15,
+    "insight": 16
+  },
+  "total": 83,
+  "fact_ids": [
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "hl:HYPE:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: HYPE（無期限先物） 24時間騰落率+7.74%, 価格61.973, 建玉1177694633USD, 24時間出来高495081253USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "HYPE",
+        "symbol": "HYPE",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$61.97",
+        "change_pct": "+7.74%",
+        "oi": "約11.8億ドル",
+        "volume": "約5.0億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/6(日) 23:08時点",
+        "asof_short": "23:08時点"
+      },
+      "raw": {
+        "mark": 61.973,
+        "change_pct": 7.742,
+        "oi_usd": 1177694633,
+        "vol_usd": 495081253,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "HYPE",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/HYPE"
+      },
+      "asof": "2026-12-06T14:08:17.868927+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/HYPE"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
