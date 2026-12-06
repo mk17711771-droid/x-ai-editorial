@@ -1,0 +1,115 @@
+{
+  "id": "20261206-1215w-2",
+  "slot_key": "20261206-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "superseded",
+  "created_at": "2026-12-06T03:33:49.521150+00:00",
+  "text": "BTCが24時間比-0.19%と横ばいの週末に、$SOLが逆行高を見せてる。\n\nHyperliquidの無期限先物で出来高が約3.4億ドルに達して、24時間で+4.23%まで伸ばしてるな。\n\n動かないBTCを横目に、明確な資金シフトが起きてるっぽい。",
+  "template": "{{f1.coin}}が24時間比{{f1.change_pct}}と横ばいの週末に、${{f5.coin}}が逆行高を見せてる。\n\nHyperliquidの無期限先物で出来高が{{f5.volume}}に達して、24時間で{{f5.change_pct}}まで伸ばしてるな。\n\n動かないBTCを横目に、明確な資金シフトが起きてるっぽい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:SOL:volume_top",
+  "angle": "ビットコインが24時間比-0.19%と膠着する週末に、ソラナ（$SOL）が+4.23%逆行高を見せ出来高3.4億ドル超えを記録している資金シフトを切り取る。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 86,
+  "fact_ids": [
+    "f5",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "hl:SOL:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SOL（無期限先物） 24時間騰落率+4.23%, 価格59.495, 建玉259479756USD, 24時間出来高343181659USD, 資金調達率(年率)-0.2%",
+      "fields": {
+        "coin": "SOL",
+        "symbol": "SOL",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$59.49",
+        "change_pct": "+4.23%",
+        "oi": "約2.6億ドル",
+        "volume": "約3.4億ドル",
+        "funding_annual": "-0.2%",
+        "asof": "日本時間12/6(日) 12:33時点",
+        "asof_short": "12:33時点"
+      },
+      "raw": {
+        "mark": 59.495,
+        "change_pct": 4.231,
+        "oi_usd": 259479756,
+        "vol_usd": 343181659,
+        "funding_annual_pct": -0.17
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "SOL",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/SOL"
+      },
+      "asof": "2026-12-06T03:33:08.912212+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-0.19%, 価格44355.0, 建玉2340736602USD, 24時間出来高7198259272USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$44,355",
+        "change_pct": "-0.19%",
+        "oi": "約23.4億ドル",
+        "volume": "約72.0億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/6(日) 12:33時点",
+        "asof_short": "12:33時点"
+      },
+      "raw": {
+        "mark": 44355.0,
+        "change_pct": -0.187,
+        "oi_usd": 2340736602,
+        "vol_usd": 7198259272,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-06T03:33:08.912011+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/SOL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
