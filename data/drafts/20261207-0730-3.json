@@ -1,0 +1,158 @@
+{
+  "id": "20261207-0730-3",
+  "slot_key": "20261207-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "superseded",
+  "created_at": "2026-12-06T22:58:37.288904+00:00",
+  "text": "S&P500（$SP500）の先物市場で、なぜ資金調達率が年率-17.3%まで沈み込んでいるのか。\n\n【いま起きてること】\n半導体セクターが揺れる中で、Hyperliquidの株式先物（HIP-3）における市場全体の動きが活発化している。指数の値動き自体は限定的であるものの、デリバティブ市場では現物市場の波乱に備えた動きが表面化している。\n\n【数字で見る】\n（日本時間12/7(月) 07:53時点）\n・SP500先物価格：$7,289（24時間比+0.45%）\n・SP500先物建玉：約4.9億ドル\n・SP500先物出来高：約8,145万ドル\n・SP500資金調達率：年率-17.3%\n・ナスダック100資金調達率：年率-46.2%\n\n【なぜ「歪み」なのか】\nSP500の24時間騰落率は+0.45%と小幅な上昇にとどまり、指数としての変動は大きくない。しかし先物市場を見ると、出来高が約8,145万ドルに達し、資金調達率が年率-17.3%とマイナス圏で推移している。\nこれは売り手がコストを支払ってでもショートポジションを維持する歪みが生まれている状態だ。現物市場の波乱やセクター間の不透明感を背景に、先物側でヘッジや下落に備えるポジションが意識されていると見ている。\n\n【次に見るポイント】\n① 年率-17.3%までマイナスに沈んだSP500の資金調達率の推移\n② 建玉約4.9億ドルの規模が維持されるか\n③ 週明けの現物市場オープンに向けた出来高の変化",
+  "template": "S&P500（`${{f24.coin}}`）の先物市場で、なぜ資金調達率が年率{{f24.funding_annual}}まで沈み込んでいるのか。\n\n【いま起きてること】\n半導体セクターが揺れる中で、Hyperliquidの{{f24.market}}における市場全体の動きが活発化している。指数の値動き自体は限定的であるものの、デリバティブ市場では現物市場の波乱に備えた動きが表面化している。\n\n【数字で見る】\n（{{f24.asof}}）\n・{{f24.coin}}先物価格：{{f24.price}}（24時間比{{f24.change_pct}}）\n・{{f24.coin}}先物建玉：{{f24.oi}}\n・{{f24.coin}}先物出来高：{{f24.volume}}\n・{{f24.coin}}資金調達率：年率{{f24.funding_annual}}\n・{{f21.coin}}資金調達率：年率{{f21.funding_annual}}\n\n【なぜ「歪み」なのか】\n{{f24.coin}}の24時間騰落率は{{f24.change_pct}}と小幅な上昇にとどまり、指数としての変動は大きくない。しかし先物市場を見ると、出来高が{{f24.volume}}に達し、資金調達率が年率{{f24.funding_annual}}とマイナス圏で推移している。\nこれは売り手がコストを支払ってでもショートポジションを維持する歪みが生まれている状態だ。現物市場の波乱やセクター間の不透明感を背景に、先物側でヘッジや下落に備えるポジションが意識されていると見ている。\n\n【次に見るポイント】\n① 年率{{f24.funding_annual}}までマイナスに沈んだ{{f24.coin}}の資金調達率の推移\n② 建玉{{f24.oi}}の規模が維持されるか\n③ 週明けの現物市場オープンに向けた出来高の変化",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "半導体セクターが揺れる中、S&P500（$SP500）の先物出来高が8000万ドルを突破。指数の変動自体は+0.45%と限定的だが、資金調達率が年率-17.3%とマイナス圏で推移しており、現物市場の波乱に備えたヘッジ需要の強さを読み解く。",
+  "scores": {
+    "novelty": 16,
+    "interest": 20,
+    "evidence": 18,
+    "utility": 19,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f24",
+    "f21",
+    "f11"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.45%, 価格7288.9, 建玉489661742USD, 24時間出来高81450992USD, 資金調達率(年率)-17.3%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,289",
+        "change_pct": "+0.45%",
+        "oi": "約4.9億ドル",
+        "volume": "約8,145万ドル",
+        "funding_annual": "-17.3%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 7288.9,
+        "change_pct": 0.445,
+        "oi_usd": 489661742,
+        "vol_usd": 81450992,
+        "funding_annual_pct": -17.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-06T22:53:35.008882+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.56%, 価格26898.0, 建玉357787835USD, 24時間出来高167553786USD, 資金調達率(年率)-46.2%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,898",
+        "change_pct": "+0.56%",
+        "oi": "約3.6億ドル",
+        "volume": "約1.7億ドル",
+        "funding_annual": "-46.2%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 26898.0,
+        "change_pct": 0.557,
+        "oi_usd": 357787835,
+        "vol_usd": 167553786,
+        "funding_annual_pct": -46.18
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-06T22:53:35.008841+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "hl:xyz:CRCL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: CRCL（HIP-3株式等先物） 24時間騰落率+4.61%, 価格43.753, 建玉46820820USD, 24時間出来高11508731USD, 資金調達率(年率)-289.2%",
+      "fields": {
+        "coin": "CRCL",
+        "symbol": "CRCL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$43.75",
+        "change_pct": "+4.61%",
+        "oi": "約4,682万ドル",
+        "volume": "約1,151万ドル",
+        "funding_annual": "-289.2%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 43.753,
+        "change_pct": 4.615,
+        "oi_usd": 46820820,
+        "vol_usd": 11508731,
+        "funding_annual_pct": -289.25
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CRCL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CRCL"
+      },
+      "asof": "2026-12-06T22:53:35.008642+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CRCL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

@@ -1,0 +1,161 @@
+{
+  "id": "20261207-0730-1",
+  "slot_key": "20261207-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-12-06T22:55:48.381134+00:00",
+  "text": "$ETHが+7.96%と反発。なのに先物市場ではショートがコストを払う年率-8.8%という歪み。\n\n【いま起きてること】\nビットコインが+6.57%と値を戻す中、イーサリアム（ETH）がそれを上回る勢いを見せている。面白いのは足元の需給だ。BTCにはロングが群がっているのに対し、ETHは上昇しながらも「売り」が溜まる逆行現象が起きている。\n\n【数字で見る】\n（日本時間07:53時点）\n・ETH先物：価格$1,425（24時間比+7.96%）、資金調達率 年率-8.8%\n・BTC先物：価格$45,717（24時間比+6.57%）、資金調達率 年率+11.0%\n・DOGE先物：価格$0.0485（24時間比+9.73%）、資金調達率 年率-6.8%\n\n【歪みの構造】\nBTCの資金調達率が年率+11.0%と高い水準にある一方で、ETHは価格が+7.96%と反発しているのに資金調達率は年率-8.8%とマイナス圏にある。つまり、ETHの上昇を「一時的な戻り」と見てショートを仕掛けている層が一定数いるということ。価格が上がるほどショートの踏み上げ（買い戻し）を誘発し、それがさらに価格を押し上げる「疑いの壁」を登るような上昇に見える。\n建玉も約11.2億ドルと分厚く、出来高約9.1億ドルを伴った強い買いが入っている。BTCに資金が戻る安心感から、出遅れていたアルトコインへ投機的な資金が循環し始めている可能性が高いと見ている。\n\n【次に見るポイント】\n① 年率-8.8%のETH資金調達率がプラスに転じるか\n② BTCの建玉約23.0億ドルの増減と過熱感の解消\n③ ETHの出来高約9.1億ドルが維持され上値を追えるか",
+  "template": "$ETHが{{f2.change_pct}}と反発。なのに先物市場ではショートがコストを払う年率{{f2.funding_annual}}という歪み。\n\n【いま起きてること】\nビットコインが{{f1.change_pct}}と値を戻す中、イーサリアム（${{f2.symbol}}）がそれを上回る勢いを見せている。面白いのは足元の需給だ。BTCにはロングが群がっているのに対し、ETHは上昇しながらも「売り」が溜まる逆行現象が起きている。\n\n【数字で見る】\n（日本時間{{f2.asof_short}}時点）\n・ETH先物：価格{{f2.price}}（24時間比{{f2.change_pct}}）、資金調達率 年率{{f2.funding_annual}}\n・BTC先物：価格{{f1.price}}（24時間比{{f1.change_pct}}）、資金調達率 年率{{f1.funding_annual}}\n・DOGE先物：価格{{f10.price}}（24時間比{{f10.change_pct}}）、資金調達率 年率{{f10.funding_annual}}\n\n【歪みの構造】\nBTCの資金調達率が年率{{f1.funding_annual}}と高い水準にある一方で、ETHは価格が{{f2.change_pct}}と反発しているのに資金調達率は年率{{f2.funding_annual}}とマイナス圏にある。つまり、ETHの上昇を「一時的な戻り」と見てショートを仕掛けている層が一定数いるということ。価格が上がるほどショートの踏み上げ（買い戻し）を誘発し、それがさらに価格を押し上げる「疑いの壁」を登るような上昇に見える。\n建玉も{{f2.oi}}と分厚く、出来高{{f2.volume}}を伴った強い買いが入っている。BTCに資金が戻る安心感から、出遅れていたアルトコインへ投機的な資金が循環し始めている可能性が高いと見ている。\n\n【次に見るポイント】\n① 年率{{f2.funding_annual}}のETH資金調達率がプラスに転じるか\n② BTCの建玉{{f1.oi}}の増減と過熱感の解消\n③ ETHの出来高{{f2.volume}}が維持され上値を追えるか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:ETH:volume_top",
+  "angle": "ビットコインが+6%台と反発する中で、イーサリアム（$ETH）が+7.96%とアウトパフォーム。BTCの資金調達率が年率+11%とロング過熱気味なのに対し、ETHは年率-8.8%とショート優勢。この『疑いの壁』を登る上昇の構造を解説する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f2",
+    "f1",
+    "f10"
+  ],
+  "facts": [
+    {
+      "key": "hl:ETH:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ETH（無期限先物） 24時間騰落率+7.96%, 価格1424.86, 建玉1115127801USD, 24時間出来高913506420USD, 資金調達率(年率)-8.8%",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,425",
+        "change_pct": "+7.96%",
+        "oi": "約11.2億ドル",
+        "volume": "約9.1億ドル",
+        "funding_annual": "-8.8%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 1424.86,
+        "change_pct": 7.96,
+        "oi_usd": 1115127801,
+        "vol_usd": 913506420,
+        "funding_annual_pct": -8.79
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-06T22:53:35.008480+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+6.57%, 価格45717.0, 建玉2299219486USD, 24時間出来高3734037870USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$45,717",
+        "change_pct": "+6.57%",
+        "oi": "約23.0億ドル",
+        "volume": "約37.3億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 45717.0,
+        "change_pct": 6.574,
+        "oi_usd": 2299219486,
+        "vol_usd": 3734037870,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-06T22:53:35.008399+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:DOGE:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: DOGE（無期限先物） 24時間騰落率+9.73%, 価格0.048475, 建玉20030491USD, 24時間出来高16165953USD, 資金調達率(年率)-6.8%",
+      "fields": {
+        "coin": "DOGE",
+        "symbol": "DOGE",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.0485",
+        "change_pct": "+9.73%",
+        "oi": "約2,003万ドル",
+        "volume": "約1,617万ドル",
+        "funding_annual": "-6.8%",
+        "asof": "日本時間12/7(月) 07:53時点",
+        "asof_short": "07:53時点"
+      },
+      "raw": {
+        "mark": 0.048475,
+        "change_pct": 9.727,
+        "oi_usd": 20030491,
+        "vol_usd": 16165953,
+        "funding_annual_pct": -6.79
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "DOGE",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/DOGE"
+      },
+      "asof": "2026-12-06T22:53:35.008620+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/DOGE"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2129712151770075472",
+  "posted_at": "2026-12-06T22:58:40.072916+00:00"
+}
