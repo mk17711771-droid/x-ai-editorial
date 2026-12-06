@@ -2013,3 +2013,38 @@ def test_render_adds_ja_name():
     facts = {"f1": {"fields": {"coin": "xyz:SKHX", "symbol": "SKHX", "funding_annual": "+320.3%"}}}
     out = checks.render("${{f1.symbol}}の資金調達率が{{f1.funding_annual}}。", facts)
     assert "SKハイニックス（$SKHX）" in out
+
+
+def test_funding_direction_must_match_previous_record():
+    """12/6 7:59「$SOXLの資金調達率が年率+108.0%まで跳ね上がっている」→ 前夜は年率+620.2%（実際は下がっていた）。"""
+    from aiedit import checks
+    facts = {"f1": {"fields": {"coin": "xyz:SOXL", "symbol": "SOXL", "funding_annual": "+108.0%", "change_pct": "+14.84%"},
+                    "raw": {"funding_annual_pct": 107.99}}}
+    up = "${{f1.symbol}}の先物、資金調達率が年率{{f1.funding_annual}}まで跳ね上がっている。"
+    assert checks.funding_direction_errors(up, facts, {"SOXL": 620.21})
+    # 前の記録より本当に上がっていれば通す・前の記録がなければ通す・水準だけなら通す
+    assert not checks.funding_direction_errors(up, facts, {"SOXL": 5.5})
+    assert not checks.funding_direction_errors(up, facts, {})
+    assert not checks.funding_direction_errors("${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}と高い水準。", facts, {"SOXL": 620.21})
+    # 値動き（価格）の「急騰」は資金調達率の向きとは別
+    assert not checks.funding_direction_errors("${{f1.symbol}}が{{f1.change_pct}}と急騰する中で、資金調達率は年率{{f1.funding_annual}}。", facts, {"SOXL": 620.21})
+    # マイナス側: 前の記録 -400% → 今 -100% なのに「沈み込んでいる」は逆
+    neg = {"f1": {"fields": {"coin": "xyz:SOXL", "symbol": "SOXL", "funding_annual": "-100.0%"}, "raw": {"funding_annual_pct": -100.0}}}
+    assert checks.funding_direction_errors("資金調達率が年率{{f1.funding_annual}}まで沈み込んでいる。", neg, {"SOXL": -400.0})
+    assert not checks.funding_direction_errors("資金調達率が年率{{f1.funding_annual}}まで沈み込んでいる。", neg, {"SOXL": 10.0})
+
+
+def test_recent_funding_reads_previous_facts(tmp_path, monkeypatch):
+    import json as _json
+    from aiedit import pipeline, store
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-05T23:00:00+00:00")
+    (tmp_path / "facts").mkdir()
+    def fact(at, v):
+        return {"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"funding_annual_pct": v}, "asof": at}
+    (tmp_path / "facts" / "20261205-2300w.json").write_text(_json.dumps([fact("2026-12-05T14:34:00+00:00", 620.2)]))
+    (tmp_path / "facts" / "20261205-2030w.json").write_text(_json.dumps([fact("2026-12-05T11:44:00+00:00", 82.0)]))
+    # 今の回（45分以内）と古すぎる記録は使わない
+    (tmp_path / "facts" / "20261206-0730w.json").write_text(_json.dumps([fact("2026-12-05T22:57:00+00:00", 108.0)]))
+    (tmp_path / "facts" / "20261205-0730w.json").write_text(_json.dumps([fact("2026-12-04T22:32:00+00:00", 6.4)]))
+    assert pipeline.recent_funding() == {"SOXL": 620.2}

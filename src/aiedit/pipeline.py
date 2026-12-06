@@ -489,6 +489,40 @@ def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | N
     return None
 
 
+def recent_funding(hours: float = 12, gap_minutes: float = 45) -> dict[str, float]:
+    """直近の材料（data/facts/*.json）に残っている、銘柄ごとの一番新しい資金調達率（年率%）。今の回の材料は除く（45分以上前）。
+    資金調達率が「跳ね上がった」「沈み込んだ」と書くときに、向きが記録と合っているかを確かめる（checks.funding_direction_errors）。"""
+    now = now_utc()
+    days = {(now - timedelta(days=d)).astimezone(JST).strftime("%Y%m%d") for d in (0, 1)}
+    best: dict[str, tuple[datetime, float]] = {}
+    fdir = store._path("facts")
+    if not fdir.exists():
+        return {}
+    for path in fdir.glob("*.json"):
+        if path.name[:8] not in days:
+            continue
+        try:
+            items = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for f in items if isinstance(items, list) else []:
+            raw = f.get("raw") or {}
+            v = raw.get("funding_annual_pct")
+            if v is None or f.get("kind") != "hl":
+                continue
+            try:
+                at = datetime.fromisoformat(str(f.get("asof")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            age = (now - at).total_seconds() / 60
+            if not gap_minutes <= age <= hours * 60:
+                continue
+            coin = str((f.get("fields") or {}).get("coin") or "").split(":")[-1].upper()
+            if coin and (coin not in best or at > best[coin][0]):
+                best[coin] = (at, float(v))
+    return {c: v for c, (_, v) in best.items()}
+
+
 def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_id: dict[str, dict],
                 topic_key: str, fmt: str, feedback: list[str]) -> dict | None:
     out = llm.generate_json(system, user)
@@ -496,6 +530,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         out = {"variants": [v for v in out if isinstance(v, dict)], "best": 0}
     variants = out.get("variants", [])
     best = out.get("best", 0)
+    prev_funding = recent_funding()
     order = ([best] if isinstance(best, int) and 0 <= best < len(variants) else []) + list(range(len(variants)))
     tried = set()
     for idx in order:
@@ -529,6 +564,8 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 errors = [f"速報に添えた市場の数字（{usable[dup[0]]['key']}）は直近12時間に投稿済みの切り口。別の数字にする"]
         if not errors:
             errors = checks.trader_asof_missing(tmpl, usable)
+        if not errors:
+            errors = checks.funding_direction_errors(tmpl, usable, prev_funding)
         text = checks.render(tmpl, usable) if not errors else tmpl
         if not errors:
             before = text

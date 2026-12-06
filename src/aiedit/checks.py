@@ -893,6 +893,35 @@ def news_fact_missing(template: str, facts: dict[str, dict]) -> list[str]:
     return [] if used else ["速報なのに、ニュースの見出し・内容（{{fN.headline}} か {{fN.what}}）を本文で使っていない"]
 
 
+FUNDING_UP = re.compile(r"跳ね上が|急上昇|高騰|急騰|吹き上が|上昇して|上昇中|上がって|跳ねて|跳ね返|急伸|拡大")
+FUNDING_DOWN = re.compile(r"沈み込|沈んで|急低下|低下して|落ち込|下がって|急落|深まっ|突っ込")
+
+
+def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[str, float]) -> list[str]:
+    """資金調達率が「跳ね上がった」「沈み込んだ」と書いたのに、直前の記録（prev: 銘柄→年率%）と逆に動いているもの。
+    12/6 7:59「$SOXLの資金調達率が年率+108.0%まで跳ね上がっている」→ 前夜23:34は年率+620.2%で、実際は大きく下がっていた。
+    資金調達率は数時間で何百%も動く（12/5 SOXL -409.7%〜+987.8%）ので、動きの向きを書くなら記録と合っていること。"""
+    errs: list[str] = []
+    for m in PLACEHOLDER.finditer(template):
+        if m.group(2) != "funding_annual":
+            continue
+        f = facts.get(m.group(1)) or {}
+        coin = str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").split(":")[-1].upper()
+        cur = (f.get("raw") or {}).get("funding_annual_pct")
+        p = prev.get(coin)
+        if cur is None or p is None:
+            continue
+        # 動きの言葉は「資金調達率が…{{年率}}」の間か、値のすぐ後ろ（「まで跳ね上がっている」）にあるものだけを見る
+        head = template[max(0, m.start() - 20):m.start()]
+        near = (head[head.rfind("資金調達率"):] if "資金調達率" in head else "") + re.split(r"[。\n、]", template[m.end():m.end() + 15])[0]
+        margin = max(30.0, 0.25 * abs(float(p)))
+        if FUNDING_UP.search(near) and float(cur) < float(p) - margin:
+            errs.append(f"{coin}の資金調達率は直前の記録（年率{float(p):+.1f}%）から下がっているのに「上がった」と書いている。今の水準（年率{float(cur):+.1f}%）だけを書く")
+        elif FUNDING_DOWN.search(near) and float(cur) > float(p) + margin:
+            errs.append(f"{coin}の資金調達率は直前の記録（年率{float(p):+.1f}%）から上がっているのに「沈んだ・下がった」と書いている。今の水準（年率{float(cur):+.1f}%）だけを書く")
+    return errs
+
+
 def trader_asof_missing(template: str, facts: dict[str, dict]) -> list[str]:
     """Xの投稿で上位トレーダーの集計を使うときは時点を書く（11/27 23:38 時点のない集計の投稿）。noteは記事の見出しに時点があるので対象外。"""
     pairs = PLACEHOLDER.findall(template)
