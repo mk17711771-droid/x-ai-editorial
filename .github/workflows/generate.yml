@@ -23,16 +23,42 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: data-writer
-  cancel-in-progress: false
-
 jobs:
+  gap-wait:
+    # 12/6〜 通常の投稿は直前の投稿（速報を含む）から35分あける（settings の limits.post_gap_minutes。最大25分待つ。速報は待たない）。
+    # 直前の投稿から45分以内に出た投稿は24時間表示の中央値59.5、それ以外は82。
+    # 待つのはデータ書き込みの順番待ち（data-writer）の外で行う。中で待つと、その間の速報の見張りが止まる
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: vars.BOT_ENABLED == 'true'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Wait for the gap after the previous post
+        continue-on-error: true  # 失敗しても投稿は止めない
+        env:
+          PYTHONPATH: src
+          SLOT: ${{ inputs.slot || github.event.client_payload.slot || 'auto' }}
+        run: |
+          w=$(python -c "import os; from aiedit import pipeline; print(int(pipeline.regular_post_wait_seconds(os.environ['SLOT'])))")
+          echo "直前の投稿からの間隔をあけるため ${w} 秒待ちます"
+          if [ "$w" -gt 0 ]; then sleep "$w"; fi
+
   generate:
+    needs: gap-wait
     runs-on: ubuntu-latest
     timeout-minutes: 50  # 速報は直前の速報から30分あけるため、待ち時間の分を足す（12/1）
-    # 初期設定が終わり、リポジトリ変数 BOT_ENABLED を true にするまでは動かない
-    if: vars.BOT_ENABLED == 'true'
+    # 初期設定が終わり、リポジトリ変数 BOT_ENABLED を true にするまでは動かない。間隔の待ちが失敗しても投稿は出す
+    if: ${{ !cancelled() && vars.BOT_ENABLED == 'true' }}
+    concurrency:
+      group: data-writer
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
         with:

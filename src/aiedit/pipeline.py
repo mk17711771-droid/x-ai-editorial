@@ -108,6 +108,26 @@ def news_gap_minutes() -> int:
     return int((settings().get("news_watch") or {}).get("news_gap_minutes", 30))
 
 
+POST_GAP_MAX_WAIT_SECONDS = 25 * 60  # generate の制限時間（50分）に収まるように
+
+
+def regular_post_wait_seconds(slot_id: str) -> float:
+    """通常の投稿を、直前の投稿（速報を含む）から settings の limits.post_gap_minutes（35分）あけるために待つ秒数。
+    12/6 分析: 直前の投稿から45分以内に出た投稿は24時間表示の中央値59.5（8件）、それ以外は82。
+    12/5 12:32 の通常の投稿は、12:11 の速報（222）の21分後で41。速報は鮮度が大事なので待たない。
+    待つのは generate.yml の gap-wait ジョブ（データ書き込みの順番待ち data-writer の外。待っている間も速報の見張りを止めない）。"""
+    if slot_id in ("news", "newslong"):
+        return 0.0
+    gap = int((settings().get("limits") or {}).get("post_gap_minutes", 0) or 0)
+    if gap <= 0:
+        return 0.0
+    last = max((datetime.fromisoformat(p["posted_at"]) for p in store.recent_posts(gap / 60)), default=None)
+    if not last:
+        return 0.0
+    wait = (timedelta(minutes=gap) - (now_utc() - last)).total_seconds()
+    return max(0.0, min(wait, POST_GAP_MAX_WAIT_SECONDS))
+
+
 def recent_news_post(minutes: int) -> bool:
     return any(str(p.get("slot_key", "")).split("-")[-1].startswith("news")
                for p in store.recent_posts(minutes / 60))

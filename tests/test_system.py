@@ -2071,3 +2071,19 @@ def test_news_fact_used_at_most_twice(tmp_path, monkeypatch):
     assert pipeline.news_use_counts() == {"news:fid": 2}
     assert pipeline.news_facts(weekly=True) == []
     assert pipeline.news_facts() == []
+
+
+def test_regular_post_waits_after_recent_post(tmp_path, monkeypatch):
+    """12/6: 直前の投稿から45分以内の投稿は中央値59.5（他は82）。通常の投稿は35分あける（速報は待たない）。"""
+    import json as _json
+    from aiedit import pipeline, store
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-05T03:25:00+00:00")
+    (tmp_path / "posts.jsonl").write_text(_json.dumps({"posted_at": "2026-12-05T03:11:00+00:00", "slot_key": "20261205-news1210"}) + "\n")
+    w = pipeline.regular_post_wait_seconds("1215w")
+    assert 20 * 60 <= w <= 21 * 60 + 1  # 14分前の投稿 → 残り21分待つ
+    assert pipeline.regular_post_wait_seconds("news") == 0
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-05T04:00:00+00:00")
+    assert pipeline.regular_post_wait_seconds("1215w") == 0  # 49分たっていれば待たない
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-05T03:11:30+00:00")
+    assert pipeline.regular_post_wait_seconds("1215w") == pipeline.POST_GAP_MAX_WAIT_SECONDS  # 待つのは最大25分
