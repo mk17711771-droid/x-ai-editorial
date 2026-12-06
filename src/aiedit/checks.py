@@ -472,7 +472,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     plain = PLACEHOLDER.sub("", template)
     if re.search(r"(建玉|オープンインタレスト|規模|出来高|ポジション|ショート|ロング|売り|買い)[^。\n]{0,25}(拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張)", plain) or \
             re.search(r"資金(の)?(流入|流出)が(続|加速|強ま|止ま)|資金が(集中|殺到|流れ込)", plain) or \
-            re.search(r"(ポジション|ロング|ショート)[^。\n]{0,10}(構築|積み増し|形成)?が?(加速|強まって|膨らん)", plain) or \
+            re.search(r"(ポジション|ロング|ショート)[^。\n]{0,10}(構築|積み増し|形成)?が?(加速|強まって|膨らん|活発化)", plain) or \
             re.search(r"(拡大|増加|膨らん|急増|積み上が)[^。\n]{0,10}(建玉|オープンインタレスト)", plain):
         # 変化の材料は、建玉・出来高を出している材料と同じもの（11/27 07:55 SKHXの建玉を「積み上がっている」と書き、MUの騰落率で通っていた）
         pairs = PLACEHOLDER.findall(template)
@@ -482,6 +482,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if not any(f in ("oi_change_pct", "volume_change_pct", "hip3_oi_change_pct", "total_oi_change_pct", "oi_change", "volume_change")
                    for f in fields_used):
             errors.append("建玉・出来高が「拡大・増加・膨らんだ」と書いているが、変化を示す材料（〜の24時間変化など）を使っていない")
+    # 推測（先回り・見越し・思惑）を「確認できる」と断定しない（12/6 21:08「週明けの現物オープンを見越した先回り買いの波及が確認できる」。
+    # 資金調達率がプラスなのは事実だが、それが週明けを見越した買いかどうかはデータにない）
+    if re.search(r"(先回り|見越し|思惑)[^。\n]{0,25}(確認できる|確認された|確認できた|見て取れる|明らかだ|明らかになっ)", plain):
+        errors.append("推測（先回り・見越し・思惑）を「確認できる」と断定している。推測は「〜と見ている」「〜っぽい」で書く")
     # 箇条書きで同じ数字を繰り返さない（11/14 12:14 SOXLの行が2本、同じ値を並べた）
     bullet_sets = [frozenset(f"{a}.{b}" for a, b in PLACEHOLDER.findall(ln)) for ln in template.split("\n")
                    if ln.strip().startswith(("・", "-")) and PLACEHOLDER.search(ln)]

@@ -2087,3 +2087,15 @@ def test_regular_post_waits_after_recent_post(tmp_path, monkeypatch):
     assert pipeline.regular_post_wait_seconds("1215w") == 0  # 49分たっていれば待たない
     monkeypatch.setenv("AIEDIT_NOW", "2026-12-05T03:11:30+00:00")
     assert pipeline.regular_post_wait_seconds("1215w") == pipeline.POST_GAP_MAX_WAIT_SECONDS  # 待つのは最大25分
+
+
+def test_speculation_not_stated_as_confirmed():
+    """12/6 21:08「週明けの現物オープンを見越した先回り買いの波及が確認できる」「ポジション構築が活発化」。"""
+    from aiedit import checks
+    facts = {"f1": {"fields": {"coin": "NVDA", "symbol": "NVDA", "funding_annual": "+29.0%", "oi": "約2.8億ドル"}}}
+    bad = "HIP-3市場では半導体銘柄へのポジション構築が活発化している。週明けの現物オープンを見越した先回り買いの波及が確認できる。${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}。"
+    errs = checks.check_template(bad, facts)
+    assert any("推測" in e for e in errs)
+    assert any("建玉・出来高" in e for e in errs)
+    ok = "${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}で、建玉は{{f1.oi}}。週明けを見越した先回りの買いっぽいと見ている。"
+    assert not any("推測" in e or "建玉・出来高" in e for e in checks.check_template(ok, facts))
