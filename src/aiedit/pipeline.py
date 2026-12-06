@@ -140,13 +140,43 @@ def _story_first_seen(key: str) -> datetime:
 # 投稿済みの速報を通常の枠の材料に使うのは、最初の報道から12時間まで（11/7 21:07 の週末長文が、
 # 11/6朝に速報で出した「優先手数料の過去最高」の説明文をそのまま「いま起きてること」に書いた反省）。週の振り返りは除く
 POSTED_NEWS_REUSE_HOURS = 12
+# 1つの速報を材料にするのは2回まで（速報＋解説1回）。週の振り返りも同じ（12/6 10:41 の週末長文が、12/5 8:28 の速報・
+# 12/5 10:06 の長文に続いて3回目の「フィデリティのETF申請」を同じ問い（暴落の中でなぜ米大手がETF申請？）で書いた）
+NEWS_MAX_USES = 2
+
+
+def news_use_counts(days: int = 4) -> dict[str, int]:
+    """投稿した原稿（data/drafts）で、速報の材料（key）を何回使ったか。削除した原稿は数えない。"""
+    now = now_jst()
+    prefixes = {(now - timedelta(days=d)).strftime("%Y%m%d") for d in range(days)}
+    counts: dict[str, int] = {}
+    ddir = store._path("drafts")
+    if not ddir.exists():
+        return counts
+    for p in ddir.glob("*.json"):
+        if p.name[:8] not in prefixes:
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(d, dict) or d.get("status") != "posted":
+            continue
+        fs = d.get("facts") or []
+        for f in (fs.values() if isinstance(fs, dict) else fs):
+            if isinstance(f, dict) and f.get("category") == "breaking_news" and f.get("key"):
+                counts[f["key"]] = counts.get(f["key"], 0) + 1
+    return counts
 
 
 def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
     """確認済みの速報（公式発表・複数の報道で裏付けたもの）。data/news_facts.json に期限つきで置く。"""
     now = now_utc()
     out = []
+    uses = news_use_counts() if not pending_only else {}
     for f in store.read_json("news_facts.json", []) or []:
+        if not pending_only and uses.get(f.get("key", ""), 0) >= NEWS_MAX_USES:
+            continue  # 速報と解説で2回使った話題は、通常の枠・週の振り返りでも材料にしない（12/6 10:41 フィデリティの3回目）
         if pending_only and f.get("status", "pending") != "pending":  # 投稿済み・見送り（skipped）は使わない（10/30 見送りにしたICEの材料で投稿した反省）
             continue  # 速報枠では、まだ投稿していない速報だけを主役にする
         if pending_only and now - _story_first_seen(f["key"]) > timedelta(hours=NEWS_FRESH_HOURS):
@@ -939,7 +969,6 @@ def _mark_news_posted(draft: dict) -> None:
     """速報を投稿したら、同じ速報を二度使わないよう記録する。"""
     keys = {f["key"] for f in draft["facts"] if f.get("category") == "breaking_news"}
     if not keys or draft.get("format") == "long":  # 解説の長文は速報の後に出すので、速報の材料を使い切らない
-        return
         return
     facts = store.read_json("news_facts.json", []) or []
     for f in facts:

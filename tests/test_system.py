@@ -2048,3 +2048,26 @@ def test_recent_funding_reads_previous_facts(tmp_path, monkeypatch):
     (tmp_path / "facts" / "20261206-0730w.json").write_text(_json.dumps([fact("2026-12-05T22:57:00+00:00", 108.0)]))
     (tmp_path / "facts" / "20261205-0730w.json").write_text(_json.dumps([fact("2026-12-04T22:32:00+00:00", 6.4)]))
     assert pipeline.recent_funding() == {"SOXL": 620.2}
+
+
+def test_news_fact_used_at_most_twice(tmp_path, monkeypatch):
+    """12/6 10:41: フィデリティのETF申請を、速報・長文に続いて週末の振り返りで3回目に使った。速報＋解説の2回まで。"""
+    import json as _json
+    from aiedit import pipeline, store
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-06T01:00:00+00:00")
+    news = {"key": "news:fid", "status": "posted", "summary": "x", "fields": {"headline": "h"},
+            "expires_at": "2026-12-10T00:00:00+00:00", "first_reported_at": "2026-12-05T23:00:00+00:00"}
+    (tmp_path / "news_facts.json").write_text(_json.dumps([news]))
+    (tmp_path / "drafts").mkdir()
+    def draft(name, status="posted"):
+        (tmp_path / "drafts" / f"{name}.json").write_text(_json.dumps(
+            {"status": status, "facts": [{"key": "news:fid", "category": "breaking_news"}]}))
+    draft("20261206-news0828-1")
+    assert [f["key"] for f in pipeline.news_facts(weekly=True)] == ["news:fid"]
+    draft("20261206-0730w-1", status="deleted")  # 削除した原稿は数えない
+    assert [f["key"] for f in pipeline.news_facts(weekly=True)] == ["news:fid"]
+    draft("20261206-1000w-1")
+    assert pipeline.news_use_counts() == {"news:fid": 2}
+    assert pipeline.news_facts(weekly=True) == []
+    assert pipeline.news_facts() == []
