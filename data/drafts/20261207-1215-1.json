@@ -1,0 +1,120 @@
+{
+  "id": "20261207-1215-1",
+  "slot_key": "20261207-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-12-07T03:31:24.001268+00:00",
+  "text": "韓国ブルETF先物の$KORUで資金調達率が年率+662.8%と極端な偏りだな。\n\n12:28時点で建玉が24時間で+44.3%増えて約809万ドル。\n\n変化率は+0.81%と静かだけど、高い手数料を払う買いポジションが急増してるっぽい。",
+  "template": "韓国ブルETF先物の${{f10.symbol}}で資金調達率が年率{{f10.funding_annual}}と極端な偏りだな。\n\n{{f10.asof_short}}で建玉が24時間で{{f15.oi_change_pct}}増えて{{f15.oi}}。\n\n変化率は{{f10.change_pct}}と静かだけど、高い手数料を払う買いポジションが急増してるっぽい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:KORU:funding_extreme",
+  "angle": "韓国市場の混乱が続く中、ブル3倍ETFの先物（$KORU）で資金調達率が年率+662.8%という異常な過熱を記録。建玉も24時間で+44.3%急増しており、高コストを払ってでも反発を狙う強気派の資金が殺到している歪みを突く。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 96,
+  "fact_ids": [
+    "f10",
+    "f15"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:KORU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: KORU（HIP-3株式等先物） 24時間騰落率+0.81%, 価格7.3729, 建玉8094278USD, 24時間出来高16392352USD, 資金調達率(年率)+662.8%",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7.37",
+        "change_pct": "+0.81%",
+        "oi": "約809万ドル",
+        "volume": "約1,639万ドル",
+        "funding_annual": "+662.8%",
+        "asof": "日本時間12/7(月) 12:28時点",
+        "asof_short": "12:28時点"
+      },
+      "raw": {
+        "mark": 7.3729,
+        "change_pct": 0.805,
+        "oi_usd": 8094278,
+        "vol_usd": 16392352,
+        "funding_annual_pct": 662.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-12-07T03:28:57.944315+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "hl:xyz:KORU:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+44.3%: KORU（HIP-3株式等先物） 24時間騰落率+0.81%, 価格7.3729, 建玉8094278USD, 24時間出来高16392352USD, 資金調達率(年率)+662.8%",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7.37",
+        "change_pct": "+0.81%",
+        "oi": "約809万ドル",
+        "volume": "約1,639万ドル",
+        "funding_annual": "+662.8%",
+        "asof": "日本時間12/7(月) 12:28時点",
+        "asof_short": "12:28時点",
+        "oi_change_pct": "+44.3%"
+      },
+      "raw": {
+        "mark": 7.3729,
+        "change_pct": 0.805,
+        "oi_usd": 8094278,
+        "vol_usd": 16392352,
+        "funding_annual_pct": 662.77,
+        "oi_change_pct": 44.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-12-07T03:28:57.944419+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2129780844646502471",
+  "posted_at": "2026-12-07T03:31:37.727807+00:00"
+}
