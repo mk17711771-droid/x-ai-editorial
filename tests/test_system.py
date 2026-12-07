@@ -2201,3 +2201,17 @@ def test_guessed_reason_not_stated_as_fact():
     t = "年率{{f1.funding_annual}}。これはヘッジしようとする売り手と買い手の攻防が激化しているからだ。"
     assert any("からだ" in e for e in checks.check_template(t, facts))
     assert not any("からだ" in e for e in checks.check_template("年率{{f1.funding_annual}}。攻防が激しくなっているっぽい。", facts))
+
+
+def test_skipped_slot_retried_once_within_grace(monkeypatch):
+    """12/7 23時: Geminiの混雑で案が全部破棄され枠を落とした → 10分後に1回だけ同じ枠をやり直す"""
+    from aiedit import pipeline
+    from aiedit.common import JST
+    slot = next(s for s in settings()["slots"] if s["id"] == "2300")
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-07T13:57:00+00:00")  # 22:57
+    now = datetime(2026, 12, 7, 22, 57, tzinfo=JST)
+    assert pipeline.schedule_slot_retry(slot, "20261207-2300", now)
+    assert not pipeline.schedule_slot_retry(slot, "20261207-2300", now)  # やり直しは1回だけ
+    # 受付時間（枠の時刻＋120分）に収まらないならやり直さない
+    late = datetime(2026, 12, 8, 0, 55, tzinfo=JST)
+    assert not pipeline.schedule_slot_retry(slot, "20261207-2300b", late)

@@ -216,7 +216,7 @@ def run() -> dict:
 
     for m in missed_slots(now):
         issues.append({"type": "missed_slot", **m})
-        # 生成済みなのに投稿がない枠は、原稿が全部弾かれたなど。再起動しても同じなので点検に回す
+        # 生成済みなのに投稿がない枠は、原稿が全部弾かれたなど。生成の側で1回だけ自動でやり直す（pipeline.schedule_slot_retry）ので、ここでは点検に回す
         if m["within_grace"] and not m["generated"] and retry_slot():
             actions.append(f"枠{m['slot']}の投稿を再起動")
 

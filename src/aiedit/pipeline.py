@@ -840,6 +840,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         if slot["id"] in ("news", "newslong"):
             # 速報を「投稿します」と知らせたあとに出せなかったときは、正直に知らせる
             line.notify("⚠️ 速報の投稿を見送りました（基準を満たす原稿ができませんでした）。原因を調べて出し直します。")
+        else:
+            schedule_slot_retry(slot, key)
         return []
 
     # 全自動モードでは最高点の案を投稿する。未検証ニュースを含む案だけは人の承認に回す
@@ -852,6 +854,42 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     else:
         line.send_approval_request(drafts, cfg["limits"]["draft_expiry_hours"])
     return drafts
+
+
+SLOT_RETRY_DELAY_SECONDS = 10 * 60
+
+
+def schedule_slot_retry(slot: dict, key: str, now: datetime | None = None) -> bool:
+    """通常の枠を全案破棄・候補なしで落としたら、10分後に1回だけ同じ枠をやり直す。
+    12/7 23時: Geminiの主なモデルが混雑（503）で軽量モデルが書いた案が全部破棄され、枠を落とした。
+    見回り（2時間ごと）は生成済みの枠をやり直さず、間に合う時間にも回ってこなかった。混雑は数分で戻ることが多い。
+    待つのは generate.yml の gap-wait ジョブ（データ書き込みの順番待ちの外）。"""
+    now = now or now_jst()
+    st = store.state()
+    retries = dict(st.get("slot_retries") or {})
+    if retries.get(key, 0) >= 1:
+        log.info("枠 %s はやり直し済みのため、これ以上やり直しません", key)
+        return False
+    # やり直しが枠の受付時間（slot_grace_minutes）に収まるときだけ（待ち10分＋処理15分）
+    deadline = slot_base(slot, now) + timedelta(minutes=settings()["slot_grace_minutes"])
+    if now + timedelta(seconds=SLOT_RETRY_DELAY_SECONDS, minutes=15) > deadline:
+        log.info("枠 %s は受付時間内にやり直せないため、やり直しません", key)
+        return False
+    retries[key] = retries.get(key, 0) + 1
+    st["slot_retries"] = dict(list(retries.items())[-20:])
+    store.save_state(st)
+    if os.environ.get("AIEDIT_NOW"):  # テストでは起動しない
+        return True
+    from .health import _gh
+    try:
+        r = _gh("/dispatches", method="POST", json={"event_type": "generate", "client_payload": {
+            "slot": slot["id"], "force": True, "by": "retry", "delay": SLOT_RETRY_DELAY_SECONDS}})
+        ok = r.status_code < 300
+    except Exception as e:  # noqa: BLE001  やり直しの起動に失敗しても、見回りと点検で拾う
+        log.warning("枠のやり直しを起動できません: %s", e)
+        ok = False
+    log.info("枠 %s を%d分後にやり直します（起動%s）", key, SLOT_RETRY_DELAY_SECONDS // 60, "成功" if ok else "失敗")
+    return ok
 
 
 # ---------------------------------------------------------------- 投稿

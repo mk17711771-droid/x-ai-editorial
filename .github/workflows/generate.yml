@@ -45,9 +45,13 @@ jobs:
         env:
           PYTHONPATH: src
           SLOT: ${{ inputs.slot || github.event.client_payload.slot || 'auto' }}
+          # 12/8〜 枠を落としたときの自動のやり直し（pipeline.schedule_slot_retry）は、Geminiの混雑が戻るまで待ってから出す（最大15分）
+          RETRY_DELAY: ${{ github.event.client_payload.delay || 0 }}
         run: |
           w=$(python -c "import os; from aiedit import pipeline; print(int(pipeline.regular_post_wait_seconds(os.environ['SLOT'])))")
-          echo "直前の投稿からの間隔をあけるため ${w} 秒待ちます"
+          d=$(( RETRY_DELAY > 900 ? 900 : RETRY_DELAY ))
+          if [ "$d" -gt "$w" ]; then w=$d; fi
+          echo "直前の投稿からの間隔・やり直しの待ちのため ${w} 秒待ちます"
           if [ "$w" -gt 0 ]; then sleep "$w"; fi
 
   generate:
