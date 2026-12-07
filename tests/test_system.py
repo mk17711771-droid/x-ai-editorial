@@ -2110,3 +2110,17 @@ def test_funding_baseline_not_read_as_bullish():
     assert not checks.funding_baseline_misread("BTCの資金調達率は年率{{f1.funding_annual}}で、ほぼ基準値。", base)
     hot = {"f1": {"fields": {"coin": "SOXL", "funding_annual": "+108.0%"}, "raw": {"funding_annual_pct": 107.99}}}
     assert not checks.funding_baseline_misread("資金調達率が年率{{f1.funding_annual}}と高い水準。", hot)
+
+
+def test_crypto_linked_stock_ranked_first_on_big_crypto_day():
+    """12/5: BTC急落の日に $MSTR の先物を主役にした長文が482表示（BTCそのものは60）。"""
+    from aiedit import pipeline
+    facts = {"f1": {"kind": "hl", "fields": {"coin": "BTC", "symbol": "BTC"}, "raw": {"change_pct": -14.45}},
+             "f2": {"kind": "hl", "fields": {"coin": "xyz:MSTR", "symbol": "MSTR"}, "raw": {"change_pct": -1.0}},
+             "f3": {"kind": "hl", "fields": {"coin": "xyz:GOOGL", "symbol": "GOOGL"}, "raw": {"change_pct": -1.0}}}
+    cands = [{"fact_ids": ["f3"], "total": 90, "topic_key": "a"}, {"fact_ids": ["f2"], "total": 70, "topic_key": "b"}]
+    slot = {"kind": "hl"}
+    assert pipeline.rank_candidates(cands, facts, slot)[0]["fact_ids"] == ["f2"]
+    # 大きく動いていない日は点数どおり
+    calm = dict(facts, f1={"kind": "hl", "fields": {"coin": "BTC"}, "raw": {"change_pct": -1.0}})
+    assert pipeline.rank_candidates(cands, calm, slot)[0]["fact_ids"] == ["f3"]

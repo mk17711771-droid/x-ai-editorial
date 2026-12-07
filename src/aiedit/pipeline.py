@@ -432,6 +432,11 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
     10/27〜11/17 の24時間表示の中央値: $QQQ 301・$SOXL 300・ナスダック100 180、ほかの大きな名前 約100、馴染みの薄い銘柄 約80。"""
     top = {n.upper() for n in checks.read_list("top_names.txt")}
     big = {n.upper() for n in checks.read_list("big_names.txt")}
+    # BTC・ETHが±7%以上動いた日は、暗号資産と連動する米国株（MSTR・COINなど）のHIP-3先物を主役にした候補も最優先
+    # （12/5 BTC急落の日: 夜の長文「なぜストラテジー（$MSTR）の先物に商いが集まっているのか」482表示、BTCそのものの朝の投稿は60）
+    crypto_day = any(str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() in ("BTC", "ETH")
+                     and abs(float((f.get("raw") or {}).get("change_pct") or 0)) >= 7 for f in facts_by_id.values())
+    linked = {n.upper() for n in checks.read_list("crypto_linked.txt")} if crypto_day else set()
 
     def priority(c: dict) -> tuple:
         first = facts_by_id.get((c.get("fact_ids") or [""])[0], {})
@@ -444,6 +449,8 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # BTC・ETH が±7%以上動いた日（大きな急落・急騰の日）は一番通じる主役と同じ扱い（12/3 BTC -9.98%。急落の日は表示が一番伸びる）
         if sym in ("BTC", "ETH") and any(abs(float(((facts_by_id.get(fid) or {}).get("raw") or {}).get("change_pct") or 0)) >= 7
                                           for fid in (c.get("fact_ids") or [])[:1]):
+            tier = 2
+        if sym in linked:
             tier = 2
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
