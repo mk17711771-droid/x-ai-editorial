@@ -2099,3 +2099,14 @@ def test_speculation_not_stated_as_confirmed():
     assert any("建玉・出来高" in e for e in errs)
     ok = "${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}で、建玉は{{f1.oi}}。週明けを見越した先回りの買いっぽいと見ている。"
     assert not any("推測" in e or "建玉・出来高" in e for e in checks.check_template(ok, facts))
+
+
+def test_funding_baseline_not_read_as_bullish():
+    """12/7 7:58「BTCの資金調達率が年率+11.0%と高い水準」→ +11.0%はHyperliquidの基準値（中立）。"""
+    from aiedit import checks
+    base = {"f1": {"fields": {"coin": "BTC", "symbol": "BTC", "funding_annual": "+11.0%"}, "raw": {"funding_annual_pct": 10.95}}}
+    assert checks.funding_baseline_misread("BTCの資金調達率が年率{{f1.funding_annual}}と高い水準にある。", base)
+    assert checks.funding_baseline_misread("FRが年率{{f1.funding_annual}}なのは、ここを底と見る買いっぽい。", base)
+    assert not checks.funding_baseline_misread("BTCの資金調達率は年率{{f1.funding_annual}}で、ほぼ基準値。", base)
+    hot = {"f1": {"fields": {"coin": "SOXL", "funding_annual": "+108.0%"}, "raw": {"funding_annual_pct": 107.99}}}
+    assert not checks.funding_baseline_misread("資金調達率が年率{{f1.funding_annual}}と高い水準。", hot)

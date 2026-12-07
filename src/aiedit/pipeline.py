@@ -615,7 +615,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         if not errors:
             errors = checks.trader_asof_missing(tmpl, usable)
         if not errors:
-            errors = checks.funding_direction_errors(tmpl, usable, prev_funding)
+            errors = checks.funding_direction_errors(tmpl, usable, prev_funding) + checks.funding_baseline_misread(tmpl, usable)
         text = checks.render(tmpl, usable) if not errors else tmpl
         if not errors:
             before = text

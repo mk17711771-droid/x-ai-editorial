@@ -926,6 +926,29 @@ def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[s
     return errs
 
 
+FUNDING_BASELINE = 10.95  # Hyperliquid の資金調達率の基準値（年率%。買いと売りが釣り合っているときも 0.01%/8時間 がかかる）
+FUNDING_SENTIMENT = re.compile(r"高い|高水準|高め|過熱|群が|ロング優勢|買い優勢|強気|底と見る|買い手が[^。\n]{0,10}残|プラス圏を(保|維持)|プラス圏にある|ロングが(優勢|積極)")
+
+
+def funding_baseline_misread(template: str, facts: dict[str, dict]) -> list[str]:
+    """基準値（年率+11.0%前後）の資金調達率を「高い・過熱・買い手が残っている」と読んでいるもの。
+    12/7 7:58「BTCの資金調達率が年率+11.0%と高い水準」「BTCにはロングが群がっている」、12/5「FRが年率+11.0%なのは、ここを底と見る買い」など
+    3日で4件。+11.0%は買いと売りが釣り合っているときの値で、偏りではない。"""
+    errs: list[str] = []
+    for sen in re.split(r"(?<=[。\n！？])", template):
+        for fid, field in PLACEHOLDER.findall(sen):
+            if field != "funding_annual":
+                continue
+            v = ((facts.get(fid) or {}).get("raw") or {}).get("funding_annual_pct")
+            if v is None or abs(float(v) - FUNDING_BASELINE) > 1.5:
+                continue
+            if FUNDING_SENTIMENT.search(PLACEHOLDER.sub("", sen)):
+                errs.append(f"資金調達率 年率{float(v):+.1f}% はHyperliquidの基準値（買いと売りが釣り合っているときの値）。"
+                            "「高い・過熱・買い手が残っている」とは書かない（偏りがあるのは基準値から大きく離れたとき）")
+                break
+    return errs
+
+
 def trader_asof_missing(template: str, facts: dict[str, dict]) -> list[str]:
     """Xの投稿で上位トレーダーの集計を使うときは時点を書く（11/27 23:38 時点のない集計の投稿）。noteは記事の見出しに時点があるので対象外。"""
     pairs = PLACEHOLDER.findall(template)
