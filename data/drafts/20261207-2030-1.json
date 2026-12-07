@@ -1,0 +1,196 @@
+{
+  "id": "20261207-2030-1",
+  "slot_key": "20261207-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-12-07T11:49:51.609608+00:00",
+  "text": "株式先物市場で資金が安定的に循環する裏で、商品先物市場がショートの踏み絵のような需給バランスに陥っている。\n\n【いま起きてること】\nHyperliquidのHIP-3市場全体で建玉約39.2億ドルが動く中、セクターによって資金の向きが極端に分断されている。株式指数はロング選好が続く一方、資源系は売り圧力が集中する構造だ。\n\n【数字で見る】（20:43時点）\n・$SP500（株式先物）：資金調達率年率+2.0%、建玉約4.9億ドル\n・NATGAS（商品先物）：資金調達率年率-878.4%、建玉約2,596万ドル\n・BRENTOIL（商品先物）：資金調達率年率-203.8%、建玉約1.2億ドル\n\n【歪みの構造】\n株式先物が年率+2.0%という穏やかなプラス圏で推移しているのに対し、商品先物はマイナス圏で桁外れの数値を示している。これは単なる需給の不一致というより、資源価格の急変をヘッジしようとする売り手と、それを踏み上げようとする買い手の攻防が先物市場で激化しているからだ。\n\n株式市場への資金集中と、商品市場におけるショートの過熱感。この二極化が週明けの相場にどう影響するか、現物市場のオープンを待たずに数字から警戒しておく必要がある。\n\n【次に見るポイント】\n① 商品先物の異常な資金調達率がプラスへ転換するタイミング\n② SP500先物の建玉約4.9億ドルが週明け以降も維持されるか\n③ HIP-3市場全体の出来高シェアの偏り",
+  "template": "株式先物市場で資金が安定的に循環する裏で、商品先物市場がショートの踏み絵のような需給バランスに陥っている。\n\n【いま起きてること】\nHyperliquidのHIP-3市場全体で建玉約{{f26.hip3_oi}}が動く中、セクターによって資金の向きが極端に分断されている。株式指数はロング選好が続く一方、資源系は売り圧力が集中する構造だ。\n\n【数字で見る】（{{f22.asof_short}}）\n・${{f22.coin}}（株式先物）：資金調達率年率{{f22.funding_annual}}、建玉{{f22.oi}}\n・$NATGAS（商品先物）：資金調達率年率{{f11.funding_annual}}、建玉{{f11.oi}}\n・$BRENTOIL（商品先物）：資金調達率年率{{f12.funding_annual}}、建玉{{f12.oi}}\n\n【歪みの構造】\n株式先物が年率{{f22.funding_annual}}という穏やかなプラス圏で推移しているのに対し、商品先物はマイナス圏で桁外れの数値を示している。これは単なる需給の不一致というより、資源価格の急変をヘッジしようとする売り手と、それを踏み上げようとする買い手の攻防が先物市場で激化しているからだ。\n\n株式市場への資金集中と、商品市場におけるショートの過熱感。この二極化が週明けの相場にどう影響するか、現物市場のオープンを待たずに数字から警戒しておく必要がある。\n\n【次に見るポイント】\n① 商品先物の異常な資金調達率がプラスへ転換するタイミング\n② ${{f22.coin}}先物の建玉{{f22.oi}}が週明け以降も維持されるか\n③ HIP-3市場全体の出来高シェアの偏り",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "S&P500先物（$SP500）の建玉が4.93億ドルと堅調に推移する一方、天然ガス（$NATGAS）等の資源系先物でFR年率-878.4%という極端なショート偏重が発生しているマクロ構造を解説。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f22",
+    "f11",
+    "f12",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.42%, 価格7301.4, 建玉493540615USD, 24時間出来高236211143USD, 資金調達率(年率)+2.0%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,301",
+        "change_pct": "+0.42%",
+        "oi": "約4.9億ドル",
+        "volume": "約2.4億ドル",
+        "funding_annual": "+2.0%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点"
+      },
+      "raw": {
+        "mark": 7301.4,
+        "change_pct": 0.415,
+        "oi_usd": 493540615,
+        "vol_usd": 236211143,
+        "funding_annual_pct": 1.96
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-07T11:43:37.469749+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:xyz:NATGAS:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: NATGAS（HIP-3株式等先物） 24時間騰落率-2.85%, 価格3.4362, 建玉25962131USD, 24時間出来高16920755USD, 資金調達率(年率)-878.4%",
+      "fields": {
+        "coin": "NATGAS",
+        "symbol": "NATGAS",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$3.44",
+        "change_pct": "-2.85%",
+        "oi": "約2,596万ドル",
+        "volume": "約1,692万ドル",
+        "funding_annual": "-878.4%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点"
+      },
+      "raw": {
+        "mark": 3.4362,
+        "change_pct": -2.85,
+        "oi_usd": 25962131,
+        "vol_usd": 16920755,
+        "funding_annual_pct": -878.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NATGAS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+      },
+      "asof": "2026-12-07T11:43:37.469500+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:BRENTOIL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: BRENTOIL（HIP-3株式等先物） 24時間騰落率+0.29%, 価格91.63, 建玉120056674USD, 24時間出来高56345075USD, 資金調達率(年率)-203.8%",
+      "fields": {
+        "coin": "BRENTOIL",
+        "symbol": "BRENTOIL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$91.63",
+        "change_pct": "+0.29%",
+        "oi": "約1.2億ドル",
+        "volume": "約5,635万ドル",
+        "funding_annual": "-203.8%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点"
+      },
+      "raw": {
+        "mark": 91.63,
+        "change_pct": 0.293,
+        "oi_usd": 120056674,
+        "vol_usd": 56345075,
+        "funding_annual_pct": -203.76
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:BRENTOIL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:BRENTOIL"
+      },
+      "asof": "2026-12-07T11:43:37.469520+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9891445870USD, 24時間出来高合計9481328058USD, うちHIP-3市場2220415346USD, 上場銘柄数359",
+      "fields": {
+        "total_oi": "約98.9億ドル",
+        "total_volume": "約94.8億ドル",
+        "hip3_volume": "約22.2億ドル",
+        "hip3_volume_share": "23.4%",
+        "hip3_oi": "約39.2億ドル",
+        "hip3_oi_change_pct": "-0.5%",
+        "asof": "日本時間12/7(月) 20:43時点"
+      },
+      "raw": {
+        "total_oi": 9891445870,
+        "total_vol": 9481328058,
+        "hip3_vol": 2220415346,
+        "hip3_oi": 3921327949,
+        "hip3_oi_change_pct": -0.53
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-07T11:43:37.469911+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:BRENTOIL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.1-flash-lite",
+  "has_image": true,
+  "tweet_id": "2129906426713968796",
+  "posted_at": "2026-12-07T11:50:38.750570+00:00"
+}

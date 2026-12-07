@@ -1,0 +1,197 @@
+{
+  "id": "20261207-2030-2",
+  "slot_key": "20261207-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "superseded",
+  "created_at": "2026-12-07T11:50:35.984305+00:00",
+  "text": "サンディスク（$SNDK）の先物建玉が-22.8%急減する裏で、なぜSOXLの建玉は+36.0%も増えているのか。\n\n【いま起きてること】\n半導体関連のHIP-3先物市場で銘柄ごとの資金流出入が極端に分かれている。\nサンディスク先物では価格下落に伴いポジションの解消が進む一方、半導体株指数のブル型ETFや特定銘柄へ資金が集まる明暗が鮮明に出ている。\n\n【数字で見る】（日本時間12/7(月) 20:43時点）\n・SNDK先物：価格$98.13（24時間比-6.49%）、建玉約3,600万ドル（変化率-22.8%）、出来高約5,222万ドル\n・SOXL先物：価格$36.07（24時間比-3.99%）、建玉約3,536万ドル（変化率+36.0%）、出来高約9,334万ドル\n・SKハイニックス（SKHX）先物：価格$941.29（24時間比-2.81%）、建玉約1.7億ドル、資金調達率年率+118.7%\n・HIP-3市場全体：建玉約39.2億ドル（変化率-0.5%）、出来高約22.2億ドル\n\n【なぜ「歪み」なのか】\nSNDK先物は価格が-6.49%落込む過程で建玉が-22.8%と大きく削られており、ロングの投げ売りや撤退が直撃した形だ。\nしかし同じセクターのデリバティブでも、SOXL先物は価格が-3.99%下落しつつも建玉が+36.0%増加しており、押し目を拾う買い手が新規で入っている。\nさらにSKHX先物に目を向けると、資金調達率が年率+118.7%と極めて高く、買い手が強いコストを支払ってポジションを固めている。\nセクター全体から資金が抜けているわけではなく、個別銘柄から主力先物や指数関連へ選別して再配分されている状態だと見ている。\n\n【次に見るポイント】\n① SNDK先物の建玉約3,600万ドルの減少が止まり底打てるか\n② SOXL先物の建玉+36.0%増に伴う現物オープン直前の動き\n③ SKHX先物の年率+118.7%という資金調達率の過熱感の推移",
+  "template": "サンディスク（${{f19.symbol}}）の先物建玉が{{f19.oi_change_pct}}急減する裏で、なぜ${{f17.symbol}}の建玉は{{f17.oi_change_pct}}も増えているのか。\n\n【いま起きてること】\n半導体関連のHIP-3先物市場で銘柄ごとの資金流出入が極端に分かれている。\nサンディスク先物では価格下落に伴いポジションの解消が進む一方、半導体株指数のブル型ETFや特定銘柄へ資金が集まる明暗が鮮明に出ている。\n\n【数字で見る】（{{f19.asof}}）\n・${{f19.symbol}}先物：価格{{f19.price}}（24時間比{{f19.change_pct}}）、建玉{{f19.oi}}（変化率{{f19.oi_change_pct}}）、出来高{{f19.volume}}\n・${{f17.symbol}}先物：価格{{f17.price}}（24時間比{{f17.change_pct}}）、建玉{{f17.oi}}（変化率{{f17.oi_change_pct}}）、出来高{{f17.volume}}\n・SKハイニックス（{{f13.symbol}}）先物：価格{{f13.price}}（24時間比{{f13.change_pct}}）、建玉{{f13.oi}}、資金調達率年率{{f13.funding_annual}}\n・HIP-3市場全体：建玉{{f26.hip3_oi}}（変化率{{f26.hip3_oi_change_pct}}）、出来高{{f26.hip3_volume}}\n\n【なぜ「歪み」なのか】\n{{f19.symbol}}先物は価格が{{f19.change_pct}}落込む過程で建玉が{{f19.oi_change_pct}}と大きく削られており、ロングの投げ売りや撤退が直撃した形だ。\nしかし同じセクターのデリバティブでも、{{f17.symbol}}先物は価格が{{f17.change_pct}}下落しつつも建玉が{{f17.oi_change_pct}}増加しており、押し目を拾う買い手が新規で入っている。\nさらに{{f13.symbol}}先物に目を向けると、資金調達率が年率{{f13.funding_annual}}と極めて高く、買い手が強いコストを支払ってポジションを固めている。\nセクター全体から資金が抜けているわけではなく、個別銘柄から主力先物や指数関連へ選別して再配分されている状態だと見ている。\n\n【次に見るポイント】\n① {{f19.symbol}}先物の建玉{{f19.oi}}の減少が止まり底打てるか\n② {{f17.symbol}}先物の建玉{{f17.oi_change_pct}}増に伴う現物オープン直前の動き\n③ {{f13.symbol}}先物の年率{{f13.funding_annual}}という資金調達率の過熱感の推移",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SNDK:oi_change",
+  "angle": "サンディスク（$SNDK）の先物価格が-6.49%落込み建玉が-22.8%激減する裏で、$SOXLやSKハイニックス（$SKHX）へ資金が偏る半導体セクター内の鮮明な明暗を可視化。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 88,
+  "fact_ids": [
+    "f19",
+    "f17",
+    "f13",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SNDK:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-22.8%: SNDK（HIP-3株式等先物） 24時間騰落率-6.49%, 価格98.134, 建玉35996346USD, 24時間出来高52217806USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SNDK",
+        "symbol": "SNDK",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$98.13",
+        "change_pct": "-6.49%",
+        "oi": "約3,600万ドル",
+        "volume": "約5,222万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点",
+        "oi_change_pct": "-22.8%"
+      },
+      "raw": {
+        "mark": 98.134,
+        "change_pct": -6.486,
+        "oi_usd": 35996346,
+        "vol_usd": 52217806,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -22.84
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SNDK",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+      },
+      "asof": "2026-12-07T11:43:37.469688+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "hl:xyz:SOXL:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+36.0%: SOXL（HIP-3株式等先物） 24時間騰落率-3.99%, 価格36.067, 建玉35356846USD, 24時間出来高93338434USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.07",
+        "change_pct": "-3.99%",
+        "oi": "約3,536万ドル",
+        "volume": "約9,334万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点",
+        "oi_change_pct": "+36.0%"
+      },
+      "raw": {
+        "mark": 36.067,
+        "change_pct": -3.99,
+        "oi_usd": 35356846,
+        "vol_usd": 93338434,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 35.97
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-07T11:43:37.469647+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率-2.81%, 価格941.29, 建玉168831864USD, 24時間出来高204503895USD, 資金調達率(年率)+118.7%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$941.29",
+        "change_pct": "-2.81%",
+        "oi": "約1.7億ドル",
+        "volume": "約2.0億ドル",
+        "funding_annual": "+118.7%",
+        "asof": "日本時間12/7(月) 20:43時点",
+        "asof_short": "20:43時点"
+      },
+      "raw": {
+        "mark": 941.29,
+        "change_pct": -2.806,
+        "oi_usd": 168831864,
+        "vol_usd": 204503895,
+        "funding_annual_pct": 118.73
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-07T11:43:37.469537+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9891445870USD, 24時間出来高合計9481328058USD, うちHIP-3市場2220415346USD, 上場銘柄数359",
+      "fields": {
+        "total_oi": "約98.9億ドル",
+        "total_volume": "約94.8億ドル",
+        "hip3_volume": "約22.2億ドル",
+        "hip3_volume_share": "23.4%",
+        "hip3_oi": "約39.2億ドル",
+        "hip3_oi_change_pct": "-0.5%",
+        "asof": "日本時間12/7(月) 20:43時点"
+      },
+      "raw": {
+        "total_oi": 9891445870,
+        "total_vol": 9481328058,
+        "hip3_vol": 2220415346,
+        "hip3_oi": 3921327949,
+        "hip3_oi_change_pct": -0.53
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-07T11:43:37.469911+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SNDK"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
