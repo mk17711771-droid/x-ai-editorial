@@ -2159,3 +2159,17 @@ def test_bare_change_rate_needs_subject():
     assert any("変化率" in e for e in checks.check_template("変化率は{{f1.change_pct}}と静か。", facts))
     assert not any("変化率" in e for e in checks.check_template("価格は24時間で{{f1.change_pct}}と静か。", facts))
     assert not any("変化率" in e for e in checks.check_template("価格の変化率は{{f1.change_pct}}と静か。", facts))
+
+
+def test_event_started_hours_ago_is_not_breaking(monkeypatch):
+    """12/7 17:43 11時に始まった「米国株の23時間取引」を6時間後に速報枠で出した"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-07T08:37:00+00:00")  # 日本時間17:37
+    old = {"headline": "米国株の23時間取引が始動、日本時間午前11時から売買可能に", "summary_ja": ""}
+    assert news_watch._event_started_long_ago(old)
+    # 開始から3時間以内・これからの開始・時刻の書かれていない話題は対象外
+    assert not news_watch._event_started_long_ago({"headline": "米国株の取引、日本時間午後3時から開始", "summary_ja": ""})
+    assert not news_watch._event_started_long_ago({"headline": "新サービス、日本時間午後11時から開始", "summary_ja": ""})
+    assert not news_watch._event_started_long_ago({"headline": "trade[XYZ]、RBLXの無期限先物を上場", "summary_ja": ""})
+    # 「23時間取引」の「23時間」を時刻と読まない
+    assert not news_watch._event_started_long_ago({"headline": "米国株の23時間取引が始動", "summary_ja": ""})

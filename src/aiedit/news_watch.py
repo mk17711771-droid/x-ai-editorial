@@ -203,6 +203,32 @@ def _reported_earlier(story: dict) -> bool:
     return False
 
 
+EVENT_CLOCK = re.compile(r"日本時間\s*(?:(\d{1,2})月)?(?:(\d{1,2})日)?\s*(?:[（(][月火水木金土日][)）])?\s*(午前|午後)?\s*(\d{1,2})時(?!間)(?:(\d{1,2})分)?")
+EVENT_START = re.compile(r"開始|始動|スタート|解禁|稼働|から売買|から取引|より取引|から上場")
+
+
+def _event_started_long_ago(story: dict) -> bool:
+    """「日本時間午前11時から開始」のように、出来事の時刻が文中にあり、それが3時間より前なら True。
+    （12/7 17:43 事前に発表済みの「米国株の23時間取引」が11時に始まってから6時間後に、速報枠で出た。AIの fresh 判定は true だった）"""
+    text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
+    if not EVENT_START.search(text):
+        return False
+    now = now_utc().astimezone(JST)
+    for m in EVENT_CLOCK.finditer(text):
+        month, day, ampm, hour, minute = m.groups()
+        h = int(hour) + (12 if ampm == "午後" and int(hour) < 12 else 0)
+        if h > 23:
+            continue
+        try:
+            t = now.replace(month=int(month) if month else now.month, day=int(day) if day else now.day,
+                            hour=h, minute=int(minute or 0), second=0, microsecond=0)
+        except ValueError:
+            continue
+        if timedelta(hours=STORY_FRESH_HOURS) < now - t < timedelta(days=30):
+            return True
+    return False
+
+
 # 他社の記事を集めて載せるだけのサイト（独立した報道として裏取りに数えない。11/2 まとめサイト2つだけの話題を確認済みとして2回投稿した）
 AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance square", "coingecko", "tradingview", "coinmarketcap", "kucoin",
                "investing.com", "yahoo", "msn", "smartnews", "gunosy", "livedoor", "goo",
@@ -360,6 +386,9 @@ def run(payload: dict | None = None) -> dict:
             continue
         # 機械の確認: 同じ出来事の報道が3時間より前にすでにあれば、もう速報ではない（11/1 9月発表のKrakenの件を速報扱いした）
         if _reported_earlier(s):
+            continue
+        # 文中の出来事の時刻（「日本時間午前11時から開始」）が3時間より前なら、もう速報ではない（12/7 17:43 米国株の23時間取引）
+        if _event_started_long_ago(s):
             continue
         # 出来事そのものが古い（昨日・一昨日の話の再報道）なら速報にしない（10/31 2:05 ICEの件を「速報をキャッチ」と知らせた反省）
         # 特定のトレーダー・アドレスの売買を主役にした話題は扱わない（上位トレーダーは集計だけ。11/2「利益上位トレーダー2名が…」）
