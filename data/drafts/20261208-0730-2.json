@@ -1,0 +1,201 @@
+{
+  "id": "20261208-0730-2",
+  "slot_key": "20261208-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "superseded",
+  "created_at": "2026-12-07T22:33:49.015538+00:00",
+  "text": "テスラ（$TSLA）が-10.36%と暴落する一方で、なぜ他のメガテックには買いが集まったのか。\n\n【いま起きてること】\nFOMCを前に市場が神経質になる中、ハイテク巨頭の間で「極端な資金の選別」が起きている。指数全体が押し下げられる裏で、特定の銘柄にだけ資金が逃げ込む異様な光景だ。\n\n【数字で見る】（米国12/7終値時点）\n・テスラ（現物）：価格$368.12（前日終値比-10.36%）\n・メタ（現物）：価格$650.60（前日終値比+3.98%）\n・マイクロソフト（現物）：価格$458.57（前日終値比+1.90%）\n・S&P500（現物）：価格$721.14（前日終値比-0.95%）\n\n【なぜ「歪み」なのか】\n指数であるS&P500が-0.95%と軟調に推移する中で、テスラの-10.36%という下落は際立っている。報道では「テスラやエヌビディアの下落とともに株価が下落」と伝えられているが、中身を見ると一律の売りではない。\nメタ（META）が+3.98%、マイクロソフトが+1.90%と逆行高を見せているのは、リスクを完全にオフにするのではなく、同じセクター内での「質の高い逃避先」を市場が必死に探している証拠とも読める。\nFOMCを控えた金利への警戒感から、期待先行で買われていた銘柄が売られ、収益基盤の固い巨頭へと資金が濃縮されている。この二極化は、単なる調整以上の「選別の意志」を感じる。\n\n【次に見るポイント】\n① テスラ（$368.12）が安値$357.69を割り込まずに反発できるか\n② メタの逆行高（+3.98%）が週明けの市場全体を支える材料になるか\n③ FOMC直前の長期金利の動きとハイテク株への影響",
+  "template": "テスラ（`${{f18.symbol}}`）が{{f18.change_pct}}と暴落する一方で、なぜ他のメガテックには買いが集まったのか。\n\n【いま起きてること】\nFOMCを前に市場が神経質になる中、ハイテク巨頭の間で「極端な資金の選別」が起きている。指数全体が押し下げられる裏で、特定の銘柄にだけ資金が逃げ込む異様な光景だ。\n\n【数字で見る】（{{f18.asof}}時点）\n・テスラ（現物）：価格{{f18.price}}（{{f18.basis}}{{f18.change_pct}}）\n・メタ（現物）：価格{{f15.price}}（{{f15.basis}}{{f15.change_pct}}）\n・マイクロソフト（現物）：価格{{f13.price}}（{{f13.basis}}{{f13.change_pct}}）\n・S&P500（現物）：価格{{f1.price}}（{{f1.basis}}{{f1.change_pct}}）\n\n【なぜ「歪み」なのか】\n指数であるS&P500が{{f1.change_pct}}と軟調に推移する中で、テスラの{{f18.change_pct}}という下落は際立っている。報道では「テスラやエヌビディアの下落とともに株価が下落」と伝えられているが、中身を見ると一律の売りではない。\nメタ（`${{f15.symbol}}`）が{{f15.change_pct}}、マイクロソフトが{{f13.change_pct}}と逆行高を見せているのは、リスクを完全にオフにするのではなく、同じセクター内での「質の高い逃避先」を市場が必死に探している証拠とも読める。\nFOMCを控えた金利への警戒感から、期待先行で買われていた銘柄が売られ、収益基盤の固い巨頭へと資金が濃縮されている。この二極化は、単なる調整以上の「選別の意志」を感じる。\n\n【次に見るポイント】\n① テスラ（{{f18.price}}）が安値{{f18.low}}を割り込まずに反発できるか\n② メタの逆行高（{{f15.change_pct}}）が週明けの市場全体を支える材料になるか\n③ FOMC直前の長期金利の動きとハイテク株への影響",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:TSLA:big_move",
+  "angle": "テスラ（$TSLA）が-10.36%と暴落し指数を押し下げる一方で、$META（+3.98%）や $MSFT（+1.90%）が逆行高。FOMCを前にハイテク巨頭間での「極端な資金の選別」が起きている異変を解説する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f18",
+    "f1",
+    "f15",
+    "f13",
+    "f34"
+  ],
+  "facts": [
+    {
+      "key": "stock:TSLA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】TSLA 価格368.12, 前日比-10.36%, 前日終値410.65, 高値371.6, 安値357.695",
+      "fields": {
+        "symbol": "TSLA",
+        "price": "$368.12",
+        "change_pct": "-10.36%",
+        "prev_close": "$410.65",
+        "high": "$371.60",
+        "low": "$357.69",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 368.12,
+        "change_pct": -10.357,
+        "prev_close": 410.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSLA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-12-07T22:29:04.650617+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格721.14, 前日比-0.95%, 前日終値728.08, 高値725.64, 安値718.92",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$721.14",
+        "change_pct": "-0.95%",
+        "prev_close": "$728.08",
+        "high": "$725.64",
+        "low": "$718.92",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 721.14,
+        "change_pct": -0.953,
+        "prev_close": 728.08
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-07T22:29:01.925735+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:META:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】META 価格650.6, 前日比+3.98%, 前日終値625.7, 高値659.18, 安値637.32",
+      "fields": {
+        "symbol": "META",
+        "price": "$650.60",
+        "change_pct": "+3.98%",
+        "prev_close": "$625.70",
+        "high": "$659.18",
+        "low": "$637.32",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 650.6,
+        "change_pct": 3.979,
+        "prev_close": 625.7
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "META"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-07T22:29:04.179657+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格458.57, 前日比+1.90%, 前日終値450, 高値460.17, 安値450.52",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$458.57",
+        "change_pct": "+1.90%",
+        "prev_close": "$450.00",
+        "high": "$460.17",
+        "low": "$450.52",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 458.57,
+        "change_pct": 1.904,
+        "prev_close": 450
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-07T22:29:03.870223+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "news:8863828",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/08 03:40）: Stocks drop with Tesla, Nvidia; yields and dollar ease ahead of Fed - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/8(火) 03:40"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5"
+      },
+      "asof": "2026-12-07T18:40:49+00:00",
+      "confidence": "headline",
+      "id": "f34"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

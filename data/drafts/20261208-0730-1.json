@@ -1,0 +1,229 @@
+{
+  "id": "20261208-0730-1",
+  "slot_key": "20261208-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "posted",
+  "created_at": "2026-12-07T22:32:44.892379+00:00",
+  "text": "全面安となった半導体セクターの中で、なぜSKハイニックス（$SKHX）の先物市場だけが異様なロング過熱を示しているのか。\n\n【いま起きてること】\n米国市場では半導体株指数が急落し、主要な銘柄が大きく値を下げる全面安の展開となった。その裏で、オンチェーンのHIP-3株式先物市場では、下落する価格に対して特定の銘柄にだけ買い手が集中するアンバランスな構造が確認できる。\n\n【数字で見る】（日本時間12/8(火) 07:29時点）\n・SOXX：価格$131.86、前日比-4.17%\n・エヌビディア（NVDA）：価格$130.87、前日比-5.72%（米国12/7終値）\n・マイクロン（MU）：価格$678.12、前日比-6.73%（米国12/7終値）\n・SKHX先物：価格$918.20、24時間騰落率-6.11%、建玉約1.6億ドル、出来高約2.7億ドル、資金調達率(年率)+107.6%\n・NVDA先物：価格$130.88、24時間騰落率-6.37%、建玉約3.1億ドル、出来高約3.2億ドル、資金調達率(年率)+5.5%\n\n【なぜ「歪み」なのか】\n現物市場でSOXXが-4.17%（米国12/7終値）と下げる中、HyperliquidのSKHX先物は24時間で-6.11%と価格を下げているにもかかわらず、資金調達率が年率+107.6%に達している。\n同じ半導体のNVDA先物が年率+5.5%で落ち着いているのと比べると、SKHXのロング選好の強さは際立っている。価格が下方向に押されている一方で、買い手側がコストを払ってでもポジションを維持しようとする動きが、セクター全体の悲観と交差している。\nこの先物特有の偏りが、今後の相場の反発局面でどう作用するか注目している。\n\n【次に見るポイント】\n① SKHX先物の資金調達率が年率+107.6%からどう推移するか\n② 建玉約1.6億ドルの増減状況\n③ 半導体現物株の下げ止まりの有無",
+  "template": "全面安となった半導体セクターの中で、なぜSKハイニックス（`${{f42.symbol}}`）の先物市場だけが異様なロング過熱を示しているのか。\n\n【いま起きてること】\n米国市場では半導体株指数が急落し、主要な銘柄が大きく値を下げる全面安の展開となった。その裏で、オンチェーンのHIP-3株式先物市場では、下落する価格に対して特定の銘柄にだけ買い手が集中するアンバランスな構造が確認できる。\n\n【数字で見る】（{{f42.asof}}）\n・SOXX：価格{{f3.price}}、前日比{{f3.change_pct}}\n・NVDA：価格{{f4.price}}、前日比{{f4.change_pct}}（{{f4.asof}}）\n・MU：価格{{f9.price}}、前日比{{f9.change_pct}}（{{f9.asof}}）\n・SKHX先物：価格{{f42.price}}、24時間騰落率{{f42.change_pct}}、建玉{{f42.oi}}、出来高{{f42.volume}}、資金調達率(年率){{f42.funding_annual}}\n・NVDA先物：価格{{f41.price}}、24時間騰落率{{f41.change_pct}}、建玉{{f41.oi}}、出来高{{f41.volume}}、資金調達率(年率){{f41.funding_annual}}\n\n【なぜ「歪み」なのか】\n現物市場でSOXXが{{f3.change_pct}}（{{f3.asof}}）と下げる中、HyperliquidのSKHX先物は24時間で{{f42.change_pct}}と価格を下げているにもかかわらず、資金調達率が年率{{f42.funding_annual}}に達している。\n同じ半導体のNVDA先物が年率{{f41.funding_annual}}で落ち着いているのと比べると、SKHXのロング選好の強さは際立っている。価格が下方向に押されている一方で、買い手側がコストを払ってでもポジションを維持しようとする動きが、セクター全体の悲観と交差している。\nこの先物特有の偏りが、今後の相場の反発局面でどう作用するか注目している。\n\n【次に見るポイント】\n① SKHX先物の資金調達率が年率{{f42.funding_annual}}からどう推移するか\n② 建玉{{f42.oi}}の増減状況\n③ 半導体現物株の下げ止まりの有無",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:SOXX:big_move",
+  "angle": "半導体株（$SOXX）が-4.17%と急落し、$NVDA も-5.72%と売られる全面安の中で、なぜかHyperliquidのSKハイニックス先物（$SKHX）では資金調達率が年率+107.6%と異常なロング過熱が続いている「需給のねじれ」を数字で追う。",
+  "scores": {
+    "novelty": 19,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 96,
+  "fact_ids": [
+    "f3",
+    "f4",
+    "f9",
+    "f42",
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格131.86, 前日比-4.17%, 前日終値137.6, 高値132.95, 安値129.72",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$131.86",
+        "change_pct": "-4.17%",
+        "prev_close": "$137.60",
+        "high": "$132.95",
+        "low": "$129.72",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 131.86,
+        "change_pct": -4.171,
+        "prev_close": 137.6
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-07T22:29:02.262049+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格130.87, 前日比-5.72%, 前日終値138.81, 高値132.46, 安値126.54",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$130.87",
+        "change_pct": "-5.72%",
+        "prev_close": "$138.81",
+        "high": "$132.46",
+        "low": "$126.54",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 130.87,
+        "change_pct": -5.72,
+        "prev_close": 138.81
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-07T22:29:02.436751+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格678.12, 前日比-6.73%, 前日終値727.08, 高値682.125, 安値653.88",
+      "fields": {
+        "symbol": "MU",
+        "price": "$678.12",
+        "change_pct": "-6.73%",
+        "prev_close": "$727.08",
+        "high": "$682.12",
+        "low": "$653.88",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 678.12,
+        "change_pct": -6.734,
+        "prev_close": 727.08
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-07T22:29:03.248292+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率-6.11%, 価格918.2, 建玉163353702USD, 24時間出来高270574194USD, 資金調達率(年率)+107.6%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$918.20",
+        "change_pct": "-6.11%",
+        "oi": "約1.6億ドル",
+        "volume": "約2.7億ドル",
+        "funding_annual": "+107.6%",
+        "asof": "日本時間12/8(火) 07:29時点",
+        "asof_short": "07:29時点"
+      },
+      "raw": {
+        "mark": 918.2,
+        "change_pct": -6.115,
+        "oi_usd": 163353702,
+        "vol_usd": 270574194,
+        "funding_annual_pct": 107.59
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-07T22:29:13.466113+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-6.37%, 価格130.88, 建玉310649941USD, 24時間出来高321016737USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$130.88",
+        "change_pct": "-6.37%",
+        "oi": "約3.1億ドル",
+        "volume": "約3.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/8(火) 07:29時点",
+        "asof_short": "07:29時点"
+      },
+      "raw": {
+        "mark": 130.88,
+        "change_pct": -6.374,
+        "oi_usd": 310649941,
+        "vol_usd": 321016737,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-07T22:29:13.466090+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2130069013824737409",
+  "posted_at": "2026-12-07T22:36:42.664817+00:00"
+}
