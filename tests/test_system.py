@@ -2143,3 +2143,11 @@ def test_note_intro_sections_required():
     # 文を外して空になった項目は数えない
     errs = note_article.intro_section_errors(ok.replace("- b\n", "- \n"))
     assert errs and "2つ" in errs[0]
+
+
+def test_tests_never_write_real_data_dir():
+    """テストの書き込みは一時フォルダに向く（12/7 本番の rejected_variants.jsonl に19件漏れていた）"""
+    from aiedit import common
+    assert common.ROOT / "data" != store.DATA_DIR
+    store.append_jsonl("rejected_variants.jsonl", {"x": 1})
+    assert not str(store.DATA_DIR).startswith(str(common.ROOT / "data"))

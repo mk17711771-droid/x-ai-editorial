@@ -302,10 +302,9 @@ def snapshot() -> dict:
 
 def _prune(days: int) -> None:
     """古いスナップショットを消して、リポジトリが大きくなりすぎないようにする。"""
-    from .common import DATA_DIR
-
+    # store.DATA_DIR を使う（テストで差し替えた置き場所に従う。12/7 テストが本番の data/ に書き込んでいた）
     cutoff = (now_utc() - timedelta(days=days)).astimezone(JST).strftime("%Y%m%d")
-    for f in (DATA_DIR / "traders").glob("2*.json"):
+    for f in (store.DATA_DIR / "traders").glob("2*.json"):
         if f.name[:8] < cutoff:
             f.unlink()
 
