@@ -323,6 +323,9 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"別々の材料（{m.group(1)}・{m.group(3)}）の値を「から〜へ」で1つの変化のように書いている")
     # 差し込んだ数字に「以上」「超」を付けて大きく見せない／1つの材料の値を「合計」と書かない
     # （11/26 10:46「ETHの10人もSOLの5人も…合計{{BTCの売り額}}以上の売り」: BTCだけの額を3銘柄の合計のように書き、「以上」も付けた）
+    # 「変化率は{{fN.change_pct}}」: 何の変化か分からない（12/7 12:31 KORU「変化率は+0.81%と静か」。価格の24時間の変化）
+    if re.search(r"(?<![価格建玉出来高のる])変化率\s*[はがも]?\s*\{\{\s*f\d+\.change_pct\s*\}\}", template):
+        errors.append("「変化率は{{…change_pct}}」だけでは何の変化か伝わらない。「価格は24時間で{{…change_pct}}」のように主語を書く")
     if re.search(r"\{\{\s*f\d+\.\w+\s*\}\}\s*(を)?\s*(以上|超え|超)", template):  # 11/28「+4.52%を超える上昇」
         errors.append("差し込んだ数字に「以上・超」を付けている（材料の値そのままで書く）")
     for m in re.finditer(r"合計\s*\{\{\s*(f\d+)\.(\w+)\s*\}\}", template):

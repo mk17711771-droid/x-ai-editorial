@@ -2151,3 +2151,11 @@ def test_tests_never_write_real_data_dir():
     assert common.ROOT / "data" != store.DATA_DIR
     store.append_jsonl("rejected_variants.jsonl", {"x": 1})
     assert not str(store.DATA_DIR).startswith(str(common.ROOT / "data"))
+
+
+def test_bare_change_rate_needs_subject():
+    """12/7 12:31「変化率は+0.81%と静か」: 価格の変化なのに主語が無い"""
+    facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"change_pct": "+0.81%", "oi": "約809万ドル"}}}
+    assert any("変化率" in e for e in checks.check_template("変化率は{{f1.change_pct}}と静か。", facts))
+    assert not any("変化率" in e for e in checks.check_template("価格は24時間で{{f1.change_pct}}と静か。", facts))
+    assert not any("変化率" in e for e in checks.check_template("価格の変化率は{{f1.change_pct}}と静か。", facts))
