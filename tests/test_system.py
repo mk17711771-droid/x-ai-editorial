@@ -2173,3 +2173,31 @@ def test_event_started_hours_ago_is_not_breaking(monkeypatch):
     assert not news_watch._event_started_long_ago({"headline": "trade[XYZ]、RBLXの無期限先物を上場", "summary_ja": ""})
     # 「23時間取引」の「23時間」を時刻と読まない
     assert not news_watch._event_started_long_ago({"headline": "米国株の23時間取引が始動", "summary_ja": ""})
+
+
+def test_hip3_funding_baseline_and_long_pref():
+    """12/7 20:50 S&P500先物 年率+2.0%（HIP-3の基準値+5.5%より低い）を「ロング選好が続く」と書いた"""
+    sp = {"id": "f1", "kind": "hl", "fields": {"coin": "SP500", "market": "株式先物（HIP-3）", "funding_annual": "+2.0%"},
+          "raw": {"funding_annual_pct": 2.0}}
+    gas = {"id": "f2", "kind": "hl", "fields": {"coin": "NATGAS", "market": "商品先物（HIP-3）", "funding_annual": "-878.4%"},
+           "raw": {"funding_annual_pct": -878.4}}
+    facts = {"f1": sp, "f2": gas}
+    t = "株式指数はロング選好が続く一方、資源は売りが集中。SP500は年率{{f1.funding_annual}}、NATGASは年率{{f2.funding_annual}}。"
+    assert any("ロング選好" in e for e in checks.funding_baseline_misread(t, facts))
+    # 「通常なら〜ロングが優勢」の対比は対象外
+    t2 = "通常、上昇すればロングが優勢になるが、現状は年率{{f2.funding_annual}}と大きなマイナスだ。"
+    assert not checks.funding_baseline_misread(t2, facts)
+    # HIP-3 の +5.5% を「高い」と書く → 誤り
+    sp5 = {"f1": {**sp, "raw": {"funding_annual_pct": 5.5}}}
+    assert checks.funding_baseline_misread("SP500の資金調達率は年率{{f1.funding_annual}}と高い。", sp5)
+    # 基準値より大きく高いなら「ロング優勢」と書いてよい
+    hot = {"f1": {**sp, "raw": {"funding_annual_pct": 97.3}}}
+    assert not checks.funding_baseline_misread("ロング優勢で、年率{{f1.funding_annual}}。", hot)
+
+
+def test_guessed_reason_not_stated_as_fact():
+    """12/7 20:50「…しようとする売り手と…買い手の攻防が激化しているからだ」"""
+    facts = {"f1": {"id": "f1", "kind": "hl", "fields": {"funding_annual": "-878.4%"}, "raw": {"funding_annual_pct": -878.4}}}
+    t = "年率{{f1.funding_annual}}。これはヘッジしようとする売り手と買い手の攻防が激化しているからだ。"
+    assert any("からだ" in e for e in checks.check_template(t, facts))
+    assert not any("からだ" in e for e in checks.check_template("年率{{f1.funding_annual}}。攻防が激しくなっているっぽい。", facts))

@@ -487,6 +487,9 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append("建玉・出来高が「拡大・増加・膨らんだ」と書いているが、変化を示す材料（〜の24時間変化など）を使っていない")
     # 推測（先回り・見越し・思惑）を「確認できる」と断定しない（12/6 21:08「週明けの現物オープンを見越した先回り買いの波及が確認できる」。
     # 資金調達率がプラスなのは事実だが、それが週明けを見越した買いかどうかはデータにない）
+    # 推測した理由を「〜からだ」と言い切る（12/7 20:50「ヘッジしようとする売り手と…踏み上げようとする買い手の攻防が激化しているからだ」）
+    if re.search(r"(攻防|思惑|狙い|先回り|見越し|ようとする)[^。\n]{0,40}(からだ|ためだ|に他ならない|のは間違いない)", plain):
+        errors.append("推測した理由（攻防・思惑・狙い）を「〜からだ」と言い切っている。データで言えるのは数字の偏りまで。理由は「〜とも読める」「〜っぽい」で書く")
     if re.search(r"(先回り|見越し|思惑)[^。\n]{0,25}(確認できる|確認された|確認できた|見て取れる|明らかだ|明らかになっ)", plain):
         errors.append("推測（先回り・見越し・思惑）を「確認できる」と断定している。推測は「〜と見ている」「〜っぽい」で書く")
     # 箇条書きで同じ数字を繰り返さない（11/14 12:14 SOXLの行が2本、同じ値を並べた）
@@ -930,6 +933,15 @@ def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[s
 
 
 FUNDING_BASELINE = 10.95  # Hyperliquid の資金調達率の基準値（年率%。買いと売りが釣り合っているときも 0.01%/8時間 がかかる）
+# HIP-3（trade[XYZ] などの株式・商品の先物）の基準値は半分の年率+5.5%（12/1〜12/7 の記録: HIP-3 は +5.5% が125回で最多、通常の市場は +10.9% が230回）
+FUNDING_BASELINE_HIP3 = 5.475
+LONG_PREF = re.compile(r"ロング(選好|優勢)|ロングが優勢|買い優勢|買い手優勢")
+HYPOTHETICAL = re.compile(r"通常|普通|本来|れば|なら|ではなく|どころか")
+
+
+def funding_baseline(fact: dict) -> float:
+    """その材料の資金調達率の基準値（年率%）。HIP-3 は +5.5%、それ以外は +10.95%。"""
+    return FUNDING_BASELINE_HIP3 if "HIP-3" in str((fact.get("fields") or {}).get("market", "")) else FUNDING_BASELINE
 FUNDING_SENTIMENT = re.compile(r"高い|高水準|高め|過熱|群が|ロング優勢|買い優勢|強気|底と見る|買い手が[^。\n]{0,10}残|プラス圏を(保|維持)|プラス圏にある|ロングが(優勢|積極)")
 
 
@@ -943,11 +955,22 @@ def funding_baseline_misread(template: str, facts: dict[str, dict]) -> list[str]
             if field != "funding_annual":
                 continue
             v = ((facts.get(fid) or {}).get("raw") or {}).get("funding_annual_pct")
-            if v is None or abs(float(v) - FUNDING_BASELINE) > 1.5:
+            base = funding_baseline(facts.get(fid) or {})
+            if v is None or abs(float(v) - base) > 1.5:
                 continue
             if FUNDING_SENTIMENT.search(PLACEHOLDER.sub("", sen)):
-                errs.append(f"資金調達率 年率{float(v):+.1f}% はHyperliquidの基準値（買いと売りが釣り合っているときの値）。"
+                errs.append(f"資金調達率 年率{float(v):+.1f}% は基準値（年率{base:+.1f}%前後。買いと売りが釣り合っているときの値）に近い。"
                             "「高い・過熱・買い手が残っている」とは書かない（偏りがあるのは基準値から大きく離れたとき）")
+                break
+    # 使った資金調達率がどれも基準値以下なのに「ロング選好・ロング優勢」と書く
+    # （12/7 20:50 S&P500先物 年率+2.0%（HIP-3の基準値+5.5%より低い）を「株式指数はロング選好が続く」）
+    used = [(float(v), funding_baseline(facts.get(fid) or {})) for fid, field in PLACEHOLDER.findall(template)
+            if field == "funding_annual" and (v := ((facts.get(fid) or {}).get("raw") or {}).get("funding_annual_pct")) is not None]
+    if used and not any(v > base + 1.5 for v, base in used):
+        for sen in re.split(r"(?<=[。\n！？])", PLACEHOLDER.sub("", template)):
+            if LONG_PREF.search(sen) and not HYPOTHETICAL.search(sen):
+                errs.append("使った資金調達率がどれも基準値（HIP-3は年率+5.5%・通常は+11%）以下なのに「ロング選好・ロング優勢」と書いている。"
+                            "基準値より低いプラスは、むしろ売りが少し多い状態")
                 break
     return errs
 
