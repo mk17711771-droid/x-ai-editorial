@@ -200,6 +200,14 @@ def write(theme: str | None = None) -> dict | None:
         if len(body) < 1500:
             errors = [f"本文が短すぎる（{len(body)}字）。各大見出しの下に400〜700字書き、全体で{min_chars}字以上にする"]
             continue
+        intro = intro_section_errors(body)
+        if intro:
+            # 冒頭の「3行でまとめると」「この記事でわかること」は読む前に得るものを示す（12/6 会議）。
+            # 記事は公開前に人が読むので、最後の試行では記事を捨てずに記録だけ残す
+            if attempt < 2:
+                errors = intro + ["リード文の直後（最初の大見出しより前）に「3行でまとめると」と「この記事でわかること」を箇条書き3つずつ置く"]
+                continue
+            log.warning("冒頭のまとめが不足したまま作成します: %s", intro)
         refs = {ref for _, ref in CHART.findall(body)}
         if len(refs) < 2:
             # 図は違うものを2枚以上（11/11 同じ「上位トレーダーの保有」を2回指定して画像が1枚だけになった）
@@ -255,6 +263,38 @@ def write(theme: str | None = None) -> dict | None:
     store.write_json(f"note_articles/{article_id}/meta.json", meta)
     notify(meta)
     return meta
+
+
+INTRO_SECTIONS = (("3行でまとめると", r"(3|３|三)行(で)?まとめ"), ("この記事でわかること", r"この記事で(わか|分か)ること"))
+BULLET = re.compile(r"^([-・*•]|\d+[.)．）]|[①-⑨])\s*\S")
+
+
+def intro_section_errors(body: str) -> list[str]:
+    """記事冒頭（最初の本題の大見出しより前）に「3行でまとめると」「この記事でわかること」が
+    箇条書き3つずつあるか（12/6 会議。12/2 の記事は両方とも無かった）"""
+    cut = len(body)
+    for h in re.finditer(r"(?m)^##\s+(.*)$", body):
+        if not any(re.search(pat, h.group(1)) for _, pat in INTRO_SECTIONS):
+            cut = h.start()
+            break
+    head = body[:cut]
+    errs = []
+    for name, pat in INTRO_SECTIONS:
+        m = re.search(pat, head)
+        if not m:
+            errs.append(f"冒頭（最初の大見出しより前）に「{name}」がない")
+            continue
+        n = 0
+        for ln in head[m.end():].split("\n")[1:]:
+            s = ln.strip()
+            if not s or re.fullmatch(r"[-・*•]", s):  # 空行・中身が外れて空になった項目は数えずに進む
+                continue
+            if not BULLET.match(s):
+                break
+            n += 1
+        if n < 3:
+            errs.append(f"「{name}」の箇条書きが{n}つしかない（3つ置く。文を外して空になった項目も数えない）")
+    return errs
 
 
 CIRCLED = "①②③④⑤⑥⑦⑧⑨"

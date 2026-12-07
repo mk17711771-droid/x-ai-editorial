@@ -461,7 +461,9 @@ def test_note_article_generated_with_images_and_copy_link(wired, isolated, monke
         calls.append(user)
         facts = json.loads(user.split("# 材料（この差し込み記号だけ使える）\n")[1].split("\n\n# ")[0])
         eth = next(f["id"] for f in facts if f["category"] == "smart_money")
-        body = (f"今週のHyperliquidで目立ったのは、上位トレーダーの売りへの偏りです。\n\n## いま何が起きているか\n\n"
+        body = (f"今週のHyperliquidで目立ったのは、上位トレーダーの売りへの偏りです。\n\n"
+                "3行でまとめると\n- 売りに偏った\n- 図で見る\n- ヘッジも含む\n\n"
+                "この記事でわかること\n- 偏りの中身\n- 図の読み方\n- 注意点\n\n## いま何が起きているか\n\n"
                 f"月間利益上位{{{{{eth}.top_n}}}}のうち、ETHを売っているのは{{{{{eth}.short_n}}}}です。\n\n"
                 "![上位トレーダーの保有](chart:smart_money)\n\n![米国株の前日比](chart:stocks)\n\n"
                 "![上位トレーダーの保有](chart:smart_money)\n\n" + "ただし、ヘッジ目的の売りも含まれます。" * 200)
@@ -2124,3 +2126,20 @@ def test_crypto_linked_stock_ranked_first_on_big_crypto_day():
     # 大きく動いていない日は点数どおり
     calm = dict(facts, f1={"kind": "hl", "fields": {"coin": "BTC"}, "raw": {"change_pct": -1.0}})
     assert pipeline.rank_candidates(cands, calm, slot)[0]["fact_ids"] == ["f3"]
+
+
+def test_note_intro_sections_required():
+    """12/6 会議: note記事の冒頭に「3行でまとめると」「この記事でわかること」が箇条書き3つずつあるか（12/2 の記事は両方無かった）"""
+    from aiedit import note_article
+    ok = ("リード文。\n\n3行でまとめると\n- a\n- b\n- c\n\nこの記事でわかること\n- x\n- y\n- z\n\n"
+          "## 本題の見出し\n本文。\n")
+    assert note_article.intro_section_errors(ok) == []
+    # 見出し（##）で書いても冒頭のまとめとして数える
+    assert note_article.intro_section_errors(ok.replace("3行でまとめると", "## 3行でまとめると")) == []
+    # 無い・本題の見出しより後ろにある → 誤り
+    assert len(note_article.intro_section_errors("リード文。\n\n## 本題\n本文。\n")) == 2
+    late = "リード文。\n\n## 本題\n3行でまとめると\n- a\n- b\n- c\nこの記事でわかること\n- x\n- y\n- z\n"
+    assert len(note_article.intro_section_errors(late)) == 2
+    # 文を外して空になった項目は数えない
+    errs = note_article.intro_section_errors(ok.replace("- b\n", "- \n"))
+    assert errs and "2つ" in errs[0]
