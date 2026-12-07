@@ -1,50 +1,53 @@
 [
   {
     "fact_ids": [
-      "f21"
+      "f10",
+      "f18"
     ],
-    "topic_key": "hl:xyz:XYZ100:hip3_top",
-    "angle": "今夜の米国株の開場を前に、ナスダック100のHIP-3先物市場でどれほどの資金と商いが集中しているのか、出来高と建玉の規模から先回りする動きを浮き彫りにする。",
+    "topic_key": "hl:xyz:SOXL:big_move",
+    "angle": "今夜の米国株の開場を前に、$SOXLの先物が24時間で-14.82%と急落し、建玉が+31.1%増加している局面の検証。",
     "scores": {
-      "novelty": 16,
-      "interest": 19,
-      "evidence": 18,
+      "novelty": 18,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 94,
+    "reason": "主役であるSOXLの急落と建玉の急増という具体的なデータを組み合わせ、開場前の市場の動きを鋭く捉えているため。"
+  },
+  {
+    "fact_ids": [
+      "f12",
+      "f20"
+    ],
+    "topic_key": "hl:xyz:NATGAS:funding_extreme",
+    "angle": "米国株市場の開場を前に、商品先物のNATGASで資金調達率が年率-1139.9%という記録的なマイナスとなり、ショートが完全に過熱している局面の検証。",
+    "scores": {
+      "novelty": 19,
+      "interest": 17,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 19
+    },
+    "total": 92,
+    "reason": "極端な資金調達率の異常値を引き合いに出し、デリバティブ市場における歪みを明確に提示しているため。"
+  },
+  {
+    "fact_ids": [
+      "f7",
+      "f17"
+    ],
+    "topic_key": "hl:xyz:SNXX:big_move",
+    "angle": "今夜の米国株の動きを控えて、SNXXの先物が24時間で-26.88%の大幅下落を記録し、建玉が-39.2%減少している構造の検証。",
+    "scores": {
+      "novelty": 18,
+      "interest": 16,
+      "evidence": 20,
       "utility": 17,
       "insight": 18
     },
-    "total": 88,
-    "reason": "最優先の指数銘柄（XYZ100）を主役に据え、今夜の米国株開場に向けた市場の規模感を正確な数値で示しているため。"
-  },
-  {
-    "fact_ids": [
-      "f22"
-    ],
-    "topic_key": "hl:xyz:SP500:hip3_top",
-    "angle": "米国株の開場を控えたS&P500のHIP-3先物市場で、建玉と資金調達率がどのようなバランスを示しているのか、市場全体の温度感を数字で切り取る。",
-    "scores": {
-      "novelty": 16,
-      "interest": 18,
-      "evidence": 18,
-      "utility": 17,
-      "insight": 17
-    },
-    "total": 86,
-    "reason": "主要な市場指数を主役にし、読者の関心が高い開場前のデリバティブ市場の様子を具体的なデータで解説しているため。"
-  },
-  {
-    "fact_ids": [
-      "f10"
-    ],
-    "topic_key": "hl:xyz:TSLA:big_move",
-    "angle": "今夜の米国株の取引開始を前に、テスラ（$TSLA）のHIP-3先物市場で発生している急変動と、デリバティブ側のポジションの偏りを検証する。",
-    "scores": {
-      "novelty": 17,
-      "interest": 18,
-      "evidence": 18,
-      "utility": 16,
-      "insight": 17
-    },
-    "total": 86,
-    "reason": "大きな名前であるTSLAを主役に選び、直近の急変動と先物の数値を掛け合わせることで読者の興味を惹きつけるため。"
+    "total": 89,
+    "reason": "大幅な価格下落と建玉の急減という二つの強烈な数字から、市場の急速なポジション解消の動きを浮き彫りにしているため。"
   }
 ]

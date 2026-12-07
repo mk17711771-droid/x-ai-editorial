@@ -1,0 +1,119 @@
+{
+  "id": "20261207-2300-3",
+  "slot_key": "20261207-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-07T15:36:45.334888+00:00",
+  "text": "今夜の米国株の動きを控えて、$SNXXの先物が24時間で-26.88%の大幅下落を記録し、建玉が-39.2%減少している。\n\n価格は$2.12で、出来高は約846万ドル。\n\n下落と同時にポジションが急速に削られてるのが気になる。",
+  "template": "今夜の米国株の動きを控えて、$SNXXの先物が24時間で{{f7.change_pct}}の大幅下落を記録し、建玉が{{f17.oi_change_pct}}減少している。\n\n価格は{{f7.price}}で、出来高は{{f7.volume}}。\n\n下落と同時にポジションが急速に削られてるのが気になる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SNXX:big_move",
+  "angle": "今夜の米国株の動きを控えて、SNXXの先物が24時間で-26.88%の大幅下落を記録し、建玉が-39.2%減少している構造の検証。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f7",
+    "f17"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SNXX:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: SNXX（HIP-3株式等先物） 24時間騰落率-26.88%, 価格2.1224, 建玉1612431USD, 24時間出来高8457913USD, 資金調達率(年率)+36.4%",
+      "fields": {
+        "coin": "SNXX",
+        "symbol": "SNXX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$2.12",
+        "change_pct": "-26.88%",
+        "oi": "約161万ドル",
+        "volume": "約846万ドル",
+        "funding_annual": "+36.4%",
+        "asof": "日本時間12/8(火) 00:13時点",
+        "asof_short": "00:13時点"
+      },
+      "raw": {
+        "mark": 2.1224,
+        "change_pct": -26.882,
+        "oi_usd": 1612431,
+        "vol_usd": 8457913,
+        "funding_annual_pct": 36.41,
+        "us_change_pct": -20.37
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SNXX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SNXX"
+      },
+      "asof": "2026-12-07T15:13:25.410408+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:xyz:SNXX:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-39.2%: SNXX（HIP-3株式等先物） 24時間騰落率-26.88%, 価格2.1224, 建玉1612431USD, 24時間出来高8457913USD, 資金調達率(年率)+36.4%",
+      "fields": {
+        "coin": "SNXX",
+        "symbol": "SNXX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$2.12",
+        "change_pct": "-26.88%",
+        "oi": "約161万ドル",
+        "volume": "約846万ドル",
+        "funding_annual": "+36.4%",
+        "asof": "日本時間12/8(火) 00:13時点",
+        "asof_short": "00:13時点",
+        "oi_change_pct": "-39.2%"
+      },
+      "raw": {
+        "mark": 2.1224,
+        "change_pct": -26.882,
+        "oi_usd": 1612431,
+        "vol_usd": 8457913,
+        "funding_annual_pct": 36.41,
+        "us_change_pct": -20.37,
+        "oi_change_pct": -39.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SNXX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SNXX"
+      },
+      "asof": "2026-12-07T15:13:25.410731+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SNXX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SNXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

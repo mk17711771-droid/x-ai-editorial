@@ -1,0 +1,120 @@
+{
+  "id": "20261207-2300-2",
+  "slot_key": "20261207-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-07T15:36:42.951373+00:00",
+  "text": "NATGASの資金調達率が年率-1139.9%という異常なマイナス圏に沈んでる。\n\nHyperliquidの商品先物市場でショートが完全に過熱して、価格が-2.60%と下落する中で激しい売りが集中してる状態。\n\n建玉の減少も始まってて、踏み上げが起きる一歩手前かもしれない。",
+  "template": "NATGASの資金調達率が年率{{f12.funding_annual}}という異常なマイナス圏に沈んでる。\n\nHyperliquidの商品先物市場でショートが完全に過熱して、価格が{{f12.change_pct}}と下落する中で激しい売りが集中してる状態。\n\n建玉の減少も始まってて、踏み上げが起きる一歩手前かもしれない。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NATGAS:funding_extreme",
+  "angle": "米国株市場の開場を前に、商品先物のNATGASで資金調達率が年率-1139.9%という記録的なマイナスとなり、ショートが完全に過熱している局面の検証。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 19
+  },
+  "total": 92,
+  "fact_ids": [
+    "f12",
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NATGAS:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: NATGAS（HIP-3株式等先物） 24時間騰落率-2.60%, 価格3.4345, 建玉21249993USD, 24時間出来高26116815USD, 資金調達率(年率)-1139.9%",
+      "fields": {
+        "coin": "NATGAS",
+        "symbol": "NATGAS",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$3.43",
+        "change_pct": "-2.60%",
+        "oi": "約2,125万ドル",
+        "volume": "約2,612万ドル",
+        "funding_annual": "-1139.9%",
+        "asof": "日本時間12/8(火) 00:13時点",
+        "asof_short": "00:13時点"
+      },
+      "raw": {
+        "mark": 3.4345,
+        "change_pct": -2.601,
+        "oi_usd": 21249993,
+        "vol_usd": 26116815,
+        "funding_annual_pct": -1139.94
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NATGAS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+      },
+      "asof": "2026-12-07T15:13:25.410558+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:NATGAS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-23.5%: NATGAS（HIP-3株式等先物） 24時間騰落率-2.60%, 価格3.4345, 建玉21249993USD, 24時間出来高26116815USD, 資金調達率(年率)-1139.9%",
+      "fields": {
+        "coin": "NATGAS",
+        "symbol": "NATGAS",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$3.43",
+        "change_pct": "-2.60%",
+        "oi": "約2,125万ドル",
+        "volume": "約2,612万ドル",
+        "funding_annual": "-1139.9%",
+        "asof": "日本時間12/8(火) 00:13時点",
+        "asof_short": "00:13時点",
+        "oi_change_pct": "-23.5%"
+      },
+      "raw": {
+        "mark": 3.4345,
+        "change_pct": -2.601,
+        "oi_usd": 21249993,
+        "vol_usd": 26116815,
+        "funding_annual_pct": -1139.94,
+        "oi_change_pct": -23.54
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NATGAS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+      },
+      "asof": "2026-12-07T15:13:25.410825+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NATGAS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite",
+  "has_image": true,
+  "tweet_id": "2129963344597811331",
+  "posted_at": "2026-12-07T15:36:49.084605+00:00"
+}
