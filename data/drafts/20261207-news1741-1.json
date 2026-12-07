@@ -1,0 +1,147 @@
+{
+  "id": "20261207-news1741-1",
+  "slot_key": "20261207-news1741",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-07T08:43:54.075998+00:00",
+  "text": "「米国株の23時間取引が始動、日本時間午前11時から売買可能に」と報じられたな。\n\n伝統金融の枠が広がる中、Hyperliquidの$XYZ100先物では17:41時点で出来高約3.4億ドル、建玉約3.3億ドルを記録。\n\n境界線が消えつつある中で、どこに資金が定着するか注目だな。",
+  "template": "「{{f1.headline}}」と報じられたな。\n\n伝統金融の枠が広がる中、Hyperliquidの${{f22.symbol}}先物では{{f22.asof_short}}で出来高{{f22.volume}}、建玉{{f22.oi}}を記録。\n\n境界線が消えつつある中で、どこに資金が定着するか注目だな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:us-stock-23-hour-trading-launch",
+  "angle": "米国株の「23時間取引」が日本でも開始されたが、公式市場の拡大を先取りするようにHyperliquidのナスダック100（XYZ100）先物には既に3.3億ドルの商いが集中。伝統金融の枠組みが変わる中で、24時間動くオンチェーン先物との境界線が消えつつある。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 96,
+  "fact_ids": [
+    "f1",
+    "f22",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "news:us-stock-23-hour-trading-launch",
+      "kind": "hl",
+      "asof": "2026-12-07T08:37:09.971055+00:00",
+      "expires_at": "2026-12-08T20:37:09.971067+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-07T08:03:45Z",
+      "summary": "米国株の23時間取引が日本時間7日午前11時から開始された。日本時間の午前11時から翌日午前10時まで売買が可能となり、国内ではマネックス証券や松井証券が初日からの対応を発表している。アジア勢にとって新たな商機となるか注目が集まる。",
+      "fields": {
+        "headline": "米国株の23時間取引が始動、日本時間午前11時から売買可能に",
+        "what": "米国株の23時間取引が開始、国内証券も初日対応",
+        "status": "確定",
+        "who": "マネックス証券、松井証券、伝統金融取引所"
+      },
+      "raw": {},
+      "source": {
+        "name": "CRYPTO TIMES・Bloomberg",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5RTEU1dVExTGU4dmJXM20wR2Y1VkR1TVJpQmZXSVJfVG41SHVPbmpPMXYxRW9VeVFQWTZ0Zzhab0p3SEZNYlVRdllIZzg3aE9VbUkyWkgyWDE3MmU5R3hZVE1vU0pUVHNXWmNXV1VGRWx5U2VkMlE?oc=5"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.08%, 価格26801.0, 建玉325505049USD, 24時間出来高335687852USD, 資金調達率(年率)+4.6%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,801",
+        "change_pct": "+0.08%",
+        "oi": "約3.3億ドル",
+        "volume": "約3.4億ドル",
+        "funding_annual": "+4.6%",
+        "asof": "日本時間12/7(月) 17:41時点",
+        "asof_short": "17:41時点"
+      },
+      "raw": {
+        "mark": 26801.0,
+        "change_pct": 0.082,
+        "oi_usd": 325505049,
+        "vol_usd": 335687852,
+        "funding_annual_pct": 4.57
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-07T08:41:45.642555+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.35%, 価格7291.1, 建玉502077293USD, 24時間出来高202461398USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,291",
+        "change_pct": "+0.35%",
+        "oi": "約5.0億ドル",
+        "volume": "約2.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/7(月) 17:41時点",
+        "asof_short": "17:41時点"
+      },
+      "raw": {
+        "mark": 7291.1,
+        "change_pct": 0.35,
+        "oi_usd": 502077293,
+        "vol_usd": 202461398,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-07T08:41:45.642574+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CRYPTO TIMES・Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5RTEU1dVExTGU4dmJXM20wR2Y1VkR1TVJpQmZXSVJfVG41SHVPbmpPMXYxRW9VeVFQWTZ0Zzhab0p3SEZNYlVRdllIZzg3aE9VbUkyWkgyWDE3MmU5R3hZVE1vU0pUVHNXWmNXV1VGRWx5U2VkMlE?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2129859441201934702",
+  "posted_at": "2026-12-07T08:43:56.562870+00:00"
+}
