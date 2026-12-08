@@ -1,0 +1,104 @@
+{
+  "id": "20261209-news0128-1",
+  "slot_key": "20261209-news0128",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-08T16:32:19.313915+00:00",
+  "text": "Hyperliquid上で新しい市場「io:AMD」が取引できるようになった。\n\nその裏で、同じ半導体市場のSKハイニックス（$SKHX）では資金調達率が年率-236.6%まで低下して売りが過熱してる。\n\n01:28時点で建玉約1.5億ドル、価格は+2.93%。\n\n選択肢が広がる一方で足元の需給に大きな歪みが広がってるっぽい。",
+  "template": "{{f1.headline}}。\n\nその裏で、同じ半導体市場の${{f10.symbol}}では資金調達率が{{f10.funding_annual}}まで低下して売りが過熱してる。\n\n{{f10.asof_short}}で建玉{{f10.oi}}、価格は{{f10.change_pct}}。\n\n選択肢が広がる一方で足元の需給に大きな歪みが広がってるっぽい。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-io-amd-perp",
+  "angle": "io:AMDの新市場開設と、SKHXの-236.6%という極端なショート過熱が同時発生している半導体デリバティブの動向を伝える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f1",
+    "f10"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-io-amd-perp",
+      "kind": "hl",
+      "asof": "2026-12-08T16:26:35.348155+00:00",
+      "expires_at": "2026-12-10T04:26:35.348169+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-08T16:25:14Z",
+      "summary": "Hyperliquidのオンチェーン上で新しい市場「io:AMD」の取引が開始された。半導体セクターのパープのラインナップがさらに拡充されることとなる。ユーザーはオンチェーンでの直接取引が可能になっている。",
+      "fields": {
+        "headline": "Hyperliquid上で新しい市場「io:AMD」が取引できるようになった",
+        "what": "Hyperliquidが新たにAMDの無期限先物市場「io:AMD」を追加した。",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:SKHX:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SKHX（HIP-3株式等先物） 24時間騰落率+2.93%, 価格932.23, 建玉152869486USD, 24時間出来高183198482USD, 資金調達率(年率)-236.6%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$932.23",
+        "change_pct": "+2.93%",
+        "oi": "約1.5億ドル",
+        "volume": "約1.8億ドル",
+        "funding_annual": "-236.6%",
+        "asof": "日本時間12/9(水) 01:28時点",
+        "asof_short": "01:28時点"
+      },
+      "raw": {
+        "mark": 932.23,
+        "change_pct": 2.929,
+        "oi_usd": 152869486,
+        "vol_usd": 183198482,
+        "funding_annual_pct": -236.63
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-08T16:28:24.774324+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130339711227134436",
+  "posted_at": "2026-12-08T16:32:21.842556+00:00"
+}
