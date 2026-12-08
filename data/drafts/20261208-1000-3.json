@@ -1,0 +1,73 @@
+{
+  "id": "20261208-1000-3",
+  "slot_key": "20261208-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-08T01:12:47.129448+00:00",
+  "text": "テスラ（$TSLA）の先物価格が24時間で-10.03%の急落。\n\n10:09時点で出来高が約1.2億ドルまで跳ね上がってて、商いが一気に集中してるな。\n\nこれだけ売られてるのに資金調達率は年率+10.2%とプラス。売りが先行してる裏で、強気に拾ってる勢力との攻防が激化してるっぽい👀",
+  "template": "テスラ（$TSLA）の先物価格が24時間で{{f9.change_pct}}の急落。\n\n{{f9.asof_short}}時点で出来高が{{f9.volume}}まで跳ね上がってて、商いが一気に集中してるな。\n\nこれだけ売られてるのに資金調達率は年率{{f9.funding_annual}}とプラス。売りが先行してる裏で、強気に拾ってる勢力との攻防が激化してるっぽい👀",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:TSLA:big_move",
+  "angle": "大手電気自動車銘柄のテスラ（$TSLA）株式先物が24時間で-10.03%と2桁の急落を見せており、時間外での著しい資金流出と商いの集まりを捉える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 90,
+  "fact_ids": [
+    "f9"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:TSLA:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: TSLA（HIP-3株式等先物） 24時間騰落率-10.03%, 価格366.48, 建玉46413575USD, 24時間出来高122753519USD, 資金調達率(年率)+10.2%",
+      "fields": {
+        "coin": "TSLA",
+        "symbol": "TSLA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$366.48",
+        "change_pct": "-10.03%",
+        "oi": "約4,641万ドル",
+        "volume": "約1.2億ドル",
+        "funding_annual": "+10.2%",
+        "asof": "日本時間12/8(火) 10:09時点",
+        "asof_short": "10:09時点"
+      },
+      "raw": {
+        "mark": 366.48,
+        "change_pct": -10.027,
+        "oi_usd": 46413575,
+        "vol_usd": 122753519,
+        "funding_annual_pct": 10.23,
+        "us_change_pct": -10.357
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:TSLA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:TSLA"
+      },
+      "asof": "2026-12-08T01:09:53.804395+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:TSLA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
