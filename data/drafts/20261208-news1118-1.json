@@ -1,0 +1,104 @@
+{
+  "id": "20261208-news1118-1",
+  "slot_key": "20261208-news1118",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-08T02:19:30.566571+00:00",
+  "text": "建玉約3.3億ドル、出来高約4.6億ドル。\n\n「新株基準の適用に伴いSNXXの無期限先物取引が再開」のニュースと重なるように、$XYZ100先物に商いが集まってる。\n\n11:18時点で先物騰落率は-1.27%と静かな推移だけど、流動性はしっかり確保されてるっぽい。",
+  "template": "建玉{{f5.oi}}、出来高{{f5.volume}}。\n\n「{{f1.what}}」のニュースと重なるように、${{f5.symbol}}先物に商いが集まってる。\n\n{{f5.asof_short}}で先物騰落率は{{f5.change_pct}}と静かな推移だけど、流動性はしっかり確保されてるっぽい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:tradexyz-snxx-share-basis-resume",
+  "angle": "trade[XYZ]でのSNXX無期限先物再開の速報に対し、HIP-3市場全体のXYZ100先物が建玉3億2,930万ドル規模で推移する中での市場の反応を短文で伝える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f1",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "news:tradexyz-snxx-share-basis-resume",
+      "kind": "hl",
+      "asof": "2026-12-08T01:46:32.983625+00:00",
+      "expires_at": "2026-12-09T13:46:32.983640+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-08T01:42:19.000Z",
+      "summary": "trade[XYZ]は、新株基準への移行に伴い一時停止していた「xyz:SNXX」の無期限先物取引の再開を公式発表した。株式のコーポレートアクションに合わせた迅速な市場の再開対応が行われている。",
+      "fields": {
+        "headline": "trade[XYZ]、xyz:SNXXの取引を再開",
+        "what": "新株基準の適用に伴いxyz:SNXXの無期限先物取引が再開",
+        "status": "確定",
+        "who": "trade[XYZ]"
+      },
+      "raw": {},
+      "source": {
+        "name": "@tradexyz（公式）",
+        "url": "https://x.com/tradexyz/status/2130115727214739847"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.27%, 価格26562.0, 建玉329309545USD, 24時間出来高460957712USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,562",
+        "change_pct": "-1.27%",
+        "oi": "約3.3億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/8(火) 11:18時点",
+        "asof_short": "11:18時点"
+      },
+      "raw": {
+        "mark": 26562.0,
+        "change_pct": -1.268,
+        "oi_usd": 329309545,
+        "vol_usd": 460957712,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-08T02:18:54.653460+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "@tradexyz（公式）",
+      "url": "https://x.com/tradexyz/status/2130115727214739847"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130125093267284404",
+  "posted_at": "2026-12-08T02:19:33.005506+00:00"
+}
