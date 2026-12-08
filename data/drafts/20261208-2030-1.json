@@ -1,0 +1,186 @@
+{
+  "id": "20261208-2030-1",
+  "slot_key": "20261208-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-08T11:51:30.212290+00:00",
+  "text": "テスラ（$TSLA）が-10.36%と急落する中で、なぜハイテク市場全体の崩壊に至らず資金のシフトが起きているのか。\n\n【いま起きてること】\n米国株市場ではTSLAが大きく売り込まれる一方、メタ（META）などの大型ハイテク株に選別的な買いが入っている。同時にオンチェーンのHIP-3市場でも、指数先物を通じてリスクの調整が進んでいる。\n\n【数字で見る】\n・TSLA現物：価格$368.12（米国12/7終値、前日終値比-10.36%）\n・META現物：価格$650.60（米国12/7終値、前日終値比+3.98%）\n・QQQ現物：価格$644.16（米国12/7終値、前日終値比-1.57%）\n・SP500先物（HIP-3）：価格$7,252（日本時間12/8(火) 20:49時点、Hyperliquid）、24時間騰落率-0.72%、建玉約4.6億ドル、資金調達率年率+5.5%\n\n【なぜ「歪み」なのか】\n個別銘柄の明確な明暗が現物市場で発生している。TSLAが-10.36%と下げ幅を広げる裏で、METAが+3.98%と上昇し指数全体を一部下支えする構図だ。QQQ全体としては-1.57%の落とし込みとなっている。\nこれに対してHyperliquidの先物市場を見ると、SP500先物の資金調達率は年率+5.5%と基準値付近で極端な偏りは見られないものの、建玉約4.6億ドル、出来高約3.1億ドルという流動性が維持されている。市場全体からの全面撤退というより、ハイテク内部での資金入れ替えと先物ヘッジが並行して動いている可能性があると見ている。\n\n【次に見るポイント】\n① METAの株価$650.60を起点としたハイテク株への資金買い支えの継続性\n② SP500先物の建玉約4.6億ドルの増減傾向\n③ TSLAの安値$357.69付近からの下げ止まりの有無",
+  "template": "テスラ（${{f19.symbol}}）が{{f19.change_pct}}と急落する中で、なぜハイテク市場全体の崩壊に至らず資金のシフトが起きているのか。\n\n【いま起きてること】\n米国株市場ではTSLAが大きく売り込まれる一方、メタ（${{f16.symbol}}）などの大型ハイテク株に選別的な買いが入っている。同時にオンチェーンのHIP-3市場でも、指数先物を通じてリスクの調整が進んでいる。\n\n【数字で見る】\n・TSLA現物：価格{{f19.price}}（{{f19.asof}}、{{f19.basis}}{{f19.change_pct}}）\n・META現物：価格{{f16.price}}（{{f16.asof}}、{{f16.basis}}{{f16.change_pct}}）\n・QQQ現物：価格{{f3.price}}（{{f3.asof}}、{{f3.basis}}{{f3.change_pct}}）\n・{{f42.coin}}先物（HIP-3）：価格{{f42.price}}（{{f42.asof}}、{{f42.venue}}）、24時間騰落率{{f42.change_pct}}、建玉{{f42.oi}}、資金調達率{{f42.funding_annual}}\n\n【なぜ「歪み」なのか】\n個別銘柄の明確な明暗が現物市場で発生している。TSLAが{{f19.change_pct}}と下げ幅を広げる裏で、METAが{{f16.change_pct}}と上昇し指数全体を一部下支えする構図だ。QQQ全体としては{{f3.change_pct}}の落とし込みとなっている。\nこれに対してHyperliquidの先物市場を見ると、{{f42.coin}}先物の資金調達率は年率{{f42.funding_annual}}と基準値付近で極端な偏りは見られないものの、建玉{{f42.oi}}、出来高{{f42.volume}}という流動性が維持されている。市場全体からの全面撤退というより、ハイテク内部での資金入れ替えと先物ヘッジが並行して動いている可能性があると見ている。\n\n【次に見るポイント】\n① METAの株価{{f16.price}}を起点としたハイテク株への資金買い支えの継続性\n② {{f42.coin}}先物の建玉{{f42.oi}}の増減傾向\n③ TSLAの安値{{f19.low}}付近からの下げ止まりの有無",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:TSLA:big_move",
+  "angle": "テスラ（$TSLA）が前日比-10.36%と急落する一方でMeta（+3.98%）など一部BigTechが買い支えられる背景と、HIP-3のS&P500先物市場から見える資金の移動を解説。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f19",
+    "f16",
+    "f3",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:TSLA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】TSLA 価格368.12, 前日比-10.36%, 前日終値410.65, 高値371.6, 安値357.695",
+      "fields": {
+        "symbol": "TSLA",
+        "price": "$368.12",
+        "change_pct": "-10.36%",
+        "prev_close": "$410.65",
+        "high": "$371.60",
+        "low": "$357.69",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 368.12,
+        "change_pct": -10.357,
+        "prev_close": 410.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSLA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-12-08T11:49:43.933515+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "stock:META:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】META 価格650.6, 前日比+3.98%, 前日終値625.7, 高値659.18, 安値637.32",
+      "fields": {
+        "symbol": "META",
+        "price": "$650.60",
+        "change_pct": "+3.98%",
+        "prev_close": "$625.70",
+        "high": "$659.18",
+        "low": "$637.32",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 650.6,
+        "change_pct": 3.979,
+        "prev_close": 625.7
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "META"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-08T11:49:43.812667+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格644.16, 前日比-1.57%, 前日終値654.41, 高値648.66, 安値641.28",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$644.16",
+        "change_pct": "-1.57%",
+        "prev_close": "$654.41",
+        "high": "$648.66",
+        "low": "$641.28",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 644.16,
+        "change_pct": -1.566,
+        "prev_close": 654.41
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-08T11:49:43.293733+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.72%, 価格7251.9, 建玉464976120USD, 24時間出来高310527820USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,252",
+        "change_pct": "-0.72%",
+        "oi": "約4.6億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/8(火) 20:49時点",
+        "asof_short": "20:49時点"
+      },
+      "raw": {
+        "mark": 7251.9,
+        "change_pct": -0.72,
+        "oi_usd": 464976120,
+        "vol_usd": 310527820,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-08T11:49:47.368048+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130270109394424136",
+  "posted_at": "2026-12-08T11:55:47.507519+00:00"
+}

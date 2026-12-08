@@ -1,0 +1,170 @@
+{
+  "id": "20261208-2030-3",
+  "slot_key": "20261208-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-08T11:55:44.812656+00:00",
+  "text": "エヌビディアが-5.72%と急落する中で、なぜブロードコム（$AVGO）は-2.19%の小幅な下げで耐えられたのか。\n\n【いま起きてること】\n半導体セクターに強い売り圧力がかかる中、ブロードコム（AVGO）だけが不自然なほど底堅い。明日12/9(水)の決算を前に、他のAI関連株から資金が逃げ出す一方で、この銘柄には特定の需要が集中しているように見える。\n\n【数字で見る】（米国12/7終値時点）\n・エヌビディア（NVDA）：価格$130.87（前日終値比-5.72%）\n・AMD（AMD）：価格$428.69（前日終値比-4.98%）\n・ブロードコム（AVGO）：価格$310.22（前日終値比-2.19%）\n\n【なぜ「歪み」なのか】\nNVDAが$132.46から$126.54まで売り込まれる全面安の展開において、ブロードコム（AVGO）が-2.19%の下げで踏みとどまっているのは、決算に向けた先回り需給の現れだろう。市場全体がリスクオフに傾く中で、予想売上高約355.9億ドルという強気な数字を控えたAVGOが、一時的に避難先となっている可能性も否定できない。他の銘柄が$451.14から$428.69へと大きく削られる中でのこの耐えは、決算後のボラティリティを予感させる歪みと言える。\n\n【次に見るポイント】\n① ブロードコム決算後の$3.89に対する市場の反応\n②$130.87まで落ち込んだNVDAの自律反発の有無\n③ 半導体指数の底打ちを確認できる現物の買い戻し",
+  "template": "エヌビディアが{{f5.change_pct}}と急落する中で、なぜブロードコム（$AVGO）は{{f7.change_pct}}の小幅な下げで耐えられたのか。\n\n【いま起きてること】\n半導体セクターに強い売り圧力がかかる中、ブロードコム（$AVGO）だけが不自然なほど底堅い。明日{{f23.date}}の決算を前に、他のAI関連株から資金が逃げ出す一方で、この銘柄には特定の需要が集中しているように見える。\n\n【数字で見る】（{{f5.asof}}時点）\n・エヌビディア（${{f5.symbol}}）：価格{{f5.price}}（{{f5.basis}}{{f5.change_pct}}）\n・AMD（${{f6.symbol}}）：価格{{f6.price}}（{{f6.basis}}{{f6.change_pct}}）\n・ブロードコム（$AVGO）：価格{{f7.price}}（{{f7.basis}}{{f7.change_pct}}）\n\n【なぜ「歪み」なのか】\n$NVDAが{{f5.high}}から{{f5.low}}まで売り込まれる全面安の展開において、ブロードコム（$AVGO）が{{f7.change_pct}}の下げで踏みとどまっているのは、決算に向けた先回り需給の現れだろう。市場全体がリスクオフに傾く中で、予想売上高{{f23.revenue_estimate}}という強気な数字を控えたAVGOが、一時的に避難先となっている可能性も否定できない。他の銘柄が{{f6.prev_close}}から{{f6.price}}へと大きく削られる中でのこの耐えは、決算後のボラティリティを予感させる歪みと言える。\n\n【次に見るポイント】\n① ブロードコム決算後の{{f23.eps_estimate}}に対する市場の反応\n② {{f5.price}}まで落ち込んだ$NVDAの自律反発の有無\n③ 半導体指数の底打ちを確認できる現物の買い戻し",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:AVGO:earnings:2026-12-09",
+  "angle": "明日の決算発表を控えるブロードコム（$AVGO）が前日比-2.19%にとどまる裏で、NVDA（-5.72%）やAMD（-4.98%）が急落する半導体市場の先回り需給を深掘り。",
+  "scores": {
+    "novelty": 17,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 87,
+  "fact_ids": [
+    "f23",
+    "f7",
+    "f5",
+    "f6"
+  ],
+  "facts": [
+    {
+      "key": "stock:AVGO:earnings:2026-12-09",
+      "kind": "stock",
+      "category": "earnings_upcoming",
+      "summary": "決算予定: AVGO 米国時間2026-12-09 米国市場の取引終了後, 予想EPS 3.8908, 予想売上高 35587977826USD",
+      "fields": {
+        "symbol": "AVGO",
+        "date": "12/9(水)",
+        "timing": "米国市場の取引終了後",
+        "eps_estimate": "$3.89",
+        "revenue_estimate": "約355.9億ドル"
+      },
+      "raw": {
+        "date": "2026-12-09",
+        "eps_estimate": 3.8908
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub決算カレンダー",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-08T11:49:43.133078+00:00",
+      "confidence": "estimate",
+      "id": "f23"
+    },
+    {
+      "key": "stock:AVGO:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AVGO 価格310.22, 前日比-2.19%, 前日終値317.18, 高値311.495, 安値300.75",
+      "fields": {
+        "symbol": "AVGO",
+        "price": "$310.22",
+        "change_pct": "-2.19%",
+        "prev_close": "$317.18",
+        "high": "$311.50",
+        "low": "$300.75",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 310.22,
+        "change_pct": -2.194,
+        "prev_close": 317.18
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AVGO"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-08T11:49:43.443890+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格130.87, 前日比-5.72%, 前日終値138.81, 高値132.46, 安値126.54",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$130.87",
+        "change_pct": "-5.72%",
+        "prev_close": "$138.81",
+        "high": "$132.46",
+        "low": "$126.54",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 130.87,
+        "change_pct": -5.72,
+        "prev_close": 138.81
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-08T11:49:43.359943+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格428.69, 前日比-4.98%, 前日終値451.14, 高値431.97, 安値417.72",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$428.69",
+        "change_pct": "-4.98%",
+        "prev_close": "$451.14",
+        "high": "$431.97",
+        "low": "$417.72",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 428.69,
+        "change_pct": -4.976,
+        "prev_close": 451.14
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-08T11:49:43.409897+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

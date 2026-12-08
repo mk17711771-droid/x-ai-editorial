@@ -1,0 +1,140 @@
+{
+  "id": "20261208-2030-2",
+  "slot_key": "20261208-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-08T11:54:34.003598+00:00",
+  "text": "ハイテク株全体が冷や水を浴びる中で、なぜコインベース（$COIN）だけが前日比+7.92%と買われているのか。\n\n【市場の異変】\n米国市場でハイテク大手が軒並み売られ、指数や大型株が下落する厳しい展開となった。しかし、その全面安の流れから完全に孤立する形で、暗号資産取引所大手のコインベースが現物市場で急反発している。\n\n【数字で見る】（米国12/7終値）\n・コインベース（COIN）：価格$98.55（前日比+7.92%）\n・QQQ（QQQ）：価格$644.16（前日比-1.57%）\n・テスラ（TSLA）：価格$368.12（前日比-10.36%）\n\n【なぜ「歪み」なのか】\nハイテク株に連動しやすいナスダック連動ETFのQQQが-1.57%と軟調で、特にTSLAが-10.36%と激しく下落している。通常の株安局面であればリスクオフとして暗号資産関連株も巻き込まれやすい。\nしかし、COINは安値$90.32から高値$99.35まで買われ、前日終値$91.32から$98.55へ大幅に上昇した。これは株式市場全般のリスク許容度低下とは別に、暗号資産セクター固有の資金流入が株安の押し下げ圧力を上回っている可能性が高い。ハイテク株からの資金移動も疑われる歪みな動きだ。\n\n【次に見るポイント】\n① COINが前日比+7.92%の勢いを保ち高値を更新できるか\n② ハイテク指数のQQQの下落が止まりセクター全体の相関が戻るか\n③ TSLAなど大型ハイテク株の売りが一巡するか",
+  "template": "ハイテク株全体が冷や水を浴びる中で、なぜコインベース（${{f21.symbol}}）だけが前日比{{f21.change_pct}}と買われているのか。\n\n【市場の異変】\n米国市場でハイテク大手が軒並み売られ、指数や大型株が下落する厳しい展開となった。しかし、その全面安の流れから完全に孤立する形で、暗号資産取引所大手のコインベースが現物市場で急反発している。\n\n【数字で見る】（{{f21.asof}}）\n・コインベース（${{f21.symbol}}）：価格{{f21.price}}（前日比{{f21.change_pct}}）\n・QQQ（${{f3.symbol}}）：価格{{f3.price}}（前日比{{f3.change_pct}}）\n・テスラ（${{f19.symbol}}）：価格{{f19.price}}（前日比{{f19.change_pct}}）\n\n【なぜ「歪み」なのか】\nハイテク株に連動しやすいナスダック連動ETFの{{f3.symbol}}が{{f3.change_pct}}と軟調で、特に{{f19.symbol}}が{{f19.change_pct}}と激しく下落している。通常の株安局面であればリスクオフとして暗号資産関連株も巻き込まれやすい。\nしかし、{{f21.symbol}}は安値{{f21.low}}から高値{{f21.high}}まで買われ、前日終値{{f21.prev_close}}から{{f21.price}}へ大幅に上昇した。これは株式市場全般のリスク許容度低下とは別に、暗号資産セクター固有の資金流入が株安の押し下げ圧力を上回っている可能性が高い。ハイテク株からの資金移動も疑われる歪みな動きだ。\n\n【次に見るポイント】\n① {{f21.symbol}}が前日比{{f21.change_pct}}の勢いを保ち高値を更新できるか\n② ハイテク指数の{{f3.symbol}}の下落が止まりセクター全体の相関が戻るか\n③ {{f19.symbol}}など大型ハイテク株の売りが一巡するか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:COIN:big_move",
+  "angle": "ハイテク株（QQQ -1.57%）やテスラが売り込まれる中で、コインベース（$COIN）が前日比+7.92%と逆行高を見せる背景と暗号資産セクターへの資金流入を検証。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f21",
+    "f3",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "stock:COIN:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】COIN 価格98.55, 前日比+7.92%, 前日終値91.32, 高値99.35, 安値90.32",
+      "fields": {
+        "symbol": "COIN",
+        "price": "$98.55",
+        "change_pct": "+7.92%",
+        "prev_close": "$91.32",
+        "high": "$99.35",
+        "low": "$90.32",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 98.55,
+        "change_pct": 7.917,
+        "prev_close": 91.32
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "COIN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-08T11:49:44.009935+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格644.16, 前日比-1.57%, 前日終値654.41, 高値648.66, 安値641.28",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$644.16",
+        "change_pct": "-1.57%",
+        "prev_close": "$654.41",
+        "high": "$648.66",
+        "low": "$641.28",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 644.16,
+        "change_pct": -1.566,
+        "prev_close": 654.41
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-08T11:49:43.293733+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:TSLA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】TSLA 価格368.12, 前日比-10.36%, 前日終値410.65, 高値371.6, 安値357.695",
+      "fields": {
+        "symbol": "TSLA",
+        "price": "$368.12",
+        "change_pct": "-10.36%",
+        "prev_close": "$410.65",
+        "high": "$371.60",
+        "low": "$357.69",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 368.12,
+        "change_pct": -10.357,
+        "prev_close": 410.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSLA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-12-08T11:49:43.933515+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
