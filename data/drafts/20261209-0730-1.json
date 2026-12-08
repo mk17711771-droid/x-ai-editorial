@@ -1,0 +1,223 @@
+{
+  "id": "20261209-0730-1",
+  "slot_key": "20261209-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "posted",
+  "created_at": "2026-12-08T22:27:05.956040+00:00",
+  "text": "ナスダック100が+0.86%と買われる中で、なぜ半導体大手の$AMDが-2.27%と軟調に沈み、MSFTと明暗が分かれているのか。\n\n【いま起きてること】\n米国株市場ではマイクロソフトが+3.99%と急騰して指数全体を牽引する一方、エヌビディアやAMDといった半導体銘柄には売りが先行する内部分断が発生している。先物市場の建玉と資金調達率を交えて構造を整理する。\n\n【数字で見る】（米国12/8終値・先物は07:24時点）\n・QQQ現物：価格$649.73、前日比+0.86%\n・MSFT現物：価格$476.88、前日比+3.99%\n・NVDA現物：価格$129.86、前日比-0.77%\n・AMD現物：価格$418.96、前日比-2.27%\n・SP500先物（HIP-3）：価格$7,242、資金調達率年率+5.5%、建玉約4.6億ドル\n\n【なぜ「歪み」なのか】\n指数全体はプラス圏で推移しているものの、実態はMSFTの+3.99%という強い上昇が押し上げている状態だ。半導体株を見るとAMDが-2.27%、NVDAが-0.77%と下落しており、ハイテク株内部で資金の入れ替えが進んでいる。\n一方でオンチェーンの株式先物（HIP-3）市場を確認すると、SP500先物の資金調達率は年率+5.5%と基準値付近で推移しており、建玉も約4.6億ドルが維持されている。市場からの全面的なリスクオフではなく、セクター間でのポジション調整にとどまっている可能性があると見ている。\n\n【次に見るポイント】\n① MSFT（米国12/8終値）の上昇による指数牽引の継続性\n② AMD（米国12/8終値）やNVDAなど半導体株の下げ止まり\n③ SP500先物の建玉約4.6億ドルの増減傾向",
+  "template": "ナスダック100が{{f3.change_pct}}と買われる中で、なぜ半導体大手の${{f6.symbol}}が{{f6.change_pct}}と軟調に沈み、${{f14.symbol}}と明暗が分かれているのか。\n\n【いま起きてること】\n米国株市場ではマイクロソフトが{{f14.change_pct}}と急騰して指数全体を牽引する一方、エヌビディアやAMDといった半導体銘柄には売りが先行する内部分断が発生している。先物市場の建玉と資金調達率を交えて構造を整理する。\n\n【数字で見る】（{{f3.asof}}・先物は{{f42.asof_short}}）\n・${{f3.symbol}}現物：価格{{f3.price}}、前日比{{f3.change_pct}}\n・${{f14.symbol}}現物：価格{{f14.price}}、前日比{{f14.change_pct}}\n・${{f5.symbol}}現物：価格{{f5.price}}、前日比{{f5.change_pct}}\n・${{f6.symbol}}現物：価格{{f6.price}}、前日比{{f6.change_pct}}\n・{{f42.coin}}先物（HIP-3）：価格{{f42.price}}、資金調達率{{f42.funding_annual}}、建玉{{f42.oi}}\n\n【なぜ「歪み」なのか】\n指数全体はプラス圏で推移しているものの、実態は{{f14.symbol}}の{{f14.change_pct}}という強い上昇が押し上げている状態だ。半導体株を見ると{{f6.symbol}}が{{f6.change_pct}}、{{f5.symbol}}が{{f5.change_pct}}と下落しており、ハイテク株内部で資金の入れ替えが進んでいる。\n一方でオンチェーンの{{f42.market}}市場を確認すると、{{f42.coin}}先物の資金調達率は年率{{f42.funding_annual}}と基準値付近で推移しており、建玉も{{f42.oi}}が維持されている。市場からの全面的なリスクオフではなく、セクター間でのポジション調整にとどまっている可能性があると見ている。\n\n【次に見るポイント】\n① {{f14.symbol}}（{{f14.asof}}）の上昇による指数牽引の継続性\n② {{f6.symbol}}（{{f6.asof}}）や{{f5.symbol}}（{{f5.asof}}）など半導体株の下げ止まり\n③ {{f42.coin}}先物の建玉{{f42.oi}}の増減傾向",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:QQQ:quote",
+  "angle": "ナスダック100（$QQQ）が前日比+0.86%と伸長する中、MSFT（+3.99%）の急騰とNVDA（-0.77%）・AMD（-2.27%）の半導体安という指数内部の明確な明暗と先物市場の偏りを解説する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f3",
+    "f14",
+    "f5",
+    "f6",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格649.73, 前日比+0.86%, 前日終値644.16, 高値652.18, 安値643.97",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$649.73",
+        "change_pct": "+0.86%",
+        "prev_close": "$644.16",
+        "high": "$652.18",
+        "low": "$643.97",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 649.73,
+        "change_pct": 0.865,
+        "prev_close": 644.16
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-08T22:24:49.726783+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:MSFT:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MSFT 価格476.88, 前日比+3.99%, 前日終値458.57, 高値477.83, 安値460.69",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$476.88",
+        "change_pct": "+3.99%",
+        "prev_close": "$458.57",
+        "high": "$477.83",
+        "low": "$460.69",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 476.88,
+        "change_pct": 3.993,
+        "prev_close": 458.57
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-08T22:24:51.505678+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "stock:NVDA:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "NVDA 価格129.86, 前日比-0.77%, 前日終値130.87, 高値132.93, 安値128.75",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$129.86",
+        "change_pct": "-0.77%",
+        "prev_close": "$130.87",
+        "high": "$132.93",
+        "low": "$128.75",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 129.86,
+        "change_pct": -0.772,
+        "prev_close": 130.87
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-08T22:24:50.072437+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:AMD:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AMD 価格418.96, 前日比-2.27%, 前日終値428.69, 高値433.5899, 安値414.68",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$418.96",
+        "change_pct": "-2.27%",
+        "prev_close": "$428.69",
+        "high": "$433.59",
+        "low": "$414.68",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 418.96,
+        "change_pct": -2.27,
+        "prev_close": 428.69
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-08T22:24:50.238031+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.26%, 価格7241.7, 建玉457264604USD, 24時間出来高215150752USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,242",
+        "change_pct": "+0.26%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/9(水) 07:24時点",
+        "asof_short": "07:24時点"
+      },
+      "raw": {
+        "mark": 7241.7,
+        "change_pct": 0.262,
+        "oi_usd": 457264604,
+        "vol_usd": 215150752,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-08T22:24:56.471226+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130429236791939149",
+  "posted_at": "2026-12-08T22:28:06.429272+00:00"
+}

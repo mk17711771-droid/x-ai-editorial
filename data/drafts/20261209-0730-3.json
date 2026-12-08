@@ -1,0 +1,183 @@
+{
+  "id": "20261209-0730-3",
+  "slot_key": "20261209-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "superseded",
+  "created_at": "2026-12-08T22:28:03.745715+00:00",
+  "text": "指数現物が+0.86%前後の上昇に落ち着く裏で、パランティア（$PLTR）への資金集中が際立っている。\n\n【いま起きてること】\nAIソフトウェアセクターへの期待からPLTRが買われる一方、市場全体としては過熱感を抑えた冷静な推移となっている。Hyperliquidの先物データからは、指数全体の安定と個別株への熱狂という二極化の構造が見えてくる。\n\n【数字で見る】（米国12/8終値）\n・パランティア（PLTR）：前日比+3.86%、安値$178.80\n・QQQ：前日比+0.86%、高値$652.18\n・SPY：前日比+0.45%（米国12/8終値）\n・SP500先物（HIP-3）：価格$7,242（07:24時点）\n・SP500先物資金調達率：年率+5.5%\n・SP500先物24時間出来高：約2.2億ドル\n\n【なぜ「歪み」なのか】\n個別銘柄のPLTRが+3.86%と急伸する一方で、指数先物の資金調達率は年率+5.5%と、買い手と売り手が釣り合った極めて平穏な水準にある。これは市場全体がレバレッジで無理に押し上げられているわけではなく、特定の「勝者」へ選別的に資金が移動している状態っぽい。先物の出来高が約2.2億ドルに達しながらも資金調達率が跳ね上がらないのは、現物主導の上昇を先物側が冷静に受け止めている「歪みのない強さ」とも読める。このバランスが崩れるまでは、選別投資のフェーズが続くと見ている。\n\n【次に見るポイント】\n① PLTRの安値$178.80を起点とした押し目買いの有無\n② SP500先物の出来高約2.2億ドルの増減傾向\n③ 主要指数の高値$652.18（米国12/8終値） 突破によるセクター全体の底上げ",
+  "template": "指数現物が{{f3.change_pct}}前後の上昇に落ち着く裏で、パランティア（${{f20.symbol}}）への資金集中が際立っている。\n\n【いま起きてること】\nAIソフトウェアセクターへの期待からPLTRが買われる一方、市場全体としては過熱感を抑えた冷静な推移となっている。Hyperliquidの先物データからは、指数全体の安定と個別株への熱狂という二極化の構造が見えてくる。\n\n【数字で見る】（{{f20.asof}}）\n・パランティア（PLTR）：前日比{{f20.change_pct}}、安値{{f20.low}}\n・QQQ：前日比{{f3.change_pct}}、高値{{f3.high}}\n・SPY：前日比{{f2.change_pct}}（{{f2.asof}}）\n・{{f42.coin}}先物（HIP-3）：価格{{f42.price}}（{{f42.asof_short}}）\n・{{f42.coin}}先物資金調達率：年率{{f42.funding_annual}}\n・{{f42.coin}}先物24時間出来高：{{f42.volume}}\n\n【なぜ「歪み」なのか】\n個別銘柄のPLTRが {{f20.change_pct}} と急伸する一方で、指数先物の資金調達率は年率 {{f42.funding_annual}} と、買い手と売り手が釣り合った極めて平穏な水準にある。これは市場全体がレバレッジで無理に押し上げられているわけではなく、特定の「勝者」へ選別的に資金が移動している状態っぽい。先物の出来高が {{f42.volume}} に達しながらも資金調達率が跳ね上がらないのは、現物主導の上昇を先物側が冷静に受け止めている「歪みのない強さ」とも読める。このバランスが崩れるまでは、選別投資のフェーズが続くと見ている。\n\n【次に見るポイント】\n① PLTRの安値 {{f20.low}} を起点とした押し目買いの有無\n② {{f42.coin}}先物の出来高 {{f42.volume}} の増減傾向\n③ 主要指数の高値 {{f3.high}}（{{f3.asof}}） 突破によるセクター全体の底上げ",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:PLTR:big_move",
+  "angle": "前日比+3.86%と強さを見せたパランティア（$PLTR）の上昇を切り口に、AI・ソフトウェア関連への資金流入と主要指数先物（SP500/QQQ）のポジション状況を考察する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 82,
+  "fact_ids": [
+    "f20",
+    "f3",
+    "f2",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:PLTR:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】PLTR 価格184.42, 前日比+3.86%, 前日終値177.56, 高値187.02, 安値178.8",
+      "fields": {
+        "symbol": "PLTR",
+        "price": "$184.42",
+        "change_pct": "+3.86%",
+        "prev_close": "$177.56",
+        "high": "$187.02",
+        "low": "$178.80",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 184.42,
+        "change_pct": 3.864,
+        "prev_close": 177.56
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "PLTR"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/PLTR"
+      },
+      "asof": "2026-12-08T22:24:52.433512+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格649.73, 前日比+0.86%, 前日終値644.16, 高値652.18, 安値643.97",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$649.73",
+        "change_pct": "+0.86%",
+        "prev_close": "$644.16",
+        "high": "$652.18",
+        "low": "$643.97",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 649.73,
+        "change_pct": 0.865,
+        "prev_close": 644.16
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-08T22:24:49.726783+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格724.36, 前日比+0.45%, 前日終値721.14, 高値725.8195, 安値719.36",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$724.36",
+        "change_pct": "+0.45%",
+        "prev_close": "$721.14",
+        "high": "$725.82",
+        "low": "$719.36",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 724.36,
+        "change_pct": 0.447,
+        "prev_close": 721.14
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-08T22:24:49.576660+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.26%, 価格7241.7, 建玉457264604USD, 24時間出来高215150752USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,242",
+        "change_pct": "+0.26%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/9(水) 07:24時点",
+        "asof_short": "07:24時点"
+      },
+      "raw": {
+        "mark": 7241.7,
+        "change_pct": 0.262,
+        "oi_usd": 457264604,
+        "vol_usd": 215150752,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-08T22:24:56.471226+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
