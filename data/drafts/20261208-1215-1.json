@@ -1,0 +1,112 @@
+{
+  "id": "20261208-1215-1",
+  "slot_key": "20261208-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "posted",
+  "created_at": "2026-12-08T03:23:32.473695+00:00",
+  "text": "エヌビディア（$NVDA）のHIP-3先物市場で、価格が-3.31%と下落する裏で約3.2億ドルの建玉が維持されている。\n\n出来高は約3.1億ドルに上り、資金調達率は年率+13.1%（12:23時点）。\n\n現物株の下落基調に対して先物側でどれだけ買い手が耐えられるか、引き続き建玉の増減を見ていきたい。",
+  "template": "エヌビディア（$NVDA）のHIP-3先物市場で、価格が{{f42.change_pct}}と下落する裏で{{f42.oi}}の建玉が維持されている。\n\n出来高は{{f42.volume}}に上り、資金調達率は年率{{f42.funding_annual}}（{{f42.asof_short}}）。\n\n現物株の下落基調に対して先物側でどれだけ買い手が耐えられるか、引き続き建玉の増減を見ていきたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NVDA:hip3_top",
+  "angle": "エヌビディアが下落基調を強める中で、$NVDAのHIP-3先物市場にどれほどのオープンインタレストが集中しているのか。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f10",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格678.12, 前日比-6.73%, 前日終値727.08, 高値682.125, 安値653.88",
+      "fields": {
+        "symbol": "MU",
+        "price": "$678.12",
+        "change_pct": "-6.73%",
+        "prev_close": "$727.08",
+        "high": "$682.12",
+        "low": "$653.88",
+        "asof": "米国12/7終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 678.12,
+        "change_pct": -6.734,
+        "prev_close": 727.08
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-08T03:23:17.554386+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-3.31%, 価格132.44, 建玉322796095USD, 24時間出来高311731988USD, 資金調達率(年率)+13.1%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$132.44",
+        "change_pct": "-3.31%",
+        "oi": "約3.2億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "+13.1%",
+        "asof": "日本時間12/8(火) 12:23時点",
+        "asof_short": "12:23時点"
+      },
+      "raw": {
+        "mark": 132.44,
+        "change_pct": -3.314,
+        "oi_usd": 322796095,
+        "vol_usd": 311731988,
+        "funding_annual_pct": 13.06
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-08T03:23:22.695153+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2130141205812093302",
+  "posted_at": "2026-12-08T03:23:34.495272+00:00"
+}
