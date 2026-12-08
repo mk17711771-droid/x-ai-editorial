@@ -1,0 +1,75 @@
+{
+  "id": "20261208-2300-1",
+  "slot_key": "20261208-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-08T14:48:24.667068+00:00",
+  "text": "今夜の米国株が開いた裏で、サムスン電子（$SMSN）先物の資金調達率が年率-114.4%に沈んでる。\n\n23:31時点で先物騰落率は+0.79%と静かだけど、建玉は約2,474万ドルを維持。\n\nショート側にかなり強い偏りが出てるから、この後の買い戻しには注意したい。",
+  "template": "今夜の米国株が開いた裏で、${{f12.symbol}}先物の資金調達率が年率{{f12.funding_annual}}に沈んでる。\n\n{{f12.asof_short}}で先物騰落率は{{f12.change_pct}}と静かだけど、建玉は{{f12.oi}}を維持。\n\nショート側にかなり強い偏りが出てるから、この後の買い戻しには注意したい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SMSN:funding_extreme",
+  "angle": "今夜の米国株開場を直前に控え、HIP-3のサムスン電子先物（$SMSN）で資金調達率が年率-114.4%まで低下しショート過熱。半導体セクター全体の開場直前の需給の歪みを示す数字として注目。",
+  "scores": {
+    "novelty": 17,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 86,
+  "fact_ids": [
+    "f12"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SMSN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SMSN（HIP-3株式等先物） 24時間騰落率+0.79%, 価格139.94, 建玉24744429USD, 24時間出来高32016696USD, 資金調達率(年率)-114.4%",
+      "fields": {
+        "coin": "SMSN",
+        "symbol": "SMSN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$139.94",
+        "change_pct": "+0.79%",
+        "oi": "約2,474万ドル",
+        "volume": "約3,202万ドル",
+        "funding_annual": "-114.4%",
+        "asof": "日本時間12/8(火) 23:31時点",
+        "asof_short": "23:31時点"
+      },
+      "raw": {
+        "mark": 139.94,
+        "change_pct": 0.792,
+        "oi_usd": 24744429,
+        "vol_usd": 32016696,
+        "funding_annual_pct": -114.43
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SMSN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+      },
+      "asof": "2026-12-08T14:31:46.701828+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130314486104088828",
+  "posted_at": "2026-12-08T14:52:07.701346+00:00"
+}

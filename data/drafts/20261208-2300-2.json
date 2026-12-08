@@ -1,0 +1,74 @@
+{
+  "id": "20261208-2300-2",
+  "slot_key": "20261208-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-08T14:49:13.968817+00:00",
+  "text": "今夜の米国株の開場を前に、HIP-3の$OAI先物で建玉が24時間で+34.9%急増している。\n\n価格が$1,178（-0.78%）と小幅に下げる中で建玉が約894万ドルまで積み上がり、資金調達率は年率+4.9%の落ち着いた水準。\n\n現物の開場を控えて、AIセクターの先物市場でポジションの仕込みが活発化しているっぽいな。",
+  "template": "今夜の米国株の開場を前に、HIP-3の$OAI先物で建玉が24時間で{{f13.oi_change_pct}}急増している。\n\n価格が{{f13.price}}（{{f13.change_pct}}）と小幅に下げる中で建玉が{{f13.oi}}まで積み上がり、資金調達率は年率{{f13.funding_annual}}の落ち着いた水準。\n\n現物の開場を控えて、AIセクターの先物市場でポジションの仕込みが活発化しているっぽいな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:io:OAI:oi_change",
+  "angle": "今夜の米国株市場の開場前、AI関連の注目銘柄であるHIP-3の$OAI先物で建玉が24時間で+34.9%急増。現物開場に向けたAIセクターへの資金流入の兆候として定点観測。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 85,
+  "fact_ids": [
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:io:OAI:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+34.9%: OAI（HIP-3株式等先物） 24時間騰落率-0.78%, 価格1177.8, 建玉8941874USD, 24時間出来高6412052USD, 資金調達率(年率)+4.9%",
+      "fields": {
+        "coin": "OAI",
+        "symbol": "OAI",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$1,178",
+        "change_pct": "-0.78%",
+        "oi": "約894万ドル",
+        "volume": "約641万ドル",
+        "funding_annual": "+4.9%",
+        "asof": "日本時間12/8(火) 23:31時点",
+        "asof_short": "23:31時点",
+        "oi_change_pct": "+34.9%"
+      },
+      "raw": {
+        "mark": 1177.8,
+        "change_pct": -0.775,
+        "oi_usd": 8941874,
+        "vol_usd": 6412052,
+        "funding_annual_pct": 4.9,
+        "oi_change_pct": 34.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "io:OAI",
+        "dex": "io"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/io:OAI"
+      },
+      "asof": "2026-12-08T14:31:46.701882+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/io:OAI"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite"
+}
