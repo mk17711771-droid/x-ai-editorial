@@ -743,6 +743,10 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     if fmt == "short" and not str(topic_key).startswith("news:") and not re.search(r"[0-9０-９]", first):
         # 伸びた短文は1行目に数字が1つある（11/4 $SOXL 年率-304.1% → 380表示）。数字のない1行目（「〜について解説する」）は弱い
         errors.append("1行目に数字がない（大きな名前＋一番強い数字1つで言い切る）")
+    # 1行目が数字の並びだけで、何の数字か（銘柄・市場）がない（12/8 11:19「建玉約3.3億ドル、出来高約4.6億ドル。」）
+    rest = re.sub(r"建玉|出来高|資金調達率|年率|騰落率|価格|24時間|約|億|万|千|ドル|円|時点|[0-9０-９.,+\-−%％:：、。と\s（）()]", "", first)
+    if first.strip() and len(rest) < 2:
+        errors.append("1行目が数字だけで、何の数字か（銘柄・市場の名前）がない。1行目は主役の名前＋一番強い数字1つで書く")
     if re.search(r"\b(asof|change_pct|funding_annual|basis|oi_change_pct|us_change_pct|venue|market|symbol|coin)\b|venue:|市場:", text):
         errors.append("データの項目名（asof など）が本文にそのまま出ている")
     cross = _sector_vs_index(text)

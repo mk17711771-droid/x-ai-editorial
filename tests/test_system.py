@@ -2227,3 +2227,11 @@ def test_top_name_hip3_market_always_collected(monkeypatch):
     monkeypatch.setattr(collect_hyperliquid, "_verify_hip3_moves", lambda ms: ms)
     facts = collect_hyperliquid.collect()
     assert any(f["fields"].get("coin") == "SOXL" and f["category"] == "hip3_top" for f in facts)
+
+
+def test_first_line_needs_subject():
+    """12/8 11:19 1行目が「建玉約3.3億ドル、出来高約4.6億ドル。」だけで、何の数字か分からない"""
+    errs = checks.check_text("建玉約3.3億ドル、出来高約4.6億ドル。\n\nナスダック100の先物に商いが集まってる。", "news:x", "short")
+    assert any("何の数字か" in e for e in errs)
+    ok = checks.check_text("$SOXLの先物が-9.48%と急落。\n\n資金調達率は年率-252.8%。", "hl:SOXL:x", "short")
+    assert not any("何の数字か" in e for e in ok)

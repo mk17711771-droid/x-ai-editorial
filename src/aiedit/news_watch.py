@@ -379,6 +379,10 @@ def run(payload: dict | None = None) -> dict:
                 handled.setdefault(s["story_key"], {"at": now_utc().isoformat(), "posted_or_queued": True,
                                                     "notified": True, "posts": 1, "last_post_at": now_utc().isoformat()})
         # 重要度が高い、またはバズる条件に4つ以上当てはまるなら速報にする（記録更新など、重要度3でも伸びるネタを逃さない）
+        # バズる条件の数は、AIが挙げた当てはまる条件（buzz_reasons）の数までに抑える
+        # （12/8 11:18 buzz_fit 4 なのに挙げた条件は3つ。trade[XYZ]の銘柄の取引再開のお知らせが速報で出た）
+        if isinstance(s.get("buzz_reasons"), list):
+            s["buzz_fit"] = min(int(s.get("buzz_fit") or 0), len(s["buzz_reasons"]))
         hot = s.get("importance", 0) >= _cfg().get("min_importance", 4) or s.get("buzz_fit", 0) >= 4
         # アカウントの属性からぶれない: 範囲外の話題はどれだけ熱くても出さない
         # 速報＝ネット上でいち早くキャッチした情報。ネットに最初に出てから3時間を過ぎていたら、もう速報ではない（管理者の定義）
