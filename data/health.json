@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-08T03:16:08.096754+00:00",
-  "at_jst": "12/08 12:15",
+  "at": "2026-12-08T04:06:16.582564+00:00",
+  "at_jst": "12/08 13:06",
   "ok": false,
   "issues": [
     {
       "type": "many_rejections",
-      "n": 20,
+      "n": 18,
       "reasons": [
         "1行目に数字がない（大きな名前＋一番強い数字1つで言い切る）",
         "「記録的・歴史的・過去最高」と書いているが、記録を示す材料がない",
@@ -13,8 +13,8 @@
         "データ以外の数字が含まれている: ['2']",
         "データ以外の数字が含まれている: ['3']",
         "データ以外の数字が含まれている: ['4', '6']",
-        "建玉・出来高が「拡大・増加・膨らんだ」と書いているが、変化を示す材料（〜の24時間変化など）を使っていない",
-        "短文の上限に対して長すぎる（275字）。短文の形（2〜3段落）で書き直す"
+        "存在しないフィールド f42.VEN_short（f42で使えるのは: coin, symbol, venue, market, price, change_pct, oi, volume, funding_annual, asof, asof_short）",
+        "存在しないフィールド f42.annual_funding（f42で使えるのは: coin, symbol, venue, market, price, change_pct, oi, volume, funding_annual, asof, asof_short）"
       ]
     }
   ],
