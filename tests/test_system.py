@@ -2235,3 +2235,25 @@ def test_first_line_needs_subject():
     assert any("何の数字か" in e for e in errs)
     ok = checks.check_text("$SOXLの先物が-9.48%と急落。\n\n資金調達率は年率-252.8%。", "hl:SOXL:x", "short")
     assert not any("何の数字か" in e for e in ok)
+
+
+def test_news_post_uses_only_party_numbers():
+    """12/9 01:32「io:AMD が上場」の速報に「その裏で、同じ半導体市場の$SKHX」の資金調達率を結び付けた（12/8 SNXX×XYZ100 の再発）。"""
+    from aiedit import checks
+    news = {"id": "f1", "category": "breaking_news", "fields": {
+        "headline": "Hyperliquid上で新しい市場「io:AMD」が取引できるようになった", "what": "AMDの無期限先物市場を追加した。"}}
+    skhx = {"id": "f10", "category": "funding_extreme", "fields": {"coin": "SKHX", "funding_annual": "-236.6%"}}
+    amd = {"id": "f2", "category": "move", "fields": {"coin": "io:AMD", "change_pct": "+3.1%"}}
+    hype = {"id": "f3", "category": "move", "fields": {"coin": "HYPE", "change_pct": "+1.2%"}}
+    facts = {"f1": news, "f10": skhx, "f2": amd, "f3": hype}
+    assert checks.news_unrelated_market("{{f1.headline}}。\n\nその裏で、$SKHXは{{f10.funding_annual}}。", facts)
+    assert not checks.news_unrelated_market("{{f1.headline}}。\n\nAMDは{{f2.change_pct}}。", facts)
+    assert not checks.news_unrelated_market("{{f1.headline}}。\n\n$HYPEは{{f3.change_pct}}。", facts)
+    # レバレッジ型ETFの速報なら、元の銘柄の数字は当事者
+    nvdl = {"f1": {"id": "f1", "fields": {"headline": "Hyperliquid、NVDLの無期限先物を追加"}},
+            "f2": {"id": "f2", "fields": {"coin": "xyz:NVDA", "change_pct": "+1%"}}}
+    assert not checks.news_unrelated_market("{{f1.headline}}\n\nNVDA {{f2.change_pct}}", nvdl)
+    # 当事者の銘柄が見出しにないニュース（Hyperliquid 全体の話）は確かめない
+    gen = {"f1": {"id": "f1", "fields": {"headline": "Hyperliquid、耐量子暗号への移行を発表"}},
+           "f2": {"id": "f2", "fields": {"coin": "BTC", "change_pct": "+1%"}}}
+    assert not checks.news_unrelated_market("{{f1.headline}}\n\nBTC {{f2.change_pct}}", gen)

@@ -604,7 +604,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
         if not errors and str(topic_key).startswith("news:"):
-            errors = checks.news_fact_missing(tmpl, usable)
+            errors = checks.news_fact_missing(tmpl, usable) or checks.news_unrelated_market(tmpl, usable)
             # 速報に添える市場の数字が、直近12時間に投稿した切り口と同じなら使わない（12/1 10:23 と 13:52 で $SOXL の建玉-52%・-53% を2回）
             recent_topics = {str(p.get("topic_key")) for p in store.recent_posts(12)}
             # ただし速報そのものの銘柄（見出し・説明に出てくる銘柄）の数字は、いちばん関係が深いので使ってよい

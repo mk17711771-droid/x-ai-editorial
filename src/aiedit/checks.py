@@ -907,6 +907,56 @@ def news_fact_missing(template: str, facts: dict[str, dict]) -> list[str]:
     return [] if used else ["速報なのに、ニュースの見出し・内容（{{fN.headline}} か {{fN.what}}）を本文で使っていない"]
 
 
+# 速報の当事者として扱わない大文字の言葉（規制当局・取引所・一般名詞）
+NEWS_NON_PARTY = {"ETF", "CEO", "SEC", "CFTC", "USD", "USDC", "USDT", "HIP", "API", "AI", "IPO", "US", "EU", "DEX", "CEX", "TVL",
+                  "OI", "NYSE", "ICE", "CME", "FRB", "FED", "ATH", "XYZ", "IO", "LLC", "INC", "FSD", "GPU", "NISA", "FX", "PERP"}
+
+
+def news_parties(facts: dict[str, dict]) -> tuple[set[str], set[str]]:
+    """速報の当事者の銘柄。(見出し・説明に名前が出てくる銘柄, それに加えて数字を使ってよい銘柄) を返す。"""
+    text = " ".join(str((f.get("fields") or {}).get(k, "")) for f in facts.values() for k in ("headline", "what"))
+    named = {t.upper() for t in re.findall(r"(?<![A-Za-z0-9])([A-Z][A-Z0-9]{1,6})(?![A-Za-z0-9])", text)} - NEWS_NON_PARTY
+    for ln in read_list("ticker_ja.txt"):
+        parts = ln.split("\t")
+        if len(parts) == 2 and parts[1].strip() and parts[1].strip() in text:
+            named.add(parts[0].strip().upper())
+    allowed = set(named)
+    for lev, base in LEVERAGED.items():  # NVDL の速報なら元の NVDA の数字も当事者
+        if lev in named or base in named:
+            allowed |= {lev, base}
+    if re.search(r"ビットコイン", text):
+        allowed.add("BTC")
+    if re.search(r"イーサリアム|イーサ", text):
+        allowed.add("ETH")
+    if re.search(r"Hyperliquid|ハイパーリキッド", text, re.I):
+        allowed.add("HYPE")
+    return named, allowed
+
+
+def news_unrelated_market(template: str, facts: dict[str, dict]) -> list[str]:
+    """速報の投稿で、ニュースの当事者ではない銘柄の数字を添えているもの。
+    12/8 11:19「SNXXの無期限先物が再開」の速報に XYZ100（ナスダック100先物）の建玉を、12/9 01:32「io:AMD が上場」の速報に
+    「その裏で、同じ半導体市場の$SKHX」の資金調達率を結び付けた。ニュースの見出し・説明に銘柄の名前があるときだけ確かめる
+    （Hyperliquid 全体のニュースなど、当事者の銘柄がないときは確かめない）。"""
+    used = {fid for fid, _ in PLACEHOLDER.findall(template)}
+    news = {fid: facts[fid] for fid in used if fid in facts and {"headline", "what"} & set((facts[fid].get("fields") or {}))}
+    if not news:
+        return []
+    named, allowed = news_parties(news)
+    if not named:
+        return []
+    other = set()
+    for fid in used - set(news):
+        fields = (facts.get(fid) or {}).get("fields") or {}
+        coin = str(fields.get("coin") or fields.get("symbol") or "").split(":")[-1].upper()
+        if coin and coin not in allowed:
+            other.add(coin)
+    if other:
+        return [f"速報の当事者（{'・'.join(sorted(named))}）ではない銘柄（{'・'.join(sorted(other))}）の数字を添えている。"
+                "ニュースと関係のない銘柄を「その裏で」「を受けて」と結び付けない。当事者の数字がなければ、数字は添えずにニュースだけで書く"]
+    return []
+
+
 FUNDING_UP = re.compile(r"跳ね上が|急上昇|高騰|急騰|吹き上が|上昇して|上昇中|上がって|跳ねて|跳ね返|急伸|拡大")
 FUNDING_DOWN = re.compile(r"沈み込|沈んで|急低下|低下して|落ち込|下がって|急落|深まっ|突っ込")
 
