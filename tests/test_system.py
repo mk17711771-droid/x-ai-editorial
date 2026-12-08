@@ -2257,3 +2257,12 @@ def test_news_post_uses_only_party_numbers():
     gen = {"f1": {"id": "f1", "fields": {"headline": "Hyperliquid、耐量子暗号への移行を発表"}},
            "f2": {"id": "f2", "fields": {"coin": "BTC", "change_pct": "+1%"}}}
     assert not checks.news_unrelated_market("{{f1.headline}}\n\nBTC {{f2.change_pct}}", gen)
+
+
+def test_name_typos_fixed_before_number_check():
+    """12/8 23時「ナスタック100」「ナスガック100」の打ち間違いで「100」がデータ以外の数字と判定され、案が破棄された。"""
+    from aiedit import checks
+    facts = {"f3": {"id": "f3", "fields": {"volume": "約4.6億ドル"}}}
+    tmpl = checks.fix_names("ナスタック100先物の出来高は{{f3.volume}}。")
+    assert "ナスダック100" in tmpl
+    assert not any("データ以外の数字" in e for e in checks.check_template(tmpl, facts))

@@ -600,7 +600,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         for fid, _ in checks.PLACEHOLDER.findall(v.get("template", "")):
             if fid in facts_by_id:
                 usable[fid] = facts_by_id[fid]
-        tmpl = checks.relink(v.get("template", ""), usable)
+        tmpl = checks.relink(checks.fix_names(v.get("template", "")), usable)
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
         if not errors and str(topic_key).startswith("news:"):

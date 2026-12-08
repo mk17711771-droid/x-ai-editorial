@@ -76,6 +76,16 @@ def _is_jp(ch: str) -> bool:
     return bool(ch) and ord(ch) > 0x7F
 
 
+def fix_names(text: str) -> str:
+    """表記の統一（過去の表記ミスを config/name_fixes.txt に貯めて直す）。投稿の直前と、原稿のチェックの前の両方で使う
+    （12/8 23時「ナスタック100」「ナスガック100」の打ち間違いで「100」がデータ以外の数字と判定され、案が4つ破棄された）。"""
+    for ln in read_list("name_fixes.txt"):
+        wrong, _, right = ln.partition("\t")
+        if wrong and right:
+            text = text.replace(wrong, right)
+    return text
+
+
 def render(template: str, facts: dict[str, dict]) -> str:
     out: list[str] = []
     pos = 0
@@ -126,11 +136,7 @@ def render(template: str, facts: dict[str, dict]) -> str:
     # 「〜になる見ている」「〜だ考えている」のように引用の「と」が抜けた崩れを直す（11/10 09:11「予兆になる見ている」）
     text = re.sub(r"(?<=[るいただ])(見ている|考えている|思っている|みている)", r"と\1", text)
     text = text.replace("ととみている", "とみている").replace("とと見ている", "と見ている")
-    # 表記の統一（過去の表記ミスを config/name_fixes.txt に貯めて、投稿の直前に直す）
-    for ln in read_list("name_fixes.txt"):
-        wrong, _, right = ln.partition("\t")
-        if wrong and right:
-            text = text.replace(wrong, right)
+    text = fix_names(text)
     text = add_ja_names(text)
     # 時点の重複（「米国11/20終値が-14.01%（米国11/20終値）」）を1つにする（11/21 note記事）
     text = re.sub(r"(米国\d{1,2}/\d{1,2}(?:\([月火水木金土日]\))?終値)([^。\n]{0,30}?)（\1）", r"\1\2", text)
