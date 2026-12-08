@@ -2215,3 +2215,15 @@ def test_skipped_slot_retried_once_within_grace(monkeypatch):
     # 受付時間（枠の時刻＋120分）に収まらないならやり直さない
     late = datetime(2026, 12, 8, 0, 55, tzinfo=JST)
     assert not pipeline.schedule_slot_retry(slot, "20261207-2300b", late)
+
+
+def test_top_name_hip3_market_always_collected(monkeypatch):
+    """12/8 7:36 半導体が全面安の朝に、出来高上位5に入らなかった $SOXL が材料になく、SKHX が主役になった"""
+    big = [{"coin": f"xyz:S{i}", "dex": "xyz", "mark": 100.0, "change_pct": -1.0, "oi_usd": 5e8, "vol_usd": 5e8 - i,
+            "funding_annual_pct": 5.5} for i in range(6)]
+    soxl = {"coin": "xyz:SOXL", "dex": "xyz", "mark": 40.0, "change_pct": -12.0, "oi_usd": 3e7, "vol_usd": 2e7,
+            "funding_annual_pct": 5.5}
+    monkeypatch.setattr(collect_hyperliquid, "fetch_markets", lambda: [dict(m) for m in big + [soxl]])
+    monkeypatch.setattr(collect_hyperliquid, "_verify_hip3_moves", lambda ms: ms)
+    facts = collect_hyperliquid.collect()
+    assert any(f["fields"].get("coin") == "SOXL" and f["category"] == "hip3_top" for f in facts)

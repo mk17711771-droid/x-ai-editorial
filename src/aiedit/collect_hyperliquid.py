@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 import requests
 
 from . import fmt, store
-from .common import JST, fmt_jst, log, now_utc, settings
+from .common import JST, fmt_jst, log, now_utc, read_list, settings
 
 API = "https://api.hyperliquid.xyz/info"
 SOURCE_NAME = "Hyperliquid公式API"
@@ -241,6 +241,13 @@ def collect() -> list[dict]:
     hip3 = [m for m in liquid if m["dex"]]
     for m in sorted(hip3, key=lambda m: m["vol_usd"], reverse=True)[:n]:
         add(m, "hip3_top", "HIP-3市場（株式先物など）の出来高上位: " + desc(m))
+    # 一番通じる主役（config/top_names.txt: SOXL・QQQ など）は出来高の順位に関係なく材料に入れる
+    # （12/8 7:36 半導体が全面安（SOXX -4.17%）の朝に、出来高上位5に入らなかった $SOXL が材料になく、SKHX が主役になった。
+    #  1行目が $SOXL の投稿は中央値178、SKHX は73）
+    top = {t.upper() for t in read_list("top_names.txt")}
+    for m in sorted(hip3, key=lambda m: m["vol_usd"], reverse=True):
+        if display_name(m).upper() in top:
+            add(m, "hip3_top", "HIP-3市場（株式先物など）の一番通じる銘柄: " + desc(m))
 
     # 市場全体
     total_oi = sum(m["oi_usd"] for m in markets)
