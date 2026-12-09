@@ -388,7 +388,7 @@ async function watchDebug(env, only = null) {
   };
   if (only === "dry") {
     // 速報の見張りを本番と同じ1回の起動として試す（Cloudflareの1回あたりの外部アクセス50件の上限を、他の確認と分けて測る）
-    await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 300));
+    await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 900));
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
   }
   await step("news_en", () => fetchNews("Hyperliquid", "en"));
@@ -410,38 +410,44 @@ async function newsWatch(env, t, dry = false) {
   // 毎回3つの検索語を順番に見る（1回あたりの処理を軽くする）
   const slot = Math.floor(t.getTime() / 600000) % 2;
   const queries = NEWS_QUERIES.filter((_, i) => i % 2 === slot);
+  // 各部分の時間とエラーを残す（/watch-debug?only=dry で確かめる。12/10 予定の結果の追加後に見張りが止まった件の調査）
+  const tm = {}, errs = {};
+  const timed = async (k, fn, dflt) => {
+    const s0 = Date.now();
+    try { return await fn(); } catch (e) { errs[k] = String(e).slice(0, 160); return dflt; } finally { tm[k] = Date.now() - s0; }
+  };
   const fresh = [];
-  for (const [q, lang] of queries) {
-    try {
-      for (const it of await fetchNews(q, lang)) {
-        const age = t.getTime() - Date.parse(it.published);
-        if (age >= 0 && age < 25 * 60000) fresh.push(it);  // 直近25分に出た記事（10分おきに見るので重なりは GitHub 側で除く）
-      }
-    } catch (e) { /* 取得できない回は次の回で拾う */ }
-  }
-  let move = null;
-  try { move = await hypeMove(); } catch (e) { /* 次の回で */ }
+  await timed("news", async () => {
+    for (const [q, lang] of queries) {
+      try {
+        for (const it of await fetchNews(q, lang)) {
+          const age = t.getTime() - Date.parse(it.published);
+          if (age >= 0 && age < 25 * 60000) fresh.push(it);  // 直近25分に出た記事（10分おきに見るので重なりは GitHub 側で除く）
+        }
+      } catch (e) { errs.news = String(e).slice(0, 160); /* 取得できない回は次の回で拾う */ }
+    }
+  });
+  // 予定の結果は時間が勝負なので、ニュースの次に見る
+  const results = await timed("results", () => eventResults(env, t), []);
+  const move = await timed("hype", () => hypeMove(), null);
   const spike = move !== null && Math.abs(move) >= 5;
-  let official = [];
-  try { official = await officialPosts(env, t); } catch (e) { /* 次の回で */ }
-  let listing = null;
-  try { listing = await newListings(env); } catch (e) { /* 次の回で */ }
-  let recs = [];
-  try { recs = await newRecords(env); } catch (e) { /* 次の回で */ }
-  let results = [];
-  try { results = await eventResults(env, t); } catch (e) { /* 次の回で */ }
+  const official = await timed("official", () => officialPosts(env, t), []);
+  const listing = await timed("listing", () => newListings(env), null);
+  const recs = await timed("records", () => newRecords(env), []);
   // 予定の結果は先頭に置く（20件の上限で切られないように）
   const items = [...results, ...official, ...fresh].slice(0, 20);
   const hourJst = new Date(t.getTime() + 9 * 3600000).toISOString().slice(5, 13).replace("-", "/").replace("T", " ");
+  const s1 = Date.now();
   for (const [coin, th] of Object.entries(SHOCKS)) {
     let m = null;
-    try { m = await hypeMove(coin); } catch (e) { /* 次の回で */ }
+    try { m = await hypeMove(coin); } catch (e) { errs.shocks = String(e).slice(0, 160); /* 次の回で */ }
     if (m === null || Math.abs(m) < th) continue;
     // 見出しは「銘柄・向き・時間帯」で固定（同じ急変を10分おきに何度も扱わない）
     items.unshift({ title: `【急変】${coin}が直近1時間で${m > 0 ? "急騰" : "急落"}（${hourJst}時台・日本時間）`,
                     detail: `1時間の値動き ${m > 0 ? "+" : ""}${m.toFixed(2)}%（Hyperliquidのオンチェーン価格）。原因の報道・公式発表を探して裏取りする`,
                     source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
   }
+  tm.shocks = Date.now() - s1;
   for (const r of recs) {
     items.unshift({ title: `【過去最高値】${r.coin}が$${r.price}で過去最高値を更新（これまでの最高は$${r.prev}）。Hyperliquidのオンチェーン価格で確認`,
                     source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
@@ -454,7 +460,7 @@ async function newsWatch(env, t, dry = false) {
   }
   if (dry) {
     // 見回りの確認用: GitHubは起動せず、見つけた件数だけ返す
-    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "" };
+    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "", tm, errs };
   }
   if (items.length || spike || (listing && listing.init)) {
     await dispatch(env, "news_watch", { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })), universe: listing && (listing.universe || listing.init),
