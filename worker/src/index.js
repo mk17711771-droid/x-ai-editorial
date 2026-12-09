@@ -397,11 +397,12 @@ async function watchDebug(env) {
     if (s !== 200) throw new Error(`HTTP ${s}`);
     return s;
   });
+  await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 300));
   await step("events_due", async () => { const r = await ghRaw(env, "data/events.json"); return r ? dueEvents(await r.json(), t).length : -1; });
   return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
 }
 
-async function newsWatch(env, t) {
+async function newsWatch(env, t, dry = false) {
   // 毎回3つの検索語を順番に見る（1回あたりの処理を軽くする）
   const slot = Math.floor(t.getTime() / 600000) % 2;
   const queries = NEWS_QUERIES.filter((_, i) => i % 2 === slot);
@@ -446,6 +447,10 @@ async function newsWatch(env, t) {
       items.unshift({ title: `Hyperliquid上で新しい市場「${n}」が取引できるようになった（オンチェーンで確認）`,
                       source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
     }
+  }
+  if (dry) {
+    // 見回りの確認用: GitHubは起動せず、見つけた件数だけ返す
+    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "" };
   }
   if (items.length || spike || (listing && listing.init)) {
     await dispatch(env, "news_watch", { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })), universe: listing && (listing.universe || listing.init),
