@@ -44,7 +44,7 @@ export default {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/note/")) return notePage(url, env);
       if (url.pathname === "/health") return health(env);
-      if (url.pathname === "/watch-debug") return watchDebug(env);
+      if (url.pathname === "/watch-debug") return watchDebug(env, url.searchParams.get("only"));
       return new Response("ok");
     }
     if (request.method !== "POST") return new Response("ok");
@@ -378,7 +378,7 @@ async function eventResults(env, t) {
 }
 
 // 見張りの各部分が動くかを確かめる（件数とエラーだけ返す。秘密の値は返さない）
-async function watchDebug(env) {
+async function watchDebug(env, only = null) {
   const t = new Date();
   const out = {};
   const step = async (name, fn) => {
@@ -386,6 +386,11 @@ async function watchDebug(env) {
     try { const v = await fn(); out[name] = { ok: true, ms: Date.now() - s, n: Array.isArray(v) ? v.length : v }; }
     catch (e) { out[name] = { ok: false, ms: Date.now() - s, error: String(e).slice(0, 200) }; }
   };
+  if (only === "dry") {
+    // 速報の見張りを本番と同じ1回の起動として試す（Cloudflareの1回あたりの外部アクセス50件の上限を、他の確認と分けて測る）
+    await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 300));
+    return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
+  }
   await step("news_en", () => fetchNews("Hyperliquid", "en"));
   await step("hype_1h", () => hypeMove());
   await step("official", () => officialPosts(env, new Date(t.getTime() - 24 * 3600000 + 11 * 60000)));
@@ -397,7 +402,6 @@ async function watchDebug(env) {
     if (s !== 200) throw new Error(`HTTP ${s}`);
     return s;
   });
-  await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 300));
   await step("events_due", async () => { const r = await ghRaw(env, "data/events.json"); return r ? dueEvents(await r.json(), t).length : -1; });
   return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
 }
