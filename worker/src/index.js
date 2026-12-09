@@ -220,8 +220,9 @@ async function fetchNews(q, lang) {
   const loc = lang === "ja" ? "hl=ja&gl=JP&ceid=JP:ja" : "hl=en-US&gl=US&ceid=US:en";
   const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:1h")}&${loc}`,
     { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } });
-  if (!r.ok) return [];
+  if (!r.ok) throw new Error(`Google News HTTP ${r.status}`);  // 取得できないことを見回りで分かるようにする（呼び出し側で捕まえる）
   const xml = await r.text();
+  if (!xml.includes("<rss")) throw new Error(`Google News RSSでない応答（${xml.slice(0, 60).replace(/\s+/g, " ")}）`);
   const items = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const pick = (tag) => (m[1].match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1] || "";
@@ -360,6 +361,7 @@ async function eventResults(env, t) {
   if (!r) return [];
   const due = dueEvents(await r.json(), t);
   const out = [];
+  let lastErr = null;
   for (const e of due) {
     const at = Date.parse(e.at);
     if ((e.key || "").startsWith("fomc-")) {
@@ -371,9 +373,10 @@ async function eventResults(env, t) {
           const p = Date.parse(it.published);
           if (p >= at - 10 * 60000 && t.getTime() - p < 25 * 60000) out.push({ ...it, event: e.key });
         }
-      } catch (err) { /* 次の回で */ }
+      } catch (err) { lastErr = err; /* 次の回で */ }
     }
   }
+  if (!out.length && lastErr) throw lastErr;  // 何も取れず失敗があったときは、見回りで分かるようにする
   return out;
 }
 
