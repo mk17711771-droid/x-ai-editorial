@@ -945,7 +945,8 @@ def news_fact_missing(template: str, facts: dict[str, dict]) -> list[str]:
 
 # 速報の当事者として扱わない大文字の言葉（規制当局・取引所・一般名詞）
 NEWS_NON_PARTY = {"ETF", "CEO", "SEC", "CFTC", "USD", "USDC", "USDT", "HIP", "API", "AI", "IPO", "US", "EU", "DEX", "CEX", "TVL",
-                  "OI", "NYSE", "ICE", "CME", "FRB", "FED", "ATH", "XYZ", "IO", "LLC", "INC", "FSD", "GPU", "NISA", "FX", "PERP"}
+                  "OI", "NYSE", "ICE", "CME", "FRB", "FED", "ATH", "XYZ", "IO", "LLC", "INC", "FSD", "GPU", "NISA", "FX", "PERP",
+                  "FOMC", "CPI", "PCE", "PPI", "GDP", "BOJ", "ECB", "SEP"}  # 経済指標・中央銀行（市場全体の話で、当事者の銘柄はない）
 
 
 def news_parties(facts: dict[str, dict]) -> tuple[set[str], set[str]]:
