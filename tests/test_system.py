@@ -2516,3 +2516,17 @@ def test_news_writer_does_not_get_duplicate_what_or_status():
     row = json.loads(pipeline._facts_for_llm([f], with_fields=True))[0]
     assert "what" not in row["fields"] and "status" not in row["fields"] and row["fields"]["headline"]
     assert f["fields"]["what"]  # 元の材料は変えない
+
+
+def test_worker_watches_scheduled_event_results():
+    # 12/10 FOMCの利上げ（04:00）を見張りが拾えず、2時間17分遅れて手動で出した反省:
+    # 予定表の発表時刻から90分は、結果（公式の発表・報道）を探しにいく
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    q = src.split("function eventQueries")[1].split("\nfunction ")[0]
+    for kind in ("fomc-", "us-cpi-", "us-jobs-", "boj-", "earnings-"):
+        assert kind in q
+    assert "federalreserve.gov/feeds/press_monetary.xml" in src
+    watch = src.split("async function newsWatch")[1].split("\nasync function ")[0]
+    assert "eventResults(env, t)" in watch and "[...results," in watch
+    assert 'step("fed_rss"' in src and 'step("events_due"' in src

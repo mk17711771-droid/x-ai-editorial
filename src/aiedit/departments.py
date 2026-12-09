@@ -397,11 +397,11 @@ def watch_events(now: datetime) -> dict:
               and f"news:{e['key']}" not in used]
     if missed:
         f.append(("yellow", "前もって投稿で扱えなかった予定: " + "・".join(missed), "claude"))
-    # 予定表が切れそうになっていないか（CPI・雇用統計は毎月、FOMCは6〜7週ごと。45日先までに次がなければ補充する）
-    later = events.upcoming(now, 24 * 45)
-    for kind, word in (("us-cpi-", "CPI"), ("us-jobs-", "雇用統計"), ("fomc-", "FOMC")):
-        if not any(e["key"].startswith(kind) for e in later):
-            f.append(("yellow", f"45日先までに{word}の予定がない（公式の予定表から次の分を登録する）", "claude"))
+    # 予定表が切れそうになっていないか（CPI・雇用統計は毎月なので45日、FOMCは最大8週あくので60日先までに次がなければ補充する）
+    # （12/10 FOMCの次は49日後の1/28なのに「45日先までにない」と誤って🟡にした）
+    for kind, word, days in (("us-cpi-", "CPI", 45), ("us-jobs-", "雇用統計", 45), ("fomc-", "FOMC", 60)):
+        if not any(e["key"].startswith(kind) for e in events.upcoming(now, 24 * days)):
+            f.append(("yellow", f"{days}日先までに{word}の予定がない（公式の予定表から次の分を登録する）", "claude"))
     sync = store.read_json("events_sync.json", {}) or {}
     if sync.get("day") and sync["day"] < f"{now - timedelta(days=2):%Y-%m-%d}":
         f.append(("yellow", f"予定表の自動更新が{sync['day']}から止まっている", "research"))

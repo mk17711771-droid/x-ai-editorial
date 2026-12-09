@@ -307,6 +307,76 @@ async function newRecords(env) {
   return out;
 }
 
+// 予定の結果（FOMC・CPI・雇用統計・日銀・大型決算）: 予定表 data/events.json の発表時刻から90分は、結果を探しにいく
+// （12/10 FOMCの利上げを、見張りの検索語に金利の言葉がなく拾えず、2時間17分遅れて手動で出した反省）
+const FED_RSS = "https://www.federalreserve.gov/feeds/press_monetary.xml";
+const EVENT_WINDOW_MIN = 90;
+
+function eventQueries(e) {
+  const k = e.key || "";
+  if (e.result_query) return [[e.result_query, e.result_lang || "en"]];
+  if (k.startsWith("fomc-")) return [["(FOMC OR \"Federal Reserve\" OR Fed) (\"raises rates\" OR \"cuts rates\" OR \"holds rates\" OR \"rate decision\" OR \"interest rates\")", "en"],
+                                     ["(FRB OR FOMC) (利上げ OR 利下げ OR 据え置き OR 政策金利)", "ja"]];
+  if (k.startsWith("us-cpi-")) return [["(CPI OR \"consumer price index\" OR \"consumer prices\") inflation", "en"], ["米消費者物価指数 OR 米CPI", "ja"]];
+  if (k.startsWith("us-jobs-")) return [["\"nonfarm payrolls\" OR \"jobs report\" OR \"unemployment rate\"", "en"], ["米雇用統計", "ja"]];
+  if (k.startsWith("boj-")) return [["日銀 (利上げ OR 据え置き OR 政策金利 OR 金融政策決定会合)", "ja"], ["\"Bank of Japan\" (rate OR rates OR policy)", "en"]];
+  const m = k.match(/^earnings-([a-z0-9.]+)-/);
+  if (m) {
+    const sym = m[1].toUpperCase();
+    const ja = (e.who || "").split("（")[0];
+    const qs = [[`${sym} (earnings OR results OR revenue OR guidance)`, "en"]];
+    if (ja) qs.push([`${ja} 決算`, "ja"]);
+    return qs;
+  }
+  return [];
+}
+
+function dueEvents(evs, t) {
+  const now = t.getTime();
+  return evs.filter((e) => {
+    const at = Date.parse(e.at);
+    return at > 0 && now >= at - 5 * 60000 && now - at < EVENT_WINDOW_MIN * 60000;
+  });
+}
+
+async function fedStatements(at) {
+  const r = await fetch(FED_RSS, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } });
+  if (!r.ok) return [];
+  const xml = await r.text();
+  const out = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const pick = (tag) => ((m[1].match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
+    const title = pick("title");
+    const p = Date.parse(pick("pubDate"));
+    if (p >= at - 30 * 60000 && /FOMC statement|implementation note/i.test(title)) {
+      out.push({ title: `${title}（FRBの公式発表）`, detail: pick("link"), source: "Federal Reserve（公式）", official: true, published: pick("pubDate") });
+    }
+  }
+  return out;
+}
+
+async function eventResults(env, t) {
+  const r = await ghRaw(env, "data/events.json");
+  if (!r) return [];
+  const due = dueEvents(await r.json(), t);
+  const out = [];
+  for (const e of due) {
+    const at = Date.parse(e.at);
+    if ((e.key || "").startsWith("fomc-")) {
+      try { out.push(...(await fedStatements(at))); } catch (err) { /* 次の回で */ }
+    }
+    for (const [q, lang] of eventQueries(e)) {
+      try {
+        for (const it of await fetchNews(q, lang)) {
+          const p = Date.parse(it.published);
+          if (p >= at - 10 * 60000 && t.getTime() - p < 25 * 60000) out.push({ ...it, event: e.key });
+        }
+      } catch (err) { /* 次の回で */ }
+    }
+  }
+  return out;
+}
+
 // 見張りの各部分が動くかを確かめる（件数とエラーだけ返す。秘密の値は返さない）
 async function watchDebug(env) {
   const t = new Date();
@@ -322,6 +392,12 @@ async function watchDebug(env) {
   await step("universe", () => hlUniverse());
   await step("listings", async () => JSON.stringify(await newListings(env)).slice(0, 120));
   await step("records", () => newRecords(env));
+  await step("fed_rss", async () => {
+    const s = (await fetch(FED_RSS, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } })).status;
+    if (s !== 200) throw new Error(`HTTP ${s}`);
+    return s;
+  });
+  await step("events_due", async () => { const r = await ghRaw(env, "data/events.json"); return r ? dueEvents(await r.json(), t).length : -1; });
   return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
 }
 
@@ -347,7 +423,10 @@ async function newsWatch(env, t) {
   try { listing = await newListings(env); } catch (e) { /* 次の回で */ }
   let recs = [];
   try { recs = await newRecords(env); } catch (e) { /* 次の回で */ }
-  const items = [...official, ...fresh].slice(0, 20);
+  let results = [];
+  try { results = await eventResults(env, t); } catch (e) { /* 次の回で */ }
+  // 予定の結果は先頭に置く（20件の上限で切られないように）
+  const items = [...results, ...official, ...fresh].slice(0, 20);
   const hourJst = new Date(t.getTime() + 9 * 3600000).toISOString().slice(5, 13).replace("-", "/").replace("T", " ");
   for (const [coin, th] of Object.entries(SHOCKS)) {
     let m = null;
