@@ -1,0 +1,74 @@
+{
+  "id": "20261209-1000-2",
+  "slot_key": "20261209-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-09T01:45:46.976116+00:00",
+  "text": "クラウドフレア（$NET）の先物市場で、建玉が+214.9%と急増してる。\n\n価格は-0.81%で耐えてるけど、資金調達率は年率-78.4%と強烈なショート過熱だな。\n10:44時点でこれだけの売りが溜まると、少しの反発でショートカバーが起きる可能性もありそう。",
+  "template": "クラウドフレア（${{f14.symbol}}）の先物市場で、建玉が{{f14.oi_change_pct}}と急増してる。\n\n価格は{{f14.change_pct}}で耐えてるけど、資金調達率は年率{{f14.funding_annual}}と強烈なショート過熱だな。\n{{f14.asof_short}}時点でこれだけの売りが溜まると、少しの反発でショートカバーが起きる可能性もありそう。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NET:oi_change",
+  "angle": "クラウドフレア（$NET）先物で価格が-0.81%と小幅安にとどまる中、建玉が24時間で+214.9%と3倍以上に急増し資金調達率が年率-78.4%までショートに偏る異変を突く。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NET:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+214.9%: NET（HIP-3株式等先物） 24時間騰落率-0.81%, 価格358.82, 建玉20622957USD, 24時間出来高65122297USD, 資金調達率(年率)-78.4%",
+      "fields": {
+        "coin": "NET",
+        "symbol": "NET",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$358.82",
+        "change_pct": "-0.81%",
+        "oi": "約2,062万ドル",
+        "volume": "約6,512万ドル",
+        "funding_annual": "-78.4%",
+        "asof": "日本時間12/9(水) 10:44時点",
+        "asof_short": "10:44時点",
+        "oi_change_pct": "+214.9%"
+      },
+      "raw": {
+        "mark": 358.82,
+        "change_pct": -0.81,
+        "oi_usd": 20622957,
+        "vol_usd": 65122297,
+        "funding_annual_pct": -78.38,
+        "oi_change_pct": 214.91
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NET",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+      },
+      "asof": "2026-12-09T01:44:25.574823+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

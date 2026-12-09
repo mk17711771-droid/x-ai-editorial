@@ -1,0 +1,77 @@
+{
+  "id": "20261209-1000-1",
+  "slot_key": "20261209-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-09T01:45:34.610457+00:00",
+  "text": "メタ（$META）の株式先物（HIP-3）、建玉が24時間で+24.2%増えて約3,628万ドルに到達。\n\n10:44時点の価格は24時間で+0.51%と小動きなのに、出来高は約4,295万ドルまで膨らんでる。\n\n価格が凪いでる間にポジションだけが積まれてる構造、嵐の前の静けさ感があるな。",
+  "template": "${{f18.symbol}}の{{f18.market}}、建玉が24時間で{{f18.oi_change_pct}}増えて{{f18.oi}}に到達。\n\n{{f18.asof_short}}の価格は24時間で{{f18.change_pct}}と小動きなのに、出来高は{{f18.volume}}まで膨らんでる。\n\n価格が凪いでる間にポジションだけが積まれてる構造、嵐の前の静けさ感があるな。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:META:oi_change",
+  "angle": "ビッグテックのメタ（$META）先物で、株価小動きの中で建玉が24時間で+24.2%積み上がり、約3,628万ドル規模まで資金流入が加速している点を取り上げる。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 83,
+  "fact_ids": [
+    "f18"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:META:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+24.2%: META（HIP-3株式等先物） 24時間騰落率+0.51%, 価格654.65, 建玉36284749USD, 24時間出来高42948758USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "META",
+        "symbol": "META",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$654.65",
+        "change_pct": "+0.51%",
+        "oi": "約3,628万ドル",
+        "volume": "約4,295万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/9(水) 10:44時点",
+        "asof_short": "10:44時点",
+        "oi_change_pct": "+24.2%"
+      },
+      "raw": {
+        "mark": 654.65,
+        "change_pct": 0.508,
+        "oi_usd": 36284749,
+        "vol_usd": 42948758,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 24.16
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:META",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:META"
+      },
+      "asof": "2026-12-09T01:44:25.574979+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:META"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2130479052326588795",
+  "posted_at": "2026-12-09T01:46:03.393490+00:00"
+}
