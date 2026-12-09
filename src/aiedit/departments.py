@@ -401,7 +401,7 @@ def watch_events(now: datetime) -> dict:
     sync = store.read_json("events_sync.json", {}) or {}
     if sync.get("day") and sync["day"] < f"{now - timedelta(days=2):%Y-%m-%d}":
         f.append(("yellow", f"予定表の自動更新が{sync['day']}から止まっている", "research"))
-    nxt = "・".join(f"{e['name'][:14]}（{events._label(e).replace('日本時間', '')}）" for e in up[:3]) or "なし"
+    nxt = "・".join(f"{e['name']}（{events._label(e).replace('日本時間', '')}）" for e in up[:3]) or "なし"  # 名前を途中で切らない（12/9 日報「ブロードコム（AVGO）の決（…」）
     return {"report": f"これからの予定: {nxt}", "findings": f}
 
 
