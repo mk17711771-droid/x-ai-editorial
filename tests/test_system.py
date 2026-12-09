@@ -2266,3 +2266,18 @@ def test_name_typos_fixed_before_number_check():
     tmpl = checks.fix_names("ナスタック100先物の出来高は{{f3.volume}}。")
     assert "ナスダック100" in tmpl
     assert not any("データ以外の数字" in e for e in checks.check_template(tmpl, facts))
+
+
+def test_note_tidy_parens_and_dependent_sentences():
+    """12/9 水曜のnote記事: 「BTC（BTC）」「マイクロソフト（MSFT）（MSFT）」「-0.77%（米国12/8終値））」の括弧の重なり、
+    外した文を受ける「その結果、」の文が残って意味が逆になった、②③から始まる並び。"""
+    from aiedit import checks
+    from aiedit.note_article import renumber_circled
+    assert checks.tidy_parens("BTC（BTC）の価格") == "BTCの価格"
+    assert checks.tidy_parens("マイクロソフト（MSFT）（MSFT）は") == "マイクロソフト（MSFT）は"
+    assert checks.tidy_parens("$129.86（-0.77%（米国12/8終値））") == "$129.86（-0.77%、米国12/8終値）"
+    assert checks.tidy_parens("SKハイニックス（$SKHX）") == "SKハイニックス（$SKHX）"
+    parts = ["買い手が払います。", "売り手が多いと{{f9.bad}}。", "その結果、マイナスへ沈みます。", "次の話。"]
+    kept, dropped = checks.drop_with_dependents(parts, [False, True, False, False])
+    assert kept == ["買い手が払います。", "次の話。"] and len(dropped) == 2
+    assert renumber_circled("## 見るポイント\n② A\n③ B\n## 次\n② C") == "## 見るポイント\n① A\n② B\n## 次\n① C"

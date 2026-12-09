@@ -157,7 +157,7 @@ def write(theme: str | None = None) -> dict | None:
                 lines_b[k] = re.sub(r"^(\s*)(しかし|また|さらに|一方で|一方|そして|なお|ただし|それでも)、", r"\1", ln)
                 break
         body_t = "\n".join(lines_b)
-        body_t = fix_enumeration_counts(body_t)
+        body_t = fix_enumeration_counts(renumber_circled(body_t))
         errors = checks.check_template(title_t + "\n" + body_t, by_id)
         if errors and not checks.check_template(title_t, by_id):
             # 記事は人が公開前に読むので、1文の誤りで記事全体を捨てず、同じ誤りを出している文だけを外す
@@ -165,12 +165,10 @@ def write(theme: str | None = None) -> dict | None:
             dropped_bad = []
             paras = []
             for para in body_t.split("\n"):
-                keep = []
-                for sent in re.split(r"(?<=。)", para):
-                    if sent and set(checks.check_template(sent, by_id)) & set(errors):
-                        dropped_bad.append(sent[:40])
-                        continue
-                    keep.append(sent)
+                sents = re.split(r"(?<=。)", para)
+                keep, out_s = checks.drop_with_dependents(
+                    sents, [bool(x) and bool(set(checks.check_template(x, by_id)) & set(errors)) for x in sents])
+                dropped_bad += [x[:40] for x in out_s]
                 paras.append("".join(keep))
             if dropped_bad:
                 body_t = "\n".join(paras)
@@ -299,6 +297,21 @@ def intro_section_errors(body: str) -> list[str]:
 
 CIRCLED = "①②③④⑤⑥⑦⑧⑨"
 KANJI_N = {"二": 2, "三": 3, "四": 4, "五": 5}
+
+
+def renumber_circled(text: str) -> str:
+    """文を外して①が消え、②③から始まる並び（12/9 水曜の記事）を①から振り直す。見出しまでを1つの並びとみなす。"""
+    lines = text.split("\n")
+    n = 0
+    for i, ln in enumerate(lines):
+        if ln.startswith("#"):
+            n = 0
+            continue
+        m = re.match(r"^(\s*)([①-⑨])", ln)
+        if m:
+            lines[i] = m.group(1) + CIRCLED[min(n, 8)] + ln[m.end():]
+            n += 1
+    return "\n".join(lines)
 
 
 def fix_enumeration_counts(text: str) -> str:

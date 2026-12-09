@@ -86,6 +86,35 @@ def fix_names(text: str) -> str:
     return text
 
 
+def tidy_parens(text: str) -> str:
+    """括弧の重なりを整える（12/9 note記事「BTC（BTC）」「マイクロソフト（MSFT）（MSFT）」「-0.77%（米国12/8終値））」）。"""
+    text = re.sub(r"(?<![A-Za-z0-9:])([A-Za-z][A-Za-z0-9&]{0,9})（\1）", r"\1", text)
+    text = re.sub(r"（([A-Za-z0-9&]{1,10})）（\1）", r"（\1）", text)
+    text = re.sub(r"（([^（）\n]{1,30})（(米国\d{1,2}/\d{1,2}(?:\([月火水木金土日]\))?終値)）", r"（\1、\2", text)
+    return text
+
+
+# 前の文を受けて始まる文（前の文を外したら、この文も宙に浮く）
+DEPENDENT = re.compile(r"^\s*(その結果|そのため|このため|これにより|これによって|つまり|これは|これが|それが|それは|こうした|このように|その裏で|その分)")
+
+
+def drop_with_dependents(parts: list[str], bad: list[bool]) -> tuple[list[str], list[str]]:
+    """外す文と、外した文を受けて始まる次の文（「その結果、」など）をまとめて外す
+    （12/9 note記事: 「売り手が多いと…」の文が外され「買い手が手数料を支払います。その結果、マイナスへ沈み込みます」と逆の意味になった）。"""
+    kept, dropped, prev_dropped = [], [], False
+    for sent, b in zip(parts, bad):
+        if not sent.strip():
+            kept.append(sent)
+            continue
+        if b or (prev_dropped and DEPENDENT.match(sent)):
+            dropped.append(sent)
+            prev_dropped = True
+        else:
+            kept.append(sent)
+            prev_dropped = False
+    return kept, dropped
+
+
 def render(template: str, facts: dict[str, dict]) -> str:
     out: list[str] = []
     pos = 0
@@ -138,6 +167,7 @@ def render(template: str, facts: dict[str, dict]) -> str:
     text = text.replace("ととみている", "とみている").replace("とと見ている", "と見ている")
     text = fix_names(text)
     text = add_ja_names(text)
+    text = tidy_parens(text)
     # 時点の重複（「米国11/20終値が-14.01%（米国11/20終値）」）を1つにする（11/21 note記事）
     text = re.sub(r"(米国\d{1,2}/\d{1,2}(?:\([月火水木金土日]\))?終値)([^。\n]{0,30}?)（\1）", r"\1\2", text)
     # Markdownの記号（`コード`・**太字**）はXではそのまま表示されてしまうので外す
@@ -311,8 +341,8 @@ def drop_unsafe_sentences(template: str, facts: dict[str, dict]) -> tuple[str, l
             lines.append(ln)
             continue
         parts = re.split(r"(?<=[。！？])", ln)
-        kept = [s for s in parts if not s.strip() or not check_template(s, facts)]
-        dropped += [s for s in parts if s.strip() and check_template(s, facts)]
+        kept, out = drop_with_dependents(parts, [bool(s.strip()) and bool(check_template(s, facts)) for s in parts])
+        dropped += out
         new = "".join(kept)
         if new.strip() and new.strip() not in ("-", "・", "#", "##", "###"):
             lines.append(new)
