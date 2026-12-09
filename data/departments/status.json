@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-09T06:44:03.851635+00:00",
+  "at_jst": "12/09 15:44",
+  "departments": [
+    {
+      "id": "scout",
+      "name": "情報収集部",
+      "watcher": "鮮度の見張り",
+      "status": "green",
+      "report": "市場の観測 8回・ニュース 132件を収集・一番通じる名前の動き（安全チェック済み・24時間）: XYZ100 -0.98%・QQQ +0.86%・SP500 -0.56%",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "breaking",
+      "name": "速報部",
+      "watcher": "スピードの見張り",
+      "status": "green",
+      "report": "今日の速報 1件（ネットに出てから投稿まで 平均7分）",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "posting",
+      "name": "運用投稿部",
+      "watcher": "枠と主役の見張り",
+      "status": "yellow",
+      "report": "今日の投稿 4件（主役: AMD・META・MSFT）・一番通じる主役 0件・チェックで破棄した案 34件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）"
+        }
+      ],
+      "red_since": null
+    },
+    {
+      "id": "review",
+      "name": "校閲部",
+      "watcher": "品質の見張り",
+      "status": "yellow",
+      "report": "削除 3件（7日）・今日見つけたミスを仕組みにした件数 5件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "この7日で削除した投稿 3件（目標0件）"
+        }
+      ],
+      "red_since": null
+    },
+    {
+      "id": "image",
+      "name": "画像制作部",
+      "watcher": "画像の見張り",
+      "status": "green",
+      "report": "図つきの投稿 4/4件",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "buzz",
+      "name": "バズ分析部",
+      "watcher": "学習の見張り",
+      "status": "green",
+      "report": "いま伸びている型: 専門的な指標やデータを正確な数値とともに冒頭に提示する構成",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "note",
+      "name": "note編集部",
+      "watcher": "記事の見張り",
+      "status": "green",
+      "report": "最新の記事 20261209「【急落の裏側】BTC$47,509で出た歪み」・4週間の表示 583・閲覧 47・スキ 4",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "numbers",
+      "name": "数字・改善部",
+      "watcher": "計測の見張り",
+      "status": "green",
+      "report": "昨日の表示 572（5件・最高239）／一昨日 482（5件・最高146）・フォロワー 1236人（前日比+0）",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "growth",
+      "name": "成長戦略部",
+      "watcher": "目標の見張り",
+      "status": "red",
+      "report": "目標（12/01〜12/14）: 1日の表示の平均 668/600・フォロワー 1236/1245・5件以上の日 8/8日・削除 4件",
+      "findings": [
+        {
+          "level": "red",
+          "text": "フォロワー 1236人（目標1245まで あと9人・残り5日）"
+        }
+      ],
+      "red_since": "2026-12-09T15:44:03.734034+09:00"
+    },
+    {
+      "id": "system",
+      "name": "システム保守部",
+      "watcher": "稼働の見張り",
+      "status": "green",
+      "report": "失敗した処理 0件・停止 なし",
+      "findings": [],
+      "red_since": null
+    },
+    {
+      "id": "hq",
+      "name": "監視統括部",
+      "watcher": "統括の見張り",
+      "status": "green",
+      "report": "見張り 10人が点検・🔴1部署・🟡2部署",
+      "findings": [],
+      "red_since": null
+    }
+  ]
+}
