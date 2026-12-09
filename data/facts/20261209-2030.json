@@ -1,0 +1,1222 @@
+[
+  {
+    "key": "news:fomc-2026-12",
+    "kind": "hl",
+    "asof": "2026-12-09T06:23:59.154555+00:00",
+    "expires_at": "2026-12-09T19:00:00+00:00",
+    "status": "context",
+    "first_reported_at": "2026-11-01T00:00:00Z",
+    "summary": "米連邦準備制度理事会（FRB）が金融政策を決める会合（FOMC）を米国時間12/8〜9に開き、日本時間12/10(木)午前4時に結果（政策金利）を発表する予定。議長の記者会見は午前4時半から。結果はまだ出ていない。",
+    "fields": {
+      "headline": "米FOMCの結果発表は日本時間12/10(木)午前4時",
+      "what": "FRBが金融政策を決める会合（FOMC）の結果を、日本時間12/10(木)午前4時に発表する予定（議長の会見は4時半から）",
+      "status": "予定（結果は未発表）",
+      "who": "米連邦準備制度理事会（FRB）"
+    },
+    "raw": {},
+    "source": {
+      "name": "Federal Reserve（公式の予定表）",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    },
+    "category": "breaking_news",
+    "refresh": null,
+    "confidence": "confirmed",
+    "id": "f1"
+  },
+  {
+    "key": "event:earnings-avgo-2026-12-09",
+    "kind": "hl",
+    "category": "breaking_news",
+    "status": "context",
+    "asof": "2026-12-09T11:33:25.468614+00:00",
+    "expires_at": "2026-12-10T06:05:00+09:00",
+    "first_reported_at": "2026-01-01T00:00:00Z",
+    "summary": "ブロードコム（AVGO）の決算発表が米国12/9(水)の取引終了後（日本時間12/10(木)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）。結果はまだ出ていない。",
+    "fields": {
+      "headline": "ブロードコム（AVGO）の決算発表は米国12/9(水)の取引終了後（日本時間12/10(木)の早朝）",
+      "what": "ブロードコム（AVGO）の決算発表が米国12/9(水)の取引終了後（日本時間12/10(木)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）",
+      "status": "予定（結果は未発表）",
+      "who": "ブロードコム（AVGO）"
+    },
+    "raw": {},
+    "source": {
+      "name": "Finnhub（決算の予定）",
+      "url": "https://finnhub.io/"
+    },
+    "refresh": null,
+    "confidence": "confirmed",
+    "id": "f2"
+  },
+  {
+    "key": "stock:SPY:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "SPY 価格724.36, 前日比+0.45%, 前日終値721.14, 高値725.8195, 安値719.36",
+    "fields": {
+      "symbol": "SPY",
+      "price": "$724.36",
+      "change_pct": "+0.45%",
+      "prev_close": "$721.14",
+      "high": "$725.82",
+      "low": "$719.36",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 724.36,
+      "change_pct": 0.447,
+      "prev_close": 721.14
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "SPY"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    "asof": "2026-12-09T11:33:23.218763+00:00",
+    "confidence": "confirmed",
+    "id": "f3"
+  },
+  {
+    "key": "stock:QQQ:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "QQQ 価格649.73, 前日比+0.86%, 前日終値644.16, 高値652.18, 安値643.97",
+    "fields": {
+      "symbol": "QQQ",
+      "price": "$649.73",
+      "change_pct": "+0.86%",
+      "prev_close": "$644.16",
+      "high": "$652.18",
+      "low": "$643.97",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 649.73,
+      "change_pct": 0.865,
+      "prev_close": 644.16
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "QQQ"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    "asof": "2026-12-09T11:33:23.330974+00:00",
+    "confidence": "confirmed",
+    "id": "f4"
+  },
+  {
+    "key": "stock:SOXX:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "SOXX 価格130.95, 前日比-0.69%, 前日終値131.86, 高値133.9, 安値129.6801",
+    "fields": {
+      "symbol": "SOXX",
+      "price": "$130.95",
+      "change_pct": "-0.69%",
+      "prev_close": "$131.86",
+      "high": "$133.90",
+      "low": "$129.68",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 130.95,
+      "change_pct": -0.69,
+      "prev_close": 131.86
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "SOXX"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    "asof": "2026-12-09T11:33:23.432681+00:00",
+    "confidence": "confirmed",
+    "id": "f5"
+  },
+  {
+    "key": "stock:NVDA:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "NVDA 価格129.86, 前日比-0.77%, 前日終値130.87, 高値132.93, 安値128.75",
+    "fields": {
+      "symbol": "NVDA",
+      "price": "$129.86",
+      "change_pct": "-0.77%",
+      "prev_close": "$130.87",
+      "high": "$132.93",
+      "low": "$128.75",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 129.86,
+      "change_pct": -0.772,
+      "prev_close": 130.87
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "NVDA"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    "asof": "2026-12-09T11:33:23.524862+00:00",
+    "confidence": "confirmed",
+    "id": "f6"
+  },
+  {
+    "key": "stock:AMD:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "AMD 価格418.96, 前日比-2.27%, 前日終値428.69, 高値433.5899, 安値414.68",
+    "fields": {
+      "symbol": "AMD",
+      "price": "$418.96",
+      "change_pct": "-2.27%",
+      "prev_close": "$428.69",
+      "high": "$433.59",
+      "low": "$414.68",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 418.96,
+      "change_pct": -2.27,
+      "prev_close": 428.69
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "AMD"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    "asof": "2026-12-09T11:33:23.637820+00:00",
+    "confidence": "confirmed",
+    "id": "f7"
+  },
+  {
+    "key": "stock:AVGO:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "AVGO 価格312.04, 前日比+0.59%, 前日終値310.22, 高値315.1, 安値305.55",
+    "fields": {
+      "symbol": "AVGO",
+      "price": "$312.04",
+      "change_pct": "+0.59%",
+      "prev_close": "$310.22",
+      "high": "$315.10",
+      "low": "$305.55",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 312.04,
+      "change_pct": 0.587,
+      "prev_close": 310.22
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "AVGO"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    "asof": "2026-12-09T11:33:23.738184+00:00",
+    "confidence": "confirmed",
+    "id": "f8"
+  },
+  {
+    "key": "stock:TSM:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "TSM 価格337.64, 前日比-0.93%, 前日終値340.8, 高値347.65, 安値337.42",
+    "fields": {
+      "symbol": "TSM",
+      "price": "$337.64",
+      "change_pct": "-0.93%",
+      "prev_close": "$340.80",
+      "high": "$347.65",
+      "low": "$337.42",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 337.64,
+      "change_pct": -0.927,
+      "prev_close": 340.8
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "TSM"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    "asof": "2026-12-09T11:33:23.837143+00:00",
+    "confidence": "confirmed",
+    "id": "f9"
+  },
+  {
+    "key": "stock:ASML:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "ASML 価格1329.57, 前日比-0.30%, 前日終値1333.57, 高値1353.6, 安値1324.0611",
+    "fields": {
+      "symbol": "ASML",
+      "price": "$1,330",
+      "change_pct": "-0.30%",
+      "prev_close": "$1,334",
+      "high": "$1,354",
+      "low": "$1,324",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 1329.57,
+      "change_pct": -0.3,
+      "prev_close": 1333.57
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "ASML"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ASML"
+    },
+    "asof": "2026-12-09T11:33:23.936883+00:00",
+    "confidence": "confirmed",
+    "id": "f10"
+  },
+  {
+    "key": "stock:MU:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "MU 価格665.15, 前日比-1.91%, 前日終値678.12, 高値688.56, 安値658.35",
+    "fields": {
+      "symbol": "MU",
+      "price": "$665.15",
+      "change_pct": "-1.91%",
+      "prev_close": "$678.12",
+      "high": "$688.56",
+      "low": "$658.35",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 665.15,
+      "change_pct": -1.913,
+      "prev_close": 678.12
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "MU"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    "asof": "2026-12-09T11:33:24.041629+00:00",
+    "confidence": "confirmed",
+    "id": "f11"
+  },
+  {
+    "key": "stock:ARM:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "ARM 価格153.43, 前日比-0.27%, 前日終値153.85, 高値156, 安値148.7",
+    "fields": {
+      "symbol": "ARM",
+      "price": "$153.43",
+      "change_pct": "-0.27%",
+      "prev_close": "$153.85",
+      "high": "$156.00",
+      "low": "$148.70",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 153.43,
+      "change_pct": -0.273,
+      "prev_close": 153.85
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "ARM"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    "asof": "2026-12-09T11:33:24.135286+00:00",
+    "confidence": "confirmed",
+    "id": "f12"
+  },
+  {
+    "key": "stock:INTC:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "INTC 価格55.35, 前日比-0.52%, 前日終値55.64, 高値56.376, 安値54.08",
+    "fields": {
+      "symbol": "INTC",
+      "price": "$55.35",
+      "change_pct": "-0.52%",
+      "prev_close": "$55.64",
+      "high": "$56.38",
+      "low": "$54.08",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 55.35,
+      "change_pct": -0.521,
+      "prev_close": 55.64
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "INTC"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    "asof": "2026-12-09T11:33:24.235760+00:00",
+    "confidence": "confirmed",
+    "id": "f13"
+  },
+  {
+    "key": "stock:SMCI:big_move",
+    "kind": "stock",
+    "category": "big_move",
+    "summary": "【大きな値動き】SMCI 価格22.34, 前日比-3.21%, 前日終値23.08, 高値23.29, 安値20.7638",
+    "fields": {
+      "symbol": "SMCI",
+      "price": "$22.34",
+      "change_pct": "-3.21%",
+      "prev_close": "$23.08",
+      "high": "$23.29",
+      "low": "$20.76",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 22.34,
+      "change_pct": -3.206,
+      "prev_close": 23.08
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "SMCI"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SMCI"
+    },
+    "asof": "2026-12-09T11:33:24.333388+00:00",
+    "confidence": "confirmed",
+    "id": "f14"
+  },
+  {
+    "key": "stock:MSFT:big_move",
+    "kind": "stock",
+    "category": "big_move",
+    "summary": "【大きな値動き】MSFT 価格476.88, 前日比+3.99%, 前日終値458.57, 高値477.83, 安値460.69",
+    "fields": {
+      "symbol": "MSFT",
+      "price": "$476.88",
+      "change_pct": "+3.99%",
+      "prev_close": "$458.57",
+      "high": "$477.83",
+      "low": "$460.69",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 476.88,
+      "change_pct": 3.993,
+      "prev_close": 458.57
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "MSFT"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    "asof": "2026-12-09T11:33:24.433410+00:00",
+    "confidence": "confirmed",
+    "id": "f15"
+  },
+  {
+    "key": "stock:GOOGL:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "GOOGL 価格284.55, 前日比-1.11%, 前日終値287.75, 高値290.39, 安値283.87",
+    "fields": {
+      "symbol": "GOOGL",
+      "price": "$284.55",
+      "change_pct": "-1.11%",
+      "prev_close": "$287.75",
+      "high": "$290.39",
+      "low": "$283.87",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 284.55,
+      "change_pct": -1.112,
+      "prev_close": 287.75
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "GOOGL"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    "asof": "2026-12-09T11:33:24.525933+00:00",
+    "confidence": "confirmed",
+    "id": "f16"
+  },
+  {
+    "key": "stock:META:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "META 価格660.62, 前日比+1.54%, 前日終値650.6, 高値669.2999, 安値655.2",
+    "fields": {
+      "symbol": "META",
+      "price": "$660.62",
+      "change_pct": "+1.54%",
+      "prev_close": "$650.60",
+      "high": "$669.30",
+      "low": "$655.20",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 660.62,
+      "change_pct": 1.54,
+      "prev_close": 650.6
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "META"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    "asof": "2026-12-09T11:33:24.615942+00:00",
+    "confidence": "confirmed",
+    "id": "f17"
+  },
+  {
+    "key": "stock:AMZN:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "AMZN 価格259.43, 前日比+1.63%, 前日終値255.26, 高値261.56, 安値255.66",
+    "fields": {
+      "symbol": "AMZN",
+      "price": "$259.43",
+      "change_pct": "+1.63%",
+      "prev_close": "$255.26",
+      "high": "$261.56",
+      "low": "$255.66",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 259.43,
+      "change_pct": 1.634,
+      "prev_close": 255.26
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "AMZN"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMZN"
+    },
+    "asof": "2026-12-09T11:33:24.715018+00:00",
+    "confidence": "confirmed",
+    "id": "f18"
+  },
+  {
+    "key": "stock:AAPL:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "AAPL 価格354.05, 前日比+1.31%, 前日終値349.46, 高値354.7, 安値348.16",
+    "fields": {
+      "symbol": "AAPL",
+      "price": "$354.05",
+      "change_pct": "+1.31%",
+      "prev_close": "$349.46",
+      "high": "$354.70",
+      "low": "$348.16",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 354.05,
+      "change_pct": 1.313,
+      "prev_close": 349.46
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "AAPL"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AAPL"
+    },
+    "asof": "2026-12-09T11:33:24.817626+00:00",
+    "confidence": "confirmed",
+    "id": "f19"
+  },
+  {
+    "key": "stock:TSLA:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "TSLA 価格364.7, 前日比-0.93%, 前日終値368.12, 高値366.54, 安値351.93",
+    "fields": {
+      "symbol": "TSLA",
+      "price": "$364.70",
+      "change_pct": "-0.93%",
+      "prev_close": "$368.12",
+      "high": "$366.54",
+      "low": "$351.93",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 364.7,
+      "change_pct": -0.929,
+      "prev_close": 368.12
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "TSLA"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    "asof": "2026-12-09T11:33:24.906381+00:00",
+    "confidence": "confirmed",
+    "id": "f20"
+  },
+  {
+    "key": "stock:PLTR:big_move",
+    "kind": "stock",
+    "category": "big_move",
+    "summary": "【大きな値動き】PLTR 価格184.42, 前日比+3.86%, 前日終値177.56, 高値187.02, 安値178.8",
+    "fields": {
+      "symbol": "PLTR",
+      "price": "$184.42",
+      "change_pct": "+3.86%",
+      "prev_close": "$177.56",
+      "high": "$187.02",
+      "low": "$178.80",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 184.42,
+      "change_pct": 3.864,
+      "prev_close": 177.56
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "PLTR"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    },
+    "asof": "2026-12-09T11:33:25.005190+00:00",
+    "confidence": "confirmed",
+    "id": "f21"
+  },
+  {
+    "key": "stock:COIN:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "COIN 価格98.67, 前日比+0.12%, 前日終値98.55, 高値99.715, 安値94.82",
+    "fields": {
+      "symbol": "COIN",
+      "price": "$98.67",
+      "change_pct": "+0.12%",
+      "prev_close": "$98.55",
+      "high": "$99.72",
+      "low": "$94.82",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 98.67,
+      "change_pct": 0.122,
+      "prev_close": 98.55
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "COIN"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    "asof": "2026-12-09T11:33:25.109625+00:00",
+    "confidence": "confirmed",
+    "id": "f22"
+  },
+  {
+    "key": "stock:HOOD:quote",
+    "kind": "stock",
+    "category": "quote",
+    "summary": "HOOD 価格69.38, 前日比+0.42%, 前日終値69.09, 高値70.1629, 安値67.2903",
+    "fields": {
+      "symbol": "HOOD",
+      "price": "$69.38",
+      "change_pct": "+0.42%",
+      "prev_close": "$69.09",
+      "high": "$70.16",
+      "low": "$67.29",
+      "asof": "米国12/8終値",
+      "basis": "前日終値比"
+    },
+    "raw": {
+      "price": 69.38,
+      "change_pct": 0.42,
+      "prev_close": 69.09
+    },
+    "refresh": {
+      "type": "stock",
+      "symbol": "HOOD"
+    },
+    "source": {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    },
+    "asof": "2026-12-09T11:33:25.215244+00:00",
+    "confidence": "confirmed",
+    "id": "f23"
+  },
+  {
+    "key": "stock:AVGO:earnings:2026-12-09",
+    "kind": "stock",
+    "category": "earnings_upcoming",
+    "summary": "決算予定: AVGO 米国時間2026-12-09 米国市場の取引終了後, 予想EPS 3.8908, 予想売上高 35587977826USD",
+    "fields": {
+      "symbol": "AVGO",
+      "date": "12/9(水)",
+      "timing": "米国市場の取引終了後",
+      "eps_estimate": "$3.89",
+      "revenue_estimate": "約355.9億ドル"
+    },
+    "raw": {
+      "date": "2026-12-09",
+      "eps_estimate": 3.8908
+    },
+    "refresh": null,
+    "source": {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    "asof": "2026-12-09T11:33:23.104015+00:00",
+    "confidence": "estimate",
+    "id": "f24"
+  },
+  {
+    "key": "news:8872902",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 19:40）: EXCLUSIVE: Iraqi leader Zaidi agrees to let Iran-backed militia sit tight for now - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 19:40"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUXFlMGc3YU9oYmpsYWp4ZHdvYUs0QndqMFhBTGpxM0IxM1ZjYU1lRnF4ZDZUdnA3VWNYRU1BemE0dkx5UDBxMU1WdS1BZFF3SURqeThNVmNHSW03T1JCZmwtMFI1Ul9NYWkxY0NlVEZkQVpjX2J3OWtIbDY0YUpUUlZzVlc1OTlYU21KMXBWN1FZX1dWaUluUWpFdGd1UnlMamJZT1Y5dmJhODFlUzdoZ0xTRmljbFJP?oc=5"
+    },
+    "asof": "2026-12-09T10:40:15+00:00",
+    "confidence": "headline",
+    "id": "f25"
+  },
+  {
+    "key": "news:8870725",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 18:55）: US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 18:55"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSUowRDdVbWJTVU5Ed2dwRXZ0ZzRmb3BTa01zN09NckhPS3JlZnlBdzdfeWRjWW5VYVRteVBrSjRiMDFoM0dlWXVrVHFMMmE5M2ZMRUJQdXdfc1JMeGVrYXJ2SXh1YVBWZ1hONXZOQ3pidV8ySzBtVVY1S2pfcUVoWC0xWnIzWHVKNTRydk9kQm0wSEc5MlBQbEcyNUM0cWhZRW9NX0hqZjhiNW14VEpLdmZpTFkzaUREaUQtcUU3OVZYWUU?oc=5"
+    },
+    "asof": "2026-12-09T09:55:12+00:00",
+    "confidence": "headline",
+    "id": "f26"
+  },
+  {
+    "key": "news:8871459",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 18:50）: Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 18:50"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5"
+    },
+    "asof": "2026-12-09T09:50:47+00:00",
+    "confidence": "headline",
+    "id": "f27"
+  },
+  {
+    "key": "news:8873318",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 18:31）: UK summons Iranian ambassador after man charged with spying on foreign office staff - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 18:31"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWHBtenV3UlNMczBPMGdTNkN5bHVEd2JtNzdVUS12dV9mc2JzNFo2Z0trSHEwLTJTcW4wZGFTc2FrWFlVVU5vTC1rNU5aTGFXaGRENGMtT0JYaG5PTW0yLUNXRThIckFsZFduMFpCNVJNUkJ6RFktc3k1RGE3Q2VSTTIzMWEwcFBoYm1rQS1pb1dENjJxcFYxcE5DbXdDdTE1V1BueS1n?oc=5"
+    },
+    "asof": "2026-12-09T09:31:05+00:00",
+    "confidence": "headline",
+    "id": "f28"
+  },
+  {
+    "key": "news:8873526",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 18:24）: Global stocks steady ahead of Fed, AI jitters persist - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 18:24"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPa1pEQXRRWEVodDc3WlRrYVQ4YnZrcWoyd2tMYW1CYXdiZklmVEVEVU9QdjRZM01xbnA2VjNmLWhRQkFFeTBxaFBoVXdadlgxS0RwYk5ZSjZoX0FKU0c0dGpFRGF1MkExNXg2d25XWTBwU1RGSi1tX1J4azllVWVsb01sUQ?oc=5"
+    },
+    "asof": "2026-12-09T09:24:02+00:00",
+    "confidence": "headline",
+    "id": "f29"
+  },
+  {
+    "key": "news:8872802",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 17:21）: Australia's Woolworths says online services remain offline after cyberattack - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 17:21"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQV1ZmdmJIV2pGaVdyaVJBZXFFTXRlblkxR3lwUGlfTUJ6eTM5OHZROUROeGFOSS12ckl2SVU4US1SVGlLM09fV2F0bDVSM2huQTc3NnU1U3lSeEVJQVJEcVVad1ZPZmV0SHllY1BSY1AtTGNhTVVmbTF5eEg5S1M0TDhYVEdPODRwYXlVcFJlZW45cXBtMVdOM2p6T3ozZHdBdUZYMjNXMlFTcHN4UDZ0UGtmYUsxT2tFay1WZDRfVjlLNjh3cjgtQldR?oc=5"
+    },
+    "asof": "2026-12-09T08:21:04+00:00",
+    "confidence": "headline",
+    "id": "f30"
+  },
+  {
+    "key": "news:8871251",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 17:14）: Afghanistan, Pakistan say they launched strikes on each other after Barrick mine attack - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 17:14"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMUEtLTJBZ213eHZEa1FIRmdKeXRpZlF0TG9SSmxZN0xkb1hRWmVnTG1ibnJXdE1UOGVfNWtfNWpwV1d3T3B6d29XTGpWa3hVeDhnWTBaRUxTUmFVNXZhbDlrMXNkclh6a0VkUzB3VUtDVG9zQnQ5UUNmVzFTRFdxSWZaUzF2Tk9lc2x3NFpvZkFla1oyN0doWTFkN3JoNVgzeURYR21SQ25yYy02MUI3czB3aURYdnEzTTVTRUZ6dnN4eFVCTWlVTmszT3c4LVk?oc=5"
+    },
+    "asof": "2026-12-09T08:14:49+00:00",
+    "confidence": "headline",
+    "id": "f31"
+  },
+  {
+    "key": "news:8871873",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 16:16）: Oil prices little changed amid US crude stocks rise, shipping risks - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 16:16"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZndrLXIzbmtIUEwzMjNsdzZmbUtfeFAxYjZZNDE5WUcyRHF0TU82QU9fVHpnZWctM0dORjhGemVWSW1jOFh0UkdHbHlxUWxuSVRjTWgtay04WWxFUFowVnZsa0NaN1pWUzcxbzhIZlY2ekw4X0xfZGdweFBZTmNsQ1dLbTFYVXdsQjZvNmFVYlNsNmpuVHdMRWlNZFoyWjA?oc=5"
+    },
+    "asof": "2026-12-09T07:16:25+00:00",
+    "confidence": "headline",
+    "id": "f32"
+  },
+  {
+    "key": "news:8873004",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 15:57）: Russian strikes injure seven people in Ukraine's Zaporizhzhia, official says - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 15:57"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQS2w3aFVBVXRENVlzMUZqU3doY3JHME9WWXZXQUdXcDRjVWZQV0syR1hkMU1nb2NNVkoxOUg0aHgzWDZxSkNqYkRnTzFxX0xIeUpoenpFSWx3TnV1MFdZak5IajcxR0JmSlNSb1hqN1ItZ2VwNE5oZk53SU1QMVFmQklwQVJJbVpVdEp6NnF5eDFHa3BsczEwM2VCWWI2YnRzYkNDZFdpLUdwMTZZdG5YU3g3VQ?oc=5"
+    },
+    "asof": "2026-12-09T06:57:12+00:00",
+    "confidence": "headline",
+    "id": "f33"
+  },
+  {
+    "key": "news:8873005",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 15:39）: China displays swarm and strike drones at air show as rivals assess capabilities - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 15:39"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTFZqUG1YR2FEZTlPbWpoVnNYSXdWSTdFbmRSNnFQLXA2QWFQQVpaOWFkblU0N3hQdU55R2M0VEFpSXljRjRTeGl4MWthLXo1QVBWbkNJMHpzNE0zbnFJOGZMZWJUYnZUTmhvaHV3dzNFelk1dnZFZGl5TkplZGJscVgtb29TbW1vb190QzZDMXZVSjh5MlBoYkoxd2RBV0pucXMzcjQ0YkVScjBSazY3LUtlU1VrVjF5S01uYkJQUGpfZ0VTcjdhNE5IUUg2dw?oc=5"
+    },
+    "asof": "2026-12-09T06:39:43+00:00",
+    "confidence": "headline",
+    "id": "f34"
+  },
+  {
+    "key": "news:8872809",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 15:39）: Gold subdued with Fed rate decision on tap - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 15:39"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5"
+    },
+    "asof": "2026-12-09T06:39:19+00:00",
+    "confidence": "headline",
+    "id": "f35"
+  },
+  {
+    "key": "news:8870620",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 15:02）: Syrians brave winter cold to celebrate two years since Assad's fall - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 15:02"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOXVOdkVTVFBJU3NTUGJ6bkFIZmR2Q2t2ZjVzSHRhaFg4NGIyWEw2elpRamJRdUtYREZVdGR4NXJ3OTBBXzJEajhPTFNBc0RWaWc4NmVxV205bzdZRUtNNGtJdF9wR0JhYlJVaXVlc0QwR1NYckRpSTZNclBRQ05EcUlMVjNBX3dZSEVoZVNPYXV3QVJjcDF6VldINXk0SjhLaU9GZkhoQnl5R0NVcUxKQjk2RWlQSW1a?oc=5"
+    },
+    "asof": "2026-12-09T06:02:41+00:00",
+    "confidence": "headline",
+    "id": "f36"
+  },
+  {
+    "key": "news:8872808",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 14:59）: Rupee drifts higher on flow support heading into Fed outcome - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 14:59"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQng4UHphTzBiWHdxRlpUQ3dWdTZ3V2VHUW9peHJOUWZTUWZaU29JQ0d5NWJEQk5XS0VEY19pd1FjTUxmOURHdVowTmQxVGZXRklIb3RFejJZTVktR3liSVpSWlQ5M3lvWnlPWFdhQkpaSHdVWHVfVlRZUWVjelN5ZmJNWnNYdnJ3RHZiQ0pfTzFFcDJTZjRWOGZjQzJJMHRWUU1OVjNRcnlCUkRydm5Vd0FvQ1NSMGM?oc=5"
+    },
+    "asof": "2026-12-09T05:59:12+00:00",
+    "confidence": "headline",
+    "id": "f37"
+  },
+  {
+    "key": "news:8872701",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 14:57）: Australia's social media ban turns one, but most teens are still online - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 14:57"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaTY0WWMtYm5MNlYxUDhjSEdsRmNtVlkxS2ZmMmhLRFk1WFA3aklwUWxnVC14TzRLZjZEdGtGZUJBdHBmekdjMmZLVjhROXRVOTluM3lxcjhQbWVidlVvZmtSVFNQSGp2VEdvcVFLbXNJbXpFcXBEdXNWOWZoczBJcnRTeEF0M24yZm1MZlpXbVV2TDRXNVlmYzNLYjI2ZlJDUEJYZm5haWdzbVV5OFZUSjRPei1TYUxoZEV3WA?oc=5"
+    },
+    "asof": "2026-12-09T05:57:56+00:00",
+    "confidence": "headline",
+    "id": "f38"
+  },
+  {
+    "key": "news:8873525",
+    "kind": "stock",
+    "category": "news_headline",
+    "summary": "ニュース見出し（未検証・Reuters・12/09 14:48）: Ethiopian Airlines to manage Mozambique's national carrier - Reuters",
+    "fields": {
+      "source": "Reuters",
+      "time": "12/9(水) 14:48"
+    },
+    "raw": {},
+    "refresh": null,
+    "source": {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMHM2QUNPX3RRMDdGc0RGQ0dfd2FCOVZ3SWJYUlp4VHZYWkE0UUYwUm9tLVRibWIxWE5mNTM3UjROOUdqa0c3YVJLN01xT053OERHeExlanREZFRXUndIUGF1b24tSUhqVEFqcGI5SklreVEyVGVWWTlpRTVUNnZYcDF0cjB6dENYbldwSFBxRGh2ZGk2b3NWeURFaHFldm5lZUxqSlN3?oc=5"
+    },
+    "asof": "2026-12-09T05:48:33+00:00",
+    "confidence": "headline",
+    "id": "f39"
+  },
+  {
+    "key": "hl:xyz:XYZ100:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.62%, 価格26453.0, 建玉340064468USD, 24時間出来高300839313USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "XYZ100",
+      "symbol": "XYZ100",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$26,453",
+      "change_pct": "-0.62%",
+      "oi": "約3.4億ドル",
+      "volume": "約3.0億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間12/9(水) 20:33時点",
+      "asof_short": "20:33時点"
+    },
+    "raw": {
+      "mark": 26453.0,
+      "change_pct": -0.62,
+      "oi_usd": 340064468,
+      "vol_usd": 300839313,
+      "funding_annual_pct": 5.48
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:XYZ100",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    "asof": "2026-12-09T11:33:28.285466+00:00",
+    "confidence": "confirmed",
+    "id": "f40"
+  },
+  {
+    "key": "hl:xyz:ANT:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率-1.09%, 価格115.25, 建玉365458644USD, 24時間出来高294320188USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "ANT",
+      "symbol": "ANT",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$115.25",
+      "change_pct": "-1.09%",
+      "oi": "約3.7億ドル",
+      "volume": "約2.9億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間12/9(水) 20:33時点",
+      "asof_short": "20:33時点"
+    },
+    "raw": {
+      "mark": 115.25,
+      "change_pct": -1.09,
+      "oi_usd": 365458644,
+      "vol_usd": 294320188,
+      "funding_annual_pct": 5.48
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:ANT",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    "asof": "2026-12-09T11:33:28.285493+00:00",
+    "confidence": "confirmed",
+    "id": "f41"
+  },
+  {
+    "key": "hl:xyz:NVDA:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-3.24%, 価格129.14, 建玉397104223USD, 24時間出来高250336049USD, 資金調達率(年率)+20.4%",
+    "fields": {
+      "coin": "NVDA",
+      "symbol": "NVDA",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$129.14",
+      "change_pct": "-3.24%",
+      "oi": "約4.0億ドル",
+      "volume": "約2.5億ドル",
+      "funding_annual": "+20.4%",
+      "asof": "日本時間12/9(水) 20:33時点",
+      "asof_short": "20:33時点"
+    },
+    "raw": {
+      "mark": 129.14,
+      "change_pct": -3.237,
+      "oi_usd": 397104223,
+      "vol_usd": 250336049,
+      "funding_annual_pct": 20.44
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:NVDA",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    "asof": "2026-12-09T11:33:28.285517+00:00",
+    "confidence": "confirmed",
+    "id": "f42"
+  },
+  {
+    "key": "hl:xyz:SP500:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.40%, 価格7219.6, 建玉459530298USD, 24時間出来高179255229USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "SP500",
+      "symbol": "SP500",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$7,220",
+      "change_pct": "-0.40%",
+      "oi": "約4.6億ドル",
+      "volume": "約1.8億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間12/9(水) 20:33時点",
+      "asof_short": "20:33時点"
+    },
+    "raw": {
+      "mark": 7219.6,
+      "change_pct": -0.4,
+      "oi_usd": 459530298,
+      "vol_usd": 179255229,
+      "funding_annual_pct": 5.48
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:SP500",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    "asof": "2026-12-09T11:33:28.285542+00:00",
+    "confidence": "confirmed",
+    "id": "f43"
+  },
+  {
+    "key": "hl:xyz:SKHX:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率-2.45%, 価格933.46, 建玉144767459USD, 24時間出来高152500884USD, 資金調達率(年率)+7.0%",
+    "fields": {
+      "coin": "SKHX",
+      "symbol": "SKHX",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$933.46",
+      "change_pct": "-2.45%",
+      "oi": "約1.4億ドル",
+      "volume": "約1.5億ドル",
+      "funding_annual": "+7.0%",
+      "asof": "日本時間12/9(水) 20:33時点",
+      "asof_short": "20:33時点"
+    },
+    "raw": {
+      "mark": 933.46,
+      "change_pct": -2.452,
+      "oi_usd": 144767459,
+      "vol_usd": 152500884,
+      "funding_annual_pct": 6.98
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:SKHX",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    "asof": "2026-12-09T11:33:28.285566+00:00",
+    "confidence": "confirmed",
+    "id": "f44"
+  }
+]
