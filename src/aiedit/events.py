@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from . import store
 from .common import JST, now_utc
@@ -43,6 +44,8 @@ def active(now: datetime | None = None) -> list[dict]:
 
 
 def _label(e: dict) -> str:
+    if e.get("when"):  # 決算など時刻が「取引終了後」までしか決まっていない予定は、決まっている言い方だけを使う
+        return str(e["when"])
     t = _at(e).astimezone(JST)
     wd = "月火水木金土日"[t.weekday()]
     return f"日本時間{t.month}/{t.day}({wd}){'午前' if t.hour < 12 else '午後'}{t.hour if t.hour <= 12 else t.hour - 12}時" + (
@@ -78,3 +81,121 @@ def focus_text(now: datetime | None = None) -> str:
             "- 結果の予想（上がる・下がる・利上げ・利下げ・好決算など）は書かない（「結果はまだ出ていない」「発表を前に」と書く）。\n"
             "- 必ず材料の数字（S&P500・ナスダック100の先物、$SOXL、関係する銘柄の先物、BTC・HYPEの資金調達率・建玉・出来高）と結びつけ、発表前の偏り（どちらに傾いているか・傾いていないか）を数字で示す。\n"
             "- 売買を勧める表現・政治の評価は書かない。主役はこれまでどおり top_names（SOXL・QQQ・ナスダック100・S&P500）を優先。")
+
+
+# ---------- 予定表の自動更新（12/9〜 管理者の指示「私が何もしなくても、常に最新を」） ----------
+NY = ZoneInfo("America/New_York")
+WD = "月火水木金土日"
+NON_STOCK = {"BTC", "ETH", "SOL", "HYPE", "SP500", "XYZ100", "SOXL", "SOXX", "SPY", "QQQ", "TQQQ"}
+MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                       "September", "October", "November", "December"], 1)}
+
+
+def _upsert(new: list[dict]) -> int:
+    cur = all_events()
+    by = {e["key"]: e for e in cur}
+    n = 0
+    for e in new:
+        old = by.get(e["key"])
+        if old and old.get("at") == e["at"] and old.get("when") == e.get("when"):
+            continue
+        by[e["key"]] = {**(old or {}), **e}
+        n += 1
+    if n:
+        keep = [e for e in by.values() if _at(e) > now_utc() - timedelta(days=14)]  # 終わった予定は2週間で消す
+        store.write_json("events.json", sorted(keep, key=lambda e: e["at"]))
+    return n
+
+
+def earnings_events(cal: list[dict], names: set[str], ja: dict[str, str], today: str) -> list[dict]:
+    """Finnhub の決算予定（大きな名前だけ）を予定表の形にする。時刻は「取引開始前・終了後」までしか決まっていないので、
+    日本時間の時刻は書かず「米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）」のように書く。"""
+    out = []
+    for e in cal:
+        sym = str(e.get("symbol", "")).upper()
+        if sym not in names or sym in NON_STOCK or not e.get("date"):
+            continue
+        d = datetime.fromisoformat(e["date"]).date()
+        us = f"米国{d.month}/{d.day}({WD[d.weekday()]})"
+        if e.get("hour") == "amc":
+            at = datetime(d.year, d.month, d.day, 16, 5, tzinfo=NY)
+            j = at.astimezone(JST)
+            when = f"{us}の取引終了後（日本時間{j.month}/{j.day}({WD[j.weekday()]})の早朝）"
+        elif e.get("hour") == "bmo":
+            at = datetime(d.year, d.month, d.day, 8, 0, tzinfo=NY)
+            j = at.astimezone(JST)
+            when = f"{us}の取引開始前（日本時間{j.month}/{j.day}({WD[j.weekday()]})の夜）"
+        else:
+            at = datetime(d.year, d.month, d.day, 16, 5, tzinfo=NY)
+            when = f"{us}（時刻は未定）"
+        name = f"{ja[sym]}（{sym}）" if sym in ja else sym
+        out.append({"key": f"earnings-{sym.lower()}-{e['date']}", "name": f"{name}の決算発表", "at": at.astimezone(JST).isoformat(),
+                    "when": when, "detail": "会社の決算。AI・半導体・米国株の流れを左右する", "who": name, "pre_hours": 18,
+                    "source": {"name": "Finnhub（決算の予定）", "url": "https://finnhub.io/"}, "verified_at": today, "auto": "finnhub"})
+    return out
+
+
+def fomc_events(html_text: str, today: str) -> list[dict]:
+    """FRBの公式の予定表（fomccalendars.htm）から、これからのFOMCの結果発表（2日目の米国14時）を読む。"""
+    import re
+    heads = [(m.start(), int(m.group(1))) for m in re.finditer(r"(\d{4}) FOMC Meetings", html_text)]
+    out = []
+    for k, (pos, year) in enumerate(heads):
+        end = min([h for h, _ in heads if h > pos] or [len(html_text)])
+        seg = html_text[pos:end]
+        for mon, days in re.findall(r"fomc-meeting__month[^>]*><strong>([^<]+)</strong>.*?fomc-meeting__date[^>]*>([^<]+)<", seg, re.S):
+            mons = mon.strip().split("/")
+            m = re.match(r"(\d{1,2})-(\d{1,2})", days.strip())
+            if not m or "notation" in days:
+                continue
+            full = [x for x in MONTHS if x.startswith(mons[-1][:3])]
+            if not full:
+                continue
+            mo = MONTHS[full[0]]
+            at = datetime(year, mo, int(m.group(2)), 14, 0, tzinfo=NY)
+            if at < now_utc():
+                continue
+            out.append({"key": f"fomc-{year}-{mo:02d}", "name": "米FOMCの結果発表", "at": at.astimezone(JST).isoformat(),
+                        "detail": "FRBが金融政策を決める会合。議長の会見は30分後から（日程は直前の会合で確定）",
+                        "who": "米連邦準備制度理事会（FRB）", "pre_hours": 18,
+                        "source": {"name": "Federal Reserve（公式の予定表）", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+                        "verified_at": today})
+    return out
+
+
+def sync(force: bool = False) -> dict:
+    """予定表を自動で最新にする（1日1回。決算は Finnhub、FOMCはFRBの公式の予定表）。CPI・雇用統計は BLS の公式の予定表から
+    1年分を登録済み（BLS はプログラムからの取得を断ることがあるため）。新しい年の分が切れそうになったら見張りが知らせる。"""
+    import requests
+
+    from .common import read_list
+    today = now_utc().astimezone(JST).strftime("%Y-%m-%d")
+    st = store.read_json("events_sync.json", {}) or {}
+    if st.get("day") == today and not force:
+        return {"skipped": True}
+    res: dict = {"day": today}
+    names = {n.upper() for n in read_list("big_names.txt")} | {n.upper() for n in read_list("top_names.txt")}
+    ja = {}
+    for ln in read_list("ticker_ja.txt"):
+        tk, _, nm = ln.partition("\t")
+        if tk.strip() and nm.strip():
+            ja[tk.strip().upper()] = nm.strip()
+    new: list[dict] = []
+    try:
+        from .collect_stocks import _get
+        start = now_utc().astimezone(NY).date()
+        cal = _get("/calendar/earnings", **{"from": start.isoformat(), "to": (start + timedelta(days=14)).isoformat()})
+        new += earnings_events(cal.get("earningsCalendar", []) if isinstance(cal, dict) else [], names, ja, today)
+    except Exception as e:  # noqa: BLE001
+        res["earnings_error"] = str(e)[:120]
+    try:
+        r = requests.get("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", timeout=30,
+                         headers={"User-Agent": "Mozilla/5.0 (aiedit calendar)"})
+        r.raise_for_status()
+        new += fomc_events(r.text, today)
+    except Exception as e:  # noqa: BLE001
+        res["fomc_error"] = str(e)[:120]
+    res["updated"] = _upsert(new)
+    res["found"] = len(new)
+    store.write_json("events_sync.json", res)
+    return res

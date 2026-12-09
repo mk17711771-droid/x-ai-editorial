@@ -40,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("research")
     sub.add_parser("departments")
     sub.add_parser("dept-report")
+    sub.add_parser("events-sync")
     lp = sub.add_parser("learn")
     lp.add_argument("--weekly-report", action="store_true")
     np_ = sub.add_parser("note-profile")
@@ -144,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "dept-report":
             from . import departments
             print("\n\n".join(departments.daily_report(send=True)))
+        elif args.cmd == "events-sync":
+            from . import events
+            print(json.dumps(events.sync(force=True), ensure_ascii=False))
         elif args.cmd == "health":
             print(json.dumps(health.run(), ensure_ascii=False, indent=2))
         elif args.cmd == "note-check":

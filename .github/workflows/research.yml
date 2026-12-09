@@ -64,6 +64,8 @@ jobs:
           python -m aiedit.cli note-check || true
           python -m aiedit.cli news-watch || true
           python -m aiedit.cli records || true
+          # イベント先回り部: 予定表（決算・FOMC）を1日1回、自動で最新にする（12/9〜）
+          python -c "from aiedit import events; print(events.sync())" || true
           python -m aiedit.cli health || true
           # 部署の日報（21:35ごろの回だけ。管理者の指示 12/9「各部署の報告をLINEで」。今日の数字・各部署の報告・見張りの指摘を1日1通）
           if [ "$(TZ=Asia/Tokyo date +%H)" = "21" ]; then python -m aiedit.cli dept-report || true; fi

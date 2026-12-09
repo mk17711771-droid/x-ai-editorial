@@ -393,7 +393,15 @@ def watch_events(now: datetime) -> dict:
               and f"news:{e['key']}" not in used]
     if missed:
         f.append(("yellow", "前もって投稿で扱えなかった予定: " + "・".join(missed), "claude"))
-    nxt = "・".join(f"{e['name'][:14]}（{events._label(e)[4:]}）" for e in up[:3]) or "なし"
+    # 予定表が切れそうになっていないか（CPI・雇用統計は毎月、FOMCは6〜7週ごと。45日先までに次がなければ補充する）
+    later = events.upcoming(now, 24 * 45)
+    for kind, word in (("us-cpi-", "CPI"), ("us-jobs-", "雇用統計"), ("fomc-", "FOMC")):
+        if not any(e["key"].startswith(kind) for e in later):
+            f.append(("yellow", f"45日先までに{word}の予定がない（公式の予定表から次の分を登録する）", "claude"))
+    sync = store.read_json("events_sync.json", {}) or {}
+    if sync.get("day") and sync["day"] < f"{now - timedelta(days=2):%Y-%m-%d}":
+        f.append(("yellow", f"予定表の自動更新が{sync['day']}から止まっている", "research"))
+    nxt = "・".join(f"{e['name'][:14]}（{events._label(e).replace('日本時間', '')}）" for e in up[:3]) or "なし"
     return {"report": f"これからの予定: {nxt}", "findings": f}
 
 
@@ -509,8 +517,12 @@ def watch_note_growth(now: datetime) -> dict:
         trend = f"（1週間前より{dv:+d}）"
         if dv < -max(3, int(week["pageviews"]) // 10):  # 1〜2件の上下は誤差
             f.append(("yellow", f"noteの4週間の閲覧が1週間前より{-dv}減った", "claude"))
-    # 記事ごとのスキ（公開ページから note-check が記録）があれば合計を添える
-    likes = sum(int(c.get("likes") or 0) for c in (store.read_json("note/checked.json", {}) or {}).values() if isinstance(c, dict))
+    # 記事ごとのスキ（公開記事の一覧から note-check が毎日記録。管理者の画面のスクリーンショットがなくても追える）
+    likes = 0
+    for v in (store.read_json("note/stats.json", {}) or {}).values():
+        lk = (v or {}).get("likes") or {}
+        if lk:
+            likes += int(lk[max(lk)] or 0)
     lk = f"・公開記事のスキ 合計{likes}" if likes else ""
     return {"report": f"noteの4週間の閲覧 {last['pageviews']}{trend}・スキ {last.get('likes')}（{last.get('date', '')[5:]}の記録）{lk}", "findings": f}
 

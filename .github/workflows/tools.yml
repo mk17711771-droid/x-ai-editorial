@@ -20,6 +20,7 @@ on:
           - llm-check
           - departments
           - dept-report
+          - events-sync
         default: note-profile
       args_users:
         description: "x-check: 調べるアカウント（カンマ区切り）"
@@ -57,6 +58,7 @@ jobs:
           XC_QUERY: ${{ inputs.args_query }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}

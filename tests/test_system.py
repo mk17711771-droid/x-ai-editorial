@@ -2435,3 +2435,45 @@ def test_hot_names_from_news_and_x_research():
     hot = departments.hot_names(now)
     assert hot and hot[0][0] == "NVDA"
     assert all(s != "TSLA" for s, _ in hot)  # 1回だけの名前は話題に入れない
+
+
+def test_calendar_updates_itself_from_finnhub_and_fed_page():
+    """12/9 管理者の指示「私が何もしなくても、常に最新を」: 予定表（決算・FOMC）を毎日自動で更新する。
+    決算は時刻が「取引終了後」までしか決まっていないので、日本時間の時刻を書かない。"""
+    from aiedit import events
+    cal = [{"symbol": "MU", "date": "2026-12-17", "hour": "amc"}, {"symbol": "ZZZZ", "date": "2026-12-17", "hour": "amc"},
+           {"symbol": "NVDA", "date": "2027-02-24", "hour": "bmo"}]
+    evs = events.earnings_events(cal, {"MU", "NVDA"}, {"MU": "マイクロン", "NVDA": "エヌビディア"}, "2026-12-09")
+    assert [e["key"] for e in evs] == ["earnings-mu-2026-12-17", "earnings-nvda-2027-02-24"]
+    assert evs[0]["when"] == "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）"
+    assert evs[0]["name"] == "マイクロン（MU）の決算発表"
+    assert events._label(evs[1]) == "米国2/24(水)の取引開始前（日本時間2/24(水)の夜）"
+    html = ('<h4>2027 FOMC Meetings</h4><div class="fomc-meeting__month x"><strong>January</strong></div>'
+            '<div class="fomc-meeting__date x">26-27</div><div class="fomc-meeting__month x"><strong>Apr/May</strong></div>'
+            '<div class="fomc-meeting__date x">30-1*</div>')
+    fo = events.fomc_events(html, "2026-12-09")
+    assert fo[0]["key"] == "fomc-2027-01" and fo[0]["at"] == "2027-01-28T04:00:00+09:00"
+    assert fo[1]["key"] == "fomc-2027-05" and fo[1]["at"].startswith("2027-05-02T03:00")  # 夏時間は日本時間3時
+
+
+def test_measures_are_judged_automatically_and_failed_ones_rest(monkeypatch):
+    """実験部: 数字の対策は期間が終わったら自動で判定し、効かなかったものは7日間使わない（別の対策は定期点検で）。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    start = datetime(2026, 12, 9, 16, 0, tzinfo=JST)
+    remedies._activate("top_lead", start, "posting")  # 12/9 16時〜12/11 16時
+    posts, metrics = [], {}
+    for day, imp in (("2026-12-02", 600), ("2026-12-03", 600), ("2026-12-04", 600), ("2026-12-05", 600), ("2026-12-06", 600),
+                     ("2026-12-07", 600), ("2026-12-08", 600), ("2026-12-10", 300), ("2026-12-11", 300)):
+        tid = f"t{day}"
+        posts.append({"tweet_id": tid, "posted_at_jst": f"{day} 10:00", "posted_at": f"{day}T01:00:00+00:00", "slot_key": "x", "text": "a"})
+        metrics[tid] = {"24h": {"impressions": imp, "profile_clicks": 1}}
+    for p in posts:
+        store.append_jsonl("posts.jsonl", p)
+    store.write_json("metrics.json", metrics)
+    assert remedies.judge_measures(start + timedelta(days=2)) == []  # 24時間後の数字が出そろうまで待つ
+    out = remedies.judge_measures(start + timedelta(days=3, hours=4))
+    assert len(out) == 1 and "効かなかった" in out[0] and "自動判定・判定済み" in store.read_text("experiments.md", "")
+    txt = remedies._activate("top_lead", start + timedelta(days=4), "posting")
+    assert "前回効かなかった" in txt and "top_lead" not in remedies.measures(start + timedelta(days=4))

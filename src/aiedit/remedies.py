@@ -86,10 +86,85 @@ def measure_notes(now: datetime | None = None) -> str:
     return "\n".join(f"- {MEASURES[k][2]}" for k in act if k in MEASURES)
 
 
+# ---------- 実験部: 数字の対策の自動判定（期間が終わって24時間後の数字が出そろったら判定する） ----------
+
+def _period_stats(days: list[str]) -> dict:
+    from .departments import _impressions_24h, _posts_on
+    m = store.read_json("metrics.json", {}) or {}
+    totals, imp, clk = [], 0, 0
+    for d in days:
+        posts = _posts_on(d)
+        imps = _impressions_24h(posts)
+        if imps:
+            totals.append(sum(imps))
+        for p in posts:
+            r = (m.get(str(p.get("tweet_id"))) or {}).get("24h") or {}
+            imp += int(r.get("impressions") or 0)
+            clk += int(r.get("profile_clicks") or 0)
+    fl = {x["date"]: x["followers"] for x in store.read_jsonl("followers.jsonl") if x.get("followers") is not None}
+    fd = [fl[d] - fl[p] for d, p in ((d, (datetime.fromisoformat(d) - timedelta(days=1)).strftime("%Y-%m-%d")) for d in days)
+          if d in fl and p in fl]
+    return {"avg": round(sum(totals) / len(totals)) if totals else None, "n_days": len(totals),
+            "rate": clk / imp * 100 if imp else None, "fol": sum(fd) / len(fd) if fd else None}
+
+
+def judge_measures(now: datetime | None = None) -> list[str]:
+    """期間が終わった数字の対策を、前の7日と比べて自動で判定する（効いた・効かなかった・差なし）。
+    結果は experiments.md に「判定済み（自動）」で残し、効かなかった対策は7日間使わない（定期点検で別の対策に替える）。"""
+    now = now or now_utc()
+    done = store.read_json("departments/measure_judgments.json", {}) or {}
+    out = []
+    for r in store.read_jsonl("departments/measures_log.jsonl"):
+        jid = f"{r['key']}@{r['at']}"
+        if jid in done or r.get("key") not in MEASURES:
+            continue
+        since, until = datetime.fromisoformat(r["at"]).astimezone(JST), datetime.fromisoformat(r["until"]).astimezone(JST)
+        if now < until + timedelta(hours=26):
+            continue
+        last = until.date() if until.hour >= 12 else until.date() - timedelta(days=1)
+        during, d = [], since.date() + timedelta(days=1) if since.hour >= 12 else since.date()
+        while d <= last:
+            during.append(d.strftime("%Y-%m-%d"))
+            d += timedelta(days=1)
+        before = [(since.date() - timedelta(days=k)).strftime("%Y-%m-%d") for k in range(7, 0, -1)]
+        a, b = _period_stats(during), _period_stats(before)
+        if not a["n_days"] or not b["avg"]:
+            verdict = "数字が足りず判定できない"
+        else:
+            ratio = a["avg"] / b["avg"]
+            fol_up = a["fol"] is not None and b["fol"] is not None and a["fol"] > b["fol"] + 0.5
+            verdict = "効いた" if ratio >= 1.1 or fol_up else "効かなかった" if ratio < 0.95 else "はっきりした差なし"
+        label = MEASURES[r["key"]][1]
+        rate = (f"・プロフィールのクリック率 {a['rate']:.2f}%（前 {b['rate']:.2f}%）" if a["rate"] is not None and b["rate"] is not None else "")
+        fol = (f"・フォロワー 1日{a['fol']:+.1f}人（前 {b['fol']:+.1f}人）" if a["fol"] is not None and b["fol"] is not None else "")
+        ratio_txt = f"・{a['avg'] / b['avg'] - 1:+.0%}" if a["avg"] and b["avg"] else ""
+        line = (f"- 【{now.astimezone(JST):%-m/%-d} 自動判定・判定済み】{label}（{since:%m/%d %H時}〜{until:%m/%d %H時}）: "
+                f"1日の表示 平均{a['avg']}（前の7日 {b['avg']}{ratio_txt}）{rate}{fol} → {verdict}"
+                + ("。7日間は使わず、定期点検で別の対策に替える" if verdict == "効かなかった" else
+                   "。効いた型として定期点検で指示・チェックに固定する" if verdict == "効いた" else ""))
+        exp = store.read_text("experiments.md", "")
+        store.write_text("experiments.md", exp.rstrip("\n") + "\n" + line + "\n")
+        done[jid] = {"at": now.isoformat(), "verdict": verdict, "key": r["key"], "during": a, "before": b}
+        out.append(line)
+    if out:
+        store.write_json("departments/measure_judgments.json", done)
+    return out
+
+
+def _cooling(key: str, now: datetime) -> bool:
+    """直近7日に「効かなかった」と判定した対策は、続けて使わない。"""
+    for v in (store.read_json("departments/measure_judgments.json", {}) or {}).values():
+        if v.get("key") == key and v.get("verdict") == "効かなかった" and now - datetime.fromisoformat(v["at"]) < timedelta(days=7):
+            return True
+    return False
+
+
 def _activate(key: str, now: datetime, by: str) -> str:
     days, label, _ = MEASURES[key]
     cur = store.read_json("departments/measures.json", {}) or {}
     act = measures(now)
+    if key not in act and _cooling(key, now):
+        return f"{label}は前回効かなかった → Claudeの定期点検（{next_inspection(now)}）で別の対策に替える"
     if key in act:
         until = datetime.fromisoformat(act[key]["until"]).astimezone(JST)
         return f"{label}（実行中・{until:%m/%d}まで。結果は数字・改善部が判定）"
@@ -116,6 +191,11 @@ def _health_action(fix: str, now: datetime) -> str:
 def apply(depts: list[dict], now: datetime | None = None, dry: bool = False) -> None:
     """各部署の指摘の fix を実行し、何をしたかを部署の "auto" に書く（status.json・日報に載る）。"""
     now = now or now_utc()
+    if not dry:
+        try:
+            judge_measures(now)
+        except Exception as e:  # noqa: BLE001  判定の失敗で対処を止めない
+            log.warning("数字の対策の判定に失敗: %s", e)
     st = _state()
     today = now.astimezone(JST).strftime("%Y-%m-%d")
     done_now: dict[str, str] = {}
