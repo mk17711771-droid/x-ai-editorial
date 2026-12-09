@@ -349,6 +349,12 @@ def drop_unsafe_sentences(template: str, facts: dict[str, dict]) -> tuple[str, l
     return "\n".join(lines), dropped
 
 
+def headline_what_same(a: str, b: str) -> bool:
+    """速報の見出しと説明がほぼ同じ内容か（2文字ずつの重なり。言い換えでも拾う）。"""
+    ga, gb = {a[i:i + 2] for i in range(len(a) - 1)}, {b[i:i + 2] for i in range(len(b) - 1)}
+    return bool(ga and gb and len(ga & gb) / min(len(ga), len(gb)) >= 0.3)
+
+
 def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     """AIが数字を捏造していないか、存在しないデータを参照していないかを確認する。"""
     errors = []
@@ -489,9 +495,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 同じ速報の見出し（headline）と説明（what）がほぼ同じ内容なら、両方を書かない（12/5 1:15 HPCの意見書の速報で同じことを2回言った）
     for fid in {f for f, fld in PLACEHOLDER.findall(template) if fld == "headline"} & {f for f, fld in PLACEHOLDER.findall(template) if fld == "what"}:
         flds = (facts.get(fid) or {}).get("fields") or {}
-        a, b = str(flds.get("headline", "")), str(flds.get("what", ""))
-        ga, gb = {a[i:i + 2] for i in range(len(a) - 1)}, {b[i:i + 2] for i in range(len(b) - 1)}
-        if ga and gb and len(ga & gb) / min(len(ga), len(gb)) >= 0.3:  # 2文字ずつの重なり（言い換えでも拾う）
+        if headline_what_same(str(flds.get("headline", "")), str(flds.get("what", ""))):
             errors.append(f"速報の見出しと説明（{fid}）がほぼ同じ内容。どちらか一方だけを書き、空いた行で数字や背景を伝える")
             break
     # 見出しが「〜を発表」で終わるのに、後ろに「と発表」を重ねない（12/4 17:00「…として発表」と発表。）

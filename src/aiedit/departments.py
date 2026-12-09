@@ -218,7 +218,11 @@ def watch_review(now: datetime) -> dict:
         f.append(("red", f"今日、誤りで削除した投稿 {len(today_del)}件", "claude"))
     # この7日の削除の件数は報告に出す（原因はその日のうちに仕組みにしている。指摘にすると、直したあとも7日間🟡が続くだけになる）
     banned = [w for w in read_list("banned_phrases.txt") if w]
+    # 点検で確かめて「削除しない」と決め、仕組みも入れた投稿（あとから禁止表現に足した語など）は、その日のあいだ🔴を出し続けない
+    ok = store.read_json("departments/reviewed_ok.json", {}) or {}
     for p in _posts_on(f"{now:%Y-%m-%d}"):
+        if str(p.get("tweet_id")) in ok:
+            continue
         text = p.get("text", "")
         probs = []
         if len(set(re.findall(r"\$[A-Za-z][A-Za-z0-9]*", text))) > 1:

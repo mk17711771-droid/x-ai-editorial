@@ -2503,3 +2503,16 @@ def test_note_promo_does_not_start_with_for_example(tmp_path):
     text = note_check.promote_text({"id": "20261209-0743", "title": "【急落の裏側】BTC$47,509で出た歪み"}, "https://note.com/x")
     assert text.startswith("BTCの価格は$47,509")
     assert not text.startswith("例えば")
+
+
+def test_news_writer_does_not_get_duplicate_what_or_status():
+    """12/10 1:24 アクセンチュアの上場の速報: 見出しと説明がほぼ同じで、6案すべてが両方を書いて破棄（速報を出せなかった）。
+    ほぼ同じなら説明（what）を執筆AIに渡さない。内部の項目（status）も渡さない。"""
+    import json
+    from aiedit import pipeline
+    f = {"id": "f1", "key": "news:x", "category": "breaking_news", "confidence": "confirmed", "summary": "s",
+         "fields": {"headline": "Hyperliquid、アクセンチュア（xyz:ACN）の無期限先物を上場",
+                    "what": "Hyperliquid上でアクセンチュア（xyz:ACN）の取引市場が新たに追加された。", "status": "確定", "who": "Hyperliquid"}}
+    row = json.loads(pipeline._facts_for_llm([f], with_fields=True))[0]
+    assert "what" not in row["fields"] and "status" not in row["fields"] and row["fields"]["headline"]
+    assert f["fields"]["what"]  # 元の材料は変えない

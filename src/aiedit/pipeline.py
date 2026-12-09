@@ -253,7 +253,14 @@ def _facts_for_llm(facts: list[dict], with_fields: bool) -> str:
             summary = re.sub(r"[0-9０-９][0-9０-９,.]*", "◯", summary)
         row = {"id": f["id"], "key": f["key"], "category": f["category"], "confidence": f["confidence"], "summary": summary}
         if with_fields:
-            row["fields"] = f["fields"]
+            flds = dict(f["fields"])
+            if f.get("category") == "breaking_news":
+                # 内部の項目（status: 確定など）は渡さない（12/10 1:24 「{{f1.status}}で追加」と書いて破棄）。
+                # 見出しと説明がほぼ同じなら説明を渡さない（12/10 1:24 アクセンチュアの上場: 6案すべてが両方を書いて破棄され、速報を出せなかった）
+                flds.pop("status", None)
+                if checks.headline_what_same(str(flds.get("headline", "")), str(flds.get("what", ""))):
+                    flds.pop("what", None)
+            row["fields"] = flds
         rows.append(row)
     return json.dumps(rows, ensure_ascii=False)
 
