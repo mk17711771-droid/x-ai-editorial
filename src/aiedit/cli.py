@@ -38,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
     n = sub.add_parser("notify")
     n.add_argument("--message", required=True)
     sub.add_parser("research")
+    sub.add_parser("departments")
+    sub.add_parser("dept-report")
     lp = sub.add_parser("learn")
     lp.add_argument("--weekly-report", action="store_true")
     np_ = sub.add_parser("note-profile")
@@ -136,6 +138,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Geminiが混雑しているため、次の回で拾い直します: {str(e)[:200]}")
         elif args.cmd == "metrics-now":
             print(json.dumps(research.snapshot(), ensure_ascii=False, indent=2))
+        elif args.cmd == "departments":
+            from . import departments
+            print(json.dumps(departments.watch_all(), ensure_ascii=False, indent=2))
+        elif args.cmd == "dept-report":
+            from . import departments
+            print("\n\n".join(departments.daily_report(send=True)))
         elif args.cmd == "health":
             print(json.dumps(health.run(), ensure_ascii=False, indent=2))
         elif args.cmd == "note-check":

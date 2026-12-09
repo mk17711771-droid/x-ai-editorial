@@ -440,8 +440,12 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
 
     def priority(c: dict) -> tuple:
         first = facts_by_id.get((c.get("fact_ids") or [""])[0], {})
-        stock_led = slot["kind"] != "stock" or first.get("kind") == "stock"
         sym = _cand_symbol(c, facts_by_id).upper()
+        # 米国株の枠でも、米国株・指数の先物（HIP-3の SOXL・ナスダック100・S&P500・NVDA など）は米国株が主役として扱う
+        # （12/9 12:19 Hyperliquid の $SOXL が24時間 -9.79% なのに、Hyperliquid の材料という理由で後回しにされ、
+        #  MSFT の終値が主役になった。昼の枠のテーマは「SOXL・指数の極端な数字を1行目に」）
+        stock_led = (slot["kind"] != "stock" or first.get("kind") == "stock" or sym in top
+                     or (sym in big and sym not in ("BTC", "ETH", "SOL", "HYPE")))
         # 12/1 効果測定（126件）: 一番通じる主役×極端な数字 226・一番通じる主役×小さい数字 80・その他×極端 78・その他×小さい 55。
         # 主役だけでなく「数字の極端さ」との組み合わせで並べる（11/29 $SP500 建玉「維持」40・$XYZ100 +1.03% 58 は top_names でも弱かった）
         ext = any(_is_extreme(facts_by_id.get(fid) or {}) for fid in (c.get("fact_ids") or [])[:2])

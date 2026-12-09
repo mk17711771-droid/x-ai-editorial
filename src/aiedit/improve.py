@@ -16,7 +16,9 @@ from statistics import median
 from . import learn, llm, sources, store
 from .common import JST, log, now_utc
 
-ROLES = ["情報収集", "編集長", "投稿制作", "画像", "分析", "note", "成長戦略"]
+# 12/9 管理者の指示で部署制に（config/departments.yaml）。旧い担当名も台帳との互換のため残す
+ROLES = ["情報収集部", "速報部", "運用投稿部", "校閲部", "画像制作部", "バズ分析部", "note編集部", "数字・改善部", "成長戦略部",
+         "システム保守部", "監視統括部", "情報収集", "編集長", "投稿制作", "画像", "分析", "note", "成長戦略"]
 
 
 def _window(rows: list[dict], start: datetime, end: datetime) -> dict:
@@ -56,6 +58,19 @@ def _note_summary() -> list[dict]:
         {"check": c["title"], "issues": c["issues"] + c["proofread"]} for c in checks if c][-5:]
 
 
+def _departments_summary(days: int) -> dict:
+    cur = store.read_json("departments/status.json", {}) or {}
+    since = now_utc() - timedelta(days=days)
+    counts: dict[str, dict[str, int]] = {}
+    for r in store.read_jsonl("departments/history.jsonl"):
+        if datetime.fromisoformat(r["at"]) < since:
+            continue
+        for dep, st in (r.get("status") or {}).items():
+            counts.setdefault(dep, {"red": 0, "yellow": 0, "green": 0})[st] = counts.get(dep, {}).get(st, 0) + 1
+    return {"latest": [{k: d.get(k) for k in ("name", "status", "report", "findings")} for d in cur.get("departments", [])],
+            "status_counts": counts}
+
+
 def materials(monthly: bool) -> dict:
     now = now_utc()
     rows = _rows()
@@ -77,6 +92,8 @@ def materials(monthly: bool) -> dict:
         "improvements_in_progress": _evaluate(active, rows),
         # 削除・障害の本当の理由（投稿の削除を「話題がだめだった」と誤解しないため。11/1 会議でバイナンスの件を「ノイズ」と誤解した）
         "incidents_and_deletion_reasons": store.read_text("improve/incidents.md", "").strip().splitlines()[-15:],
+        # 12/9〜 部署制: 各部署の見張りの最新の報告と、期間中に🔴🟡だった回数
+        "departments": _departments_summary(days),
         # アカウントの範囲は管理者が決めたもの。会議で狭めない
         "account_scope_set_by_admin": _scope_text(),
         "current_strategy": store.read_text("strategy.md", ""),

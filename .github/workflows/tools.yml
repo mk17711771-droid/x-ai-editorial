@@ -18,6 +18,8 @@ on:
           - delete-post
           - notify
           - llm-check
+          - departments
+          - dept-report
         default: note-profile
       args_users:
         description: "x-check: 調べるアカウント（カンマ区切り）"

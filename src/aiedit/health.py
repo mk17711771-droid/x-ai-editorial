@@ -270,6 +270,12 @@ def run() -> dict:
     rec = {"at": now_utc().isoformat(), "at_jst": now.strftime("%m/%d %H:%M"), "ok": not issues,
            "issues": issues, "actions": actions}
     store.write_json("health.json", rec)
+    # 各部署の見張り（管理者の指示 12/9）。見回りの結果も材料にするので、health.json を書いたあとに動かす
+    try:
+        from . import departments
+        departments.watch_all()
+    except Exception as e:  # noqa: BLE001  見張りの失敗で見回りそのものを止めない
+        log.warning("部署の見張りが動きませんでした: %s", e)
     if issues:
         store.append_jsonl("health_log.jsonl", rec)
     log.info("見回り: 問題 %d件 / 対応 %s", len(issues), actions)

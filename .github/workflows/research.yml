@@ -62,9 +62,9 @@ jobs:
           python -m aiedit.cli note-check || true
           python -m aiedit.cli news-watch || true
           python -m aiedit.cli records || true
-          # 夜のまとめ（21:35ごろの回だけ。LINEは1日1通）
-          if [ "$(TZ=Asia/Tokyo date +%H)" = "21" ]; then python -m aiedit.cli digest || true; fi
           python -m aiedit.cli health || true
+          # 部署の日報（21:35ごろの回だけ。管理者の指示 12/9「各部署の報告をLINEで」。今日の数字・各部署の報告・見張りの指摘を1日1通）
+          if [ "$(TZ=Asia/Tokyo date +%H)" = "21" ]; then python -m aiedit.cli dept-report || true; fi
       - name: Save data
         if: always()
         run: |

@@ -2301,3 +2301,47 @@ def test_recent_supporting_facts_not_reused_as_lead(monkeypatch):
     keys = pipeline.recent_used_fact_keys(12)
     assert "stock:MSFT:big_move" in keys and "stock:QQQ:quote" in keys
     assert "stock:NVDA:quote" not in keys  # 材料にあっても本文で使っていないものは含めない
+
+
+def test_stock_slot_ranks_hip3_top_name_first():
+    """12/9 12:19 米国株の枠で、Hyperliquid の $SOXL -9.79%（一番通じる主役×極端）が MSFT の終値より後回しにされた。"""
+    from aiedit import pipeline
+    facts = {"a": {"kind": "stock", "fields": {"symbol": "MSFT"}, "raw": {"change_pct": 3.99}},
+             "b": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": -9.79}},
+             "c": {"kind": "hl", "fields": {"coin": "BTC"}, "raw": {"change_pct": 1.0}}}
+    cands = [{"fact_ids": ["a"], "total": 95, "topic_key": "stock:MSFT:big_move"},
+             {"fact_ids": ["c"], "total": 99, "topic_key": "hl:BTC:price"},
+             {"fact_ids": ["b"], "total": 85, "topic_key": "hl:xyz:SOXL:price"}]
+    order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "stock"})]
+    assert order[0] == "SOXL" and order[-1] == "BTC"
+
+
+def test_departments_each_has_watcher_and_report(monkeypatch):
+    """12/9 管理者の指示: 部署を作り、各部署に必ず見張りを1人、見張りを統括する部署も作り、報告をLINEで。"""
+    from aiedit import departments, line
+    cfg = departments.config()
+    ids = [d["id"] for d in cfg["departments"]]
+    assert "hq" in ids and len(ids) >= 10
+    assert all(d.get("watcher") for d in cfg["departments"])
+    assert set(ids) - {"hq"} <= set(departments.WATCHERS)
+    rec = departments.watch_all()
+    assert {d["id"] for d in rec["departments"]} == set(ids)
+    assert all(d["status"] in ("green", "yellow", "red") for d in rec["departments"])
+    sent = []
+    monkeypatch.setattr(departments, "_refresh_today_metrics", lambda now: None)
+    monkeypatch.setattr(line, "push", lambda msgs, essential=False: sent.append((msgs, essential)) or True)
+    msgs = departments.daily_report(send=True)
+    assert len(sent) == 1 and sent[0][1] is True and len(sent[0][0]) == 3  # 1日1通（吹き出し3つ）
+    assert all(d["name"] in msgs[1] for d in cfg["departments"])
+
+
+def test_department_watcher_failure_is_caught_by_hq(monkeypatch):
+    """1人の見張りが倒れても、ほかの見張りと統括は動き、統括が🔴で知らせる。"""
+    from aiedit import departments
+    def boom(now):
+        raise ValueError("x")
+    monkeypatch.setitem(departments.WATCHERS, "image", boom)
+    rec = departments.watch_all()
+    by = {d["id"]: d for d in rec["departments"]}
+    assert by["image"]["status"] == "red" and by["hq"]["status"] == "red"
+    assert any("画像制作部" in f["text"] for f in by["hq"]["findings"])
