@@ -93,6 +93,31 @@ def _lead_symbol(text: str) -> str:
     return ""
 
 
+def _verified_top_moves(now: datetime) -> list[tuple[str, float]]:
+    """今日いちばん新しい枠の材料（データの安全チェックを通った数字）のうち、一番通じる名前の24時間の騰落率。
+    12/9 定点観測の未検証の数字（Hyperliquid の SOXL -14%。米国の終値 -2.1% と食い違い、材料からは外されていた）で
+    「主役にしていない」と誤って警告した反省から、材料に入った数字だけを見る。"""
+    files = list((store.DATA_DIR / "facts").glob(f"{now:%Y%m%d}-*.json")) if (store.DATA_DIR / "facts").exists() else []
+    # 枠の時刻の順（「news0128」は文字の並びだと最後になるので、数字の時刻で並べる）
+    files.sort(key=lambda p: (re.search(r"(\d{4})(?:w)?$", p.stem) or re.search(r"(\d{4})", p.stem[9:]) or re.match("(.*)", "")).group(1))
+    if not files:
+        return []
+    d = store.read_json(str(files[-1].relative_to(store.DATA_DIR)), []) or []
+    items = d if isinstance(d, list) else d.get("facts", [])
+    top = {n.upper() for n in read_list("top_names.txt")}
+    out: dict[str, float] = {}
+    for x in items:
+        fl = x.get("fields") or {}
+        sym = str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+        try:
+            chg = float((x.get("raw") or {}).get("change_pct"))
+        except (TypeError, ValueError):
+            continue
+        if sym in top and abs(chg) > abs(out.get(sym, 0)):
+            out[sym] = chg
+    return sorted(out.items(), key=lambda kv: -abs(kv[1]))
+
+
 def _health() -> dict:
     return store.read_json("health.json", {}) or {}
 
@@ -122,13 +147,9 @@ def watch_scout(now: datetime) -> dict:
     if now.hour >= 8 and not news:
         f.append(("yellow", "今日のニュース（日英）の収集がない"))
     big = ""
-    if watch:
-        movers = watch[-1].get("hl_movers") or []
-        top = {n.upper() for n in read_list("top_names.txt")}
-        named = [m for m in movers if isinstance(m, list) and str(m[0]).upper() in top]
-        pick = (named or movers or [None])[0]
-        if pick:
-            big = f"・{'一番通じる名前の動き' if named else 'いま一番動いている'}: {pick[0]} {pick[1]:+.2f}%（Hyperliquid・24時間）"
+    moves = _verified_top_moves(now)
+    if moves:
+        big = "・一番通じる名前の動き（安全チェック済み・24時間）: " + "・".join(f"{s} {c:+.2f}%" for s, c in moves[:3])
     return {"report": f"市場の観測 {len(watch)}回・ニュース {len(news)}件を収集{big}", "findings": f}
 
 
@@ -172,12 +193,9 @@ def watch_posting(now: datetime) -> dict:
     if len(regular) >= 3 and n_top == 0:
         f.append(("yellow", "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）"))
     # 一番通じる名前が大きく動いているのに、今日まだ主役にしていない（12/9 SOXL -12.1% を扱わず MSFT・META を主役にした）
-    watch = store.read_jsonl(f"watch/{now:%Y%m%d}.jsonl")
-    movers = (watch[-1].get("hl_movers") or []) if watch else []
-    missed = [m for m in movers if isinstance(m, list) and str(m[0]).upper() in top and abs(float(m[1])) >= 7
-              and str(m[0]).upper() not in {x.upper() for x in leads}]
-    for m in missed[:2]:
-        f.append(("yellow", f"{m[0]}が{float(m[1]):+.2f}%（Hyperliquid・24時間）と大きく動いているのに、今日まだ主役にしていない"))
+    missed = [(sym, chg) for sym, chg in _verified_top_moves(now) if abs(chg) >= 7 and sym not in {x.upper() for x in leads}]
+    for sym, chg in missed[:2]:
+        f.append(("yellow", f"{sym}が{chg:+.2f}%（24時間）と大きく動いているのに、今日まだ主役にしていない"))
     if now.hour >= 23 and len(posts) < 5:
         f.append(("red", f"今日の投稿が{len(posts)}件（目標5件以上）"))
     rej = [r for r in store.read_jsonl("rejected_variants.jsonl")

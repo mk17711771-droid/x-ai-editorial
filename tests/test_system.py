@@ -2345,3 +2345,15 @@ def test_department_watcher_failure_is_caught_by_hq(monkeypatch):
     by = {d["id"]: d for d in rec["departments"]}
     assert by["image"]["status"] == "red" and by["hq"]["status"] == "red"
     assert any("画像制作部" in f["text"] for f in by["hq"]["findings"])
+
+
+def test_department_watcher_uses_verified_facts_only():
+    """12/9 定点観測の未検証の数字（SOXL -14%。米国の終値と食い違い材料から外された）で誤って警告した。
+    見張りは、いちばん新しい枠の材料（安全チェック済み）だけを見る。「news0128」が時刻の順で最後にならないこと。"""
+    from datetime import datetime
+    from aiedit import departments, store
+    from aiedit.common import JST
+    store.write_json("facts/20261209-1215.json", [{"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": -9.5}}])
+    store.write_json("facts/20261209-news0128.json", [{"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": -1.0}}])
+    moves = departments._verified_top_moves(datetime(2026, 12, 9, 15, 0, tzinfo=JST))
+    assert moves and moves[0][0] == "SOXL" and moves[0][1] == -9.5
