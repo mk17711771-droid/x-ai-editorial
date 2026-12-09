@@ -2357,3 +2357,81 @@ def test_department_watcher_uses_verified_facts_only():
     store.write_json("facts/20261209-news0128.json", [{"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": -1.0}}])
     moves = departments._verified_top_moves(datetime(2026, 12, 9, 15, 0, tzinfo=JST))
     assert moves and moves[0][0] == "SOXL" and moves[0][1] == -9.5
+
+
+def test_every_red_or_yellow_gets_an_automatic_fix(monkeypatch):
+    """12/9 管理者の指示「🔴要対応が出たら自動で解決して、私の負担はないようにして」。
+    データが空（すべて止まっている）の状態で全部署を点検し、🔴🟡の指摘すべてに自動の対処が付き、日報に🔧で載ること。"""
+    from datetime import datetime
+    from aiedit import departments, remedies
+    from aiedit.common import JST
+    fired = []
+    monkeypatch.setattr(remedies, "_dispatch", lambda event, payload: fired.append((event, payload["fix"])) or True)
+    now = datetime(2026, 12, 12, 23, 30, tzinfo=JST)  # 土曜（note記事の日）の夜
+    rec = departments.watch_all(now)
+    flagged = [x for d in rec["departments"] for x in d["findings"]]
+    assert flagged, "空のデータなら指摘が出るはず"
+    assert all(x.get("fix") and x.get("auto") for x in flagged), [x for x in flagged if not x.get("auto")]
+    assert ("research", "research") in fired and any(f == "note_article" for _, f in fired)
+    msgs = departments.compose_report(now, rec)
+    assert "🔧" in msgs[2] and "対処はすべて自動" in msgs[2] and "要対応" not in "".join(msgs)
+    # 2時間後の見回りでは、同じ処理を連打しない（間隔と1日の上限）
+    n = len(fired)
+    departments.watch_all(datetime(2026, 12, 12, 23, 50, tzinfo=JST))
+    assert len(fired) == n
+
+
+def test_outcome_red_starts_a_measure_and_is_not_escalated_as_stuck(monkeypatch):
+    """フォロワーなど数字の目標の🔴は、数字の対策（実験）を自動で入れ、編集長への指示に入る。
+    対策を実行中なら「6時間以上🔴のまま」として統括に上げ続けない（本当の故障が埋もれる）。"""
+    from datetime import datetime, timedelta
+    from aiedit import departments, remedies
+    from aiedit.common import JST
+    now = datetime(2026, 12, 10, 9, 0, tzinfo=JST)
+    depts = [{"id": "growth", "findings": [{"level": "red", "text": "フォロワー", "fix": "follow_push"}]}]
+    remedies.apply(depts, now)
+    assert "開始" in depts[0]["auto"][0]
+    assert "follow_push" in remedies.measures(now)
+    assert "フォロワーが目標に届いていない" in remedies.measure_notes(now)
+    assert remedies.measure_notes(now + timedelta(days=4)) == ""  # 期間が過ぎたら外れる（判定は数字・改善部）
+    st = {"departments": [{"id": "growth", "red_since": (now - timedelta(hours=8)).isoformat()}]}
+    from aiedit import store
+    store.write_json("departments/status.json", st)
+    monkeypatch.setitem(departments.WATCHERS, "growth", lambda n: {"report": "x", "findings": [("red", "フォロワー", "follow_push")]})
+    rec = departments.watch_all(now)
+    hq = next(d for d in rec["departments"] if d["id"] == "hq")
+    assert not any("6時間以上" in x["text"] for x in hq["findings"])
+
+
+def test_events_become_context_material_before_release():
+    """イベント先回り部: 公式の予定表で確かめた予定を、発表の18時間前から材料（status: context）と指示に入れる。
+    手で入れた材料（news_facts.json）と同じ予定は二重に入れない。発表の時刻を過ぎたら外す。"""
+    from datetime import datetime
+    from aiedit import events, store
+    from aiedit.common import JST
+    store.write_json("events.json", [
+        {"key": "us-cpi-2026-11", "name": "米国の11月のCPIの発表", "at": "2026-12-10T22:30:00+09:00", "detail": "毎月の物価の統計"},
+        {"key": "fomc-2026-12", "name": "米FOMCの結果発表", "at": "2026-12-10T04:00:00+09:00"}])
+    store.write_json("news_facts.json", [{"key": "news:fomc-2026-12", "expires_at": "2026-12-09T19:00:00+00:00"}])
+    early = datetime(2026, 12, 10, 4, 0, tzinfo=JST)
+    assert [e["key"] for e in events.active(early)] == []  # CPIは18時間前（4:30）から。FOMCは手で入れた材料がある
+    mid = datetime(2026, 12, 10, 12, 0, tzinfo=JST)
+    facts = events.context_facts(mid)
+    assert len(facts) == 1 and facts[0]["status"] == "context" and facts[0]["key"] == "event:us-cpi-2026-11"
+    assert facts[0]["fields"]["headline"] == "米国の11月のCPIの発表は日本時間12/10(木)午後10時30分"
+    assert "結果の予想" in events.focus_text(mid)
+    assert events.context_facts(datetime(2026, 12, 10, 23, 0, tzinfo=JST)) == []
+
+
+def test_hot_names_from_news_and_x_research():
+    """話題便乗部: ニュースの見出しとXの伸びた投稿に多い大きな名前を、多い順に出す（社名・日本語名でも数える）。"""
+    from datetime import datetime
+    from aiedit import departments, store
+    from aiedit.common import JST
+    now = datetime(2026, 12, 9, 15, 0, tzinfo=JST)
+    store.write_json("sources/news/20261209.json", [{"title": "エヌビディア株が急伸"}, {"title": "Nvidia unveils"},
+                                                    {"title": "NVDA record"}, {"title": "テスラの販売"}])
+    store.write_json("sources/x/20261208.json", [{"text": "$NVDA すごい", "likes": 50}])
+    hot = departments.hot_names(now)
+    assert hot and hot[0][0] == "NVDA"
+    assert all(s != "TSLA" for s, _ in hot)  # 1回だけの名前は話題に入れない

@@ -197,6 +197,10 @@ def x_search() -> list[dict]:
     if now_utc().astimezone(JST).toordinal() % max(1, int(cfg.get("every_n_days", 1))):
         log.info("Xの検索は%s日に1回（費用を抑える）", cfg.get("every_n_days"))
         return []
+    if (store.DATA_DIR / f"sources/x/{now_utc().astimezone(JST):%Y%m%d}.json").exists():
+        # 同じ日に二度検索しない（12/9〜 見張りが学習をもう一度起動することがある。1件約0.75円）
+        log.info("Xの検索は今日は済んでいます")
+        return []
     budget = cfg.get("monthly_read_limit", 400) - _reads_this_month()
     queries = list(cfg.get("queries", []))
     if cfg.get("rotate", True) and queries:

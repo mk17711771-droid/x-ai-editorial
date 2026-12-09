@@ -53,6 +53,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -m aiedit.cli research
+          # 見張りが「学習が止まっている」と見つけたときの自動の再起動（remedies.py。Xの検索は同じ日に二度しない）
+          if [ "${{ github.event.client_payload.relearn }}" = "true" ]; then python -m aiedit.cli sources --daily || true; python -m aiedit.cli learn || true; fi
           if [ "${{ github.event.schedule }}" = "23 20 * * *" ] || [ "${{ inputs.learn }}" = "true" ] || [ "${{ github.event.client_payload.learn }}" = "true" ]; then
             python -m aiedit.cli sources --daily || true
             python -m aiedit.cli learn

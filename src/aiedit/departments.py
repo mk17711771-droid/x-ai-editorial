@@ -126,8 +126,13 @@ def _issues(types: tuple[str, ...]) -> list[dict]:
     return [i for i in _health().get("issues", []) if str(i.get("type", "")).startswith(types)]
 
 
-def _status(findings: list[tuple[str, str]]) -> str:
-    return max((lvl for lvl, _ in findings), key=lambda x: RANK[x], default="green")
+def _status(findings: list[tuple]) -> str:
+    return max((t[0] for t in findings), key=lambda x: RANK[x], default="green")
+
+
+def _finding(t: tuple) -> dict:
+    """(level, text[, fix]) → status.json の形。fix は🔴🟡が出たときの自動の対処（remedies.py）。"""
+    return {"level": t[0], "text": t[1], **({"fix": t[2]} if len(t) > 2 and t[2] else {})}
 
 
 # ---------- 各部署の見張り ----------
@@ -139,13 +144,13 @@ def watch_scout(now: datetime) -> dict:
     watch = store.read_jsonl(f"watch/{now:%Y%m%d}.jsonl") or store.read_jsonl(f"watch/{now - timedelta(days=1):%Y%m%d}.jsonl")
     age = (now - _jst(watch[-1]["at"])).total_seconds() / 3600 if watch and watch[-1].get("at") else None
     if age is None or age > 4.5:
-        f.append(("red", f"市場の定点観測が{'ない' if age is None else f'{age:.1f}時間止まっている'}（2時間ごとの予定）"))
+        f.append(("red", f"市場の定点観測が{'ない' if age is None else f'{age:.1f}時間止まっている'}（2時間ごとの予定）", "research"))
     elif age > 2.6:
         f.append(("yellow", f"市場の定点観測が{age:.1f}時間前（2時間ごとの予定）"))
     watch = [w for w in watch if str(w.get("at_jst", "")).startswith(f"{now:%m/%d}")]
     news = store.read_json(f"sources/news/{now:%Y%m%d}.json", []) or []
     if now.hour >= 8 and not news:
-        f.append(("yellow", "今日のニュース（日英）の収集がない"))
+        f.append(("yellow", "今日のニュース（日英）の収集がない", "research"))
     big = ""
     moves = _verified_top_moves(now)
     if moves:
@@ -158,9 +163,9 @@ def watch_breaking(now: datetime) -> dict:
     last = (store.read_json("news/last_run.json", {}) or {}).get("at")
     age = (now - _jst(last)).total_seconds() / 3600 if last else None
     if age is None or age > 3:
-        f.append(("red", f"速報の見張りが{'動いた記録がない' if age is None else f'{age:.1f}時間動いていない'}"))
+        f.append(("red", f"速報の見張りが{'動いた記録がない' if age is None else f'{age:.1f}時間動いていない'}", "news_watch"))
     for i in _issues(("worker", "watch_", "announced")):
-        f.append(("red", f"速報の仕組みの異常: {i.get('type')}"))
+        f.append(("red", f"速報の仕組みの異常: {i.get('type')}", "claude"))
     today = f"{now:%Y-%m-%d}"
     news_posts = [p for p in _posts_on(today) if "news" in str(p.get("slot_key", ""))]
     lags = []
@@ -175,7 +180,7 @@ def watch_breaking(now: datetime) -> dict:
                 pass
     slow = [m for m in lags if m > 60]
     if slow:
-        f.append(("yellow", f"ネットに出てから投稿まで1時間を超えた速報 {len(slow)}件（最大{max(slow):.0f}分）"))
+        f.append(("yellow", f"ネットに出てから投稿まで1時間を超えた速報 {len(slow)}件（最大{max(slow):.0f}分）", "claude"))
     lag = f"（ネットに出てから投稿まで 平均{sum(lags) / len(lags):.0f}分）" if lags else ""
     return {"report": f"今日の速報 {len(news_posts)}件{lag}", "findings": f}
 
@@ -185,19 +190,19 @@ def watch_posting(now: datetime) -> dict:
     today = f"{now:%Y-%m-%d}"
     posts = _posts_on(today)
     for i in _issues(("missed_slot",)):
-        f.append(("red", f"枠{i.get('slot')}の投稿漏れ"))
+        f.append(("red", f"枠{i.get('slot')}の投稿漏れ", "generate"))
     regular = [p for p in posts if "news" not in str(p.get("slot_key", ""))]
     top = {n.upper() for n in read_list("top_names.txt")}
     leads = [_lead_symbol(p.get("text", "")) for p in regular]
     n_top = sum(1 for s in leads if s.upper() in top)
     if len(regular) >= 3 and n_top == 0:
-        f.append(("yellow", "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）"))
+        f.append(("yellow", "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）", "top_lead"))
     # 一番通じる名前が大きく動いているのに、今日まだ主役にしていない（12/9 SOXL -12.1% を扱わず MSFT・META を主役にした）
     missed = [(sym, chg) for sym, chg in _verified_top_moves(now) if abs(chg) >= 7 and sym not in {x.upper() for x in leads}]
     for sym, chg in missed[:2]:
-        f.append(("yellow", f"{sym}が{chg:+.2f}%（24時間）と大きく動いているのに、今日まだ主役にしていない"))
+        f.append(("yellow", f"{sym}が{chg:+.2f}%（24時間）と大きく動いているのに、今日まだ主役にしていない", "top_lead"))
     if now.hour >= 23 and len(posts) < 5:
-        f.append(("red", f"今日の投稿が{len(posts)}件（目標5件以上）"))
+        f.append(("red", f"今日の投稿が{len(posts)}件（目標5件以上）", "generate"))
     rej = [r for r in store.read_jsonl("rejected_variants.jsonl")
            if now_utc() - datetime.fromisoformat(r["at"]) < timedelta(hours=24)]
     lead_txt = "・".join(s for s in leads if s) or "なし"
@@ -210,9 +215,8 @@ def watch_review(now: datetime) -> dict:
     deleted = _deleted_ids(7)
     today_del = {d for d in deleted if d.startswith(f"{now:%Y%m%d}")}
     if today_del:
-        f.append(("red", f"今日、誤りで削除した投稿 {len(today_del)}件"))
-    elif deleted:
-        f.append(("yellow", f"この7日で削除した投稿 {len(deleted)}件（目標0件）"))
+        f.append(("red", f"今日、誤りで削除した投稿 {len(today_del)}件", "claude"))
+    # この7日の削除の件数は報告に出す（原因はその日のうちに仕組みにしている。指摘にすると、直したあとも7日間🟡が続くだけになる）
     banned = [w for w in read_list("banned_phrases.txt") if w]
     for p in _posts_on(f"{now:%Y-%m-%d}"):
         text = p.get("text", "")
@@ -223,7 +227,7 @@ def watch_review(now: datetime) -> dict:
             probs.append("Markdownの記号")
         probs += [f"禁止表現「{w}」" for w in banned if w in text]
         if probs:
-            f.append(("red", f"{p.get('posted_at_jst', '')[11:]}の投稿: " + "・".join(probs)))
+            f.append(("red", f"{p.get('posted_at_jst', '')[11:]}の投稿: " + "・".join(probs), "claude"))
     md = f"{now.month}/{now.day}"
     inc = store.DATA_DIR / "improve/incidents.md"
     n_inc = sum(1 for ln in inc.read_text(encoding="utf-8").splitlines() if ln.startswith(f"- {md} ")) if inc.exists() else 0
@@ -236,9 +240,9 @@ def watch_image(now: datetime) -> dict:
     with_img = [p for p in posts if p.get("has_image")]
     long_no_img = [p for p in posts if p.get("format") == "long" and not p.get("has_image")]
     if long_no_img:
-        f.append(("yellow", f"図のない長文 {len(long_no_img)}件（長文には日本語ラベルの図を付ける）"))
+        f.append(("yellow", f"図のない長文 {len(long_no_img)}件（長文には日本語ラベルの図を付ける）", "claude"))
     if len(posts) >= 3 and not with_img:
-        f.append(("yellow", "今日は図つきの投稿が1件もない"))
+        f.append(("yellow", "今日は図つきの投稿が1件もない", "claude"))
     return {"report": f"図つきの投稿 {len(with_img)}/{len(posts)}件", "findings": f}
 
 
@@ -247,12 +251,12 @@ def watch_buzz(now: datetime) -> dict:
     for rel, name in (("trends.md", "いま注目される型（trends）"), ("playbook.md", "運用ノート（playbook）")):
         d = _header_date(rel)
         if d is None or (now - d).total_seconds() / 3600 > 30:
-            f.append(("red", f"{name}が30時間以上更新されていない"))
+            f.append(("red", f"{name}が30時間以上更新されていない", "learn"))
     if now.hour >= 7 and not (store.DATA_DIR / f"learn/{now:%Y%m%d}.json").exists():
-        f.append(("yellow", "今朝の学習（反応の分析）がまだない"))
+        f.append(("yellow", "今朝の学習（反応の分析）がまだない", "learn"))
     xs = sorted((store.DATA_DIR / "sources/x").glob("*.json")) if (store.DATA_DIR / "sources/x").exists() else []
     if not xs or xs[-1].stem < (now - timedelta(days=2)).strftime("%Y%m%d"):
-        f.append(("yellow", "Xの同ジャンルの調査が2日以上止まっている"))
+        f.append(("yellow", "Xの同ジャンルの調査が2日以上止まっている", "claude"))
     trends = (store.DATA_DIR / "trends.md")
     first = ""
     if trends.exists():
@@ -265,13 +269,13 @@ def watch_note(now: datetime) -> dict:
     f: list[tuple[str, str]] = []
     arts = sorted((store.DATA_DIR / "note_articles").glob("*/meta.json")) if (store.DATA_DIR / "note_articles").exists() else []
     if now.weekday() in (2, 5) and now.hour >= 9 and not any(a.parent.name.startswith(f"{now:%Y%m%d}") for a in arts):
-        f.append(("red", "今日（水・土）のnote記事ができていない"))
+        f.append(("red", "今日（水・土）のnote記事ができていない", "note_article"))
     latest = store.read_json(str(arts[-1].relative_to(store.DATA_DIR)), {}) if arts else {}
     checked = store.read_json("note/checked.json", {}) or {}
     recent_bad = [c for c in checked.values() if isinstance(c, dict) and not c.get("ok", True)
                   and now_utc() - datetime.fromisoformat(c["at"]) < timedelta(hours=24)]
     if recent_bad:
-        f.append(("yellow", f"公開後の確認で直す点がある記事 {len(recent_bad)}件（LINEで連絡済み）"))
+        f.append(("yellow", f"公開後の確認で直す点がある記事 {len(recent_bad)}件（LINEで連絡済み）", "admin"))
     dash = store.read_jsonl("note/dashboard.jsonl")
     d = dash[-1] if dash else {}
     stats = f"・4週間の表示 {d.get('impressions')}・閲覧 {d.get('pageviews')}・スキ {d.get('likes')}" if d else ""
@@ -288,7 +292,7 @@ def _day_total(day: str) -> tuple[int, int, int]:
 def watch_numbers(now: datetime) -> dict:
     f: list[tuple[str, str]] = []
     for i in _issues(("metrics_late", "followers_missing")):
-        f.append(("yellow", f"計測の遅れ: {i.get('type')}"))
+        f.append(("yellow", f"計測の遅れ: {i.get('type')}", "research"))
     y = (now - timedelta(days=1)).strftime("%Y-%m-%d")
     yy = (now - timedelta(days=2)).strftime("%Y-%m-%d")
     t1, m1, n1 = _day_total(y)
@@ -299,7 +303,7 @@ def watch_numbers(now: datetime) -> dict:
         fol = f"・フォロワー {fl[-1]['followers']}人（前日比{fl[-1]['followers'] - fl[-2]['followers']:+d}）"
     review = store.DATA_DIR / "improve/daily_review.md"
     if now.hour >= 11 and review.exists() and f"## {now.month}/{now.day}" not in review.read_text(encoding="utf-8")[-20000:]:
-        f.append(("yellow", "今日の分析（daily_review）がまだ書かれていない"))
+        f.append(("yellow", "今日の分析（daily_review）がまだ書かれていない", "claude"))
     return {"report": f"昨日の表示 {t1}（{n1}件・最高{m1}）／一昨日 {t0}（{n0}件・最高{m0}）{fol}", "findings": f}
 
 
@@ -334,15 +338,15 @@ def watch_growth(now: datetime) -> dict:
     p = targets_progress(now)
     if p:
         if p["avg_impressions"] is not None and p["target_impressions"] and p["avg_impressions"] < p["target_impressions"]:
-            f.append(("yellow", f"1日の表示の平均 {p['avg_impressions']}（目標{p['target_impressions']}）"))
+            f.append(("yellow", f"1日の表示の平均 {p['avg_impressions']}（目標{p['target_impressions']}）", "top_lead"))
         if p["followers"] is not None and p["target_followers"] and p["followers"] < p["target_followers"]:
             need = p["target_followers"] - p["followers"]
             lvl = "red" if p["days_left"] >= 0 and need > max(p["days_left"], 0) * 1 else "yellow"
-            f.append((lvl, f"フォロワー {p['followers']}人（目標{p['target_followers']}まで あと{need}人・残り{max(p['days_left'], 0)}日）"))
+            f.append((lvl, f"フォロワー {p['followers']}人（目標{p['target_followers']}まで あと{need}人・残り{max(p['days_left'], 0)}日）", "follow_push"))
     meets = sorted((store.DATA_DIR / "improve").glob("*-weekly.json")) + sorted((store.DATA_DIR / "improve").glob("*-monthly.json"))
     last = max((m.name[:8] for m in meets), default="")
     if not last or last < (now - timedelta(days=8)).strftime("%Y%m%d"):
-        f.append(("yellow", "週次の改善会議が8日以上開かれていない"))
+        f.append(("yellow", "週次の改善会議が8日以上開かれていない", "claude"))
     rep = (f"目標（{p['period']}）: 1日の表示の平均 {p['avg_impressions']}/{p['target_impressions']}・"
            f"フォロワー {p['followers']}/{p['target_followers']}・5件以上の日 {p['posts_ok_days']}/{p['days']}日・削除 {p['deleted']}件") if p else "目標の設定なし"
     return {"report": rep, "findings": f}
@@ -354,25 +358,169 @@ def watch_system(now: datetime) -> dict:
     for i in h.get("issues", []):
         t = str(i.get("type", ""))
         if t in ("halted", "credits_depleted", "cloudflare_not_dispatching"):
-            f.append(("red", f"{t}: {str(i.get('reason') or i.get('last_dispatch') or '')[:60]}"))
+            f.append(("red", f"{t}: {str(i.get('reason') or i.get('last_dispatch') or '')[:60]}", "admin" if t == "credits_depleted" else "claude"))
         elif t in ("workflow_failed", "error"):
-            f.append(("yellow", f"{t}: {i.get('name') or i.get('command')}"))
+            f.append(("yellow", f"{t}: {i.get('name') or i.get('command')}", "claude"))
         elif t in ("x_budget", "line_quota"):
-            f.append(("yellow", f"費用・無料枠の警告: {t}"))
+            f.append(("yellow", f"費用・無料枠の警告: {t}", "claude"))
     if h.get("at"):
         age = (now - _jst(h["at"])).total_seconds() / 3600
         if age > 3:
-            f.append(("red", f"見回り（health）が{age:.1f}時間動いていない"))
+            f.append(("red", f"見回り（health）が{age:.1f}時間動いていない", "claude"))
     else:
-        f.append(("red", "見回り（health）の記録がない"))
+        f.append(("red", "見回り（health）の記録がない", "claude"))
     fails = sum(1 for i in h.get("issues", []) if i.get("type") == "workflow_failed")
     return {"report": f"失敗した処理 {fails}件・停止 {'あり' if store.state().get('halted') else 'なし'}", "findings": f}
+
+
+# ---------- 12/9 追加の部署（管理者の指示「では全て作って下さい」） ----------
+
+def watch_events(now: datetime) -> dict:
+    """イベント先回り部: 今後7日の大きな予定が登録されているか・予定を前もって投稿で扱えたか。"""
+    from . import events
+    f: list[tuple] = []
+    up = events.upcoming(now, 24 * 7)
+    if not up:
+        f.append(("yellow", "今後7日の大きな予定（FOMC・CPI・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）", "claude"))
+    used: set[str] = set()
+    for day in (f"{now:%Y-%m-%d}", f"{now - timedelta(days=1):%Y-%m-%d}"):
+        for p in _posts_on(day):
+            d = store.load_draft(str(p.get("draft_id") or "")) or {}
+            ids = {fid for fid, _ in re.findall(r"\{\{(f\d+)\.(\w+)\}\}", d.get("template", ""))}
+            used |= {str(x.get("key")) for x in d.get("facts", []) if isinstance(x, dict) and x.get("id") in ids}
+    missed = [e["name"] for e in events.all_events()
+              if now - timedelta(hours=24) < events._at(e) <= now and f"event:{e['key']}" not in used
+              and f"news:{e['key']}" not in used]
+    if missed:
+        f.append(("yellow", "前もって投稿で扱えなかった予定: " + "・".join(missed), "claude"))
+    nxt = "・".join(f"{e['name'][:14]}（{events._label(e)[4:]}）" for e in up[:3]) or "なし"
+    return {"report": f"これからの予定: {nxt}", "findings": f}
+
+
+def _rates(days: int, end_days_ago: int = 0) -> tuple[int, int, int]:
+    """期間の投稿の24時間後の表示・プロフィールのクリック・件数。"""
+    m = store.read_json("metrics.json", {}) or {}
+    imp = clk = n = 0
+    for k in range(end_days_ago, end_days_ago + days):
+        for p in _posts_on(f"{now_utc().astimezone(JST) - timedelta(days=k + 1):%Y-%m-%d}"):
+            r = (m.get(str(p.get("tweet_id"))) or {}).get("24h")
+            if r:
+                imp += int(r.get("impressions") or 0)
+                clk += int(r.get("profile_clicks") or 0)
+                n += 1
+    return imp, clk, n
+
+
+def watch_conversion(now: datetime) -> dict:
+    """フォロワー転換部: 表示がフォローにつながっているか（プロフィールのクリック率・フォロワーの増減）。"""
+    f: list[tuple] = []
+    imp, clk, n = _rates(7)
+    rate = clk / imp * 100 if imp else 0.0
+    fl = [x for x in store.read_jsonl("followers.jsonl") if x.get("followers") is not None]
+    wk = fl[-1]["followers"] - fl[-8]["followers"] if len(fl) >= 8 else None
+    if n >= 10 and rate < 0.15:
+        f.append(("yellow", f"7日のプロフィールのクリック率 {rate:.2f}%（6週間の基準 0.21%より低い）", "follow_push"))
+    if wk is not None and wk <= 0:
+        f.append(("yellow", f"フォロワーが7日で{wk:+d}人（増えていない）", "follow_push"))
+    wk_txt = f"・フォロワー 7日で{wk:+d}人" if wk is not None else ""
+    return {"report": f"7日のプロフィールのクリック {clk}回／表示 {imp}（{rate:.2f}%・基準0.21%）{wk_txt}", "findings": f}
+
+
+def hot_names(now: datetime, top: int = 3) -> list[tuple[str, int]]:
+    """いま話題の名前（話題便乗部）: 今日〜昨日のニュースの見出しと、Xの同ジャンルの伸びた投稿に多く出てくる大きな名前。
+    引用投稿はしない（X APIで他人の投稿は引用できない・回避しない）。話題に乗るのは自分の材料（実データ）で書く投稿だけ。"""
+    names = {n.upper() for n in read_list("big_names.txt")} | {n.upper() for n in read_list("top_names.txt")}
+    ja = {}
+    for ln in read_list("ticker_ja.txt"):
+        tk, _, nm = ln.partition("\t")
+        if tk.strip() and nm.strip():
+            ja[tk.strip().upper()] = nm.strip()
+    alias = {"XYZ100": ["ナスダック", "Nasdaq"], "SP500": ["S&P"], "BTC": ["ビットコイン", "Bitcoin"], "ETH": ["イーサリアム", "Ethereum"],
+             "HYPE": ["Hyperliquid", "ハイパーリキッド"], "SOL": ["ソラナ", "Solana"]}
+    texts: list[tuple[str, int]] = []
+    for k in (0, 1):
+        day = now - timedelta(days=k)
+        texts += [(str(x.get("title", "")), 1) for x in store.read_json(f"sources/news/{day:%Y%m%d}.json", []) or []]
+    xs = sorted((store.DATA_DIR / "sources/x").glob("*.json")) if (store.DATA_DIR / "sources/x").exists() else []
+    for pth in xs[-1:]:
+        if pth.stem >= f"{now - timedelta(days=2):%Y%m%d}":
+            texts += [(str(x.get("text", "")), 2 + min(int(x.get("likes") or 0) // 20, 3)) for x in store.read_json(f"sources/x/{pth.name}", []) or []]
+    score: dict[str, int] = {}
+    for sym in names:
+        if sym in ("SOXX", "SPY"):
+            continue
+        keys = [sym] + ([ja[sym]] if sym in ja else []) + alias.get(sym, [])
+        for t, w in texts:
+            if any(re.search(rf"(?<![A-Za-z]){re.escape(kw)}(?![A-Za-z])", t, re.I) if kw.isascii() else kw in t for kw in keys):
+                score[sym] = score.get(sym, 0) + w
+    return sorted(((s, v) for s, v in score.items() if v >= 3), key=lambda x: -x[1])[:top]
+
+
+def watch_topic(now: datetime) -> dict:
+    """話題便乗部: いま話題の名前を見つけ、その日の投稿で扱えたか。"""
+    f: list[tuple] = []
+    hot = hot_names(now)
+    store.write_json("hot_topics.json", {"at": now_utc().isoformat(), "names": [{"symbol": s, "score": v} for s, v in hot]})
+    text = "\n".join(p.get("text", "") for p in _posts_on(f"{now:%Y-%m-%d}"))
+    covered = [s for s, _ in hot if re.search(rf"(?<![A-Za-z]){re.escape(s)}(?![A-Za-z])", text)]
+    if hot and now.hour >= 18 and not covered:
+        f.append(("yellow", "今日の話題の名前（" + "・".join(s for s, _ in hot) + "）をまだ1件も扱っていない", "ride_topic"))
+    hot_txt = "・".join(f"{s}（{v}）" for s, v in hot) or "目立つ名前なし"
+    return {"report": f"いま話題: {hot_txt}・今日扱えた {len(covered)}件", "findings": f}
+
+
+def watch_experiments(now: datetime) -> dict:
+    """実験部: 試していることの判定日が過ぎたのに判定していないものを見つける（効いたものだけ残す）。"""
+    f: list[tuple] = []
+    exp = store.DATA_DIR / "experiments.md"
+    lines = [ln for ln in exp.read_text(encoding="utf-8").splitlines() if ln.startswith("- 【")] if exp.exists() else []
+    trying = [ln for ln in lines if "試み" in ln[:30] and "判定済み" not in ln[:40] and "中止" not in ln[:40]]
+    overdue = []
+    for ln in trying:
+        m = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2})時)?に判定", ln)
+        if not m:
+            continue
+        try:
+            due = datetime(now.year, int(m.group(1)), int(m.group(2)), int(m.group(3) or 21), tzinfo=JST)
+        except ValueError:
+            continue
+        if due > now + timedelta(days=200):
+            due = due.replace(year=now.year - 1)
+        head = ln[2:ln.find("】") + 1] if "】" in ln else ln[2:30]
+        judged = any(("判定" in x[:40]) and head[1:8] in x for x in lines if x is not ln)
+        if due < now and now - due < timedelta(days=3) and not judged:
+            overdue.append(head[:30])
+    if overdue:
+        f.append(("yellow", "判定日を過ぎた試み: " + "・".join(overdue[:3]), "claude"))
+    return {"report": f"試している最中 {len(trying)}件・判定待ちを過ぎたもの {len(overdue)}件", "findings": f}
+
+
+def watch_note_growth(now: datetime) -> dict:
+    """note集客部: noteの閲覧・スキが伸びているか（4週間の数字を1週間前と比べる）。"""
+    f: list[tuple] = []
+    dash = [d for d in store.read_jsonl("note/dashboard.jsonl") if d.get("pageviews") is not None]
+    if not dash:
+        return {"report": "noteの数字の記録なし", "findings": [("yellow", "noteの数字（ダッシュボード）が記録されていない", "claude")]}
+    last = dash[-1]
+    week = next((d for d in reversed(dash) if str(d.get("date") or d.get("at", ""))[:10] <= f"{now - timedelta(days=7):%Y-%m-%d}"), None)
+    trend = ""
+    if week:
+        dv = int(last["pageviews"]) - int(week["pageviews"])
+        trend = f"（1週間前より{dv:+d}）"
+        if dv < -max(3, int(week["pageviews"]) // 10):  # 1〜2件の上下は誤差
+            f.append(("yellow", f"noteの4週間の閲覧が1週間前より{-dv}減った", "claude"))
+    # 記事ごとのスキ（公開ページから note-check が記録）があれば合計を添える
+    likes = sum(int(c.get("likes") or 0) for c in (store.read_json("note/checked.json", {}) or {}).values() if isinstance(c, dict))
+    lk = f"・公開記事のスキ 合計{likes}" if likes else ""
+    return {"report": f"noteの4週間の閲覧 {last['pageviews']}{trend}・スキ {last.get('likes')}（{last.get('date', '')[5:]}の記録）{lk}", "findings": f}
 
 
 WATCHERS = {
     "scout": watch_scout, "breaking": watch_breaking, "posting": watch_posting, "review": watch_review,
     "image": watch_image, "buzz": watch_buzz, "note": watch_note, "numbers": watch_numbers,
     "growth": watch_growth, "system": watch_system,
+    "events": watch_events, "conversion": watch_conversion, "topic": watch_topic,
+    "experiments": watch_experiments, "note_growth": watch_note_growth,
 }
 
 
@@ -387,33 +535,45 @@ def watch_all(now: datetime | None = None) -> dict:
             continue
         fn = WATCHERS.get(d["id"])
         try:
-            r = fn(now) if fn else {"report": "見張りの処理がない", "findings": [("red", "見張りが割り当てられていない")]}
+            r = fn(now) if fn else {"report": "見張りの処理がない", "findings": [("red", "見張りが割り当てられていない", "claude")]}
         except Exception as e:  # noqa: BLE001  1人の見張りが倒れても、ほかの見張りと統括は動かす
             log.warning("%sの見張りが失敗: %s", d["name"], e)
-            r = {"report": "（見張りの処理が失敗）", "findings": [("red", f"見張りが動けなかった: {type(e).__name__}: {str(e)[:80]}")]}
+            r = {"report": "（見張りの処理が失敗）", "findings": [("red", f"見張りが動けなかった: {type(e).__name__}: {str(e)[:80]}", "claude")]}
         status = _status(r["findings"])
         since = prev.get(d["id"], {}).get("red_since") if status == "red" else None
         out.append({"id": d["id"], "name": d["name"], "watcher": d.get("watcher", ""), "status": status,
-                    "report": r["report"], "findings": [{"level": lv, "text": tx} for lv, tx in r["findings"]],
+                    "report": r["report"], "findings": [_finding(t) for t in r["findings"]],
                     "red_since": since or (now.isoformat() if status == "red" else None)})
     # 監視統括部: 全員の見張りが動いたか・赤信号の放置（6時間以上）を確かめる
     hq = next((d for d in depts if d["id"] == "hq"), {"id": "hq", "name": "監視統括部", "watcher": "統括の見張り"})
     hq_f: list[tuple[str, str]] = []
     missing = [d["name"] for d in depts if d["id"] != "hq" and not d.get("watcher")]
     if missing:
-        hq_f.append(("red", "見張りがいない部署: " + "・".join(missing)))
+        hq_f.append(("red", "見張りがいない部署: " + "・".join(missing), "claude"))
     broken = [o["name"] for o in out if any("見張りが動けなかった" in x["text"] for x in o["findings"])]
     if broken:
-        hq_f.append(("red", "見張りが動けなかった部署: " + "・".join(broken)))
+        hq_f.append(("red", "見張りが動けなかった部署: " + "・".join(broken), "claude"))
+    # 6時間以上🔴のまま（故障が自動の再起動で直らない）。数字の目標（フォロワーなど）の🔴は、対策を実行中なら
+    # 判定日まで待つので数えない（2時間ごとに「放置」と出し続けると、本当の故障が埋もれる）
+    from .remedies import MEASURES
     stuck = [o["name"] for o in out if o["status"] == "red" and o["red_since"]
-             and now - datetime.fromisoformat(o["red_since"]) > timedelta(hours=6)]
+             and now - datetime.fromisoformat(o["red_since"]) > timedelta(hours=6)
+             and any(x["level"] == "red" and x.get("fix") not in MEASURES for x in o["findings"])]
     if stuck:
-        hq_f.append(("red", "6時間以上🔴のまま: " + "・".join(stuck)))
+        hq_f.append(("red", "6時間以上🔴のまま（自動の再起動で直らない）: " + "・".join(stuck), "claude"))
     reds = sum(o["status"] == "red" for o in out)
     yellows = sum(o["status"] == "yellow" for o in out)
     out.append({"id": "hq", "name": hq["name"], "watcher": hq.get("watcher", ""), "status": _status(hq_f),
                 "report": f"見張り {len(out)}人が点検・🔴{reds}部署・🟡{yellows}部署",
-                "findings": [{"level": lv, "text": tx} for lv, tx in hq_f], "red_since": None})
+                "findings": [_finding(t) for t in hq_f], "red_since": None})
+    # 🔴🟡が出た部署は、その場で自動の対処をする（管理者の指示 12/9「🔴が出たら自動で解決して、私の負担はないように」）
+    try:
+        from . import remedies
+        remedies.apply(out, now)
+    except Exception as e:  # noqa: BLE001  対処の失敗で見張りの記録を止めない（点検で直す）
+        log.warning("自動の対処が動きませんでした: %s", e)
+    n_auto = sum(len(o.get("auto", [])) for o in out)
+    out[-1]["report"] += f"・自動の対処 {n_auto}件"
     rec = {"at": now_utc().isoformat(), "at_jst": now.strftime("%m/%d %H:%M"), "departments": out}
     store.write_json("departments/status.json", rec)
     store.append_jsonl("departments/history.jsonl", {"at": rec["at"], "status": {o["id"]: o["status"] for o in out}})
@@ -465,19 +625,23 @@ def compose_report(now: datetime | None = None, rec: dict | None = None) -> list
     msg1 = "\n".join(lines)
 
     depts = rec.get("departments", [])
-    msg2 = "🏢 各部署の報告（🟢正常 🟡注意 🔴要対応）\n" + "\n".join(f"{ICON[d['status']]} {d['name']}: {d['report']}" for d in depts)
+    msg2 = ("🏢 各部署の報告（🟢正常 🟡注意 🔴問題あり。🟡🔴は自動で対処します）\n"
+            + "\n".join(f"{ICON[d['status']]} {d['name']}: {d['report']}" for d in depts))
 
     notes = []
     for d in depts:
         for x in d.get("findings", []):
-            notes.append(f"{ICON[x['level']]} {d['name']}（{d['watcher']}）: {x['text']}")
+            notes.append(f"{ICON[x['level']]} {d['name']}（{d['watcher']}）: {x['text']}"
+                         + (f"\n　→ 🔧 {x['auto']}" if x.get("auto") else ""))
     exp = store.DATA_DIR / "experiments.md"
     nxt = ""
     if exp.exists():
         entries = [ln for ln in exp.read_text(encoding="utf-8").splitlines() if ln.startswith("- 【")]
         if entries:
             nxt = "\n\n🔧 数字・改善部: いま試していること\n" + entries[-1][2:][:300]
-    msg3 = "👀 見張りの指摘\n" + ("\n".join(notes[:15]) if notes else "指摘なし（全部署🟢）") + nxt
+    msg3 = ("👀 見張りの指摘と自動の対処\n" + ("\n".join(notes[:15]) if notes else "指摘なし（全部署🟢）") + nxt
+            + "\n\n✅ 対処はすべて自動です（再起動・数字の対策・Claudeの定期点検での修理）。"
+              "あなたの操作が必要なとき（残高・キーなど）だけ、別のLINEでお願いします。")
     return [msg1[:4900], msg2[:4900], msg3[:4900]]
 
 

@@ -211,6 +211,11 @@ def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
         if datetime.fromisoformat(f["expires_at"]) > now:
             out.append({**f, "kind": f.get("kind", "news"), "category": "breaking_news", "refresh": None,
                         "confidence": "confirmed"})
+    if not pending_only:
+        # イベント先回り部（12/9〜）: 公式の予定表で確かめた大きな予定（FOMC・CPI・決算）を、発表の18時間前から材料にする
+        from . import events
+        have = {str(f.get("key")) for f in store.read_json("news_facts.json", []) or []}
+        out += [e for e in events.context_facts(now) if e["key"] not in have and e["key"].replace("event:", "news:") not in have]
     return out
 
 
@@ -367,6 +372,17 @@ def run_editor(slot: dict, facts: list[dict], exclude: set[str] | None = None, m
     focus = focus_note()
     if focus:
         user += "\n\n# 管理者の指示（期間限定の話題）\n" + focus
+    # 見張りが🔴🟡を見つけて自動で入れた数字の対策（remedies.MEASURES。期間限定・判定は数字・改善部）
+    from . import remedies
+    mn = remedies.measure_notes()
+    if mn:
+        user += "\n\n# 数字の対策（見張りが自動で入れた・期間限定）\n" + mn
+    # 話題便乗部（12/9〜）: ニュースの見出し・Xの伸びた投稿で、いま話題の名前（見回りのたびに更新）
+    hot = store.read_json("hot_topics.json", {}) or {}
+    if hot.get("names") and hot.get("at") and now_utc() - datetime.fromisoformat(hot["at"]) < timedelta(hours=8):
+        user += ("\n\n# いま話題の名前（ニュースの見出し・Xの同ジャンルの伸びた投稿で多い順）。材料にこの名前があれば、"
+                 "その名前を主役にした候補を検討する（話題に乗る。数字は材料の差し込みだけ）\n"
+                 + "・".join(x["symbol"] for x in hot["names"]))
     ref = sources.reference_digest()
     if ref:
         user += ("\n\n# 参考アカウント（管理者が「良い投稿で勉強になる」と選んだ）の反応がよかった投稿。"
@@ -524,9 +540,11 @@ def focus_note(now: datetime | None = None) -> str:
         until = datetime.fromisoformat(str(f.get("until", "")))
     except ValueError:
         return ""
+    from . import events
+    ev = events.focus_text(now)
     if not f.get("note") or (now or now_utc()) > until:
-        return ""
-    return str(f["note"]).strip()
+        return ev
+    return str(f["note"]).strip() + ("\n" + ev if ev else "")
 
 
 def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | None:

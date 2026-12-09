@@ -1,0 +1,159 @@
+"""🔴が出たら自動で対処する（管理者の指示 12/9「🔴要対応が出たら自動で解決して、私の負担はないようにして」）。
+
+見張りの指摘には「対処の種類（fix）」を付け、見回り（2時間ごと）で見張りが動くたびにここで実行する。
+- 止まった・遅れた処理 → その処理をもう一度起動する（間隔と1日の回数の上限つき。費用を増やさない）
+- 数字が目標に届かない → 数字の対策（実験）を自動で入れ、判定日を決める（measures.json。編集長・執筆AIへの指示に入る）
+- コードの修理が必要なもの → Claudeの定期点検（1日8回）が status.json を最初に読んで直す（監視統括部長）
+管理者の操作が必要なもの（X APIの残高・新しいキー）だけは、従来どおり別のLINE（essential）で頼む。
+日報では「🔴問題あり→🔧自動で対処」と書き、管理者に作業を求めない。
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+from . import store
+from .common import JST, log, now_utc
+
+INSPECTION_HOURS = (0, 3, 6, 9, 12, 14, 18, 21)  # Claudeの定期点検（統括部長）
+
+# 起動して直すもの: repository_dispatch の種類・中身・間隔（時間）・1日の上限
+DISPATCH = {
+    "research": ("research", {"by": "dept"}, 1.5, 4, "市場の観測・ニュースの収集・反応の計測をもう一度起動"),
+    "learn": ("research", {"by": "dept", "relearn": True}, 6, 1, "学習（伸びた型の分析・運用ノートの更新）をもう一度起動"),
+    "news_watch": ("news_watch", {"by": "dept"}, 1, 6, "速報の見張りをもう一度起動"),
+    "generate": ("generate", {"by": "dept"}, 1, 3, "投稿をもう一度起動（まだ間に合う枠）"),
+    "note_article": ("note_article", {"by": "dept"}, 3, 2, "note記事を作り直し"),
+}
+
+# 数字の対策（自動で入れる実験）: 期間・内容。編集長・執筆AIへの指示は measure_notes() で渡す
+MEASURES = {
+    "top_lead": (2, "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せる",
+                 "今日〜明日は、材料に一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）があれば、小さい動きでも必ずそれを主役にした候補を"
+                 "最上位に出す（24時間表示の中央値 一番通じる主役 146・ほか 64〜76。見張りが「一番通じる主役の投稿がない」と指摘した）。"),
+    "follow_push": (3, "フォロワーの対策: 夜の長文を一番通じる主役＋その日の大きな予定に寄せ、プロフィールを見に来る理由を作る",
+                    "フォロワーが目標に届いていない。夜の長文（20時半）は、一番通じる主役（SOXL・ナスダック100・S&P500）と、"
+                    "その日〜翌日の大きな予定（FOMC・CPI・決算など、材料にあるときだけ）を結びつけ、「このアカウントを見ていれば"
+                    "毎日この数字が分かる」と感じる切り口にする（6週間でプロフィールのクリックが最も多かったのは、11/7 21時の SOXL の長文 866表示・5クリック）。"
+                    "締めに「フォローして」「この続きも追う」などの一言は足さない（11/22〜23 に試してフォロワーが減った）。"),
+    "ride_topic": (1, "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出す",
+                   "いまニュースの見出し・Xの同ジャンルの伸びた投稿で話題の名前（data/hot_topics.json）が、今日まだ1件も投稿に出ていない。"
+                   "材料にその名前があれば、その名前を主役にした候補を上位に出す（話題に乗る。数字は材料の差し込みだけ・引用投稿はしない）。"),
+}
+
+
+def _state() -> dict:
+    return store.read_json("departments/remedies.json", {}) or {}
+
+
+def _save(st: dict) -> None:
+    store.write_json("departments/remedies.json", st)
+
+
+def next_inspection(now: datetime) -> str:
+    now = now.astimezone(JST)
+    for h in INSPECTION_HOURS:
+        if h > now.hour:
+            return f"{h}時台"
+    return "0時台"
+
+
+def _dispatch(event: str, payload: dict) -> bool:
+    try:
+        from .health import _gh
+        r = _gh("/dispatches", method="POST", json={"event_type": event, "client_payload": payload})
+        return r.status_code < 300
+    except Exception as e:  # noqa: BLE001  起動できなくても見張りは止めない（点検に回す）
+        log.warning("自動対処の起動に失敗（%s）: %s", event, e)
+        return False
+
+
+def measures(now: datetime | None = None) -> dict[str, dict]:
+    """いま実行中の数字の対策。"""
+    now = now or now_utc()
+    out = {}
+    for k, v in (store.read_json("departments/measures.json", {}) or {}).items():
+        try:
+            if datetime.fromisoformat(v["until"]) > now:
+                out[k] = v
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
+def measure_notes(now: datetime | None = None) -> str:
+    """編集長・執筆AIへの指示（実行中の数字の対策）。"""
+    act = measures(now)
+    return "\n".join(f"- {MEASURES[k][2]}" for k in act if k in MEASURES)
+
+
+def _activate(key: str, now: datetime, by: str) -> str:
+    days, label, _ = MEASURES[key]
+    cur = store.read_json("departments/measures.json", {}) or {}
+    act = measures(now)
+    if key in act:
+        until = datetime.fromisoformat(act[key]["until"]).astimezone(JST)
+        return f"{label}（実行中・{until:%m/%d}まで。結果は数字・改善部が判定）"
+    until = now + timedelta(days=days)
+    cur[key] = {"since": now.isoformat(), "until": until.isoformat(), "by": by, "label": label}
+    store.write_json("departments/measures.json", cur)
+    store.append_jsonl("departments/measures_log.jsonl", {"at": now.isoformat(), "key": key, "by": by, "until": until.isoformat()})
+    return f"{label}（{now.astimezone(JST):%m/%d %H時}から開始・{until.astimezone(JST):%m/%d}まで）"
+
+
+def _health_action(fix: str, now: datetime) -> str:
+    """同じ見回りの中で health がすでに起動した対処（投稿の再起動・note記事の作り直し）なら、二重に起動しない。"""
+    word = {"generate": "投稿を再起動", "note_article": "note記事を作り直し"}.get(fix)
+    h = store.read_json("health.json", {}) or {}
+    if not word or not h.get("at"):
+        return ""
+    try:
+        fresh = abs((now - datetime.fromisoformat(h["at"])).total_seconds()) < 900
+    except ValueError:
+        return ""
+    return next((a for a in h.get("actions", []) if word in a), "") if fresh else ""
+
+
+def apply(depts: list[dict], now: datetime | None = None, dry: bool = False) -> None:
+    """各部署の指摘の fix を実行し、何をしたかを部署の "auto" に書く（status.json・日報に載る）。"""
+    now = now or now_utc()
+    st = _state()
+    today = now.astimezone(JST).strftime("%Y-%m-%d")
+    done_now: dict[str, str] = {}
+    for d in depts:
+        auto: list[str] = []
+        for x in d.get("findings", []):
+            fix = x.get("fix")
+            if not fix:
+                continue
+            h_act = _health_action(fix, now)
+            if fix in done_now:
+                txt = done_now[fix]
+            elif h_act:
+                txt = f"見回りが{h_act}（{now.astimezone(JST):%H:%M}）"
+            elif fix in DISPATCH:
+                event, payload, gap_h, per_day, label = DISPATCH[fix]
+                rec = st.get(fix, {})
+                n = rec.get("n", 0) if rec.get("day") == today else 0
+                last = datetime.fromisoformat(rec["last"]) if rec.get("last") else None
+                if last and now - last < timedelta(hours=gap_h):
+                    txt = f"{label}（{last.astimezone(JST):%H:%M}に起動済み・結果待ち）"
+                elif n >= per_day:
+                    txt = f"{label}は今日の上限（{per_day}回）まで試した → Claudeの定期点検（{next_inspection(now)}）で原因を直す"
+                elif dry or _dispatch(event, {**payload, "fix": fix}):
+                    st[fix] = {"day": today, "n": n + 1, "last": now.isoformat()}
+                    txt = f"{label}（{now.astimezone(JST):%H:%M}）"
+                else:
+                    txt = f"{label}ができなかった → Claudeの定期点検（{next_inspection(now)}）で直す"
+            elif fix in MEASURES:
+                txt = _activate(fix, now, d.get("id", "")) if not dry else MEASURES[fix][1]
+            elif fix == "admin":
+                txt = "管理者の操作が必要なもの（残高・キー）は別のLINEでお願い済み"
+            else:  # "claude": コードや方針の修理。定期点検（統括部長）が status.json を読んで直す
+                txt = f"Claudeの定期点検（{next_inspection(now)}）で原因を直して仕組みにする"
+            done_now[fix] = txt
+            if txt not in auto:
+                auto.append(txt)
+            x["auto"] = txt
+        d["auto"] = auto
+    if not dry:
+        _save(st)
