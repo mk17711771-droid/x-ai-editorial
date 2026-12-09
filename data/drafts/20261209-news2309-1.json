@@ -1,0 +1,104 @@
+{
+  "id": "20261209-news2309-1",
+  "slot_key": "20261209-news2309",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-09T14:09:56.983259+00:00",
+  "text": "$BTCの先物出来高が約31.5億ドル、建玉は約22.3億ドルに到達（23:09時点）。\n\n「ビットコインが4.9万ドルを突破、FOMCを前にボラティリティ急増」のニュース通り、FOMC前の動きが一気に加速してる。\n\n価格は$49,685（+4.36%）まで伸びてるけど、大口ショートの参入もあって激しい攻防だな。",
+  "template": "${{f2.coin}}の先物出来高が{{f2.volume}}、建玉は{{f2.oi}}に到達（{{f2.asof_short}}）。\n\n「{{f1.headline}}」のニュース通り、FOMC前の動きが一気に加速してる。\n\n価格は{{f2.price}}（{{f2.change_pct}}）まで伸びてるけど、大口ショートの参入もあって激しい攻防だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:bitcoin-rally-fed-day-49k",
+  "angle": "FOMC前夜にBTCがボラティリティを高める中、Hyperliquidでの出来高31.4億ドル・建玉22.2億ドルという巨大な資金流入の実データを速報と合わせて解説する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 92,
+  "fact_ids": [
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "news:bitcoin-rally-fed-day-49k",
+      "kind": "hl",
+      "asof": "2026-12-09T14:07:30.157381+00:00",
+      "expires_at": "2026-12-11T02:07:30.157395+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-09T11:35:01Z",
+      "summary": "ビットコイン（BTC）が一時49,800ドルまで急騰しました。日本時間12/10未明のFOMC結果発表を前に、市場の期待感が先行する形でボラティリティが高まっています。一方で、Hyperliquid上のトップトレーダーAguila Tradesなどは、この上昇を受けて約2,400万ドル規模の空売りポジションを構築するなど、大口の動きが分かれています。",
+      "fields": {
+        "headline": "ビットコインが4.9万ドルを突破、FOMCを前にボラティリティ急増",
+        "what": "ビットコインが一時49,800ドルまで上昇し、大口トレーダーがショートポジションを構築",
+        "status": "確定",
+        "who": "ビットコイン市場、Aguila Trades"
+      },
+      "raw": {},
+      "source": {
+        "name": "CryptoTicker.io・bloomingbit・BigGo ファイナンス・FXStreet",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Xd3VDeXQydFFDN2VubWpmTTdBcGhkODJzNkVGYnZDR2puNGxUYmlGTFF4R0lrVGVtajdWTUNYOUZFdThvWFV5aWYzWV9HdktVZ0hVLTJVYWRqWmhhRUJDR3dhREVLVmNYTFItbi1ld005ZnRW?oc=5"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+4.36%, 価格49685.0, 建玉2229999677USD, 24時間出来高3145051543USD, 資金調達率(年率)+2.8%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$49,685",
+        "change_pct": "+4.36%",
+        "oi": "約22.3億ドル",
+        "volume": "約31.5億ドル",
+        "funding_annual": "+2.8%",
+        "asof": "日本時間12/9(水) 23:09時点",
+        "asof_short": "23:09時点"
+      },
+      "raw": {
+        "mark": 49685.0,
+        "change_pct": 4.358,
+        "oi_usd": 2229999677,
+        "vol_usd": 3145051543,
+        "funding_annual_pct": 2.8
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-09T14:09:09.447779+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CryptoTicker.io・bloomingbit・BigGo ファイナンス・FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Xd3VDeXQydFFDN2VubWpmTTdBcGhkODJzNkVGYnZDR2puNGxUYmlGTFF4R0lrVGVtajdWTUNYOUZFdThvWFV5aWYzWV9HdktVZ0hVLTJVYWRqWmhhRUJDR3dhREVLVmNYTFItbi1ld005ZnRW?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2130666268718247937",
+  "posted_at": "2026-12-09T14:09:59.244617+00:00"
+}
