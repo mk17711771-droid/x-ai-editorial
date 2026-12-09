@@ -2477,3 +2477,29 @@ def test_measures_are_judged_automatically_and_failed_ones_rest(monkeypatch):
     assert len(out) == 1 and "効かなかった" in out[0] and "自動判定・判定済み" in store.read_text("experiments.md", "")
     txt = remedies._activate("top_lead", start + timedelta(days=4), "posting")
     assert "前回効かなかった" in txt and "top_lead" not in remedies.measures(start + timedelta(days=4))
+
+
+def test_headline_must_close_the_sentence():
+    """12/9 20:36「① {{headline}}直後の先物価格…の反応」: 予定の見出しのあとに「直後の」とつなぎ、日本語が崩れた。
+    見出しは「。」か改行で閉じる（または「」で囲む）。"""
+    from aiedit import checks
+    facts = {"f2": {"category": "breaking_news", "fields": {"headline": "決算発表は米国12/9の取引終了後"}}}
+    bad = "① {{f2.headline}}直後の先物価格の反応"
+    ok1 = "{{f2.headline}}。\n先物の反応を見る"
+    ok2 = "「{{f2.headline}}」の直後の反応"
+    def errs(t):
+        return any("文の途中" in e for e in checks.check_template(t, facts))
+    assert errs(bad) and not errs(ok1) and not errs(ok2)
+
+
+def test_note_promo_does_not_start_with_for_example(tmp_path):
+    """12/9 19:45 noteの紹介が「例えば、商品先物市場のNATGASでは…」で始まった（タイトルの主役は BTC）。
+    1行目は「例えば」などで始めず、タイトルの銘柄の文を優先する。"""
+    from aiedit import note_check, store
+    art = store.DATA_DIR / "note_articles/20261209-0743"
+    art.mkdir(parents=True, exist_ok=True)
+    (art / "article.md").write_text("# t\n\n例えば、商品先物市場のNATGASでは資金調達率が年率-999.3%という極端なショート過熱です。\n\n"
+                                    "BTCの価格は$47,509となり、建玉は約22.0億ドルに達しています。\n", encoding="utf-8")
+    text = note_check.promote_text({"id": "20261209-0743", "title": "【急落の裏側】BTC$47,509で出た歪み"}, "https://note.com/x")
+    assert text.startswith("BTCの価格は$47,509")
+    assert not text.startswith("例えば")

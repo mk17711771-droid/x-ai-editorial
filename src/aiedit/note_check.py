@@ -238,10 +238,14 @@ def promote_text(meta: dict, url: str) -> str:
     top = [t.strip().upper() for t in read_list("top_names.txt") if t.strip()]
     # タイトルの主役（top_names）の文を最優先、次に一番通じる主役の文（12/2 タイトルはSOXLなのにQQQの文が選ばれた）
     title_top = [t for t in top if re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", str(meta.get("title", "")).upper())]
+    # タイトルの主役の銘柄（top_names でなくても。12/9 タイトルは BTC なのに、記事中の NATGAS の文が1行目になった）
+    title_syms = [t for t in re.findall(r"(?<![A-Za-z])([A-Z]{2,6})(?![A-Za-z])", str(meta.get("title", ""))) if t not in ("HIP", "AI")]
+    numeric = [x for x in numeric if not re.match(r"^(例えば|たとえば|特に|実際|実際に|つまり|このため|そのため|その結果|これにより|しかし|ただし|ところが)、", x)] or numeric
     hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in title_top)), "") or \
+        next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x) for t in title_syms)), "") or \
         next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in top)), "") or \
         next((x for x in numeric if re.search(r"[A-Z]{2,}|エヌビディア|ハイパーリキッド|Hyperliquid", x)), numeric[0] if numeric else "")
-    hook = re.sub(r"^(また|さらに|一方で|一方|そして|なお)、", "", hook)
+    hook = re.sub(r"^(また|さらに|一方で|一方|そして|なお|例えば|たとえば|特に|実際に|実際)、", "", hook)
     lead = sentences[0] if sentences else ""
     fallback = "Xでは書ききれない数字と図を、記事にまとめました。"
     # 11/15〜の試み: X本文の外部リンクは表示が伸びにくい（紹介は夜でも15〜23表示）。リンクを入れず、プロフィールへ誘導する形を試す
