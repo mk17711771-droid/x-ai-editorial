@@ -1,0 +1,101 @@
+{
+  "id": "20261209-2300-2",
+  "slot_key": "20261209-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-09T14:43:03.137784+00:00",
+  "text": "今夜の米国株開場に向けて、$XYZ100の建玉は約3.5億ドルを維持。\n\n米FOMCの結果発表は日本時間12/10(木)午前4時。\n\n23:38時点の騰落率は+0.34%、資金調達率は年率+5.5%とニュートラルな水準だ。発表を控えて買いも売りも大きく動かず静観してるな。",
+  "template": "今夜の米国株開場に向けて、${{f24.coin}}の建玉は{{f24.oi}}を維持。\n\n{{f1.headline}}。\n\n{{f24.asof_short}}の騰落率は{{f24.change_pct}}、資金調達率は年率{{f24.funding_annual}}とニュートラルな水準だ。発表を控えて買いも売りも大きく動かず静観してるな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:hip3_top",
+  "angle": "結果発表を控えたナスダック100先物の建玉と資金調達率のバランスを解説する",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f24",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.34%, 価格26766.0, 建玉347731474USD, 24時間出来高297287974USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,766",
+        "change_pct": "+0.34%",
+        "oi": "約3.5億ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/9(水) 23:38時点",
+        "asof_short": "23:38時点"
+      },
+      "raw": {
+        "mark": 26766.0,
+        "change_pct": 0.345,
+        "oi_usd": 347731474,
+        "vol_usd": 297287974,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-09T14:38:39.029594+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    },
+    {
+      "key": "news:fomc-2026-12",
+      "kind": "hl",
+      "asof": "2026-12-09T06:23:59.154555+00:00",
+      "expires_at": "2026-12-09T19:00:00+00:00",
+      "status": "context",
+      "first_reported_at": "2026-11-01T00:00:00Z",
+      "summary": "米連邦準備制度理事会（FRB）が金融政策を決める会合（FOMC）を米国時間12/8〜9に開き、日本時間12/10(木)午前4時に結果（政策金利）を発表する予定。議長の記者会見は午前4時半から。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米FOMCの結果発表は日本時間12/10(木)午前4時",
+        "what": "FRBが金融政策を決める会合（FOMC）の結果を、日本時間12/10(木)午前4時に発表する予定（議長の会見は4時半から）",
+        "status": "予定（結果は未発表）",
+        "who": "米連邦準備制度理事会（FRB）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Federal Reserve（公式の予定表）",
+        "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Federal Reserve（公式の予定表）",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
