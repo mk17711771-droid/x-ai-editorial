@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T06:56:02.145483+00:00",
+  "at": "2026-12-09T06:56:28.306686+00:00",
   "at_jst": "12/09 15:56",
   "departments": [
     {
@@ -9,7 +9,8 @@
       "status": "green",
       "report": "市場の観測 8回・ニュース 132件を収集・一番通じる名前の動き（安全チェック済み・24時間）: XYZ100 -0.98%・QQQ +0.86%・SP500 -0.56%",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "breaking",
@@ -18,7 +19,8 @@
       "status": "green",
       "report": "今日の速報 1件（ネットに出てから投稿まで 平均7分）",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "posting",
@@ -29,24 +31,25 @@
       "findings": [
         {
           "level": "yellow",
-          "text": "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）"
+          "text": "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）",
+          "fix": "top_lead",
+          "auto": "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せる（12/09 15時から開始・12/11まで）"
         }
       ],
-      "red_since": null
+      "red_since": null,
+      "auto": [
+        "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せる（12/09 15時から開始・12/11まで）"
+      ]
     },
     {
       "id": "review",
       "name": "校閲部",
       "watcher": "品質の見張り",
-      "status": "yellow",
-      "report": "削除 3件（7日）・今日見つけたミスを仕組みにした件数 5件",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "この7日で削除した投稿 3件（目標0件）"
-        }
-      ],
-      "red_since": null
+      "status": "green",
+      "report": "削除 3件（7日）・今日見つけたミスを仕組みにした件数 6件",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "image",
@@ -55,7 +58,8 @@
       "status": "green",
       "report": "図つきの投稿 4/4件",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "buzz",
@@ -64,7 +68,8 @@
       "status": "green",
       "report": "いま伸びている型: 専門的な指標やデータを正確な数値とともに冒頭に提示する構成",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "note",
@@ -73,7 +78,8 @@
       "status": "green",
       "report": "最新の記事 20261209「【急落の裏側】BTC$47,509で出た歪み」・4週間の表示 583・閲覧 47・スキ 4",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "numbers",
@@ -82,7 +88,8 @@
       "status": "green",
       "report": "昨日の表示 572（5件・最高239）／一昨日 482（5件・最高146）・フォロワー 1236人（前日比+0）",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "growth",
@@ -93,10 +100,15 @@
       "findings": [
         {
           "level": "red",
-          "text": "フォロワー 1236人（目標1245まで あと9人・残り5日）"
+          "text": "フォロワー 1236人（目標1245まで あと9人・残り5日）",
+          "fix": "follow_push",
+          "auto": "フォロワーの対策: 夜の長文を一番通じる主役＋その日の大きな予定に寄せ、プロフィールを見に来る理由を作る（12/09 15時から開始・12/12まで）"
         }
       ],
-      "red_since": "2026-12-09T15:44:03.734034+09:00"
+      "red_since": "2026-12-09T15:44:03.734034+09:00",
+      "auto": [
+        "フォロワーの対策: 夜の長文を一番通じる主役＋その日の大きな予定に寄せ、プロフィールを見に来る理由を作る（12/09 15時から開始・12/12まで）"
+      ]
     },
     {
       "id": "system",
@@ -105,16 +117,68 @@
       "status": "green",
       "report": "失敗した処理 0件・停止 なし",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
+    },
+    {
+      "id": "events",
+      "name": "イベント先回り部",
+      "watcher": "予定の見張り",
+      "status": "green",
+      "report": "これからの予定: 米FOMCの結果発表（12/10(木)午前4時）・米国の11月の消費者物価指数（12/10(木)午後10時30分）",
+      "findings": [],
+      "red_since": null,
+      "auto": []
+    },
+    {
+      "id": "conversion",
+      "name": "フォロワー転換部",
+      "watcher": "転換の見張り",
+      "status": "green",
+      "report": "7日のプロフィールのクリック 11回／表示 4859（0.23%・基準0.21%）・フォロワー 7日で+3人",
+      "findings": [],
+      "red_since": null,
+      "auto": []
+    },
+    {
+      "id": "topic",
+      "name": "話題便乗部",
+      "watcher": "話題の見張り",
+      "status": "green",
+      "report": "いま話題: NVDA（46）・BTC（34）・TSLA（14）・今日扱えた 1件",
+      "findings": [],
+      "red_since": null,
+      "auto": []
+    },
+    {
+      "id": "experiments",
+      "name": "実験部",
+      "watcher": "判定の見張り",
+      "status": "green",
+      "report": "試している最中 7件・判定待ちを過ぎたもの 0件",
+      "findings": [],
+      "red_since": null,
+      "auto": []
+    },
+    {
+      "id": "note_growth",
+      "name": "note集客部",
+      "watcher": "閲覧の見張り",
+      "status": "green",
+      "report": "noteの4週間の閲覧 47（1週間前より-1）・スキ 4（12-04の記録）",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "hq",
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 10人が点検・🔴1部署・🟡2部署",
+      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
       "findings": [],
-      "red_since": null
+      "red_since": null,
+      "auto": []
     }
   ]
 }
