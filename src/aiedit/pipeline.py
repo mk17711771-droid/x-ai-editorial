@@ -787,6 +787,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     repeat = recent_angles[0] if len(recent_angles) == 2 and recent_angles[0] == recent_angles[1] else None
     # 米国株の枠では、米国株の材料が主役の候補を先にする（Hyperliquidばかりにならないように）
     cands = rank_candidates(cands, facts_by_id, slot, repeat)
+    # 書く順番を記録する（主役の順番の試みを、あとで実際の候補と照らして確かめるため。12/9）
+    log.info("書く順番: %s", " > ".join(f"{_cand_symbol(c, facts_by_id) or '-'}({c.get('total')})" for c in cands[:6]))
     if slot["id"] in ("news", "newslong"):
         # 速報枠は、まだ出していない速報を主役にした候補だけ。編集長が別の話題を選んだら、速報を主役にするよう編集をやり直す
         def news_cands(cs: list[dict]) -> list[dict]:
