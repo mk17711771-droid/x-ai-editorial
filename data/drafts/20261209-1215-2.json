@@ -1,0 +1,66 @@
+{
+  "id": "20261209-1215-2",
+  "slot_key": "20261209-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-09T03:18:40.581213+00:00",
+  "text": "半導体セクターに売りが目立つ中で、パランティア（$PLTR）が米国12/8終値の前日終値比で+3.86%と急騰。\n\n$184.42まで買われて高値$187.02に迫る動き。\n\nハードからソフト側への資金シフトっぽい雰囲気が気になる。",
+  "template": "半導体セクターに売りが目立つ中で、パランティア（${{f20.symbol}}）が{{f20.asof}}の{{f20.basis}}で{{f20.change_pct}}と急騰。\n\n{{f20.price}}まで買われて高値{{f20.high}}に迫る動き。\n\nハードからソフト側への資金シフトっぽい雰囲気が気になる。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:PLTR:big_move",
+  "angle": "AI関連の主役株であるパランティア（$PLTR）が前日比+3.86%の急騰。半導体株の調整局面でAIソフトウェア側に資金が流れる動きを数字で追う。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 19,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 84,
+  "fact_ids": [
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "stock:PLTR:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】PLTR 価格184.42, 前日比+3.86%, 前日終値177.56, 高値187.02, 安値178.8",
+      "fields": {
+        "symbol": "PLTR",
+        "price": "$184.42",
+        "change_pct": "+3.86%",
+        "prev_close": "$177.56",
+        "high": "$187.02",
+        "low": "$178.80",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 184.42,
+        "change_pct": 3.864,
+        "prev_close": 177.56
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "PLTR"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/PLTR"
+      },
+      "asof": "2026-12-09T03:17:06.146393+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

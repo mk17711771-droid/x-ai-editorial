@@ -1,0 +1,96 @@
+{
+  "id": "20261209-1215-3",
+  "slot_key": "20261209-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-09T03:19:01.075485+00:00",
+  "text": "決算前のブロードコム（$AVGO）が米国12/8終値で+0.59%としっかり買われてる。\n\n12/9(水)の米国市場の取引終了後に発表を控える中、株価は$312.04まで上昇。予想売上高約355.9億ドルを見込む相場でどう動くか注目だな。",
+  "template": "決算前の${{f7.symbol}}が{{f7.asof}}で{{f7.change_pct}}としっかり買われてる。\n\n{{f23.date}}の{{f23.timing}}に発表を控える中、株価は{{f7.price}}まで上昇。予想売上高{{f23.revenue_estimate}}を見込む相場でどう動くか注目だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:AVGO:earnings:2026-12-09",
+  "angle": "直前に決算発表を控えるブロードコム（$AVGO）が前日比+0.59%とプラス圏を維持。決算前のポジション通過に向けた異変を数字で確認する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 84,
+  "fact_ids": [
+    "f7",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "stock:AVGO:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AVGO 価格312.04, 前日比+0.59%, 前日終値310.22, 高値315.1, 安値305.55",
+      "fields": {
+        "symbol": "AVGO",
+        "price": "$312.04",
+        "change_pct": "+0.59%",
+        "prev_close": "$310.22",
+        "high": "$315.10",
+        "low": "$305.55",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 312.04,
+        "change_pct": 0.587,
+        "prev_close": 310.22
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AVGO"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-09T03:17:05.015609+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "stock:AVGO:earnings:2026-12-09",
+      "kind": "stock",
+      "category": "earnings_upcoming",
+      "summary": "決算予定: AVGO 米国時間2026-12-09 米国市場の取引終了後, 予想EPS 3.8908, 予想売上高 35587977826USD",
+      "fields": {
+        "symbol": "AVGO",
+        "date": "12/9(水)",
+        "timing": "米国市場の取引終了後",
+        "eps_estimate": "$3.89",
+        "revenue_estimate": "約355.9億ドル"
+      },
+      "raw": {
+        "date": "2026-12-09",
+        "eps_estimate": 3.8908
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub決算カレンダー",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-09T03:17:04.349063+00:00",
+      "confidence": "estimate",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
