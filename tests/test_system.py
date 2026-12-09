@@ -2288,3 +2288,16 @@ def test_note_tidy_parens_and_dependent_sentences():
     kept, dropped = checks.drop_with_dependents(parts, [False, True, False, False])
     assert kept == ["買い手が払います。", "次の話。"] and len(dropped) == 2
     assert renumber_circled("## 見るポイント\n② A\n③ B\n## 次\n② C") == "## 見るポイント\n① A\n② B\n## 次\n① C"
+
+
+def test_recent_supporting_facts_not_reused_as_lead(monkeypatch):
+    """12/9 07:28 の長文で添えた MSFT +3.99%（stock:MSFT:big_move）が、12:19 に主役として同じ数字のまま出た。"""
+    from aiedit import pipeline, store
+    from aiedit.common import now_utc
+    store.save_draft({"id": "20261209-0730-1", "status": "posted", "template": "QQQ {{f3.change_pct}}、MSFT {{f14.change_pct}}",
+                      "facts": [{"id": "f3", "key": "stock:QQQ:quote"}, {"id": "f14", "key": "stock:MSFT:big_move"},
+                                {"id": "f9", "key": "stock:NVDA:quote"}]})
+    store.record_post({"draft_id": "20261209-0730-1", "posted_at": now_utc().isoformat(), "topic_key": "stock:QQQ:quote", "text": "x"})
+    keys = pipeline.recent_used_fact_keys(12)
+    assert "stock:MSFT:big_move" in keys and "stock:QQQ:quote" in keys
+    assert "stock:NVDA:quote" not in keys  # 材料にあっても本文で使っていないものは含めない

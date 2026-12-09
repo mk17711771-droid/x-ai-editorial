@@ -459,6 +459,18 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
     return sorted(cands, key=priority)
 
 
+def recent_used_fact_keys(hours: float = 12) -> set[str]:
+    """直近の投稿の本文で実際に使った材料の切り口（stock:MSFT:big_move など）。主役でなく添えた数字も含む。
+    12/9 07:28 の長文で添えた「MSFT +3.99%・QQQ +0.86%」が、12:19 に主役（stock:MSFT:big_move）として同じ数字のまま出た
+    （直近の切り口は主役の topic_key、直近の銘柄はキャッシュタグ1つだけを見ていた）。"""
+    keys: set[str] = set()
+    for p in store.recent_posts(hours):
+        d = store.load_draft(str(p.get("draft_id") or "")) or {}
+        used = {fid for fid, _ in checks.PLACEHOLDER.findall(d.get("template", ""))}
+        keys |= {str(f.get("key")) for f in d.get("facts", []) if isinstance(f, dict) and f.get("id") in used and f.get("key")}
+    return keys
+
+
 def _cand_symbol(cand: dict, facts_by_id: dict[str, dict]) -> str:
     """候補の主役の銘柄（1つ目の材料の銘柄）。"""
     for fid in cand.get("fact_ids", [])[:1]:
@@ -758,6 +770,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         if now_utc() - datetime.fromisoformat(p["posted_at"]) < timedelta(hours=checks.topic_cooldown_hours(t)):
             # 旧形式（traders:funnel:日付）も、定番企画の名前で除外する
             recent_topics |= {t, t.rsplit(":", 1)[0] if t.startswith("traders:funnel:") else t}
+    recent_topics |= recent_used_fact_keys(12)
     recent_syms = {s.lstrip("$") for p in store.recent_posts(cfg["limits"].get("same_symbol_cooldown_hours", 18))
                    for s in checks.CASHTAG.findall(p["text"])}
     # いちばん通じる主役（top_names）は20時間あければ使ってよい（checks.check_text と同じ基準）
