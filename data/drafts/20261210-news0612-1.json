@@ -1,0 +1,104 @@
+{
+  "id": "20261210-news0612-1",
+  "slot_key": "20261210-news0612",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-09T21:17:20.020461+00:00",
+  "text": "「FRBが0.25%の利上げを決定、政策金利は年4.00〜4.25%に」の速報が出たけど、市場の反応はかなり冷静だな。\n\n$XYZ100の先物は06:12時点で+0.62%と小幅なプラス。\n\n資金調達率が年率-1.3%まで沈んでるのは、利上げ継続への警戒が残ってるってことかも。",
+  "template": "「{{f1.headline}}」の速報が出たけど、市場の反応はかなり冷静だな。\n\n${{f23.symbol}}の先物は{{f23.asof_short}}で{{f23.change_pct}}と小幅なプラス。\n\n資金調達率が{{f23.funding_annual}}まで沈んでるのは、利上げ継続への警戒が残ってるってことかも。\n\nこのFRのねじれ、ここからの攻防が面白そうだな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:fomc-2026-12-rate-hike",
+  "angle": "FRBの利上げ決定に対し、米ハイテク株の代表指標であるナスダック100相当の先物が+0.62%の小幅高にとどまり、資金調達率も年率-1.3%と慎重な見方が先行しているリアルタイムな反応を追う切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f1",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "news:fomc-2026-12-rate-hike",
+      "kind": "hl",
+      "asof": "2026-12-09T21:11:25.494287+00:00",
+      "expires_at": "2026-12-11T09:11:25.494287+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-09T19:00:00Z",
+      "summary": "米連邦準備制度理事会（FRB）は日本時間12/10午前4時、FOMCで政策金利の誘導目標を◯%引き上げ、年◯〜◯%にすると発表した。決定は12人全員の賛成。声明は、景気は力強く拡大し、インフレは高止まりしていると説明した。",
+      "fields": {
+        "headline": "FRBが0.25%の利上げを決定、政策金利は年4.00〜4.25%に",
+        "what": "FOMCは12人全員の賛成で利上げを決め、声明でインフレがなお高いと説明した",
+        "status": "確定",
+        "who": "米連邦準備制度理事会（FRB）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Federal Reserve（公式の声明）",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.62%, 価格26824.0, 建玉368418150USD, 24時間出来高422345358USD, 資金調達率(年率)-1.3%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,824",
+        "change_pct": "+0.62%",
+        "oi": "約3.7億ドル",
+        "volume": "約4.2億ドル",
+        "funding_annual": "-1.3%",
+        "asof": "日本時間12/10(木) 06:12時点",
+        "asof_short": "06:12時点"
+      },
+      "raw": {
+        "mark": 26824.0,
+        "change_pct": 0.619,
+        "oi_usd": 368418150,
+        "vol_usd": 422345358,
+        "funding_annual_pct": -1.27
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-09T21:12:29.881932+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Federal Reserve（公式の声明）",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2130773823272169754",
+  "posted_at": "2026-12-09T21:17:22.250354+00:00"
+}
