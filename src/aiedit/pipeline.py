@@ -445,13 +445,16 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # 12/1 効果測定（126件）: 一番通じる主役×極端な数字 226・一番通じる主役×小さい数字 80・その他×極端 78・その他×小さい 55。
         # 主役だけでなく「数字の極端さ」との組み合わせで並べる（11/29 $SP500 建玉「維持」40・$XYZ100 +1.03% 58 は top_names でも弱かった）
         ext = any(_is_extreme(facts_by_id.get(fid) or {}) for fid in (c.get("fact_ids") or [])[:2])
-        tier = (2 if ext else 1) if sym in top else (1 if ext else 0)
+        # 12/9 効果測定（11/15〜12/7・24時間表示の中央値）: 一番通じる主役 146（極端でなくても143と同じ）・大きな名前 76・
+        # その他×極端 59。極端な数字の馴染みの薄い銘柄が、一番通じる主役と同じ順位になり（12/8 朝 $SKHX・深夜 $SMSN が主役）、
+        # 表示を落としていた → 主役の通じやすさを先に、数字の極端さは同じ段の中での後押しにする
+        tier = (2 if sym in top else 1 if sym in big else 0) + (0.5 if ext else 0)
         # BTC・ETH が±7%以上動いた日（大きな急落・急騰の日）は一番通じる主役と同じ扱い（12/3 BTC -9.98%。急落の日は表示が一番伸びる）
         if sym in ("BTC", "ETH") and any(abs(float(((facts_by_id.get(fid) or {}).get("raw") or {}).get("change_pct") or 0)) >= 7
                                           for fid in (c.get("fact_ids") or [])[:1]):
-            tier = 2
+            tier = 2.5
         if sym in linked:
-            tier = 2
+            tier = 2.5
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 

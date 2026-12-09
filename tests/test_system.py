@@ -1725,8 +1725,15 @@ def test_rank_candidates_prefers_familiar_names_over_score():
              {"fact_ids": ["c"], "total": 90, "topic_key": "hl:NVDA:funding"},
              {"fact_ids": ["b"], "total": 85, "topic_key": "hl:SOXL:funding"}]
     order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
-    # 11/30 効果測定: big_names（NVDAなど）は中央値69でその他（78）より弱い → top_names だけを優先し、残りは点数順
-    assert order == ["SOXL", "CXMT", "NVDA"]
+    # 11/30 効果測定では big_names（69）とその他（78）に差がなかったが、12/9 の効果測定（11/25〜）で
+    # 一番通じる主役 117・大きな名前 75・その他 64 → 一番通じる主役 > 大きな名前 > その他
+    assert order == ["SOXL", "NVDA", "CXMT"]
+    # 極端な数字の馴染みの薄い銘柄（SKHX 資金調達率 -236%）より、極端でない一番通じる主役（SOXL）が先（12/8 朝 $SKHX が主役になった）
+    facts2 = {"a": {"kind": "hl", "fields": {"coin": "xyz:SKHX"}, "raw": {"funding_annual_pct": -236.6}},
+              "b": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": 1.2}}}
+    cands2 = [{"fact_ids": ["a"], "total": 95, "topic_key": "hl:SKHX:funding"},
+              {"fact_ids": ["b"], "total": 70, "topic_key": "hl:SOXL:price"}]
+    assert [pipeline._cand_symbol(c, facts2) for c in pipeline.rank_candidates(cands2, facts2, {"kind": "hl"})] == ["SOXL", "SKHX"]
 
 
 def test_unlabeled_dual_prices():
