@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -2528,5 +2528,37 @@ def test_worker_watches_scheduled_event_results():
         assert kind in q
     assert "federalreserve.gov/feeds/press_monetary.xml" in src
     watch = src.split("async function newsWatch")[1].split("\nasync function ")[0]
-    assert "eventResults(env, t)" in watch and "[...results," in watch
+    assert "eventResults(env, t, fallback)" in watch and "[...results," in watch
     assert 'step("fed_rss"' in src and 'step("events_due"' in src
+
+
+def test_google_refusal_falls_back_to_github_search(isolated, monkeypatch):
+    # 12/10 朝 Google ニュースがWorker（Cloudflare）に503を返し、見張りが何も拾えなかった反省:
+    # 断られた検索語は GitHub が代わりに検索し、新しい記事があるときだけ本体（data-writer）を動かす
+    from pathlib import Path
+    import requests
+    from aiedit import news_watch
+    from aiedit.common import now_utc
+    root = Path(__file__).resolve().parents[1]
+    src = (root / "worker/src/index.js").read_text(encoding="utf-8")
+    assert "payload.google_fallback = fallback" in src and "newsFailed" in src
+    wf = (root / ".github/workflows/news-watch.yml").read_text(encoding="utf-8")
+    assert "news-search" in wf and "NEWS_FALLBACK_ITEMS" in wf
+    assert wf.index("search:") < wf.index("group: data-writer")  # 検索の部分は順番待ちに入らない
+
+    pub = now_utc().strftime("%a, %d %b %Y %H:%M:%S GMT")
+    xml = f"""<rss><channel><item><title>Broadcom tops estimates - CNBC</title><pubDate>{pub}</pubDate><source url="x">CNBC</source></item>
+    <item><title>old story</title><pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate><source>X</source></item></channel></rss>"""
+
+    class R:
+        text = xml
+        def raise_for_status(self): pass
+    monkeypatch.setattr(requests, "get", lambda *a, **k: R())
+    after = (now_utc() - timedelta(minutes=25)).isoformat()
+    found = news_watch.google_search([{"q": "AVGO earnings", "lang": "en", "after": after, "event": "earnings-avgo-2026-12-09"},
+                                      {"q": "Broadcom", "lang": "en", "after": after}])
+    assert [i["title"] for i in found] == ["Broadcom tops estimates - CNBC"] and found[0]["event"] == "earnings-avgo-2026-12-09"
+    assert news_watch.fallback_needs_watch({}, found)
+    store.write_json("news/seen.json", {news_watch._id(found[0]["title"]): now_utc().isoformat()})
+    assert not news_watch.fallback_needs_watch({}, found)          # 既に見た記事だけなら動かさない
+    assert news_watch.fallback_needs_watch({"items": [{"title": "x"}]}, found)

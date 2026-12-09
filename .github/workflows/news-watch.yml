@@ -11,15 +11,39 @@ permissions:
   contents: write
   actions: read
 
-concurrency:
-  group: data-writer
-  cancel-in-progress: false
-
 jobs:
+  # Google ニュースがWorker（Cloudflare）からの検索を断ったときだけ、GitHubから同じ検索をする（12/10 朝 503 で見張りが止まった）。
+  # この部分はデータを書かないので data-writer の順番待ちに入らない（ほかの投稿の順番待ちを押し出さない）
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: vars.BOT_ENABLED == 'true' && github.event.client_payload.google_fallback
+    outputs:
+      items: ${{ steps.s.outputs.items }}
+      run: ${{ steps.s.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - id: s
+        env:
+          PYTHONPATH: src
+        run: python -m aiedit.cli news-search
+
   watch:
+    needs: search
+    # 代わりの検索がないとき（ふだん）・失敗したとき・新しい記事が見つかったときに動く
+    if: always() && vars.BOT_ENABLED == 'true' && (needs.search.result != 'success' || needs.search.outputs.run == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.BOT_ENABLED == 'true'
+    concurrency:
+      group: data-writer
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
         with:
@@ -41,6 +65,7 @@ jobs:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_ADMIN_USER_ID: ${{ secrets.LINE_ADMIN_USER_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEWS_FALLBACK_ITEMS: ${{ needs.search.outputs.items }}
         run: |
           python -m aiedit.cli news-watch
           python -m aiedit.cli health || true

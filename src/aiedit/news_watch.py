@@ -34,6 +34,55 @@ def _id(text: str) -> str:
     return hashlib.sha1(text.strip().lower().encode()).hexdigest()[:12]
 
 
+def google_search(fallback: list[dict]) -> list[dict]:
+    """Google ニュースがCloudflare（Worker）からの検索を断ったときに、GitHubから同じ検索をする（12/10 朝 503 で見張りが止まった）。
+    fallback は Worker が渡す [{"q", "lang", "after"(ISO), "event"?}]。after より後に出た記事だけ返す。"""
+    import requests
+    from email.utils import parsedate_to_datetime
+    from urllib.parse import quote
+    out: list[dict] = []
+    for f in fallback[:30]:
+        loc = "hl=ja&gl=JP&ceid=JP:ja" if f.get("lang") == "ja" else "hl=en-US&gl=US&ceid=US:en"
+        try:
+            r = requests.get(f"https://news.google.com/rss/search?q={quote(f['q'] + ' when:1h')}&{loc}", timeout=20,
+                             headers={"User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)"})
+            r.raise_for_status()
+            after = datetime.fromisoformat(str(f.get("after", "")).replace("Z", "+00:00"))
+        except (requests.RequestException, ValueError, KeyError) as e:
+            log.warning("GitHubからの検索に失敗: %s %s", f.get("q"), e)
+            continue
+        for m in re.finditer(r"<item>(.*?)</item>", r.text, re.S):
+            def pick(tag: str) -> str:
+                x = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", m.group(1), re.S)
+                return re.sub(r"<!\[CDATA\[|\]\]>", "", x.group(1)).strip() if x else ""
+            try:
+                pub = parsedate_to_datetime(pick("pubDate"))
+            except (TypeError, ValueError):
+                continue
+            if pub < after or pub > now_utc() + timedelta(minutes=5):
+                continue
+            it = {"title": pick("title"), "source": pick("source"), "published": pick("pubDate"), "query": f["q"]}
+            if f.get("event"):
+                it["event"] = f["event"]
+            out.append(it)
+    # 同じ記事が複数の検索語で出ても1つにする
+    uniq: dict[str, dict] = {}
+    for it in out:
+        uniq.setdefault(_id(it["title"]), it)
+    return list(uniq.values())
+
+
+def fallback_needs_watch(payload: dict, found: list[dict]) -> bool:
+    """代わりの検索のあと、本体（裏取り・投稿。data-writer の順番待ちに入る）を動かす必要があるか。
+    新しい記事がなく、Workerが見つけたものもなければ動かさない（ほかの投稿の順番待ちを押し出さない）。"""
+    seen = store.read_json("news/seen.json", {}) or {}
+    if any(_id(i["title"]) not in seen for i in found):
+        return True
+    hype = payload.get("hype_1h")
+    return bool(payload.get("items") or payload.get("records") or payload.get("universe") or payload.get("flush")
+                or (hype is not None and abs(hype) >= 5))
+
+
 def official_posts() -> list[dict]:
     """公式アカウントの新しい投稿（前回以降）。読んだ件数ぶん課金されるので月の上限を守る。"""
     from . import xapi

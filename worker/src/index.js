@@ -356,7 +356,8 @@ async function fedStatements(at) {
   return out;
 }
 
-async function eventResults(env, t) {
+async function eventResults(env, t, fallback = []) {
+  // fallback: Google ニュースに断られた検索語を入れる（GitHubが代わりに検索する）
   const r = await ghRaw(env, "data/events.json");
   if (!r) return [];
   const due = dueEvents(await r.json(), t);
@@ -367,13 +368,14 @@ async function eventResults(env, t) {
     if ((e.key || "").startsWith("fomc-")) {
       try { out.push(...(await fedStatements(at))); } catch (err) { /* 次の回で */ }
     }
+    const after = new Date(Math.max(at - 10 * 60000, t.getTime() - 25 * 60000)).toISOString();
     for (const [q, lang] of eventQueries(e)) {
       try {
         for (const it of await fetchNews(q, lang)) {
           const p = Date.parse(it.published);
           if (p >= at - 10 * 60000 && t.getTime() - p < 25 * 60000) out.push({ ...it, event: e.key });
         }
-      } catch (err) { lastErr = err; /* 次の回で */ }
+      } catch (err) { lastErr = err; fallback.push({ q, lang, after, event: e.key }); }
     }
   }
   if (!out.length && lastErr) throw lastErr;  // 何も取れず失敗があったときは、見回りで分かるようにする
@@ -394,7 +396,11 @@ async function watchDebug(env, only = null) {
     await step("news_watch_dry", async () => JSON.stringify(await newsWatch(env, t, true)).slice(0, 900));
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
   }
-  await step("news_en", () => fetchNews("Hyperliquid", "en"));
+  // Google ニュースに断られても、GitHubが代わりに検索するので見張りは止まらない（断られたことは件数の代わりに書く）
+  await step("news_en", async () => {
+    try { return await fetchNews("Hyperliquid", "en"); }
+    catch (e) { if (/HTTP 503|HTTP 429/.test(String(e))) return `${String(e).slice(7, 30)}（GitHubが代わりに検索）`; throw e; }
+  });
   await step("hype_1h", () => hypeMove());
   await step("official", () => officialPosts(env, new Date(t.getTime() - 24 * 3600000 + 11 * 60000)));
   await step("universe", () => hlUniverse());
@@ -420,6 +426,8 @@ async function newsWatch(env, t, dry = false) {
     try { return await fn(); } catch (e) { errs[k] = String(e).slice(0, 160); return dflt; } finally { tm[k] = Date.now() - s0; }
   };
   const fresh = [];
+  let newsFailed = false;
+  const fallback = [];
   await timed("news", async () => {
     for (const [q, lang] of queries) {
       try {
@@ -427,11 +435,17 @@ async function newsWatch(env, t, dry = false) {
           const age = t.getTime() - Date.parse(it.published);
           if (age >= 0 && age < 25 * 60000) fresh.push(it);  // 直近25分に出た記事（10分おきに見るので重なりは GitHub 側で除く）
         }
-      } catch (e) { errs.news = String(e).slice(0, 160); /* 取得できない回は次の回で拾う */ }
+      } catch (e) { errs.news = String(e).slice(0, 160); newsFailed = true; /* 取得できない回は次の回で拾う */ }
     }
   });
   // 予定の結果は時間が勝負なので、ニュースの次に見る
-  const results = await timed("results", () => eventResults(env, t), []);
+  const results = await timed("results", () => eventResults(env, t, fallback), []);
+  // Google ニュースがCloudflareからの検索を断る時間帯がある（12/10 朝 503）。そのときはGitHubが代わりに検索する。
+  // 予定の結果は毎回、ふだんの検索語は20分に1回（全部の検索語を、直近25分の記事で）
+  if (newsFailed && t.getUTCMinutes() % 20 === 5) {
+    const after = new Date(t.getTime() - 25 * 60000).toISOString();
+    for (const [q, lang] of NEWS_QUERIES) fallback.push({ q, lang, after });
+  }
   const move = await timed("hype", () => hypeMove(), null);
   const spike = move !== null && Math.abs(move) >= 5;
   const official = await timed("official", () => officialPosts(env, t), []);
@@ -463,11 +477,14 @@ async function newsWatch(env, t, dry = false) {
   }
   if (dry) {
     // 見回りの確認用: GitHubは起動せず、見つけた件数だけ返す
-    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "", tm, errs };
+    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "",
+             fallback: fallback.length, tm, errs };
   }
-  if (items.length || spike || (listing && listing.init)) {
-    await dispatch(env, "news_watch", { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })), universe: listing && (listing.universe || listing.init),
-                                        universe_init: Boolean(listing && listing.init), at: t.toISOString() });
+  if (items.length || spike || (listing && listing.init) || fallback.length) {
+    const payload = { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })), universe: listing && (listing.universe || listing.init),
+                      universe_init: Boolean(listing && listing.init), at: t.toISOString() };
+    if (fallback.length) payload.google_fallback = fallback;
+    await dispatch(env, "news_watch", payload);
   }
 }
 

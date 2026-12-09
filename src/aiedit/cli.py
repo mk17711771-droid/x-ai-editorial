@@ -53,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("health")
     sub.add_parser("metrics-now")
     sub.add_parser("news-watch")
+    sub.add_parser("news-search")
     sub.add_parser("records")
     sub.add_parser("llm-check")
     sub.add_parser("digest")
@@ -124,12 +125,33 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "records":
             from . import records
             print(json.dumps(records.rebuild(), ensure_ascii=False))
+        elif args.cmd == "news-search":
+            # Google ニュースがWorkerを断ったとき、GitHubから同じ検索をする（見つけた記事は次の news-watch に渡す）
+            from . import news_watch
+            payload = {}
+            event_path = os.environ.get("GITHUB_EVENT_PATH")
+            if event_path and os.path.exists(event_path):
+                payload = json.load(open(event_path, encoding="utf-8")).get("client_payload") or {}
+            found = news_watch.google_search(payload.get("google_fallback") or [])
+            run = news_watch.fallback_needs_watch(payload, found)
+            out_path = os.environ.get("GITHUB_OUTPUT")
+            if out_path:
+                with open(out_path, "a", encoding="utf-8") as fh:
+                    fh.write(f"items={json.dumps(found, ensure_ascii=False)}\nrun={'true' if run else 'false'}\n")
+            print(json.dumps({"found": len(found), "run": run, "titles": [i["title"][:80] for i in found[:10]]}, ensure_ascii=False))
         elif args.cmd == "news-watch":
             from . import news_watch
             payload = {}
             event_path = os.environ.get("GITHUB_EVENT_PATH")
             if event_path and os.path.exists(event_path):
                 payload = json.load(open(event_path, encoding="utf-8")).get("client_payload") or {}
+            # GitHubが代わりに検索して見つけた記事（news-search の結果）を足す
+            extra = os.environ.get("NEWS_FALLBACK_ITEMS")
+            if extra:
+                try:
+                    payload["items"] = list(payload.get("items") or []) + json.loads(extra)
+                except ValueError:
+                    pass
             try:
                 print(json.dumps(news_watch.run(payload), ensure_ascii=False, indent=2))
             except RuntimeError as e:
