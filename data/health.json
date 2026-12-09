@@ -1,14 +1,8 @@
 {
-  "at": "2026-12-09T21:51:14.516422+00:00",
-  "at_jst": "12/10 06:50",
+  "at": "2026-12-09T22:07:45.625786+00:00",
+  "at_jst": "12/10 07:07",
   "ok": false,
   "issues": [
-    {
-      "type": "worker_watch_broken",
-      "parts": {
-        "events_due": "Error: Too many subrequests by single Worker invocation. To configure this limit, refer to https://developers.cloudflare.com/workers/wrangler/configuration/#limits"
-      }
-    },
     {
       "type": "followup_candidates",
       "items": [
@@ -22,7 +16,7 @@
     },
     {
       "type": "many_rejections",
-      "n": 31,
+      "n": 33,
       "reasons": [
         "1行目に数字がない（大きな名前＋一番強い数字1つで言い切る）",
         "データ以外の数字が含まれている: ['1', '2', '9']",
