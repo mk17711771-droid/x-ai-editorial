@@ -1,0 +1,138 @@
+{
+  "id": "20261209-1215-4",
+  "slot_key": "20261209-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-09T06:41:09.319516+00:00",
+  "text": "米FOMCの結果発表は日本時間12/10(木)午前4時直前なのに、市場が驚くほど静かだな。\n\nS&P500現物の$SPYは米国12/8終値で+0.45%。\nHyperliquidの先物でも資金調達率は年率+5.5%（15:39時点）と基準値付近をキープしてる。",
+  "template": "{{f1.headline}}直前なのに、市場が驚くほど静かだな。\n\nS&P500現物の${{f2.symbol}}は{{f2.asof}}で{{f2.change_pct}}。\n{{f42.venue}}の先物でも資金調達率は{{f42.funding_annual}}（{{f42.asof_short}}）と基準値付近をキープしてる。\n\n建玉{{f42.oi}}に対して偏りがないのは、嵐の前のポジション調整ってことかも。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "stock:SPY:quote",
+  "angle": "日本時間12/10早朝のFOMC結果発表を控え、S&P500（$SPY）は+0.45%と底堅い。HIP-3の先物市場でも資金調達率は年率+5.5%と極めて冷静な水準で、嵐の前の静けさを数字で示す。",
+  "scores": {
+    "novelty": 19,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 19,
+    "insight": 18
+  },
+  "total": 96,
+  "fact_ids": [
+    "f2",
+    "f42",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格724.36, 前日比+0.45%, 前日終値721.14, 高値725.8195, 安値719.36",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$724.36",
+        "change_pct": "+0.45%",
+        "prev_close": "$721.14",
+        "high": "$725.82",
+        "low": "$719.36",
+        "asof": "米国12/8終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 724.36,
+        "change_pct": 0.447,
+        "prev_close": 721.14
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-09T06:39:50.469420+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.56%, 価格7209.9, 建玉462773531USD, 24時間出来高206669244USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,210",
+        "change_pct": "-0.56%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/9(水) 15:39時点",
+        "asof_short": "15:39時点"
+      },
+      "raw": {
+        "mark": 7209.9,
+        "change_pct": -0.559,
+        "oi_usd": 462773531,
+        "vol_usd": 206669244,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-09T06:39:56.707642+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    },
+    {
+      "key": "news:fomc-2026-12",
+      "kind": "hl",
+      "asof": "2026-12-09T06:23:59.154555+00:00",
+      "expires_at": "2026-12-09T19:00:00+00:00",
+      "status": "context",
+      "first_reported_at": "2026-11-01T00:00:00Z",
+      "summary": "米連邦準備制度理事会（FRB）が金融政策を決める会合（FOMC）を米国時間12/8〜9に開き、日本時間12/10(木)午前4時に結果（政策金利）を発表する予定。議長の記者会見は午前4時半から。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米FOMCの結果発表は日本時間12/10(木)午前4時",
+        "what": "FRBが金融政策を決める会合（FOMC）の結果を、日本時間12/10(木)午前4時に発表する予定（議長の会見は4時半から）",
+        "status": "予定（結果は未発表）",
+        "who": "米連邦準備制度理事会（FRB）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Federal Reserve（公式の予定表）",
+        "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Federal Reserve（公式の予定表）",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
