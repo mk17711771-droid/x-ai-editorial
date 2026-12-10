@@ -213,6 +213,33 @@ COMMON_TOKENS = {"hyperliquid", "hype", "hip-3", "trade[xyz]", "tradexyz", "trad
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9.\[\]\-]{1,}|[ァ-ヶー]{3,}|\d[\d,.]*億|[一-龥]{2,}氏")
 
 
+# 当事者の名前の言い換え（英語・カタカナ・略称）。どれか1つが本文にあれば同じ当事者とみなす
+ACTOR_ALIASES = [("hyperliquid", "ハイパーリキッド"), ("binance", "バイナンス"), ("coinbase", "コインベース"), ("bybit", "バイビット"),
+                 ("kraken", "クラーケン"), ("blackrock", "ブラックロック"), ("fidelity", "フィデリティ"), ("ripple", "リップル"),
+                 ("tether", "テザー"), ("circle", "サークル"), ("robinhood", "ロビンフッド"), ("frb", "fed", "fomc", "連邦準備"),
+                 ("sec", "証券取引委員会"), ("cftc", "商品先物取引委員会"), ("日銀", "日本銀行", "boj"), ("金融庁", "fsa"),
+                 ("trade[xyz]", "tradexyz", "trade.xyz")]
+
+
+def _actor(headline: str) -> str:
+    """見出しの主語（「Hyperliquid、〜」「FRBが〜」の Hyperliquid・FRB）。分からなければ空。"""
+    h = re.sub(r"^(【[^】]*】\s*)+", "", headline or "").strip()
+    m = re.match(r"([^、。,，\s「」]{2,20}?)(?:、|が|は|，|,)", h)
+    return re.sub(r"^(米|英|日|中|韓|欧)", "", m.group(1)) if m else ""
+
+
+def different_actor(text: str, old_headline: str) -> bool:
+    """前の話題の主語（当事者）が、新しい話の見出し・要約に出てこなければ別の出来事
+    （12/10 「CoinbaseやRippleなど83社、ポスト量子の共通ロードマップ公表」を、12/4「Hyperliquid、耐量子暗号への移行を優先事項として発表」の
+    続報にまとめ、速報にしなかった。「量子」など共通の語があるだけだった）。"""
+    a = _actor(old_headline).lower()
+    if not a:
+        return False
+    low = (text or "").lower()
+    names = next((g for g in ACTOR_ALIASES if any(x in a for x in g)), (a,))
+    return not any(x in low for x in names)
+
+
 def _tokens(text: str) -> set[str]:
     return {t.lower() for t in TOKEN.findall(text or "")} - COMMON_TOKENS
 
@@ -402,8 +429,13 @@ def run(payload: dict | None = None) -> dict:
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
             ref = f"{(prev_f or {}).get('fields', {}).get('headline', '')} {(prev_f or {}).get('summary', '')} {prev_h}"
+            prev_head = (prev_f or {}).get("fields", {}).get("headline", "") or prev_h
+            prev_at = (prev_f or {}).get("asof") or (handled.get(s.get("story_key")) or {}).get("at")
+            # 1日以上前の話題で主語（当事者）が違えば別の出来事（1日以内は言い換えの続報が多いので、二重投稿を避けて今までどおり）
+            old_story = bool(prev_at) and now_utc() - datetime.fromisoformat(prev_at) > timedelta(hours=24)
             if (not (_tokens(text) & _tokens(ref)) and similarity(s.get("headline", ""), ref) < 0.3) \
-                    or different_listing(s.get("headline", ""), ref):
+                    or different_listing(s.get("headline", ""), ref) \
+                    or (old_story and similarity(s.get("headline", ""), prev_head) < 0.3 and different_actor(text, prev_head)):
                 import hashlib
                 s["story_key"] = "story-" + hashlib.sha1(s.get("headline", "").encode()).hexdigest()[:8] + "x"
         # 既に扱った話題と同じ出来事なら、同じ story_key にそろえる（同じニュースを別の話題として二度投稿しない）
@@ -415,12 +447,16 @@ def run(payload: dict | None = None) -> dict:
                          if not different_listing(s.get("headline", ""), f["fields"].get("headline", ""))
                          and (similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
                               or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
-                                  and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}")))), None)
+                                  and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}")
+                                  and not (now_utc() - datetime.fromisoformat(f["asof"]) > timedelta(hours=24)
+                                           and different_actor(text, f["fields"].get("headline", "")))))), None)
             if not same:  # まだ裏取り前（確認中）で知らせた話題とも比べる（11/1 同じKrakenの件を別の名前で2回知らせた）
                 same = next((k for k, h in handled.items() if h.get("headline")
                              and not different_listing(s.get("headline", ""), h["headline"])
                              and now_utc() - datetime.fromisoformat(h["at"]) < timedelta(days=SAME_EVENT_DAYS)
-                             and same_event(text, h["headline"])), None)
+                             and same_event(text, h["headline"])
+                             and not (now_utc() - datetime.fromisoformat(h["at"]) > timedelta(hours=24)
+                                      and different_actor(text, h["headline"]))), None)
             if not same:  # 事件（ハッキング・流出など）の後日談は、日がたっても同じ事件の続報として扱う（自動では出さない）
                 same = same_incident(text, known_keys)
             if same:

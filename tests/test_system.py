@@ -2594,3 +2594,30 @@ def test_lead_that_moved_again_is_not_blocked_by_cooldown(isolated):
         assert not any("主役の銘柄" in e for e in checks.check_text("$SOXLが+17.46%", topic_key="hl:xyz:SOXL:hip3_top"))
     finally:
         checks.MOVED_AGAIN_SYMS.clear()
+
+
+def test_old_story_with_different_actor_is_a_new_event(isolated, monkeypatch):
+    """12/10: 「CoinbaseやRippleなど83社、ポスト量子の共通ロードマップ公表」を、6日前の
+    「Hyperliquid、耐量子暗号への移行を優先事項として発表」の続報にまとめ、速報にしなかった（共通の語は「量子」だけ）。"""
+    from datetime import timedelta
+    from aiedit import news_watch
+    from aiedit.common import now_utc
+    old = "【初】Hyperliquid、耐量子暗号への移行を優先事項として発表"
+    t = (now_utc() - timedelta(days=6)).isoformat()
+    store.write_json("news_facts.json", [{"key": "news:hyperliquid-post-quantum-transition", "asof": t, "status": "posted", "summary": "",
+                                          "fields": {"headline": old}}])
+    store.write_json("news/stories.json", {"hyperliquid-post-quantum-transition": {"at": t, "posts": 1, "posted_or_queued": True,
+                                                                                    "last_post_at": t, "headline": old}})
+    monkeypatch.setattr(news_watch, "triage", lambda *a: [{"story_key": "hyperliquid-post-quantum-transition",
+                        "headline": "CoinbaseやRippleなど83社、ポスト量子の共通ロードマップ公表",
+                        "summary_ja": "CoinbaseやRippleなど暗号資産関連の主要企業83社が、ポスト量子セキュリティに向けた共通ロードマップを公表",
+                        "importance": 4, "buzz_fit": 4, "in_scope": True, "fresh": True, "new_development": True,
+                        "sources": ["NEXTMONEY", "CoinDesk"]}])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_reported_earlier", lambda s: False)
+    news_watch.run({"items": [{"title": "83 crypto firms publish post-quantum roadmap", "source": "CoinDesk"}]})
+    assert not store.read_jsonl("news/followups.jsonl")  # 続報として捨てず、新しい話題として扱う
+    # 1日以内の言い換えの続報は、今までどおり同じ話題（二重投稿を防ぐ）
+    assert not news_watch.different_actor("ハイパーリキッドが量子対策の第2段階を公表", old)
+    assert not news_watch.different_actor("米連邦準備制度、追加利上げも示唆", "FRBが0.25%の利上げを決定")
