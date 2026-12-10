@@ -1,8 +1,14 @@
 {
-  "at": "2026-12-10T07:48:17.528322+00:00",
-  "at_jst": "12/10 16:48",
+  "at": "2026-12-10T08:09:47.033320+00:00",
+  "at_jst": "12/10 17:08",
   "ok": false,
   "issues": [
+    {
+      "type": "worker_watch_broken",
+      "parts": {
+        "feeds": "Error: Decrypt HTTP 503"
+      }
+    },
     {
       "type": "many_rejections",
       "n": 13,
