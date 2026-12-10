@@ -2669,10 +2669,13 @@ def test_numbers_are_collected_on_schedule_without_screenshots(monkeypatch):
     assert numbers.snapshot(now=datetime(2026, 12, 11, 13, 36, tzinfo=JST))["slot"] == 13
     assert calls.count("note") == 2
     now = datetime(2026, 12, 11, 14, 0, tzinfo=JST)
-    from aiedit import store
-    store.append_jsonl("note/dashboard.jsonl", {"date": "2026-12-10", "impressions": 643, "pageviews": 49, "likes": 6})
-    assert "定時集計: フォロワー 40人" in departments.watch_note_growth(now)["report"]
+    # 管理者のスクショ（ダッシュボードの記録）がなくても、noteの数字が部署の報告と日報に出る
+    rep = departments.watch_note_growth(now)
+    assert "noteのフォロワー 40人" in rep["report"] and "公開記事のスキ 合計6" in rep["report"]
+    assert not [x for x in rep["findings"] if "ダッシュボード" in x[1] or "記録されていない" in x[1]]
     assert "定時集計 12/11 13時 フォロワー 1240人" in departments.watch_numbers(now)["report"]
+    msgs = departments.compose_report(now, departments.watch_all(now))
+    assert "note: フォロワー 40人" in msgs[0]
 
 
 def test_midday_numbers_trigger_an_evening_measure(monkeypatch):

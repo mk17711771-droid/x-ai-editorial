@@ -280,9 +280,13 @@ def watch_note(now: datetime) -> dict:
                   and now_utc() - datetime.fromisoformat(c["at"]) < timedelta(hours=24)]
     if recent_bad:
         f.append(("yellow", f"公開後の確認で直す点がある記事 {len(recent_bad)}件（LINEで連絡済み）", "admin"))
-    dash = store.read_jsonl("note/dashboard.jsonl")
-    d = dash[-1] if dash else {}
-    stats = f"・4週間の表示 {d.get('impressions')}・閲覧 {d.get('pageviews')}・スキ {d.get('likes')}" if d else ""
+    # 数字は定時集計（公開の情報）から。管理者のスクショには頼らない（12/10 管理者の指示）
+    snap = next((r for r in reversed(store.read_jsonl("numbers/snapshots.jsonl")) if r.get("note")), {})
+    arts_now = (snap.get("note") or {}).get("articles") or []
+    stats = ""
+    if arts_now:
+        a = arts_now[0]
+        stats = f"・最新の公開記事のスキ {a.get('likes')}・コメント {a.get('comments')}（{_jst(snap['at']):%m/%d %H時}の集計）"
     title = f"最新の記事 {latest.get('id', '')[:8]}「{str(latest.get('title', ''))[:24]}」" if latest else "記事なし"
     return {"report": title + stats, "findings": f}
 
@@ -519,46 +523,38 @@ def watch_experiments(now: datetime) -> dict:
 
 
 def watch_note_growth(now: datetime) -> dict:
-    """note集客部: noteの閲覧・スキが伸びているか（4週間の数字を1週間前と比べる）。"""
-    f: list[tuple] = []
-    dash = [d for d in store.read_jsonl("note/dashboard.jsonl") if d.get("pageviews") is not None]
-    if not dash:
-        return {"report": "noteの数字の記録なし", "findings": [("yellow", "noteの数字（ダッシュボード）が記録されていない", "claude")]}
-    last = dash[-1]
-    week = next((d for d in reversed(dash) if str(d.get("date") or d.get("at", ""))[:10] <= f"{now - timedelta(days=7):%Y-%m-%d}"), None)
-    trend = ""
-    if week:
-        dv = int(last["pageviews"]) - int(week["pageviews"])
-        trend = f"（1週間前より{dv:+d}）"
-        if dv < -max(3, int(week["pageviews"]) // 10):  # 1〜2件の上下は誤差
-            f.append(("yellow", f"noteの4週間の閲覧が1週間前より{-dv}減った", "claude"))
-    # 記事ごとのスキ（公開記事の一覧から note-check が毎日記録。管理者の画面のスクリーンショットがなくても追える）
-    likes = 0
-    for v in (store.read_json("note/stats.json", {}) or {}).values():
-        lk = (v or {}).get("likes") or {}
-        if lk:
-            likes += int(lk[max(lk)] or 0)
-    lk = f"・公開記事のスキ 合計{likes}" if likes else ""
-    # 定時集計（7・13・19・21時。公開の情報。12/10 管理者の指示「スクショを待たず自分で数字を取りに行く」）
+    """note集客部: noteのフォロワー・スキ・コメントが伸びているか（定時集計。公開の情報）。
+    12/10 管理者の指示「スクショを送ったり数字を確認したりしなくていいように、すべて自発的に数字を取りに行って」。
+    表示・閲覧はログインしたダッシュボードにしかないので取らない（ログインを機械に預けない）。"""
     from . import numbers
+    f: list[tuple] = []
     snaps = [r for r in store.read_jsonl("numbers/snapshots.jsonl") if r.get("note")]
-    auto = ""
-    if snaps:
-        nd = numbers.note_delta(now)
-        auto = (f"・定時集計: フォロワー {nd.get('followers')}人"
-                + (f"（{nd['span_days']}日で{nd['followers_delta']:+d}）" if nd.get("span_days") and nd.get("followers_delta") is not None else "")
-                + (f"・スキ{nd['likes_delta']:+d}・コメント{nd['comments_delta']:+d}（{nd['since'][5:]}から）" if nd.get("span_days") else ""))
-        age = now_utc() - datetime.fromisoformat(snaps[-1]["at"])
-        if age > timedelta(hours=10):
-            f.append(("yellow", f"noteの定時集計が{int(age.total_seconds() // 3600)}時間止まっている", "research"))
-        elif nd.get("span_days", 0) >= 7 and (nd.get("followers_delta") or 0) <= 0 and nd.get("likes_delta", 0) + nd.get("comments_delta", 0) <= 0:
-            f.append(("yellow", "noteのフォロワー・スキ・コメントが7日間増えていない", "claude"))
-    elif now.astimezone(JST).hour >= 9:
-        f.append(("yellow", "noteの定時集計がまだ一度も動いていない", "research"))
+    if not snaps:
+        if now.astimezone(JST).hour >= 9:
+            f.append(("yellow", "noteの定時集計がまだ一度も動いていない", "research"))
+        return {"report": "noteの定時集計の記録なし", "findings": f}
+    last = snaps[-1]["note"]
+    nd = numbers.note_delta(now)
+    day = numbers.note_delta(now, days=1)
+    parts = [f"noteのフォロワー {last.get('followers')}人"]
+    if day.get("span_days"):
+        parts.append(f"前日比 フォロワー{(day.get('followers_delta') or 0):+d}・スキ{day['likes_delta']:+d}・コメント{day['comments_delta']:+d}")
+    if nd.get("span_days"):
+        parts.append(f"{nd['span_days']}日で フォロワー{(nd.get('followers_delta') or 0):+d}・スキ{nd['likes_delta']:+d}・コメント{nd['comments_delta']:+d}")
+    parts.append(f"公開記事のスキ 合計{last.get('likes_total')}・コメント 合計{last.get('comments_total')}")
+    age = now_utc() - datetime.fromisoformat(snaps[-1]["at"])
+    if age > timedelta(hours=10):
+        f.append(("yellow", f"noteの定時集計が{int(age.total_seconds() // 3600)}時間止まっている", "research"))
+    elif nd.get("span_days", 0) >= 7 and (nd.get("followers_delta") or 0) <= 0 and nd.get("likes_delta", 0) + nd.get("comments_delta", 0) <= 0:
+        f.append(("yellow", "noteのフォロワー・スキ・コメントが7日間増えていない", "claude"))
     ins = numbers.insights_text()
     m = re.search(r"いちばん反応が取れているテーマは「([^」]+)」", ins)
-    best = f"・反応が取れるテーマ: {m.group(1)}" if m else ""
-    return {"report": f"noteの4週間の閲覧 {last['pageviews']}{trend}・スキ {last.get('likes')}（{last.get('date', '')[5:]}の記録）{lk}{auto}{best}", "findings": f}
+    if m:
+        parts.append(f"反応が取れるテーマ: {m.group(1)}")
+    dash = [d for d in store.read_jsonl("note/dashboard.jsonl") if d.get("date")]
+    if dash and str(dash[-1]["date"]) >= f"{now - timedelta(days=8):%Y-%m-%d}":  # 管理者が送ってくれたときだけの補足
+        parts.append(f"（参考: ダッシュボード {dash[-1]['date'][5:]} 4週間の表示 {dash[-1].get('impressions')}・閲覧 {dash[-1].get('pageviews')}）")
+    return {"report": "・".join(parts), "findings": f}
 
 
 WATCHERS = {
@@ -692,6 +688,17 @@ def compose_report(now: datetime | None = None, rec: dict | None = None) -> list
     p = targets_progress(now)
     if p:
         lines.append(f"目標（{p['period']}）: 表示の平均 {p['avg_impressions']}/{p['target_impressions']}・フォロワー {p['followers']}/{p['target_followers']}")
+    try:  # noteの数字（定時集計。公開の情報。12/10 管理者の指示: スクショや確認をしなくても数字が分かるように）
+        from . import numbers
+        snap = next((r for r in reversed(store.read_jsonl("numbers/snapshots.jsonl")) if r.get("note")), None)
+        if snap:
+            nd = numbers.note_delta(now, days=1)
+            dd = (f"（前日比 フォロワー{(nd.get('followers_delta') or 0):+d}・スキ{nd['likes_delta']:+d}・コメント{nd['comments_delta']:+d}）"
+                  if nd.get("span_days") else "")
+            lines.append(f"note: フォロワー {snap['note'].get('followers')}人・公開記事のスキ 合計{snap['note'].get('likes_total')}"
+                         f"・コメント 合計{snap['note'].get('comments_total')}{dd}")
+    except Exception as e:  # noqa: BLE001  noteの数字が出せなくても日報は送る
+        log.warning("日報のnoteの数字: %s", e)
     msg1 = "\n".join(lines)
 
     depts = rec.get("departments", [])
@@ -709,6 +716,13 @@ def compose_report(now: datetime | None = None, rec: dict | None = None) -> list
         entries = [ln for ln in exp.read_text(encoding="utf-8").splitlines() if ln.startswith("- 【")]
         if entries:
             nxt = "\n\n🔧 数字・改善部: いま試していること\n" + entries[-1][2:][:300]
+    # 今日直したこと（incidents.md の今日の行。管理者が「どうなってる？」と聞かなくても分かるように。12/10）
+    inc = store.DATA_DIR / "improve/incidents.md"
+    fixed = [ln[2:] for ln in (inc.read_text(encoding="utf-8").splitlines() if inc.exists() else [])
+             if ln.startswith(f"- {now.month}/{now.day} ")]
+    if fixed:
+        nxt += f"\n\n🛠 今日直したこと {len(fixed)}件（原因を直して再発防止の仕組みを入れた）\n" + "\n".join(
+            "・" + re.split(r"。|原因", x, maxsplit=1)[0][:70] for x in fixed[-4:])
     msg3 = ("👀 見張りの指摘と自動の対処\n" + ("\n".join(notes[:15]) if notes else "指摘なし（全部署🟢）") + nxt
             + "\n\n✅ 対処はすべて自動です（再起動・数字の対策・Claudeの定期点検での修理）。"
               "あなたの操作が必要なとき（残高・キーなど）だけ、別のLINEでお願いします。")
