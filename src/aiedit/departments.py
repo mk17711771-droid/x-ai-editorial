@@ -489,9 +489,11 @@ def watch_experiments(now: datetime) -> dict:
     trying = [ln for ln in lines if "試み" in ln[:30] and "判定済み" not in ln[:40] and "中止" not in ln[:40]]
     overdue = []
     for ln in trying:
-        m = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2})時)?に判定", ln)
-        if not m:
+        # 判定日を延ばしたときは同じ行の後ろに書き足すので、一番後ろの「M/D[ H時]に判定」を使う
+        ms = list(re.finditer(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2})時)?に(?:最終)?判定", ln))
+        if not ms:
             continue
+        m = ms[-1]
         try:
             due = datetime(now.year, int(m.group(1)), int(m.group(2)), int(m.group(3) or 21), tzinfo=JST)
         except ValueError:
