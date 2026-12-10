@@ -32,6 +32,7 @@ X（@satoshikun_666「カリスマ」）と note（https://note.com/charisma_hl�
 - **🔴🟡は自動で対処する（管理者の指示 12/9「🔴要対応が出たら自動で解決して、私の負担はないように」）**。見張りの指摘には必ず対処の種類（fix）を付ける（`src/aiedit/remedies.py`）:
   止まった処理 → その場で再起動（間隔・1日の上限つき）／数字の目標 → 数字の対策（`data/departments/measures.json`。編集長への指示に入る・期限つき）／
   コードの修理 → Claudeの定期点検で直す（status.json の fix が claude のもの）。数字の対策は期間が終わって24時間後に**自動で判定**し（`judge_measures`。experiments.md に「自動判定・判定済み」）、効かなかったものは7日間使わない。
+  Claudeの点検で原因を直した指摘は `data/departments/resolved.json`（dept・match＝指摘の文の一部・until・note）に入れる。元のデータが古くなるまで同じ指摘が「これから直す」と日報に出続けるのを防ぐ（件数まで match に入れるので、新しく同じ問題が起きればまた出る）。
 - **予定表は自動で最新にする（管理者の指示 12/9「私が何もしなくても常に最新を」）**: 決算（Finnhub・大きな名前）とFOMC（FRBの公式の予定表）は見回りで1日1回 `events.sync()`。CPI・雇用統計はBLSの公式の予定表から2027年11月分まで登録済み（BLSはプログラムからの取得を断るため）。45日先（FOMCは60日先）までに次がなくなると見張りが知らせる。日報は「🔴問題あり→🔧自動で対処」と書き、管理者に作業を求めない。新しい指摘を足すときも fix を必ず付ける（テスト `test_every_red_or_yellow_gets_an_automatic_fix`）。
 - 毎晩21時台に、今日の数字（その日の投稿の metrics-now を1回）・各部署の報告・見張りの指摘・いま試していることを、LINEで1通（吹き出し3つ）にまとめて送る（`dept-report`。控えは `data/departments/reports/`）。
 - 週次・月次の改善会議は、各部署の報告と見張りの記録（departments）を材料にして、改善策の担当を部署名で決める。

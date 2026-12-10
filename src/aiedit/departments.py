@@ -542,11 +542,26 @@ WATCHERS = {
 }
 
 
+def _resolved(now: datetime) -> list[dict]:
+    """Claudeの定期点検で原因を直した指摘（data/departments/resolved.json の dept・match・until・note）。
+    元のデータが古くなるまで（例: 24時間）同じ指摘が出続け、日報で「これから直す」と見えてしまうのを防ぐ（12/10 FOMCの遅れの🟡）。
+    match は指摘の文の一部（件数まで含めて書くので、新しく同じ種類の問題が起きれば文が変わってまた出る）。"""
+    out = []
+    for x in store.read_json("departments/resolved.json", []) or []:
+        try:
+            if datetime.fromisoformat(x["until"]) > now and x.get("match"):
+                out.append(x)
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
 def watch_all(now: datetime | None = None) -> dict:
     """全部署の見張りを動かし、監視統括部がまとめる（見回りのたびに呼ぶ）。"""
     now = (now or now_utc()).astimezone(JST)
     depts = config().get("departments") or []
     prev = {d["id"]: d for d in (store.read_json("departments/status.json", {}) or {}).get("departments", [])}
+    resolved = _resolved(now)
     out = []
     for d in depts:
         if d["id"] == "hq":
@@ -557,6 +572,10 @@ def watch_all(now: datetime | None = None) -> dict:
         except Exception as e:  # noqa: BLE001  1人の見張りが倒れても、ほかの見張りと統括は動かす
             log.warning("%sの見張りが失敗: %s", d["name"], e)
             r = {"report": "（見張りの処理が失敗）", "findings": [("red", f"見張りが動けなかった: {type(e).__name__}: {str(e)[:80]}", "claude")]}
+        done = [x for x in resolved if x.get("dept") == d["id"] and any(x["match"] in t[1] for t in r["findings"])]
+        if done:
+            r = {"report": r["report"] + "・直した指摘: " + "／".join(x.get("note", "")[:60] for x in done),
+                 "findings": [t for t in r["findings"] if not any(x["match"] in t[1] for x in done)]}
         status = _status(r["findings"])
         since = prev.get(d["id"], {}).get("red_since") if status == "red" else None
         out.append({"id": d["id"], "name": d["name"], "watcher": d.get("watcher", ""), "status": status,

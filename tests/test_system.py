@@ -2626,3 +2626,26 @@ def test_old_story_with_different_actor_is_a_new_event(isolated, monkeypatch):
     # 1日以内の言い換えの続報は、今までどおり同じ話題（二重投稿を防ぐ）
     assert not news_watch.different_actor("ハイパーリキッドが量子対策の第2段階を公表", old)
     assert not news_watch.different_actor("米連邦準備制度、追加利上げも示唆", "FRBが0.25%の利上げを決定")
+
+
+def test_resolved_findings_are_not_reported_as_open(isolated):
+    # 12/10 FOMCの遅れ（137分）の🟡が、仕組みを直した後も24時間「これから直す」と日報に出続けた
+    from datetime import datetime
+    from aiedit import departments
+    from aiedit.common import JST
+    now = datetime(2026, 12, 10, 18, 30, tzinfo=JST)
+    store.write_json("departments/resolved.json", [{"dept": "breaking", "match": "1件（最大137分）", "until": "2026-12-11T08:00:00+09:00",
+                                                     "note": "予定の結果の見張りを入れた"}])
+    assert departments._resolved(now) and not departments._resolved(datetime(2026, 12, 11, 9, tzinfo=JST))
+    orig = departments.WATCHERS.get("breaking")
+    departments.WATCHERS["breaking"] = lambda n: {"report": "今日の速報 2件", "findings": [("yellow", "ネットに出てから投稿まで1時間を超えた速報 1件（最大137分）", "claude")]}
+    try:
+        out = departments.watch_all(now)
+        b = next(d for d in out["departments"] if d["id"] == "breaking")
+        assert b["status"] == "green" and "直した指摘" in b["report"]
+        # 新しく同じ種類の問題が起きれば（件数・分が変わる）、また出る
+        departments.WATCHERS["breaking"] = lambda n: {"report": "", "findings": [("yellow", "ネットに出てから投稿まで1時間を超えた速報 2件（最大150分）", "claude")]}
+        b = next(d for d in departments.watch_all(now)["departments"] if d["id"] == "breaking")
+        assert b["status"] == "yellow"
+    finally:
+        departments.WATCHERS["breaking"] = orig
