@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-10T12:03:37.308869+00:00",
-  "at_jst": "12/10 21:03",
+  "at": "2026-12-10T12:07:36.333190+00:00",
+  "at_jst": "12/10 21:07",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 11回・ニュース 140件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +13.24%・XYZ100 +0.83%・QQQ +0.61%",
+      "report": "市場の観測 11回・ニュース 140件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +12.19%・XYZ100 +0.75%・QQQ +0.61%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -27,7 +27,7 @@
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 6件（主役: MU・SOXL・SP500）・一番通じる主役 2件・チェックで破棄した案 58件",
+      "report": "今日の投稿 7件（主役: MU・SOXL・SP500・QQQ）・一番通じる主役 3件・チェックで破棄した案 73件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -37,7 +37,7 @@
       "name": "校閲部",
       "watcher": "品質の見張り",
       "status": "green",
-      "report": "削除 3件（7日）・今日見つけたミスを仕組みにした件数 7件",
+      "report": "削除 3件（7日）・今日見つけたミスを仕組みにした件数 8件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -47,7 +47,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 5/6件",
+      "report": "図つきの投稿 6/7件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -105,15 +105,9 @@
       "id": "system",
       "name": "システム保守部",
       "watcher": "稼働の見張り",
-      "status": "red",
-      "report": "失敗した処理 1件・停止 あり",
+      "status": "yellow",
+      "report": "失敗した処理 1件・停止 なし",
       "findings": [
-        {
-          "level": "red",
-          "text": "halted: X API認証・権限エラー: 403: <!DOCTYPE html><html lang=\"en-US\"><head>",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
-        },
         {
           "level": "yellow",
           "text": "error: generate",
@@ -127,7 +121,7 @@
           "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
         }
       ],
-      "red_since": "2026-12-10T20:53:34.858416+09:00",
+      "red_since": null,
       "auto": [
         "Claudeの定期点検（0時台）で原因を直して仕組みにする"
       ]
@@ -196,7 +190,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴2部署・🟡1部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
       "findings": [],
       "red_since": null,
       "auto": []
