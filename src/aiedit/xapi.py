@@ -1,6 +1,8 @@
 """X公式API v2 での投稿（OAuth 1.0a ユーザー認証）。"""
 from __future__ import annotations
 
+import time
+
 import requests
 from requests_oauthlib import OAuth1
 
@@ -23,6 +25,21 @@ class XCreditsError(Exception):
 
 class XPostError(Exception):
     pass
+
+
+class XBlockedError(XPostError):
+    """Xの手前（Cloudflare）の一時的な遮断（403/503 の「Just a moment...」のページ）。X本体には届いていないので
+    認証の問題ではなく、自動運用を止めない（12/10 20:52 これを認証エラーと誤って全体を停止し、夜の長文が出なかった）。"""
+
+
+BLOCK_WAITS = (20, 60)  # 遮断されたときの待ち（秒）。X本体に届いていないので、重複投稿の心配なく出し直せる
+
+
+def is_blocked(r) -> bool:
+    """X APIのJSONではなく、Cloudflareの確認ページ（HTML）が返ってきた。"""
+    body = (getattr(r, "text", "") or "")[:2000].lower()
+    return getattr(r, "status_code", 0) in (403, 429, 503) and ("just a moment" in body or "cf-chl" in body
+                                                                 or body.lstrip().startswith("<!doctype html") or "<html" in body[:200])
 
 
 def _auth() -> OAuth1:
@@ -63,16 +80,22 @@ def post(text: str, reply_to: str | None = None, media_ids: list[str] | None = N
         body["quote_tweet_id"] = quote_id  # 引用投稿（公式の発表を引用すると、その投稿を見ている人にも届く）
     elif media_ids:
         body["media"] = {"media_ids": media_ids}
-    for attempt in range(2):
+    for attempt in range(2 + len(BLOCK_WAITS)):
         try:
             r = requests.post(f"{API}/tweets", json=body, auth=_auth(), timeout=30)
-            break
         except requests.ConnectionError:
-            if attempt == 1:
+            if attempt >= 1:
                 raise
+            continue
+        if is_blocked(r) and attempt < len(BLOCK_WAITS):
+            time.sleep(BLOCK_WAITS[attempt])
+            continue
+        break
     else:  # pragma: no cover
         raise XPostError("unreachable")
 
+    if is_blocked(r):
+        raise XBlockedError(f"Xの手前の一時的な遮断（{r.status_code}・Just a moment）。少し待って出し直す")
     if r.status_code in (401, 403):
         if "duplicate" in r.text.lower():
             raise XPostError(f"重複投稿として拒否されました: {r.text[:300]}")
@@ -91,6 +114,8 @@ def post(text: str, reply_to: str | None = None, media_ids: list[str] | None = N
 
 def delete(tweet_id: str) -> None:
     r = requests.delete(f"{API}/tweets/{tweet_id}", auth=_auth(), timeout=30)
+    if is_blocked(r):
+        raise XBlockedError(f"Xの手前の一時的な遮断（{r.status_code}）")
     if r.status_code in (401, 403):
         raise XAuthError(f"{r.status_code}: {r.text[:300]}")
     if r.status_code >= 400:

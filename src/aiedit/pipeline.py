@@ -957,7 +957,15 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if auto_picks:
         # 1案目が投稿直前の確認で使えなくなったら、次の案を出す（11/6 12時 1案目が「データが古い」で止まり、2案目が残ったまま枠を落とした）
         for d in auto_picks:
-            if publish(d["id"], "approve", decided_by="auto") not in ("stale", "rejected"):
+            try:
+                res = publish(d["id"], "approve", decided_by="auto")
+            except xapi.XBlockedError as e:
+                # Xの手前の一時的な遮断（12/10 20:52）。全体は止めず、10分後に同じ枠をやり直す
+                log.warning("投稿がXの手前で一時的に遮断されました。枠をやり直します: %s", e)
+                if slot["id"] not in ("news", "newslong"):
+                    schedule_slot_retry(slot, key)
+                break
+            if res not in ("stale", "rejected"):
                 break
     else:
         line.send_approval_request(drafts, cfg["limits"]["draft_expiry_hours"])

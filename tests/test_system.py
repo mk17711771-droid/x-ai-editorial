@@ -2703,3 +2703,44 @@ def test_note_insights_find_what_gets_numbers(monkeypatch):
     assert "いちばん反応が取れているテーマは「BTC・ビットコイン」" in text
     assert "まねしない" in text
     assert "noteで数字を取っている記事の傾向" in note_article.pipeline_playbook("指示")
+
+
+def test_cloudflare_challenge_is_not_an_auth_error(monkeypatch):
+    """12/10 20:52 X APIの手前（Cloudflare）が「Just a moment...」のページ（403）を返したのを認証エラーとして扱い、
+    自動運用を全部止めて夜の長文を落とした。遮断は待って出し直し、それでもだめなら枠のやり直しに回す（全体は止めない）。
+    止まっていた場合も、見回りが自動で再開する。"""
+    from aiedit import health, store, xapi
+
+    class R:
+        def __init__(self, code, text):
+            self.status_code, self.text = code, text
+
+        def json(self):
+            return {"data": {"id": "999"}}
+
+    page = '<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title>'
+    seq = [R(403, page), R(200, "{}")]
+    monkeypatch.setattr(xapi.requests, "post", lambda *a, **k: seq.pop(0))
+    monkeypatch.setattr(xapi.time, "sleep", lambda s: None)
+    monkeypatch.setattr(xapi, "_auth", lambda: None)
+    assert xapi.post("本文") == "999"  # 一度遮断されても、待って出し直せば投稿できる
+    monkeypatch.setattr(xapi.requests, "post", lambda *a, **k: R(403, page))
+    import pytest
+    with pytest.raises(xapi.XBlockedError):
+        xapi.post("本文")
+    assert not issubclass(xapi.XBlockedError, xapi.XAuthError) and issubclass(xapi.XBlockedError, xapi.XPostError)
+    # 本当の認証エラー（JSON）は従来どおり止める
+    monkeypatch.setattr(xapi.requests, "post", lambda *a, **k: R(403, '{"title":"Forbidden","detail":"not permitted"}'))
+    with pytest.raises(xapi.XAuthError):
+        xapi.post("本文")
+    # 遮断で止まっていたら、見回りが自動で再開する
+    store.halt("X API認証・権限エラー: 403: " + page)
+    monkeypatch.setattr(health, "missed_slots", lambda now: [])
+    monkeypatch.setattr(health, "worker_checks", lambda: [])
+    monkeypatch.setattr(health, "system_audit", lambda: [])
+    monkeypatch.setattr(health, "failed_runs", lambda: [])
+    try:
+        out = health.run()
+    except Exception:  # noqa: BLE001  ほかの点検の失敗はこのテストの対象外
+        out = None
+    assert not store.state().get("halted")

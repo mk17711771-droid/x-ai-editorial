@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import re
+
 from datetime import datetime, timedelta
 
 import requests
@@ -251,6 +253,11 @@ def run() -> dict:
                 log.warning("note記事の作り直しの起動に失敗: %s", e)
 
     st = store.state()
+    if st.get("halted") and re.search(r"just a moment|<!doctype html|一時的な遮断", st.get("halt_reason", ""), re.I):
+        # Xの手前（Cloudflare）の一時的な遮断で止まったもの。認証の問題ではないので自動で再開する（12/10 20:52 の反省）
+        store.resume()
+        actions.append("Xの手前の一時的な遮断で止まっていた自動運用を再開")
+        st = store.state()
     if st.get("halted"):
         issues.append({"type": "halted", "reason": st.get("halt_reason", "")})
 
