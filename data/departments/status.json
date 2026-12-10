@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-10T11:36:05.614520+00:00",
-  "at_jst": "12/10 20:36",
+  "at": "2026-12-10T11:53:35.350669+00:00",
+  "at_jst": "12/10 20:53",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 10回・ニュース 135件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +12.11%・XYZ100 +0.70%・QQQ +0.61%",
+      "report": "市場の観測 10回・ニュース 135件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +13.24%・XYZ100 +0.83%・QQQ +0.61%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -27,7 +27,7 @@
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 6件（主役: MU・SOXL・SP500）・一番通じる主役 2件・チェックで破棄した案 34件",
+      "report": "今日の投稿 6件（主役: MU・SOXL・SP500）・一番通じる主役 2件・チェックで破棄した案 58件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -67,7 +67,7 @@
       "name": "note編集部",
       "watcher": "記事の見張り",
       "status": "green",
-      "report": "最新の記事 20261209「【急落の裏側】BTC$47,509で出た歪み」・4週間の表示 583・閲覧 47・スキ 4",
+      "report": "最新の記事 20261209「【急落の裏側】BTC$47,509で出た歪み」・4週間の表示 643・閲覧 49・スキ 6",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -105,11 +105,32 @@
       "id": "system",
       "name": "システム保守部",
       "watcher": "稼働の見張り",
-      "status": "green",
-      "report": "失敗した処理 0件・停止 なし",
-      "findings": [],
-      "red_since": null,
-      "auto": []
+      "status": "red",
+      "report": "失敗した処理 1件・停止 あり",
+      "findings": [
+        {
+          "level": "red",
+          "text": "halted: X API認証・権限エラー: 403: <!DOCTYPE html><html lang=\"en-US\"><head>",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
+        },
+        {
+          "level": "yellow",
+          "text": "error: generate",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
+        },
+        {
+          "level": "yellow",
+          "text": "workflow_failed: generate-drafts",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
+        }
+      ],
+      "red_since": "2026-12-10T20:53:34.858416+09:00",
+      "auto": [
+        "Claudeの定期点検（21時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "events",
@@ -155,7 +176,7 @@
       "name": "実験部",
       "watcher": "判定の見張り",
       "status": "green",
-      "report": "試している最中 8件・判定待ちを過ぎたもの 0件",
+      "report": "試している最中 9件・判定待ちを過ぎたもの 0件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -164,18 +185,27 @@
       "id": "note_growth",
       "name": "note集客部",
       "watcher": "閲覧の見張り",
-      "status": "green",
-      "report": "noteの4週間の閲覧 47（1週間前より-1）・スキ 4（12-04の記録）・公開記事のスキ 合計19",
-      "findings": [],
+      "status": "yellow",
+      "report": "noteの4週間の閲覧 49（1週間前より+1）・スキ 6（12-10の記録）・公開記事のスキ 合計19・反応が取れるテーマ: BTC・ビットコイン",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "noteの定時集計がまだ一度も動いていない",
+          "fix": "research",
+          "auto": "市場の観測・ニュースの収集・反応の計測をもう一度起動（20:53）"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "市場の観測・ニュースの収集・反応の計測をもう一度起動（20:53）"
+      ]
     },
     {
       "id": "hq",
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
+      "report": "見張り 15人が点検・🔴2部署・🟡2部署・自動の対処 4件",
       "findings": [],
       "red_since": null,
       "auto": []
