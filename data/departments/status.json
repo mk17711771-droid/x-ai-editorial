@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T05:06:23.723526+00:00",
-  "at_jst": "12/10 14:06",
+  "at": "2026-12-10T05:15:56.843798+00:00",
+  "at_jst": "12/10 14:15",
   "departments": [
     {
       "id": "scout",
@@ -154,20 +154,11 @@
       "id": "experiments",
       "name": "実験部",
       "watcher": "判定の見張り",
-      "status": "yellow",
-      "report": "試している最中 8件・判定待ちを過ぎたもの 1件",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "判定日を過ぎた試み: 【12/9 15時〜・試み】",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-        }
-      ],
+      "status": "green",
+      "report": "試している最中 8件・判定待ちを過ぎたもの 0件",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-      ]
+      "auto": []
     },
     {
       "id": "note_growth",
@@ -184,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
