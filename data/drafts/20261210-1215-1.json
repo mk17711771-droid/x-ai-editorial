@@ -1,0 +1,104 @@
+{
+  "id": "20261210-1215-1",
+  "slot_key": "20261210-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "posted",
+  "created_at": "2026-12-10T03:30:23.396490+00:00",
+  "text": "$SP500先物の資金調達率が年率+1.3%まで落ち着いてる。\n\n米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分。\n\n発表を前に、市場が完全に「待ち」の姿勢に入ってるな。\n建玉約4.6億ドルがあるのに需給の偏りがないのは、発表後の反動が大きくなるフラグかも。",
+  "template": "${{f42.coin}}先物の資金調達率が年率{{f42.funding_annual}}まで落ち着いてる。\n\n{{f3.headline}}。\n\n発表を前に、市場が完全に「待ち」の姿勢に入ってるな。\n建玉{{f42.oi}}があるのに需給の偏りがないのは、発表後の反動が大きくなるフラグかも。\nこのフラットな構えがどう崩れるか、今夜の反応で答え合わせだな。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:market_stance",
+  "angle": "今夜の米消費者物価指数（CPI）発表を前に、S&P500の先物市場では資金調達率が年率+1.3%と「嵐の前の静けさ」にある。タカ派なFOMC通過後も市場が冷静さを保っている歪みを数字で可視化します。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 19,
+    "insight": 15
+  },
+  "total": 91,
+  "fact_ids": [
+    "f3",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "event:us-cpi-2026-11",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-10T03:28:24.178216+00:00",
+      "expires_at": "2026-12-10T22:30:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分",
+        "what": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）",
+        "status": "予定（結果は未発表）",
+        "who": "米労働統計局（BLS）"
+      },
+      "raw": {},
+      "source": {
+        "name": "BLS（公式の発表予定）",
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.02%, 価格7212.0, 建玉462468822USD, 24時間出来高637395490USD, 資金調達率(年率)+1.3%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,212",
+        "change_pct": "+0.02%",
+        "oi": "約4.6億ドル",
+        "volume": "約6.4億ドル",
+        "funding_annual": "+1.3%",
+        "asof": "日本時間12/10(木) 12:28時点",
+        "asof_short": "12:28時点"
+      },
+      "raw": {
+        "mark": 7212.0,
+        "change_pct": 0.024,
+        "oi_usd": 462468822,
+        "vol_usd": 637395490,
+        "funding_annual_pct": 1.29
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-10T03:28:29.031447+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BLS（公式の発表予定）",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2130867714684289033",
+  "posted_at": "2026-12-10T03:30:27.671402+00:00"
+}
