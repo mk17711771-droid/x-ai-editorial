@@ -1,0 +1,119 @@
+{
+  "id": "20261210-1000-3",
+  "slot_key": "20261210-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-10T01:25:05.841463+00:00",
+  "text": "$SOXSの建玉が24時間で-48.6%と激減。\n\n10:22時点でSOXS先物の価格は-10.56%安の$48.85。\n建玉が約379万ドルまで縮小していて、価格下落に加えて売りポジションの決済が走っている印象だな。\n次はこの解消がどこまで続くか見ておきたい。",
+  "template": "${{f23.symbol}}の建玉が24時間で{{f23.oi_change_pct}}と激減。\n\n{{f23.asof_short}}時点で${{f23.symbol}}先物の価格は{{f23.change_pct}}安の{{f23.price}}。\n建玉が{{f23.oi}}まで縮小していて、価格下落に加えて売りポジションの決済が走っている印象だな。\n次はこの解消がどこまで続くか見ておきたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXS:oi_change",
+  "angle": "半導体ベア3倍先物$SOXSの建玉が24時間で-48.6%と急減し、価格下落（-10.56%）とともにベアポジションの手仕舞いが加速している動きを追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f14",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXS:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: SOXS（HIP-3株式等先物） 24時間騰落率-10.56%, 価格48.854, 建玉3786322USD, 24時間出来高27760812USD, 資金調達率(年率)+449.6%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$48.85",
+        "change_pct": "-10.56%",
+        "oi": "約379万ドル",
+        "volume": "約2,776万ドル",
+        "funding_annual": "+449.6%",
+        "asof": "日本時間12/10(木) 10:22時点",
+        "asof_short": "10:22時点"
+      },
+      "raw": {
+        "mark": 48.854,
+        "change_pct": -10.565,
+        "oi_usd": 3786322,
+        "vol_usd": 27760812,
+        "funding_annual_pct": 449.61,
+        "us_change_pct": -11.007
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-10T01:22:38.899407+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:SOXS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-48.6%: SOXS（HIP-3株式等先物） 24時間騰落率-10.56%, 価格48.854, 建玉3786322USD, 24時間出来高27760812USD, 資金調達率(年率)+449.6%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$48.85",
+        "change_pct": "-10.56%",
+        "oi": "約379万ドル",
+        "volume": "約2,776万ドル",
+        "funding_annual": "+449.6%",
+        "asof": "日本時間12/10(木) 10:22時点",
+        "asof_short": "10:22時点",
+        "oi_change_pct": "-48.6%"
+      },
+      "raw": {
+        "mark": 48.854,
+        "change_pct": -10.565,
+        "oi_usd": 3786322,
+        "vol_usd": 27760812,
+        "funding_annual_pct": 449.61,
+        "us_change_pct": -11.007,
+        "oi_change_pct": -48.6
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-10T01:22:38.899606+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
