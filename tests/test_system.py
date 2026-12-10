@@ -2562,3 +2562,13 @@ def test_google_refusal_falls_back_to_github_search(isolated, monkeypatch):
     store.write_json("news/seen.json", {news_watch._id(found[0]["title"]): now_utc().isoformat()})
     assert not news_watch.fallback_needs_watch({}, found)          # 既に見た記事だけなら動かさない
     assert news_watch.fallback_needs_watch({"items": [{"title": "x"}]}, found)
+
+
+def test_high_low_must_be_labeled():
+    # 12/10 07:53「③ MU現物の$739.76に向けた動き」: 当日の高値を「高値」と書かず、上の行の価格$739.08と区別できなかった
+    from aiedit import checks
+    facts = {"f14": {"fields": {"high": "$739.76", "low": "$664.01", "price": "$739.08"}}}
+    assert any("高値" in e for e in checks.check_template("③ MU現物の{{f14.high}}に向けた動き", facts))
+    assert not any("高値" in e for e in checks.check_template("MUは高値{{f14.high}}をつけた", facts))
+    assert any("安値" in e for e in checks.check_template("下は{{f14.low}}まで", facts))
+    assert not any("安値" in e for e in checks.check_template("安値は{{f14.low}}", facts))

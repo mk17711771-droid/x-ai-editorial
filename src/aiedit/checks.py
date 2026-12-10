@@ -368,6 +368,14 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 「変化率は{{fN.change_pct}}」: 何の変化か分からない（12/7 12:31 KORU「変化率は+0.81%と静か」。価格の24時間の変化）
     if re.search(r"(?<![価格建玉出来高のる])変化率\s*[はがも]?\s*\{\{\s*f\d+\.change_pct\s*\}\}", template):
         errors.append("「変化率は{{…change_pct}}」だけでは何の変化か伝わらない。「価格は24時間で{{…change_pct}}」のように主語を書く")
+    # 高値・安値・前日終値は、そう書かないと「今の価格」と区別できない
+    # （12/10 07:53「③ MU現物の$739.76に向けた動き」: 当日の高値。上の行の価格$739.08と並んで何の数字か伝わらなかった）
+    for m in re.finditer(r"\{\{\s*f\d+\.(high|low|prev_close)\s*\}\}", template):
+        around = PLACEHOLDER.sub("", template[max(0, m.start() - 14):m.start()] + template[m.end():m.end() + 6])
+        need = {"high": r"高値|最高|上値", "low": r"安値|最安|下値", "prev_close": r"前日|終値"}[m.group(1)]
+        if not re.search(need, around):
+            word = {"high": "高値", "low": "安値", "prev_close": "前日終値"}[m.group(1)]
+            errors.append(f"{{{{…{m.group(1)}}}}}（{word}）を「{word}」と書かずに使っている。今の価格と区別できるように「{word}{{{{…{m.group(1)}}}}}」と書く")
     if re.search(r"\{\{\s*f\d+\.\w+\s*\}\}\s*(を)?\s*(以上|超え|超)", template):  # 11/28「+4.52%を超える上昇」
         errors.append("差し込んだ数字に「以上・超」を付けている（材料の値そのままで書く）")
     for m in re.finditer(r"合計\s*\{\{\s*(f\d+)\.(\w+)\s*\}\}", template):
