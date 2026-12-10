@@ -1,0 +1,178 @@
+{
+  "id": "20261210-2030-2",
+  "slot_key": "20261210-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-10T12:06:20.278253+00:00",
+  "text": "ナスダック100（$QQQ）が堅調に推移し、AMDが前日比+4.51%と買われる裏で、なぜHIP-3のS&P500先物には慎重な構えが残るのか。\n\n【いま起きていること】\nハイテク関連の現物株が上昇する一方で、Hyperliquidの株式先物市場（HIP-3）では、主要な指数先物が小幅なマイナスとなり、方向感の定まらない値動きとなっている。\n\n【数字で確認】\n米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分。\n・AMD現物：価格$437.85（米国12/9終値、前日終値比+4.51%）\n・QQQ現物：価格$653.69（米国12/9終値、前日終値比+0.61%）\n・SP500先物（HIP-3）：価格$7,212（日本時間12/10(木) 21:04時点）\n・同先物騰落率：-0.03%\n・同先物建玉：約4.6億ドル\n・同先物出来高：約6.6億ドル\n・同先物資金調達率：年率+5.5%\n\n【需給のねじれを解く】\n個別株や主要な指数がプラス圏で推移しているのに対し、HIP-3のS&P500先物は騰落率が-0.03%とほぼ動いていない。\n資金調達率も年率+5.5%と平常時の水準を維持しており、建玉約4.6億ドルという規模に対して極端な偏りは見られない。\n現物側の買いが先行している局面において、先物側では主要な経済指標の発表を目前にして積極的なポジション取りを手控える動きが広がっているとみている。\n\n【次に見るポイント】\n① SP500先物の価格$7,212が小幅なマイナス圏からどちらに抜けるか\n② 資金調達率年率+5.5%の水準が維持されるか\n③ 建玉約4.6億ドルの動向",
+  "template": "ナスダック100（${{f3.symbol}}）が堅調に推移し、${{f6.symbol}}が前日比{{f6.change_pct}}と買われる裏で、なぜHIP-3のS&P500先物には慎重な構えが残るのか。\n\n【いま起きていること】\nハイテク関連の現物株が上昇する一方で、Hyperliquidの株式先物市場（HIP-3）では、主要な指数先物が小幅なマイナスとなり、方向感の定まらない値動きとなっている。\n\n【数字で確認】\n{{f1.headline}}。\n・AMD現物：価格{{f6.price}}（{{f6.asof}}、{{f6.basis}}{{f6.change_pct}}）\n・QQQ現物：価格{{f3.price}}（{{f3.asof}}、{{f3.basis}}{{f3.change_pct}}）\n・{{f40.coin}}先物（HIP-3）：価格{{f40.price}}（{{f40.asof}}）\n・同先物騰落率：{{f40.change_pct}}\n・同先物建玉：{{f40.oi}}\n・同先物出来高：{{f40.volume}}\n・同先物資金調達率：{{f40.funding_annual}}\n\n【需給のねじれを解く】\n個別株や主要な指数がプラス圏で推移しているのに対し、HIP-3のS&P500先物は騰落率が{{f40.change_pct}}とほぼ動いていない。\n資金調達率も年率{{f40.funding_annual}}と平常時の水準を維持しており、建玉{{f40.oi}}という規模に対して極端な偏りは見られない。\n現物側の買いが先行している局面において、先物側では主要な経済指標の発表を目前にして積極的なポジション取りを手控える動きが広がっているとみている。\n\n【次に見るポイント】\n① {{f40.coin}}先物の価格{{f40.price}}が小幅なマイナス圏からどちらに抜けるか\n② 資金調達率年率{{f40.funding_annual}}の水準が維持されるか\n③ 建玉{{f40.oi}}の動向",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "ナスダック100（$QQQ）が堅調に推移し、アドバンスト・マイクロ・デバイセズ（$AMD）が前日比+4.51%と買われる中で、なぜHIP-3のS&P500先物には慎重な構えが残るのか。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f6",
+    "f3",
+    "f40",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格437.85, 前日比+4.51%, 前日終値418.96, 高値438.28, 安値414.67",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$437.85",
+        "change_pct": "+4.51%",
+        "prev_close": "$418.96",
+        "high": "$438.28",
+        "low": "$414.67",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 437.85,
+        "change_pct": 4.509,
+        "prev_close": 418.96
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-10T12:04:05.632167+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格653.69, 前日比+0.61%, 前日終値649.73, 高値655.39, 安値641.4",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$653.69",
+        "change_pct": "+0.61%",
+        "prev_close": "$649.73",
+        "high": "$655.39",
+        "low": "$641.40",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 653.69,
+        "change_pct": 0.61,
+        "prev_close": 649.73
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-10T12:04:05.395945+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.03%, 価格7212.0, 建玉455143175USD, 24時間出来高664076140USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,212",
+        "change_pct": "-0.03%",
+        "oi": "約4.6億ドル",
+        "volume": "約6.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/10(木) 21:04時点",
+        "asof_short": "21:04時点"
+      },
+      "raw": {
+        "mark": 7212.0,
+        "change_pct": -0.029,
+        "oi_usd": 455143175,
+        "vol_usd": 664076140,
+        "funding_annual_pct": 5.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-10T12:04:11.425135+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    },
+    {
+      "key": "event:us-cpi-2026-11",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-10T12:04:07.113513+00:00",
+      "expires_at": "2026-12-10T22:30:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分",
+        "what": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）",
+        "status": "予定（結果は未発表）",
+        "who": "米労働統計局（BLS）"
+      },
+      "raw": {},
+      "source": {
+        "name": "BLS（公式の発表予定）",
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "BLS（公式の発表予定）",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2130997596374094084",
+  "posted_at": "2026-12-10T12:06:33.915465+00:00"
+}
