@@ -651,6 +651,8 @@ US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "0
 
 # 大きく動いている暗号資産（BTC・ETH が±7%以上）。pipeline が材料を集めたあとに入れる
 BIG_MOVE_SYMS: set[str] = set()
+# 前に投稿したときから変化率が大きく動き直した銘柄（pipeline.moved_again_syms が入れる）。直近に主役にしていても通す
+MOVED_AGAIN_SYMS: set[str] = set()
 
 
 # レバレッジ型ETFと元の指数（3倍・逆3倍などは値動きの差が当然。差を「歪み」と言わない）
@@ -909,6 +911,7 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     # BTC・ETH が±7%以上動いている日（急落・急騰の日）は、一番通じる主役と同じ間隔（10時間）でよい（12/4 BTCが2日続けて約-10%）
     top = top | BIG_MOVE_SYMS
     recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in top or t in recent_top}
+    recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in MOVED_AGAIN_SYMS}
     if tags & recent_tags:
         errors.append(f"主役の銘柄{'・'.join(sorted(tags & recent_tags))}を直近に投稿済み（別の銘柄を主役にする）")
     return errors

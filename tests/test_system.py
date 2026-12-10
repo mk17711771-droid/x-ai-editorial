@@ -2572,3 +2572,25 @@ def test_high_low_must_be_labeled():
     assert not any("高値" in e for e in checks.check_template("MUは高値{{f14.high}}をつけた", facts))
     assert any("安値" in e for e in checks.check_template("下は{{f14.low}}まで", facts))
     assert not any("安値" in e for e in checks.check_template("安値は{{f14.low}}", facts))
+
+
+def test_lead_that_moved_again_is_not_blocked_by_cooldown(isolated):
+    # 12/10 朝: 23:43 に $SOXL +1.60% を出した8時間後、SOXL が +17.46% まで動いたのに
+    # 「直近に投稿済み（切り口12時間・一番通じる主役10時間）」で主役にできず、MU が主役になった
+    from aiedit import pipeline
+    from aiedit.common import now_utc
+    store.save_draft({"id": "20261209-2300-1", "status": "posted", "template": "{{f2.price}}・{{f2.change_pct}}",
+                      "facts": [{"id": "f2", "key": "hl:xyz:SOXL:hip3_top", "fields": {"coin": "xyz:SOXL", "change_pct": "+1.60%"}}]})
+    store.record_post({"draft_id": "20261209-2300-1", "posted_at": now_utc().isoformat(), "topic_key": "hl:xyz:SOXL:hip3_top",
+                       "text": "今夜の$SOXLは+1.60%"})
+    big = {"id": "f5", "key": "hl:xyz:SOXL:hip3_top", "fields": {"coin": "xyz:SOXL", "change_pct": "+17.46%"}}
+    small = {"id": "f5", "key": "hl:xyz:SOXL:hip3_top", "fields": {"coin": "xyz:SOXL", "change_pct": "+3.10%"}}
+    assert pipeline.moved_again_syms([big]) == {"SOXL": "+1.60% → +17.46%"}
+    assert pipeline.moved_again_syms([small]) == {}
+    checks.MOVED_AGAIN_SYMS.clear()
+    assert any("直近に投稿済み" in e for e in checks.check_text("$SOXLが+17.46%", topic_key="hl:xyz:SOXL:hip3_top"))
+    checks.MOVED_AGAIN_SYMS.add("SOXL")
+    try:
+        assert not any("主役の銘柄" in e for e in checks.check_text("$SOXLが+17.46%", topic_key="hl:xyz:SOXL:hip3_top"))
+    finally:
+        checks.MOVED_AGAIN_SYMS.clear()

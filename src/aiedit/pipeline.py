@@ -359,11 +359,16 @@ def run_editor(slot: dict, facts: list[dict], exclude: set[str] | None = None, m
     user = (f"# 今回の投稿枠\n{slot['time']} {slot['theme']}\n\n# 投稿の形式\n{form}\n\n"
             f"# 直近72時間の投稿トピック (recent_topics)\n{json.dumps(recent, ensure_ascii=False)}\n\n"
             f"# 材料 (facts)\n{_facts_for_llm(facts, with_fields=False)}")
+    moved = moved_again_syms(facts)
     recent_tags = sorted({t for p in store.recent_posts(settings()["limits"].get("same_symbol_cooldown_hours", 18))
-                          for t in checks.CASHTAG.findall(p["text"])})
+                          for t in checks.CASHTAG.findall(p["text"]) if t.lstrip("$").upper() not in moved})
     if recent_tags:
         user += ("\n\n# 直近に主役にした銘柄（続けて同じ銘柄を主役にしない。別の銘柄・別の切り口を選ぶ）\n"
                  + json.dumps(recent_tags, ensure_ascii=False))
+    if moved:
+        # 12/10 朝: 23:43 に $SOXL +1.60% を出した後、+17.46% まで動いたのに主役にできなかった
+        user += ("\n\n# 前に投稿したときから大きく動き直した銘柄（新しい話なので、直近に投稿していても主役にしてよい。"
+                 "一番通じる名前なら最優先で検討する）\n" + "・".join(f"{k}（{v}）" for k, v in moved.items()))
     if must:
         user += f"\n\n# 必ず守ること\n{must}"
     if any(f.get("category") == "breaking_news" for f in facts):
@@ -496,6 +501,56 @@ def recent_used_fact_keys(hours: float = 12) -> set[str]:
         used = {fid for fid, _ in checks.PLACEHOLDER.findall(d.get("template", ""))}
         keys |= {str(f.get("key")) for f in d.get("facts", []) if isinstance(f, dict) and f.get("id") in used and f.get("key")}
     return keys
+
+
+def _pct(f: dict) -> float | None:
+    """材料の24時間などの変化率（fields.change_pct の「+17.46%」）を数にする。"""
+    m = re.search(r"[-+]?\d+(?:\.\d+)?", str((f.get("fields") or {}).get("change_pct") or ""))
+    return float(m.group(0)) if m else None
+
+
+def recent_used_moves(hours: float = 30) -> dict[str, float]:
+    """直近の投稿で使った材料の変化率（切り口の key と銘柄の両方で引けるようにする）。"""
+    out: dict[str, float] = {}
+    for p in store.recent_posts(hours):
+        d = store.load_draft(str(p.get("draft_id") or "")) or {}
+        used = {fid for fid, _ in checks.PLACEHOLDER.findall(d.get("template", ""))}
+        for f in d.get("facts", []):
+            if not isinstance(f, dict) or f.get("id") not in used or _pct(f) is None:
+                continue
+            sym = str((f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or "").split(":")[-1].lstrip("$").upper()
+            for k in (str(f.get("key") or ""), sym):
+                if k:
+                    out[k] = _pct(f)
+    return out
+
+
+# 前に出したときから変化率がこれだけ動いたら、同じ主役でも新しい話として間隔を待たない
+# （12/10 朝: 23:43 に $SOXL +1.60% を出した8時間後、SOXL が +17.46% まで動いたのに「直近に投稿済み」で主役にできなかった）
+REMOVE_POINTS = 5.0
+
+
+def _fact_sym(f: dict) -> str:
+    return str((f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or "").split(":")[-1].lstrip("$").upper()
+
+
+def moved_again(f: dict, used: dict[str, float]) -> bool:
+    now = _pct(f)
+    if now is None:
+        return False
+    prev = used.get(str(f.get("key") or ""), used.get(_fact_sym(f)))
+    return prev is not None and abs(now - prev) >= REMOVE_POINTS
+
+
+def moved_again_syms(facts: list[dict], used: dict[str, float] | None = None) -> dict[str, str]:
+    """大きく動き直した銘柄 → 「+1.60% → +17.46%」（編集長への説明用）。"""
+    used = recent_used_moves(30) if used is None else used
+    out: dict[str, str] = {}
+    for f in facts:
+        if isinstance(f, dict) and _fact_sym(f) and moved_again(f, used):
+            prev = used.get(str(f.get("key") or ""), used.get(_fact_sym(f)))
+            out.setdefault(_fact_sym(f), f"{prev:+.2f}% → {(f.get('fields') or {}).get('change_pct')}")
+    return out
 
 
 def _cand_symbol(cand: dict, facts_by_id: dict[str, dict]) -> str:
@@ -813,7 +868,13 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                                 if sym in ("BTC", "ETH") and abs(float((f.get("raw") or {}).get("change_pct") or 0)) >= 7)
     top_names = top_names | checks.BIG_MOVE_SYMS
     recent_syms = {s for s in recent_syms if s.upper() not in top_names or s in recent_top}
-    stale = lambda c: c.get("topic_key") in recent_topics or (slot["id"] != "news" and _cand_symbol(c, facts_by_id) in recent_syms)  # noqa: E731
+    # 前に出したときから大きく動き直した主役は、間隔を待たずに使ってよい（checks.check_text も同じ銘柄を通す）
+    used_moves = recent_used_moves(30)
+    lead = lambda c: facts_by_id.get((c.get("fact_ids") or [""])[0]) or {}  # noqa: E731
+    checks.MOVED_AGAIN_SYMS.clear()
+    checks.MOVED_AGAIN_SYMS.update(moved_again_syms(list(facts_by_id.values()), used_moves))
+    stale = lambda c: not moved_again(lead(c), used_moves) and (  # noqa: E731
+        c.get("topic_key") in recent_topics or (slot["id"] != "news" and _cand_symbol(c, facts_by_id) in recent_syms))
     if cands and all(stale(c) for c in cands):
         log.info("候補がすべて直近に投稿済みの話題・銘柄なので、編集をやり直します")
         all_cands = run_editor(slot, facts, exclude=recent_topics,
