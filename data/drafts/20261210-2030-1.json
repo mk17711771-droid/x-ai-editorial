@@ -1,0 +1,251 @@
+{
+  "id": "20261210-2030-1",
+  "slot_key": "20261210-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "failed",
+  "created_at": "2026-12-10T11:49:28.738758+00:00",
+  "text": "半導体株指数が急伸して強気ムードが広がる裏で、なぜ個別銘柄の先物市場にはここまで強烈なコスト負担が生じているのか。\n\n【いま起きてること】\n米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分。重要な経済統計の公表を直前に控え、現物市場とデリバティブ市場の間で資金の循環とポジションの偏りが鮮明になっている。半導体株が大きく買い戻される中で、オンチェーンの先物市場（HIP-3）では一部の銘柄に過熱感が集中している。\n\n【数字で見る】\n・AMD価格：$437.85（米国12/9終値、前日終値比+4.51%）\n・SOXX価格：$135.55（米国12/9終値、前日終値比+3.51%）\n・SKハイニックス先物価格：$959.83（日本時間12/10(木) 20:42時点、24時間騰落率は+2.92%）\n・同先物資金調達率：年率+348.4%\n・同先物建玉：約1.7億ドル\n\n【なぜ「歪み」なのか】\n半導体セクター全体が強い動きを見せる中で、HyperliquidのSKハイニックス先物では資金調達率が年率+348.4%という極端な水準に達している。HIP-3市場における平常時の基準値を大きく超えており、ロング側が重い手数料コストを支払いながら買いポジションを維持している状態だ。現物市場での強い買い戻しの勢いがそのまま先物側のレバレッジ需要に流れ込んでいると見ている。ただし、これだけコスト負担が偏った状態で重要指標を迎えると、わずかな値動きでポジションの整理が急激に進むリスクも潜んでいる。\n\n【次に見るポイント】\n①SKハイニックス先物で年率+348.4%に達している資金調達率の推移\n②先物価格$959.83が24時間騰落率+2.92%の上昇基調を維持できるか\n③半導体株指数（SOXX）の$135.55を中心とした値動きと連動性",
+  "template": "半導体株指数が急伸して強気ムードが広がる裏で、なぜ個別銘柄の先物市場にはここまで強烈なコスト負担が生じているのか。\n\n【いま起きてること】\n{{f1.headline}}。重要な経済統計の公表を直前に控え、現物市場とデリバティブ市場の間で資金の循環とポジションの偏りが鮮明になっている。半導体株が大きく買い戻される中で、オンチェーンの先物市場（HIP-3）では一部の銘柄に過熱感が集中している。\n\n【数字で見る】\n・AMD価格：{{f6.price}}（{{f6.asof}}、{{f6.basis}}{{f6.change_pct}}）\n・SOXX価格：{{f4.price}}（{{f4.asof}}、{{f4.basis}}{{f4.change_pct}}）\n・SKハイニックス先物価格：{{f43.price}}（{{f43.asof}}時点、24時間騰落率は{{f43.change_pct}}）\n・同先物資金調達率：年率{{f43.funding_annual}}\n・同先物建玉：{{f43.oi}}\n\n【なぜ「歪み」なのか】\n半導体セクター全体が強い動きを見せる中で、HyperliquidのSKハイニックス先物では資金調達率が年率{{f43.funding_annual}}という極端な水準に達している。HIP-3市場における平常時の基準値を大きく超えており、ロング側が重い手数料コストを支払いながら買いポジションを維持している状態だ。現物市場での強い買い戻しの勢いがそのまま先物側のレバレッジ需要に流れ込んでいると見ている。ただし、これだけコスト負担が偏った状態で重要指標を迎えると、わずかな値動きでポジションの整理が急激に進むリスクも潜んでいる。\n\n【次に見るポイント】\n①SKハイニックス先物で年率{{f43.funding_annual}}に達している資金調達率の推移\n②先物価格{{f43.price}}が24時間騰落率{{f43.change_pct}}の上昇基調を維持できるか\n③半導体株指数（SOXX）の{{f4.price}}を中心とした値動きと連動性",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "米国株市場で$AMDが前日比+4.51%と急伸し、半導体株指数（SOXX）全体が+3.51%と買われる中で、CPI発表を控えた市場の資金循環とデリバティブ市場での偏りを解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 94,
+  "fact_ids": [
+    "f6",
+    "f4",
+    "f11",
+    "f12",
+    "f43",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格437.85, 前日比+4.51%, 前日終値418.96, 高値438.28, 安値414.67",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$437.85",
+        "change_pct": "+4.51%",
+        "prev_close": "$418.96",
+        "high": "$438.28",
+        "low": "$414.67",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 437.85,
+        "change_pct": 4.509,
+        "prev_close": 418.96
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-10T11:42:07.999313+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格135.55, 前日比+3.51%, 前日終値130.95, 高値135.88, 安値130.1",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$135.55",
+        "change_pct": "+3.51%",
+        "prev_close": "$130.95",
+        "high": "$135.88",
+        "low": "$130.10",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 135.55,
+        "change_pct": 3.513,
+        "prev_close": 130.95
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-10T11:42:07.927537+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "stock:ARM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ARM 価格161.14, 前日比+5.03%, 前日終値153.43, 高値161.33, 安値152.29",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$161.14",
+        "change_pct": "+5.03%",
+        "prev_close": "$153.43",
+        "high": "$161.33",
+        "low": "$152.29",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 161.14,
+        "change_pct": 5.025,
+        "prev_close": 153.43
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-10T11:42:08.184980+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格57.55, 前日比+3.97%, 前日終値55.35, 高値57.61, 安値54.62",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$57.55",
+        "change_pct": "+3.97%",
+        "prev_close": "$55.35",
+        "high": "$57.61",
+        "low": "$54.62",
+        "asof": "米国12/9終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 57.55,
+        "change_pct": 3.975,
+        "prev_close": 55.35
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-10T11:42:08.217406+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+2.92%, 価格959.83, 建玉168005297USD, 24時間出来高295082017USD, 資金調達率(年率)+348.4%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$959.83",
+        "change_pct": "+2.92%",
+        "oi": "約1.7億ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "+348.4%",
+        "asof": "日本時間12/10(木) 20:42時点",
+        "asof_short": "20:42時点"
+      },
+      "raw": {
+        "mark": 959.83,
+        "change_pct": 2.919,
+        "oi_usd": 168005297,
+        "vol_usd": 295082017,
+        "funding_annual_pct": 348.43
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-10T11:42:11.844782+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    },
+    {
+      "key": "event:us-cpi-2026-11",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-10T11:42:08.674084+00:00",
+      "expires_at": "2026-12-10T22:30:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米国の11月の消費者物価指数（CPI）の発表は日本時間12/10(木)午後10時30分",
+        "what": "米国の11月の消費者物価指数（CPI）の発表が日本時間12/10(木)午後10時30分に予定されている（インフレの強さを示す毎月の統計。米国株の取引が始まる1時間前に出る）",
+        "status": "予定（結果は未発表）",
+        "who": "米労働統計局（BLS）"
+      },
+      "raw": {},
+      "source": {
+        "name": "BLS（公式の発表予定）",
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    },
+    {
+      "name": "BLS（公式の発表予定）",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "image_error": "画像アップロード 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-widt",
+  "error": "403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+}
