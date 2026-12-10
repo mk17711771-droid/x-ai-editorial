@@ -41,11 +41,18 @@ def google_search(fallback: list[dict]) -> list[dict]:
     from email.utils import parsedate_to_datetime
     from urllib.parse import quote
     out: list[dict] = []
-    for f in fallback[:30]:
+    import time
+    for n, f in enumerate(fallback[:30]):
         loc = "hl=ja&gl=JP&ceid=JP:ja" if f.get("lang") == "ja" else "hl=en-US&gl=US&ceid=US:en"
+        url = f"https://news.google.com/rss/search?q={quote(f['q'] + ' when:1h')}&{loc}"
         try:
-            r = requests.get(f"https://news.google.com/rss/search?q={quote(f['q'] + ' when:1h')}&{loc}", timeout=20,
-                             headers={"User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)"})
+            # 続けて検索すると Google が429を返す（12/10）。間をあけ、429なら1回だけ待ってやり直す
+            if n:
+                time.sleep(2)
+            r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)"})
+            if r.status_code == 429:
+                time.sleep(8)
+                r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)"})
             r.raise_for_status()
             after = datetime.fromisoformat(str(f.get("after", "")).replace("Z", "+00:00"))
         except (requests.RequestException, ValueError, KeyError) as e:

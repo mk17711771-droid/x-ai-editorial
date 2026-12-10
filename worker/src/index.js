@@ -213,6 +213,34 @@ const NEWS_QUERIES = [
   ["(暗号資産 OR 仮想通貨 OR ビットコイン) (急落 OR 急騰 OR ハッキング)", "ja"],
 ];
 
+// 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
+// 見出しの検索語は NEWS_QUERIES と同じ範囲（Hyperliquid・株式Perp・株式のトークン化・取引所の事件）
+const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://cointelegraph.com/rss", "Cointelegraph"],
+               ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"]];
+const FEED_KEY = /hyperliquid|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
+
+async function fetchFeeds(t) {
+  const out = [];
+  let lastErr = null;
+  for (const [url, name] of FEEDS) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } });
+      if (!r.ok) throw new Error(`${name} HTTP ${r.status}`);
+      const xml = await r.text();
+      if (!FEED_KEY.test(xml)) continue;  // 関係する語がなければ読まない（処理を軽くする）
+      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const title = (((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]) || "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
+        if (!FEED_KEY.test(title)) continue;
+        const pub = (((m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]) || "").trim();
+        const age = t.getTime() - Date.parse(pub);
+        if (age >= 0 && age < 25 * 60000) out.push({ title, source: name, published: pub });
+      }
+    } catch (e) { lastErr = e; /* 次の回で */ }
+  }
+  if (!out.length && lastErr) throw lastErr;
+  return out;
+}
+
 // 相場の急変（ハッキング・大きな発表は、報道より先に値動きに出る）。1時間でこの幅を超えたら原因を探しにいく
 const SHOCKS = { BTC: 3, ETH: 4, SOL: 5 };
 
@@ -446,13 +474,14 @@ async function newsWatch(env, t, dry = false) {
     const after = new Date(t.getTime() - 25 * 60000).toISOString();
     for (const [q, lang] of NEWS_QUERIES) fallback.push({ q, lang, after });
   }
+  const feeds = await timed("feeds", () => fetchFeeds(t), []);
   const move = await timed("hype", () => hypeMove(), null);
   const spike = move !== null && Math.abs(move) >= 5;
   const official = await timed("official", () => officialPosts(env, t), []);
   const listing = await timed("listing", () => newListings(env), null);
   const recs = await timed("records", () => newRecords(env), []);
   // 予定の結果は先頭に置く（20件の上限で切られないように）
-  const items = [...results, ...official, ...fresh].slice(0, 20);
+  const items = [...results, ...official, ...feeds, ...fresh].slice(0, 20);
   const hourJst = new Date(t.getTime() + 9 * 3600000).toISOString().slice(5, 13).replace("-", "/").replace("T", " ");
   const s1 = Date.now();
   for (const [coin, th] of Object.entries(SHOCKS)) {
@@ -477,7 +506,7 @@ async function newsWatch(env, t, dry = false) {
   }
   if (dry) {
     // 見回りの確認用: GitHubは起動せず、見つけた件数だけ返す
-    return { items: items.length, results: results.length, fresh: fresh.length, official: official.length, first: (items[0] || {}).title || "",
+    return { items: items.length, results: results.length, fresh: fresh.length, feeds: feeds.length, official: official.length, first: (items[0] || {}).title || "",
              fallback: fallback.length, tm, errs };
   }
   if (items.length || spike || (listing && listing.init) || fallback.length) {

@@ -2542,6 +2542,8 @@ def test_google_refusal_falls_back_to_github_search(isolated, monkeypatch):
     root = Path(__file__).resolve().parents[1]
     src = (root / "worker/src/index.js").read_text(encoding="utf-8")
     assert "payload.google_fallback = fallback" in src and "newsFailed" in src
+    # Google に頼らない2本目の目（主要な報道機関の自前のRSS）も見る
+    assert "const FEEDS" in src and "fetchFeeds(t)" in src and "...feeds," in src
     wf = (root / ".github/workflows/news-watch.yml").read_text(encoding="utf-8")
     assert "news-search" in wf and "NEWS_FALLBACK_ITEMS" in wf
     assert wf.index("search:") < wf.index("group: data-writer")  # 検索の部分は順番待ちに入らない
@@ -2552,7 +2554,10 @@ def test_google_refusal_falls_back_to_github_search(isolated, monkeypatch):
 
     class R:
         text = xml
+        status_code = 200
         def raise_for_status(self): pass
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
     monkeypatch.setattr(requests, "get", lambda *a, **k: R())
     after = (now_utc() - timedelta(minutes=25)).isoformat()
     found = news_watch.google_search([{"q": "AVGO earnings", "lang": "en", "after": after, "event": "earnings-avgo-2026-12-09"},
