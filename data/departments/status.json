@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T12:07:36.333190+00:00",
-  "at_jst": "12/10 21:07",
+  "at": "2026-12-10T12:16:41.808909+00:00",
+  "at_jst": "12/10 21:16",
   "departments": [
     {
       "id": "scout",
@@ -105,26 +105,11 @@
       "id": "system",
       "name": "システム保守部",
       "watcher": "稼働の見張り",
-      "status": "yellow",
-      "report": "失敗した処理 1件・停止 なし",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "error: generate",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
-        },
-        {
-          "level": "yellow",
-          "text": "workflow_failed: generate-drafts",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
-        }
-      ],
+      "status": "green",
+      "report": "失敗した処理 1件・停止 なし・直した指摘: 12/10 20:52 Xの手前の一時的な遮断（Cloudflare）を認証エラーとして全停止した件。待って出し直す・枠",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "Claudeの定期点検（0時台）で原因を直して仕組みにする"
-      ]
+      "auto": []
     },
     {
       "id": "events",
@@ -180,7 +165,7 @@
       "name": "note集客部",
       "watcher": "閲覧の見張り",
       "status": "green",
-      "report": "noteの4週間の閲覧 49（1週間前より+1）・スキ 6（12-10の記録）・公開記事のスキ 合計19・定時集計: フォロワー 38人",
+      "report": "noteの4週間の閲覧 49（1週間前より+1）・スキ 6（12-10の記録）・公開記事のスキ 合計19・定時集計: フォロワー 38人・反応が取れるテーマ: BTC・ビットコイン",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -190,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
