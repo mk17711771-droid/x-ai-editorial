@@ -1,0 +1,75 @@
+{
+  "id": "20261210-2300-1",
+  "slot_key": "20261210-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-10T14:02:31.756893+00:00",
+  "text": "今夜の米国株の取引開始を前に、ナスダック100（$XYZ100）の先物市場では建玉が約3.4億ドルに達している。\n\n23:01時点での価格は$26,518で24時間騰落率は-0.20%。一方で資金調達率は年率+0.9%に留まっており、これだけの出来高（約6.8億ドル）がある割にポジションの偏りが見られない。",
+  "template": "今夜の米国株の取引開始を前に、${{f4.coin}}の先物市場では建玉が{{f4.oi}}に達している。\n\n{{f4.asof_short}}での価格は{{f4.price}}で24時間騰落率は{{f4.change_pct}}。一方で資金調達率は年率{{f4.funding_annual}}に留まっており、これだけの出来高（{{f4.volume}}）がある割にポジションの偏りが見られない。\n\n方向感が定まっていない今のうちに、値動きの出方を慎重に追っておきたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:hip3_top",
+  "angle": "ナスダック100の先物市場における現在の資金調達率と建玉のバランスを解説する",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f4"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.20%, 価格26518.0, 建玉342506313USD, 24時間出来高678125701USD, 資金調達率(年率)+0.9%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,518",
+        "change_pct": "-0.20%",
+        "oi": "約3.4億ドル",
+        "volume": "約6.8億ドル",
+        "funding_annual": "+0.9%",
+        "asof": "日本時間12/10(木) 23:01時点",
+        "asof_short": "23:01時点"
+      },
+      "raw": {
+        "mark": 26518.0,
+        "change_pct": -0.199,
+        "oi_usd": 342506313,
+        "vol_usd": 678125701,
+        "funding_annual_pct": 0.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-10T14:01:19.989498+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2131026792529920399",
+  "posted_at": "2026-12-10T14:02:34.823504+00:00"
+}
