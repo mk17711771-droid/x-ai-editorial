@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T08:47:23.614568+00:00",
-  "at_jst": "12/10 17:47",
+  "at": "2026-12-10T09:12:28.481705+00:00",
+  "at_jst": "12/10 18:12",
   "departments": [
     {
       "id": "scout",
@@ -16,20 +16,11 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "yellow",
-      "report": "今日の速報 3件（ネットに出てから投稿まで 平均68分）",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "ネットに出てから投稿まで1時間を超えた速報 1件（最大137分）",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-        }
-      ],
+      "status": "green",
+      "report": "今日の速報 3件（ネットに出てから投稿まで 平均68分）・直した指摘: 12/10 FOMCの結果（4時）を手動で6:17に出した件。予定の結果の見張りとGoogleの代わりの検索・報道機関の",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-      ]
+      "auto": []
     },
     {
       "id": "posting",
@@ -144,11 +135,20 @@
       "id": "topic",
       "name": "話題便乗部",
       "watcher": "話題の見張り",
-      "status": "green",
+      "status": "yellow",
       "report": "いま話題: NVDA（58）・BTC（37）・HYPE（29）・今日扱えた 0件",
-      "findings": [],
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "今日の話題の名前（NVDA・BTC・HYPE）をまだ1件も扱っていない",
+          "fix": "ride_topic",
+          "auto": "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出す（12/10 18時から開始・12/11まで）"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出す（12/10 18時から開始・12/11まで）"
+      ]
     },
     {
       "id": "experiments",
