@@ -396,18 +396,33 @@ def watch_events(now: datetime) -> dict:
     """イベント先回り部: 今後7日の大きな予定が登録されているか・予定を前もって投稿で扱えたか。"""
     from . import events
     f: list[tuple] = []
-    up = events.upcoming(now, 24 * 7)
+    # 大きな予定のない週もある（12/11〜17: FOMC・CPIの翌週）。予定表の手入れ漏れは下の45日・60日の確認と自動更新の確認で見るので、
+    # ここは10日先まで（12/11 0時 次のマイクロン決算・日銀が7.2日後で「1件もない」と🟡になった）
+    up = events.upcoming(now, 24 * 10)
     if not up:
-        f.append(("yellow", "今後7日の大きな予定（FOMC・CPI・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）", "claude"))
-    used: set[str] = set()
-    for day in (f"{now:%Y-%m-%d}", f"{now - timedelta(days=1):%Y-%m-%d}"):
-        for p in _posts_on(day):
+        f.append(("yellow", "今後10日の大きな予定（FOMC・CPI・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）", "claude"))
+    from .news_watch import _event_pattern
+    covered = []  # (投稿の時刻, 材料のキー, 本文)
+    for k in range(3):  # 発表の前日（18時間前から材料）〜当日の投稿
+        for p in _posts_on(f"{now - timedelta(days=k):%Y-%m-%d}"):
             d = store.load_draft(str(p.get("draft_id") or "")) or {}
             ids = {fid for fid, _ in re.findall(r"\{\{(f\d+)\.(\w+)\}\}", d.get("template", ""))}
-            used |= {str(x.get("key")) for x in d.get("facts", []) if isinstance(x, dict) and x.get("id") in ids}
+            keys = {str(x.get("key")) for x in d.get("facts", []) if isinstance(x, dict) and x.get("id") in ids}
+            covered.append((p.get("posted_at_jst", ""), keys, p.get("text", "")))
+
+    def _covered(e: dict) -> bool:
+        at = events._at(e).astimezone(JST)
+        lo, hi = f"{at - timedelta(hours=18):%Y-%m-%d %H:%M}", f"{at + timedelta(hours=6):%Y-%m-%d %H:%M}"
+        pat = _event_pattern(e["key"], e)
+        for when, keys, text in covered:
+            # 材料のキー（event:・news: で始まる同じ予定。news:fomc-2026-12-rate-hike も含む）か、前後の時間に予定の名前を書いた投稿
+            if any(k in (f"event:{e['key']}",) or k.startswith(f"news:{e['key']}") for k in keys):
+                return True
+            if lo <= when <= hi and pat and re.search(pat, text, re.I):
+                return True
+        return False
     missed = [e["name"] for e in events.all_events()
-              if now - timedelta(hours=24) < events._at(e) <= now and f"event:{e['key']}" not in used
-              and f"news:{e['key']}" not in used]
+              if now - timedelta(hours=24) < events._at(e) <= now and not _covered(e)]
     if missed:
         f.append(("yellow", "前もって投稿で扱えなかった予定: " + "・".join(missed), "claude"))
     # 予定表が切れそうになっていないか（CPI・雇用統計は毎月なので45日、FOMCは最大8週あくので60日先までに次がなければ補充する）

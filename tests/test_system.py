@@ -2790,3 +2790,21 @@ def test_scheduled_event_result_always_becomes_breaking(isolated, monkeypatch):
     late = [{"title": "Late CPI analysis", "source": "A", "published": "Thu, 10 Dec 2026 16:50:00 GMT", "event": "us-cpi-2026-11"},
             {"title": "Late CPI analysis 2", "source": "B", "published": "Thu, 10 Dec 2026 16:55:00 GMT", "event": "us-cpi-2026-11"}]
     assert news_watch.run({"items": late})["stories"] == []
+
+
+def test_event_covered_by_result_post_is_not_reported_as_missed(isolated):
+    """12/11 0時: FOMC（結果は news:fomc-2026-12-rate-hike で投稿）とブロードコムの決算（news:broadcom-… で投稿）を、
+    材料のキーが予定のキーと違うだけで「前もって投稿で扱えなかった予定」と🟡にした。
+    予定のキーで始まる材料か、発表の18時間前〜6時間後に予定の名前を書いた投稿があれば扱えたとみなす。"""
+    from datetime import datetime
+    from aiedit import departments
+    from aiedit.common import JST
+    store.write_json("events.json", [{"key": "earnings-avgo-2026-12-09", "name": "ブロードコム（AVGO）の決算発表",
+                                      "at": "2026-12-10T06:05:00+09:00", "who": "ブロードコム（AVGO）"},
+                                     {"key": "us-cpi-2026-11", "name": "米国の11月のCPIの発表", "at": "2026-12-10T22:30:00+09:00"}])
+    store.append_jsonl("posts.jsonl", {"tweet_id": "1", "posted_at": "2026-12-09T22:02:00+00:00", "posted_at_jst": "2026-12-10 07:02",
+                                       "slot_key": "20261210-news", "text": "【速報】ブロードコムの決算、AI半導体の売上高が…"})
+    now = datetime(2026, 12, 10, 23, 30, tzinfo=JST)
+    rep = departments.watch_events(now)
+    missed = [x for x in rep["findings"] if "扱えなかった" in x[1]]
+    assert missed and "ブロードコム" not in missed[0][1] and "CPI" in missed[0][1]
