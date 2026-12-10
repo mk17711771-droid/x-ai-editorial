@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from . import line, llm, sources, store
 from .common import JST, env, log, now_utc, settings
@@ -198,13 +198,19 @@ def known_stories(days: int = KNOWN_STORY_DAYS, limit: int = 40) -> list[dict]:
     return list(out.values())[-limit:]
 
 
-def triage(new: list[dict], context: list[dict], hype_1h: float | None) -> list[dict]:
-    """AIで、重要なニュースかどうか・裏取りできているかを判定し、話題ごとにまとめる。"""
+def triage(new: list[dict], context: list[dict], hype_1h: float | None, focus: dict | None = None) -> list[dict]:
+    """AIで、重要なニュースかどうか・裏取りできているかを判定し、話題ごとにまとめる。
+    focus（予定された発表）を渡すと、その結果の報道だけを1つの話題にまとめさせる。"""
     from .common import CONFIG_DIR
     payload = {"new_items": new, "related_items_last_24h": context[:60], "hype_1h_change_pct": hype_1h,
                "known_stories": known_stories()}
     rubric = (CONFIG_DIR / "buzz_patterns.md").read_text(encoding="utf-8")
-    out = llm.generate_json(llm.prompt("news_triage") + "\n\n" + rubric, json.dumps(payload, ensure_ascii=False), fast=True)
+    system = llm.prompt("news_triage") + "\n\n" + rubric
+    if focus:
+        system += (f"\n\n# 今回の new_items は、予定されていた大きな発表「{focus.get('name', focus['key'])}」の結果の報道です。"
+                   f"必ず1つの話題にまとめ、story_key は \"{focus['key']}\"、importance 5、in_scope true、fresh true にしてください。"
+                   "見出し（headline・fields.headline）には、報道の見出しにある結果の数字を入れてください（自分で計算しない）。")
+    out = llm.generate_json(system, json.dumps(payload, ensure_ascii=False), fast=True)
     if isinstance(out, list):  # AIが {"stories": [...]} ではなく配列だけを返すことがある（10/30 20:46に停止）
         return [s for s in out if isinstance(s, dict)]
     return [s for s in out.get("stories", []) if isinstance(s, dict)]
@@ -254,6 +260,85 @@ def _tokens(text: str) -> set[str]:
 def same_event(a: str, b: str) -> bool:
     """同じ出来事か（社名・人名・金額などの固有の語が2つ以上重なる）。AIの判定が外れても重複投稿しないための機械の判定。"""
     return len(_tokens(a) & _tokens(b)) >= 2
+
+
+# 予定された大きな発表（data/events.json）の結果は、AIの判定に任せきりにせず必ず速報の候補にする
+# （12/10 22:30 の米CPI: 34件の報道を拾ったのに、AIの重要度の基準に「発表の結果」がなく、毎月の発表は「前にも報道があった」とされ、出なかった。
+#   12/10 4:00 のFOMCも同じく拾えず手動で出した）
+EVENT_IMPORTANCE = (("fomc-", 5), ("us-cpi-", 5), ("us-jobs-", 5), ("boj-", 5), ("earnings-", 4))
+EVENT_WORDS = (("fomc-", r"FOMC|FRB|Fed|利上げ|利下げ|政策金利|据え置"), ("us-cpi-", r"CPI|消費者物価|インフレ|物価"),
+               ("us-jobs-", r"雇用統計|非農業|失業率|雇用者"), ("boj-", r"日銀|日本銀行|金融政策決定会合"))
+
+
+def _event_pattern(ev: str, meta: dict) -> str:
+    for pre, pat in EVENT_WORDS:
+        if ev.startswith(pre):
+            return pat
+    m = re.match(r"earnings-([a-z0-9.]+)-", ev)
+    names = [m.group(1).upper()] if m else []
+    names += re.findall(r"^([^（(]+)", str(meta.get("who", "")))[:1]
+    return "|".join(re.escape(n.strip()) for n in names if n.strip())
+
+
+def _to_iso(published: str | None) -> str | None:
+    from email.utils import parsedate_to_datetime
+    try:
+        t = datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        try:
+            t = parsedate_to_datetime(str(published))
+        except (TypeError, ValueError):
+            return None
+    return t.astimezone(timezone.utc).isoformat() if t.tzinfo else None
+
+
+def bind_event_stories(stories: list[dict], new: list[dict]) -> list[dict]:
+    """new_items のうち予定された発表の結果（event 付き）を、必ず1つの話題にする。
+    AIの話題があればそれに結び付け（同じ発表の話題が複数なら1つにまとめる）、なければ発表だけでもう一度まとめさせる。
+    発表の話題は importance を上げ、in_scope・fresh は発表の時刻で決める（「前にも同じ発表の報道があった」で古い話にしない）。"""
+    evs: dict[str, list[dict]] = {}
+    for i in new:
+        if i.get("event"):
+            evs.setdefault(i["event"], []).append(i)
+    if not evs:
+        return stories
+    metas = {e.get("key"): e for e in store.read_json("events.json", []) or [] if isinstance(e, dict)}
+    for ev, items in evs.items():
+        meta = metas.get(ev, {"key": ev})
+        srcs = {str(i.get("source", "")).strip() for i in items if str(i.get("source", "")).strip()}
+        official = any(i.get("official") for i in items)
+        pat = _event_pattern(ev, meta)
+        mine = [x for x in stories if x.get("story_key") == ev or x.get("event") == ev
+                or (pat and re.search(pat, f"{x.get('headline', '')} {x.get('summary_ja', '')}", re.I))]
+        if mine:
+            s = mine[0]
+            stories = [x for x in stories if x is s or x not in mine]  # 同じ発表の話題は1つに
+        else:
+            if len(srcs) < 2 and not official:
+                continue
+            try:
+                extra = triage(items, [], None, focus=meta)
+            except Exception as e:  # noqa: BLE001  2回目が失敗したら点検に回す
+                log.warning("発表の結果をまとめられませんでした（%s）: %s", ev, e)
+                extra = []
+            if not extra:
+                store.append_jsonl("news/followups.jsonl", {"at": now_utc().isoformat(), "story_key": ev,
+                                                            "headline": f"{meta.get('name', ev)}の結果（AIがまとめられず）",
+                                                            "summary": " / ".join(i.get("title", "") for i in items[:5])[:300],
+                                                            "sources": sorted(srcs)[:6], "verified": len(srcs) >= 2})
+                continue
+            s = extra[0]
+            stories.append(s)
+        s["story_key"], s["_event"] = ev, ev
+        s["importance"] = max(int(s.get("importance") or 0), next((v for pre, v in EVENT_IMPORTANCE if ev.startswith(pre)), 4))
+        s["in_scope"] = True
+        s["fresh"] = _hours_since(meta.get("at")) <= STORY_FRESH_HOURS if meta.get("at") else bool(s.get("fresh", True))
+        pubs = sorted(t for t in (_to_iso(i.get("published")) for i in items) if t)
+        if pubs:
+            s["first_reported_at"] = pubs[0]
+        s["sources"] = sorted(set(s.get("sources") or []) | srcs)
+        s.setdefault("fields", {}).setdefault("status", "確定")
+    return stories
 
 
 def _hours_since(iso: str | None) -> float:
@@ -418,7 +503,7 @@ def run(payload: dict | None = None) -> dict:
         return result
 
     try:
-        stories = triage(new, _corroborate(new), hype)
+        stories = bind_event_stories(triage(new, _corroborate(new), hype), new)
     except Exception:
         # AIが一時的に使えないとき（11/4 Geminiの503）は、既読を取り消して次の見張りで判定し直す（ネタを取りこぼさない）
         for i in new:
@@ -430,9 +515,11 @@ def run(payload: dict | None = None) -> dict:
     for s in stories:
         # AIが既存の話題の story_key を付けても、見出しが別の出来事なら新しい話題にする
         # （11/7 KalshiのCFTC承認・株式Perpの開始を、Hyperliquid StrategiesのFCM申請の「続報」にまとめて見落とした）
+        if s.get("_event") and (s["story_key"] in known_keys or s["story_key"] in handled):
+            continue  # その発表はもう扱った（自動・定期点検の手動のどちらでも。二重に出さない）
         prev_f = known_keys.get(s.get("story_key"))
         prev_h = (handled.get(s.get("story_key")) or {}).get("headline", "")
-        if prev_f or prev_h:
+        if (prev_f or prev_h) and not s.get("_event"):
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
             ref = f"{(prev_f or {}).get('fields', {}).get('headline', '')} {(prev_f or {}).get('summary', '')} {prev_h}"
@@ -446,7 +533,7 @@ def run(payload: dict | None = None) -> dict:
                 import hashlib
                 s["story_key"] = "story-" + hashlib.sha1(s.get("headline", "").encode()).hexdigest()[:8] + "x"
         # 既に扱った話題と同じ出来事なら、同じ story_key にそろえる（同じニュースを別の話題として二度投稿しない）
-        if s.get("story_key") not in known_keys:
+        if s.get("story_key") not in known_keys and not s.get("_event"):
             from .checks import similarity
             text = f"{s.get('headline', '')} {s.get('summary_ja', '')}"
             # 「A and B or C」だと C（同じ出来事の判定）が別銘柄の上場の除外をすり抜けた（12/3 xyz:RBLX を xyz:WULF の続報にした）
@@ -481,10 +568,11 @@ def run(payload: dict | None = None) -> dict:
         if _hours_since(s.get("first_reported_at")) > STORY_FRESH_HOURS:
             continue
         # 機械の確認: 同じ出来事の報道が3時間より前にすでにあれば、もう速報ではない（11/1 9月発表のKrakenの件を速報扱いした）
-        if _reported_earlier(s):
+        # 予定された発表の結果は、発表の時刻で新しさを決めた（毎月のCPIなどは前月の報道があっても古い話ではない）
+        if not s.get("_event") and _reported_earlier(s):
             continue
         # 文中の出来事の時刻（「日本時間午前11時から開始」）が3時間より前なら、もう速報ではない（12/7 17:43 米国株の23時間取引）
-        if _event_started_long_ago(s):
+        if not s.get("_event") and _event_started_long_ago(s):
             continue
         # 出来事そのものが古い（昨日・一昨日の話の再報道）なら速報にしない（10/31 2:05 ICEの件を「速報をキャッチ」と知らせた反省）
         # 特定のトレーダー・アドレスの売買を主役にした話題は扱わない（上位トレーダーは集計だけ。11/2「利益上位トレーダー2名が…」）
@@ -492,7 +580,7 @@ def run(payload: dict | None = None) -> dict:
         # 「取引量が急増」「拡大」のような傾向・分析の記事は出来事ではないので速報にしない（11/11 05:35）
         trend = re.search(r"(拡大|急増|増加|高水準|伸び|成長|人気)(して|が続|を続|傾向)?", s.get("headline", "")) and not re.search(
             r"(発表|開始|上場|承認|申請|提出|ハッキング|流出|停止|再開|買収|提携|記録|過去最高|突破|ローンチ|導入|採用)", story_text)
-        if trend:
+        if trend and not s.get("_event"):
             continue
         individual = (re.search(r"(トレーダー|クジラ|大口|whale|アドレス)[^。]{0,6}[0-9０-９一二三]\s*(名|人|人の|つ)", story_text)
                       # 特定のウォレット・特定の会社や人のポジションの損益を追う話題も扱わない（11/9 Wintermute のものとされるアドレスの空売り利益。

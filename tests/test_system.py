@@ -2747,3 +2747,46 @@ def test_cloudflare_challenge_is_not_an_auth_error(monkeypatch):
     except Exception:  # noqa: BLE001  ほかの点検の失敗はこのテストの対象外
         out = None
     assert not store.state().get("halted")
+
+
+def test_scheduled_event_result_always_becomes_breaking(isolated, monkeypatch):
+    """12/10 22:30 の米CPI: 34件の報道（Bloomberg・WSJ・CNBC…）を拾ったのに、AIが話題にせず速報が出なかった
+    （重要度の基準に「予定された発表の結果」がなく、毎月の発表は「前にも報道があった」で古い話とされる）。
+    予定された発表の結果は、AIが話題にしなくても発表だけでまとめ直し、発表の時刻で新しさを決めて必ず速報の候補にする。"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-10T13:56:00+00:00")
+    store.write_json("events.json", [{"key": "us-cpi-2026-11", "name": "米国の11月の消費者物価指数（CPI）の発表",
+                                      "at": "2026-12-10T22:30:00+09:00", "who": "米労働統計局（BLS）"}])
+    monkeypatch.setattr(news_watch, "_dispatch_news_slot", lambda: True)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "_reported_earlier", lambda s: True)  # 前月のCPIの報道がある
+    calls = []
+
+    def fake_triage(new, ctx, hype, focus=None):
+        calls.append(focus)
+        if not focus:
+            return []  # 1回目: AIが話題にしない
+        return [{"story_key": "cpi", "headline": "米11月CPI、前年比+3.7%", "summary_ja": "…", "importance": 3,
+                 "fresh": False, "sources": ["CNBC"], "fields": {"headline": "米11月CPI、前年比+3.7%", "what": "…"}}]
+    monkeypatch.setattr(news_watch, "triage", fake_triage)
+    items = [{"title": t, "source": src, "published": "Thu, 10 Dec 2026 13:31:11 GMT", "event": "us-cpi-2026-11"}
+             for t, src in (("U.S. consumer prices dip in November, but annual rate still 3.7%", "CNBC"),
+                            ("Inflation Was 3.7% in November", "WSJ"), ("US Consumer Prices Fall 0.1%", "Bloomberg.com"))]
+    res = news_watch.run({"items": items})
+    assert calls[-1] and calls[-1]["key"] == "us-cpi-2026-11"
+    assert [s["story_key"] for s in res["stories"]] == ["us-cpi-2026-11"] and "投稿を始めました" in res["actions"][0]
+    assert any(f["key"] == "news:us-cpi-2026-11" for f in store.read_json("news_facts.json"))
+    # 同じ発表の続きの報道では二度出さない
+    more = [{"title": "CPI: Inflation Declined Slightly in November", "source": "Forbes",
+             "published": "Thu, 10 Dec 2026 13:51:00 GMT", "event": "us-cpi-2026-11"},
+            {"title": "U.S. inflation eased in November", "source": "CBS News",
+             "published": "Thu, 10 Dec 2026 13:44:00 GMT", "event": "us-cpi-2026-11"}]
+    assert news_watch.run({"items": more})["stories"] == []
+    # 発表から3時間を過ぎたら速報にしない
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-10T17:00:00+00:00")
+    store.write_json("news_facts.json", [])
+    store.write_json("news/stories.json", {})
+    late = [{"title": "Late CPI analysis", "source": "A", "published": "Thu, 10 Dec 2026 16:50:00 GMT", "event": "us-cpi-2026-11"},
+            {"title": "Late CPI analysis 2", "source": "B", "published": "Thu, 10 Dec 2026 16:55:00 GMT", "event": "us-cpi-2026-11"}]
+    assert news_watch.run({"items": late})["stories"] == []
