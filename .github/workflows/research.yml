@@ -62,6 +62,7 @@ jobs:
           fi
           python -m aiedit.cli sources --news-only || true
           python -m aiedit.cli note-check || true
+          python -m aiedit.cli numbers || true   # 定時集計（7・13・19時。noteとXの数字を自分で取りに行く。12/10 管理者の指示）
           python -m aiedit.cli news-watch || true
           python -m aiedit.cli records || true
           # イベント先回り部: 予定表（決算・FOMC）を1日1回、自動で最新にする（12/9〜）

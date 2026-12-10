@@ -349,7 +349,10 @@ def drop_dangling_chart_refs(text: str) -> str:
 def pipeline_playbook(prompt: str) -> str:
     notes = learn.playbook_text() + "\n" + improve.note_strategy_text()
     notes = notes.strip()
-    return prompt + ("\n\n# 運用ノート（Xの反応から学んだこと。記事にも応用する）\n" + notes if notes else "")
+    from . import numbers
+    ins = numbers.insights_text().strip()  # どんな記事が数字を取っているか（毎日の自動集計。12/10 管理者の指示）
+    return (prompt + ("\n\n# 運用ノート（Xの反応から学んだこと。記事にも応用する）\n" + notes if notes else "")
+            + ("\n\n# noteで数字を取っている記事の傾向（自分の記事と同ジャンルの人気記事の自動集計）\n" + ins if ins else ""))
 
 
 def viewer_url(article_id: str) -> str:

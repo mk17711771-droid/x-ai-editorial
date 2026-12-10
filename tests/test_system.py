@@ -2649,3 +2649,57 @@ def test_resolved_findings_are_not_reported_as_open(isolated):
         assert b["status"] == "yellow"
     finally:
         departments.WATCHERS["breaking"] = orig
+
+
+def test_numbers_are_collected_on_schedule_without_screenshots(monkeypatch):
+    """12/10 管理者の指示「スクショを送ってから集計するのではなく、自発的に毎日何回か決まった時間に集計を」。
+    7・13・19時の枠で1回ずつ、noteのフォロワー・スキ・コメントとXのフォロワーを記録し、部署の報告に載る。同じ枠で二度読まない。"""
+    from datetime import datetime
+    from aiedit import departments, numbers
+    from aiedit.common import JST
+    calls = []
+    monkeypatch.setattr(numbers, "note_numbers", lambda u: calls.append("note") or {
+        "followers": 40, "likes_total": 6, "comments_total": 1,
+        "articles": [{"key": "n1", "title": "【急落の裏側】BTC$47,509で出た歪み", "published": "2026-12-09T15:20:35+09:00", "likes": 2, "comments": 1}]})
+    monkeypatch.setattr(numbers, "x_numbers", lambda slot: calls.append(("x", slot)) or {"followers": 1240})
+    assert numbers.snapshot(now=datetime(2026, 12, 11, 6, 50, tzinfo=JST)) is None  # 枠の前は取らない
+    rec = numbers.snapshot(now=datetime(2026, 12, 11, 7, 36, tzinfo=JST))
+    assert rec["slot"] == 7 and rec["note"]["followers"] == 40 and rec["x"]["followers"] == 1240
+    assert numbers.snapshot(now=datetime(2026, 12, 11, 9, 36, tzinfo=JST)) is None  # 同じ枠では二度読まない
+    assert numbers.snapshot(now=datetime(2026, 12, 11, 13, 36, tzinfo=JST))["slot"] == 13
+    assert calls.count("note") == 2
+    now = datetime(2026, 12, 11, 14, 0, tzinfo=JST)
+    from aiedit import store
+    store.append_jsonl("note/dashboard.jsonl", {"date": "2026-12-10", "impressions": 643, "pageviews": 49, "likes": 6})
+    assert "定時集計: フォロワー 40人" in departments.watch_note_growth(now)["report"]
+    assert "定時集計 12/11 13時 フォロワー 1240人" in departments.watch_numbers(now)["report"]
+
+
+def test_midday_numbers_trigger_an_evening_measure(monkeypatch):
+    """13時の集計で朝〜昼の投稿の1件あたりの表示が、過去の昼の中央値の7割未満なら、夜の投稿で取り返す対策が自動で入る。"""
+    from datetime import datetime
+    from aiedit import numbers, remedies, store
+    from aiedit.common import JST
+    for d, avg in (("2026-12-07", 100), ("2026-12-08", 120), ("2026-12-09", 110)):
+        store.append_jsonl("numbers/snapshots.jsonl", {"day": d, "slot": 13, "at": f"{d}T04:36:00+00:00", "x": {"today": {"n": 3, "avg": avg}}})
+    now = datetime(2026, 12, 10, 13, 36, tzinfo=JST)
+    low = numbers.midday_check({"day": "2026-12-10", "x": {"today": {"n": 3, "avg": 50, "impressions": 150}}}, now)
+    assert "低い" in low and "top_lead" in remedies.measures(now)
+    ok = numbers.midday_check({"day": "2026-12-10", "x": {"today": {"n": 3, "avg": 105, "impressions": 315}}}, now)
+    assert "低い" not in ok
+
+
+def test_note_insights_find_what_gets_numbers(monkeypatch):
+    """12/10 管理者の指示「どういう記事が数字を取っているかを常日頃に集計して、分析してスキームに落とし込んで」。
+    自分の記事のテーマ別の反応と、同ジャンルの人気記事の傾向を集計し、note記事を書くAIの指示に入る。"""
+    from aiedit import note_article, numbers, store
+    store.append_jsonl("numbers/snapshots.jsonl", {"day": "2026-12-10", "slot": 21, "at": "2026-12-10T12:36:00+00:00", "note": {
+        "followers": 40, "articles": [
+            {"key": "a", "title": "【急落の裏側】BTCが-4.32%、オンチェーンの歪み", "published": "2026-11-14", "likes": 3, "comments": 0},
+            {"key": "b", "title": "【急落の裏側】BTC$47,509で出た歪み", "published": "2026-12-09", "likes": 2, "comments": 1},
+            {"key": "c", "title": "【半導体の歪み】SOXLが+10.13%跳ねた裏側の偏り", "published": "2026-12-02", "likes": 1, "comments": 0},
+            {"key": "d", "title": "【週末考察】NVDAが-14.01%、市場の歪みと資金の流れ", "published": "2026-11-21", "likes": 0, "comments": 0}]}})
+    text = numbers.note_insights()
+    assert "いちばん反応が取れているテーマは「BTC・ビットコイン」" in text
+    assert "まねしない" in text
+    assert "noteで数字を取っている記事の傾向" in note_article.pipeline_playbook("指示")

@@ -308,7 +308,14 @@ def watch_numbers(now: datetime) -> dict:
     review = store.DATA_DIR / "improve/daily_review.md"
     if now.hour >= 11 and review.exists() and f"## {now.month}/{now.day}" not in review.read_text(encoding="utf-8")[-20000:]:
         f.append(("yellow", "今日の分析（daily_review）がまだ書かれていない", "claude"))
-    return {"report": f"昨日の表示 {t1}（{n1}件・最高{m1}）／一昨日 {t0}（{n0}件・最高{m0}）{fol}", "findings": f}
+    # 昼の集計（13時。朝〜昼の投稿の伸びを見て、低ければ夜の投稿で取り返す対策を自動で入れる。12/10〜）
+    snaps = store.read_jsonl("numbers/snapshots.jsonl")[-12:]
+    xs = next((r for r in reversed(snaps) if (r.get("x") or {}).get("followers") is not None), None)
+    if xs:
+        fol += f"・定時集計 {datetime.fromisoformat(xs['at']).astimezone(JST):%m/%d %H時} フォロワー {xs['x']['followers']}人"
+    mid = next((r.get("midday") for r in reversed(snaps)
+                if r.get("day") == now.astimezone(JST).strftime("%Y-%m-%d") and r.get("midday")), "")
+    return {"report": f"昨日の表示 {t1}（{n1}件・最高{m1}）／一昨日 {t0}（{n0}件・最高{m0}）{fol}" + (f"・{mid}" if mid else ""), "findings": f}
 
 
 def targets_progress(now: datetime) -> dict:
@@ -530,7 +537,26 @@ def watch_note_growth(now: datetime) -> dict:
         if lk:
             likes += int(lk[max(lk)] or 0)
     lk = f"・公開記事のスキ 合計{likes}" if likes else ""
-    return {"report": f"noteの4週間の閲覧 {last['pageviews']}{trend}・スキ {last.get('likes')}（{last.get('date', '')[5:]}の記録）{lk}", "findings": f}
+    # 定時集計（7・13・19・21時。公開の情報。12/10 管理者の指示「スクショを待たず自分で数字を取りに行く」）
+    from . import numbers
+    snaps = [r for r in store.read_jsonl("numbers/snapshots.jsonl") if r.get("note")]
+    auto = ""
+    if snaps:
+        nd = numbers.note_delta(now)
+        auto = (f"・定時集計: フォロワー {nd.get('followers')}人"
+                + (f"（{nd['span_days']}日で{nd['followers_delta']:+d}）" if nd.get("span_days") and nd.get("followers_delta") is not None else "")
+                + (f"・スキ{nd['likes_delta']:+d}・コメント{nd['comments_delta']:+d}（{nd['since'][5:]}から）" if nd.get("span_days") else ""))
+        age = now_utc() - datetime.fromisoformat(snaps[-1]["at"])
+        if age > timedelta(hours=10):
+            f.append(("yellow", f"noteの定時集計が{int(age.total_seconds() // 3600)}時間止まっている", "research"))
+        elif nd.get("span_days", 0) >= 7 and (nd.get("followers_delta") or 0) <= 0 and nd.get("likes_delta", 0) + nd.get("comments_delta", 0) <= 0:
+            f.append(("yellow", "noteのフォロワー・スキ・コメントが7日間増えていない", "claude"))
+    elif now.astimezone(JST).hour >= 9:
+        f.append(("yellow", "noteの定時集計がまだ一度も動いていない", "research"))
+    ins = numbers.insights_text()
+    m = re.search(r"いちばん反応が取れているテーマは「([^」]+)」", ins)
+    best = f"・反応が取れるテーマ: {m.group(1)}" if m else ""
+    return {"report": f"noteの4週間の閲覧 {last['pageviews']}{trend}・スキ {last.get('likes')}（{last.get('date', '')[5:]}の記録）{lk}{auto}{best}", "findings": f}
 
 
 WATCHERS = {
@@ -630,6 +656,11 @@ def _refresh_today_metrics(now: datetime) -> None:
         research.snapshot(hours=int(hours) + 1)
     except Exception as e:  # noqa: BLE001  数字が読めなくても、部署の報告は送る
         log.warning("今日の反応を読めませんでした: %s", e)
+    try:  # 夜の定時集計（noteのフォロワー・スキ・コメントと、Xのフォロワー。12/10 管理者の指示）
+        from . import numbers
+        numbers.snapshot(force=True)
+    except Exception as e:  # noqa: BLE001
+        log.warning("夜の定時集計に失敗: %s", e)
 
 
 def compose_report(now: datetime | None = None, rec: dict | None = None) -> list[str]:

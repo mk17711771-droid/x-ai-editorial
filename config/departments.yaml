@@ -66,9 +66,9 @@ departments:
   - id: numbers
     name: 数字・改善部
     mission: 毎日の数字（表示・反応・フォロワー）を計測して管理者に報告し、なぜこの数字かを分析して、次の日の改善を1つ以上実装する
-    members: [反応の計測（24時間後・7日後）, フォロワーの記録, 毎日の分析（daily_review.md）, 試すこと（experiments.md）]
+    members: [反応の計測（24時間後・7日後）, フォロワーの記録, 定時集計（7・13・19・21時。numbers.py）, 昼の判定（13時に朝〜昼の投稿が低ければ夜で取り返す対策を自動で入れる）, 毎日の分析（daily_review.md）, 試すこと（experiments.md）]
     watcher: 計測の見張り
-    watches: 計測の遅れ、毎日の分析が書かれているか
+    watches: 計測の遅れ、定時集計、昼の判定、毎日の分析が書かれているか
     kpi: 昨日より今日の数字を上げる・下がった日は対策を必ず1つ以上
 
   - id: growth
@@ -123,9 +123,9 @@ departments:
   - id: note_growth
     name: note集客部
     mission: noteの記事を検索とXから読まれるようにする（読み手の疑問に答えるタイトル・タグ・Xでの紹介）。閲覧とスキを伸ばす
-    members: [記事のタイトル・タグの指示（prompts/note_article.md）, Xでの記事の紹介]
+    members: [記事のタイトル・タグの指示（prompts/note_article.md）, Xでの記事の紹介, noteの数字の定時集計（フォロワー・スキ・コメント。公開の情報）, 数字を取る記事の分析（note_insights.md。自分の記事と同ジャンルの人気記事をテーマ・見出しの型ごとに毎日集計し、記事を書くAIに渡す）]
     watcher: 閲覧の見張り
-    watches: noteの4週間の閲覧・スキの増減
+    watches: noteの4週間の閲覧・スキの増減、定時集計が止まっていないか、フォロワー・スキ・コメントが7日間増えていないか
     kpi: 4週間の閲覧を毎週増やす
 
   - id: hq

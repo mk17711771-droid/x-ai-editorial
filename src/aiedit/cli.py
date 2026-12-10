@@ -40,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("research")
     sub.add_parser("departments")
     sub.add_parser("dept-report")
+    nb = sub.add_parser("numbers")  # 定時集計（7・13・19時。管理者の指示 12/10）
+    nb.add_argument("--force", action="store_true")
     sub.add_parser("events-sync")
     lp = sub.add_parser("learn")
     lp.add_argument("--weekly-report", action="store_true")
@@ -164,6 +166,10 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "departments":
             from . import departments
             print(json.dumps(departments.watch_all(), ensure_ascii=False, indent=2))
+        elif args.cmd == "numbers":
+            from . import numbers
+            rec = numbers.snapshot(force=args.force)
+            print(json.dumps(rec, ensure_ascii=False, indent=1)[:3000] if rec else "この時刻の定時集計はなし（済み・時刻外）")
         elif args.cmd == "dept-report":
             from . import departments
             print("\n\n".join(departments.daily_report(send=True)))
