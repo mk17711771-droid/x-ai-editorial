@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T13:27:46.679650+00:00",
-  "at_jst": "12/10 22:27",
+  "at": "2026-12-10T13:36:01.427718+00:00",
+  "at_jst": "12/10 22:36",
   "departments": [
     {
       "id": "scout",
@@ -115,11 +115,20 @@
       "id": "events",
       "name": "イベント先回り部",
       "watcher": "予定の見張り",
-      "status": "green",
-      "report": "これからの予定: 米国の11月の消費者物価指数（CPI）の発表（12/10(木)午後10時30分）",
-      "findings": [],
+      "status": "yellow",
+      "report": "これからの予定: なし",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "今後7日の大きな予定（FOMC・CPI・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "Claudeの定期点検（0時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "conversion",
@@ -175,7 +184,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
+      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
       "findings": [],
       "red_since": null,
       "auto": []
