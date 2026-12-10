@@ -371,7 +371,9 @@ def watch_system(now: datetime) -> dict:
         if t in ("halted", "credits_depleted", "cloudflare_not_dispatching"):
             f.append(("red", f"{t}: {str(i.get('reason') or i.get('last_dispatch') or '')[:60]}", "admin" if t == "credits_depleted" else "claude"))
         elif t in ("workflow_failed", "error"):
-            f.append(("yellow", f"{t}: {i.get('name') or i.get('command')}", "claude"))
+            # いつの失敗かを入れる（直した失敗だけを resolved.json の match で外せるように。12/10）
+            when = f"（{_jst(i['at']):%m/%d %H:%M}）" if i.get("at") else ""
+            f.append(("yellow", f"{t}: {i.get('name') or i.get('command')}{when}", "claude"))
         elif t in ("x_budget", "line_quota"):
             f.append(("yellow", f"費用・無料枠の警告: {t}", "claude"))
     if h.get("at"):
@@ -600,7 +602,7 @@ def watch_all(now: datetime | None = None) -> dict:
             r = {"report": "（見張りの処理が失敗）", "findings": [("red", f"見張りが動けなかった: {type(e).__name__}: {str(e)[:80]}", "claude")]}
         done = [x for x in resolved if x.get("dept") == d["id"] and any(x["match"] in t[1] for t in r["findings"])]
         if done:
-            r = {"report": r["report"] + "・直した指摘: " + "／".join(x.get("note", "")[:60] for x in done),
+            r = {"report": r["report"] + "・直した指摘: " + "／".join(dict.fromkeys(x.get("note", "")[:60] for x in done)),
                  "findings": [t for t in r["findings"] if not any(x["match"] in t[1] for x in done)]}
         status = _status(r["findings"])
         since = prev.get(d["id"], {}).get("red_since") if status == "red" else None
