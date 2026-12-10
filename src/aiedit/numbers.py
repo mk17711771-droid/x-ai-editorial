@@ -67,11 +67,18 @@ def note_numbers(urlname: str) -> dict:
     r = requests.get(f"{API}/v2/creators/{urlname}", headers=HEADERS, timeout=30)
     r.raise_for_status()
     creator = r.json().get("data", {}) or {}
-    rc = requests.get(f"{API}/v2/creators/{urlname}/contents", params={"kind": "note", "page": 1}, headers=HEADERS, timeout=30)
-    rc.raise_for_status()
-    items = (rc.json().get("data", {}) or {}).get("contents", []) or []
+    items: list[dict] = []
+    for page in range(1, 6):  # 1ページ6本。今年の記事がそろうまで（12/10 1ページ目だけで11/14の記事が抜けた）
+        rc = requests.get(f"{API}/v2/creators/{urlname}/contents", params={"kind": "note", "page": page}, headers=HEADERS, timeout=30)
+        rc.raise_for_status()
+        data = rc.json().get("data", {}) or {}
+        got = data.get("contents", []) or []
+        items += got
+        if not got or data.get("isLastPage") or any(str(n.get("publishAt") or "")[:4] < "2026" for n in got):
+            break
+        time.sleep(1)
     arts = []
-    for n in items[:12]:
+    for n in items[:30]:
         c = n.get("commentCount", n.get("comment_count"))
         arts.append({"key": n.get("key"), "title": n.get("name"), "published": n.get("publishAt"),
                      "likes": n.get("likeCount", n.get("like_count")), "comments": c})
