@@ -1,0 +1,104 @@
+{
+  "id": "20261211-news0017-1",
+  "slot_key": "20261211-news0017",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-10T15:19:23.597071+00:00",
+  "text": "「米11月のCPI、前年比+3.7%（前月比は-0.1%で予想どおり）」の発表を受けて、ナスダック100先物の値動きと資金調達率にどんな歪みが出ているのか。\n\nHyperliquidの株式先物（HIP-3）では、$XYZ100の価格が$26,589（00:17時点）で推移し、24時間騰落率は-1.09%となっている。",
+  "template": "「{{f1.headline}}」の発表を受けて、{{f5.coin}}先物の値動きと資金調達率にどんな歪みが出ているのか。\n\nHyperliquidの{{f5.market}}では、${{f5.symbol}}の価格が{{f5.price}}（{{f5.asof_short}}）で推移し、24時間騰落率は{{f5.change_pct}}となっている。\n\n出来高が{{f5.volume}}に達する一方で、資金調達率は{{f5.funding_annual}}まで沈んでおり、ショート側がコストを払う重たい状態だな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:us-cpi-2026-11",
+  "angle": "消費者物価指数の発表を受けたXYZ100先物の値動きと資金調達率の歪みを捉える。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 95,
+  "fact_ids": [
+    "f1",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "news:us-cpi-2026-11",
+      "kind": "hl",
+      "asof": "2026-12-10T15:12:55.637534+00:00",
+      "expires_at": "2026-12-11T01:12:55.637534+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-10T13:30:00Z",
+      "summary": "米労働統計局（BLS）が日本時間12/10(木)22時30分に11月の消費者物価指数（CPI）を発表。総合指数は前月比0.1%低下（市場予想どおり）、前年比は3.7%上昇。ガソリン価格の下落が全体を押し下げた。食品とエネルギーを除くコア指数は前月比0.2%上昇（予想どおり）、前年比2.9%上昇。",
+      "fields": {
+        "headline": "米11月のCPI、前年比+3.7%（前月比は-0.1%で予想どおり）",
+        "what": "ガソリン価格の下落で総合指数は前月比0.1%低下。食品とエネルギーを除くコア指数は前月比+0.2%・前年比+2.9%",
+        "status": "確定",
+        "who": "米労働統計局（BLS）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Bloomberg・WSJ・CNBC・OANDA証券・みんかぶ",
+        "url": "https://www.cnbc.com/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.09%, 価格26589.0, 建玉348287333USD, 24時間出来高683530101USD, 資金調達率(年率)-1.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,589",
+        "change_pct": "-1.09%",
+        "oi": "約3.5億ドル",
+        "volume": "約6.8億ドル",
+        "funding_annual": "-1.5%",
+        "asof": "日本時間12/11(金) 00:17時点",
+        "asof_short": "00:17時点"
+      },
+      "raw": {
+        "mark": 26589.0,
+        "change_pct": -1.086,
+        "oi_usd": 348287333,
+        "vol_usd": 683530101,
+        "funding_annual_pct": -1.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-10T15:17:58.757551+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Bloomberg・WSJ・CNBC・OANDA証券・みんかぶ",
+      "url": "https://www.cnbc.com/"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2131046134818771240",
+  "posted_at": "2026-12-10T15:19:26.408144+00:00"
+}
