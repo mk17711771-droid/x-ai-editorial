@@ -1,11 +1,13 @@
 {
-  "at": "2026-12-10T06:37:21.238937+00:00",
-  "at_jst": "12/10 15:36",
+  "at": "2026-12-10T06:49:06.068071+00:00",
+  "at_jst": "12/10 15:48",
   "ok": false,
   "issues": [
     {
-      "type": "worker_unreachable",
-      "error": "HTTPSConnectionPool(host='x-ai-editorial-line.mk17711771.workers.dev', port=443): Read timed out. (read timeout=60)"
+      "type": "worker_watch_broken",
+      "parts": {
+        "feeds": "Error: Decrypt HTTP 503"
+      }
     },
     {
       "type": "followup_candidates",
