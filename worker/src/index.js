@@ -434,6 +434,7 @@ async function watchDebug(env, only = null) {
   await step("universe", () => hlUniverse());
   await step("listings", async () => JSON.stringify(await newListings(env)).slice(0, 120));
   await step("records", () => newRecords(env));
+  await step("feeds", () => fetchFeeds(t));  // 主要な報道機関のRSS（どれも取れないときだけ失敗）
   await step("fed_rss", async () => {
     const s = (await fetch(FED_RSS, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } })).status;
     if (s !== 200) throw new Error(`HTTP ${s}`);
