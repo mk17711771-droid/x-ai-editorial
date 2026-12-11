@@ -542,6 +542,11 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if not any(f in ("oi_change_pct", "volume_change_pct", "hip3_oi_change_pct", "total_oi_change_pct", "oi_change", "volume_change")
                    for f in fields_used):
             errors.append("建玉・出来高が「拡大・増加・膨らんだ」と書いているが、変化を示す材料（〜の24時間変化など）を使っていない")
+    # 出来高は「24時間の量」で、前日との比較の材料はない。建玉の変化率があっても、出来高が「拡大・膨らんだ」の根拠にはならない
+    # （12/11 23:17「建玉が24時間で+57.5%…出来高は約2.6億ドルまで拡大」。12/9 10:44 METAも同じ型で8件）
+    if re.search(r"出来高[^。\n]{0,25}(拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張|跳ね上が)", plain) and \
+            not any(f in ("volume_change_pct", "volume_change", "total_volume_change_pct") for f in fields_all):
+        errors.append("出来高が「拡大・膨らんだ」と書いているが、出来高の変化の材料はない（出来高は24時間の量）。「24時間の出来高は約◯ドル」と量だけを書く")
     # 推測（先回り・見越し・思惑）を「確認できる」と断定しない（12/6 21:08「週明けの現物オープンを見越した先回り買いの波及が確認できる」。
     # 資金調達率がプラスなのは事実だが、それが週明けを見越した買いかどうかはデータにない）
     # 推測した理由を「〜からだ」と言い切る（12/7 20:50「ヘッジしようとする売り手と…踏み上げようとする買い手の攻防が激化しているからだ」）

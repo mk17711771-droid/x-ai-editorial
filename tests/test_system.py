@@ -2918,3 +2918,14 @@ def test_note_delta_ignores_articles_missed_by_older_snapshot(isolated):
     store.append_jsonl("numbers/snapshots.jsonl", last)
     d = numbers.note_delta(days=1)
     assert d["likes_delta"] == 3 and d["comments_delta"] == 0
+
+
+def test_volume_growth_needs_volume_change_data():
+    """12/11 23:17: 建玉の24時間変化（+57.5%）はあったが、出来高の変化の材料はないのに「出来高は約2.6億ドルまで拡大」と書いた。"""
+    from aiedit import checks
+    facts = {"f18": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "SOXL", "oi_change_pct": "+57.5%", "volume": "約2.6億ドル",
+                                                                       "change_pct": "-7.97%", "oi": "約4,435万ドル"}}}
+    bad = "建玉が24時間で{{f18.oi_change_pct}}と急増。出来高は{{f18.volume}}まで拡大。"
+    assert any("出来高の変化の材料" in e for e in checks.check_template(bad, facts))
+    ok = "建玉が24時間で{{f18.oi_change_pct}}と急増。24時間の出来高は{{f18.volume}}。"
+    assert not any("出来高" in e for e in checks.check_template(ok, facts))
