@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-11T05:07:40.850555+00:00",
-  "at_jst": "12/11 14:07",
+  "at": "2026-12-11T05:17:52.341159+00:00",
+  "at_jst": "12/11 14:17",
   "departments": [
     {
       "id": "scout",
@@ -16,18 +16,27 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "green",
-      "report": "今日の速報 3件（ネットに出てから投稿まで 平均91分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
-      "findings": [],
-      "red_since": null,
-      "auto": []
+      "status": "red",
+      "report": "今日の速報 2件（ネットに出てから投稿まで 平均120分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
+      "findings": [
+        {
+          "level": "red",
+          "text": "速報の仕組みの異常: worker_unreachable",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        }
+      ],
+      "red_since": "2026-12-11T14:17:52.187907+09:00",
+      "auto": [
+        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 5件（主役: NVDA・SOXL）・一番通じる主役 1件・チェックで破棄した案 82件",
+      "report": "今日の投稿 4件（主役: NVDA・SOXL）・一番通じる主役 1件・チェックで破棄した案 82件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -36,18 +45,27 @@
       "id": "review",
       "name": "校閲部",
       "watcher": "品質の見張り",
-      "status": "green",
-      "report": "削除 4件（7日）・今日見つけたミスを仕組みにした件数 6件・直した指摘: 12/11 朝の2件（07:42 NVDA・09:22 COIN）。期間の違う数字の対比と、予測記事との対比を破棄するチ",
-      "findings": [],
-      "red_since": null,
-      "auto": []
+      "status": "red",
+      "report": "削除 5件（7日）・今日見つけたミスを仕組みにした件数 6件",
+      "findings": [
+        {
+          "level": "red",
+          "text": "今日、誤りで削除した投稿 3件",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        }
+      ],
+      "red_since": "2026-12-11T14:17:52.187907+09:00",
+      "auto": [
+        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "image",
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 5/5件",
+      "report": "図つきの投稿 4/4件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -87,7 +105,7 @@
       "name": "成長戦略部",
       "watcher": "目標の見張り",
       "status": "red",
-      "report": "目標（12/01〜12/14）: 1日の表示の平均 714/600・フォロワー 1236/1245・5件以上の日 10/10日・削除 6件",
+      "report": "目標（12/01〜12/14）: 1日の表示の平均 714/600・フォロワー 1236/1245・5件以上の日 10/10日・削除 7件",
       "findings": [
         {
           "level": "red",
@@ -136,7 +154,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（57）・HYPE（28）・BTC（25）・今日扱えた 2件",
+      "report": "いま話題: NVDA（57）・HYPE（28）・BTC（25）・今日扱えた 1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -166,7 +184,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡0部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴3部署・🟡0部署・自動の対処 3件",
       "findings": [],
       "red_since": null,
       "auto": []
