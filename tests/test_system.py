@@ -2860,3 +2860,26 @@ def test_top_name_attached_to_news_post_does_not_block_regular_slot(monkeypatch)
     # 通常の枠で主役にしたばかりなら、これまでどおり間隔をあける
     posts[0]["slot_key"] = "20261211-1000"
     assert any("直近に投稿済み" in e for e in checks.check_text(text, "hl:xyz:SOXL:big_move"))
+
+
+def test_old_paper_found_by_english_reports_and_source_labels_removed(monkeypatch):
+    """12/11 12:54: 12/8 に公表された Google の量子の論文を、日本語の記事（当日）だけを見て【速報】で出した。
+    日本語の見出しにローマ字がなく、英語の報道（12/9〜）を探せていなかった。CoinPost の見出しの【速報】・「――」もそのまま使った。"""
+    from datetime import timedelta
+    from aiedit import news_watch
+    from aiedit.common import now_utc
+    old = (now_utc() - timedelta(days=2)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+    monkeypatch.setattr(news_watch.sources, "news_items", lambda q, w, lang="ja": [
+        {"title": "Google Paper Estimates Networked Quantum Computers Could Recover Bitcoin Keys in 21 Seconds", "published": old}
+    ] if lang == "en" else [])
+    story = {"story_key": "google-quantum-bitcoin-decrypted-21s",
+             "headline": "【速報】グーグル、ビットコイン量子解読の論文を発表 ―― 所要時間は21秒", "summary_ja": ""}
+    assert news_watch._reported_earlier(story)
+    # 値動き・記録の話題は英語の照合をしない（新しい急落・新しい記録は新しい出来事）
+    assert not news_watch._reported_earlier({"story_key": "bitcoin-quantum-google-crash", "headline": "急落", "summary_ja": ""})
+    # 当事者の固有の語が見出しに重ならなければ別の出来事
+    monkeypatch.setattr(news_watch.sources, "news_items", lambda q, w, lang="ja": [
+        {"title": "Hyperliquid lists new BTC perp", "published": old}] if lang == "en" else [])
+    assert not news_watch._reported_earlier({"story_key": "hyperliquid-lists-acn-perp", "headline": "上場", "summary_ja": ""})
+    assert news_watch.own_headline("【速報】グーグル、ビットコイン量子解読の論文を発表 ―― 所要時間は21秒") == \
+        "グーグル、ビットコイン量子解読の論文を発表、所要時間は21秒"

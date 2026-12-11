@@ -362,12 +362,37 @@ def _reported_earlier(story: dict) -> bool:
     """同じ出来事を報じた記事が、直近30日のうち3時間より前に出ていれば True。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
     words = [w for w in _tokens(text) if not re.match(r"^\d", w)][:3]
-    if len(words) < 2:
+    if len(words) >= 2:
+        for lang in ("en", "ja"):
+            for it in sources.news_items(" ".join(words), "when:30d", lang=lang):
+                if _hours_since(it.get("published")) > STORY_FRESH_HOURS and same_event(text, it.get("title", "")):
+                    return True
+    return _reported_earlier_en(story)
+
+
+# 英語の報道を探すときに、出来事の目印にならない語（story_key の英単語のうち）
+EN_COMMON = {"the", "and", "for", "with", "new", "says", "lists", "listing", "launch", "launches", "launched", "plans", "paper",
+             "bitcoin", "btc", "crypto", "hyperliquid", "hype", "perp", "perps", "stock", "stocks", "market", "markets", "exchange",
+             "token", "tokens", "trading", "futures", "price", "etf", "report", "study", "research", "announces", "us", "japan"}
+# 値動き・記録の話題は、前にも似た見出しがあって当然なので英語の照合をしない（新しい記録・新しい急落は新しい出来事）
+EN_MOVE = re.compile(r"record|ath|high|low|fall|drop|surge|rise|plunge|jump|crash|soar|tumble|rall|liquidat", re.I)
+
+
+def _reported_earlier_en(story: dict) -> bool:
+    """日本語の見出しにローマ字の固有名がないとき、英語の story_key で英語の報道を探す。
+    12/11 12:54「【速報】グーグル、ビットコイン量子解読の論文を発表 ―― 所要時間は21秒」: 論文は12/8に公表され、英語では12/9から
+    多くの報道があった（日本語の記事だけが当日に出た）。日本語の語で英語の報道を探していたので見つけられず、3日前の話を速報にした。"""
+    key = str(story.get("story_key", "")).lower()
+    words = [w for w in re.split(r"[-_\s]+", key) if len(w) >= 3 and not re.match(r"^\d", w)]
+    rare = [w for w in words if w not in EN_COMMON]
+    if len(words) < 3 or not rare or EN_MOVE.search(key):
         return False
-    for lang in ("en", "ja"):
-        for it in sources.news_items(" ".join(words), "when:30d", lang=lang):
-            if _hours_since(it.get("published")) > STORY_FRESH_HOURS and same_event(text, it.get("title", "")):
-                return True
+    query = " ".join(([rare[0]] + [w for w in words if w != rare[0]])[:3])
+    for it in sources.news_items(query, "when:30d", lang="en"):
+        title = set(re.findall(r"[a-z0-9]+", (it.get("title") or "").lower()))
+        hit = [w for w in words if w in title]
+        if _hours_since(it.get("published")) > STORY_FRESH_HOURS and len(hit) >= 3 and any(w in hit for w in rare):
+            return True
     return False
 
 
@@ -450,6 +475,15 @@ def _posts_today() -> int:
     return sum(1 for p in store.posts() if str(p.get("slot_key", "")).startswith(f"{today}-news"))
 
 
+def own_headline(headline: str) -> str:
+    """報道機関の見出しの飾り（【速報】【独自】・「――」）を外す。他社の見出しをそのまま転載しない。
+    【速報】を付けるかは、こちらが「ネットに出てから3時間以内」で決める（12/11 12:54 CoinPost の「【速報】…―― 所要時間は21秒」を
+    そのまま見出しにし、3日前の論文の話を【速報】として出した）。"""
+    h = re.sub(r"^\s*(?:【[^】]{1,8}】\s*)+", "", headline or "")
+    h = re.sub(r"\s*[―—]{2}\s*", "、", h)
+    return h.strip()
+
+
 def add_fact(story: dict) -> None:
     facts = store.read_json("news_facts.json", []) or []
     key = f"news:{story['story_key']}"
@@ -457,6 +491,7 @@ def add_fact(story: dict) -> None:
         return
     fields = {k: v for k, v in (story.get("fields") or {}).items() if isinstance(v, str) and v}
     fields.setdefault("headline", story["headline"])
+    fields["headline"] = own_headline(fields["headline"])
     facts.append({
         "key": key, "kind": "hl", "asof": now_utc().isoformat(),
         "expires_at": (now_utc() + timedelta(hours=36)).isoformat(), "status": "pending",
