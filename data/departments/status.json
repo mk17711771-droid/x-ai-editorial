@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-11T15:47:34.134794+00:00",
-  "at_jst": "12/12 00:47",
+  "at": "2026-12-11T15:55:58.077357+00:00",
+  "at_jst": "12/12 00:55",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 0回・ニュース 0件を収集",
+      "report": "市場の観測 0回・ニュース 0件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SP500 -0.79%・XYZ100 -0.50%・SOXL -0.19%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -16,18 +16,27 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "green",
-      "report": "今日の速報 0件",
-      "findings": [],
+      "status": "yellow",
+      "report": "今日の速報 1件（ネットに出てから投稿まで 平均172分）",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "ネットに出てから投稿まで1時間を超えた速報 1件（最大172分）",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（3時台）で原因を直して仕組みにする"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "Claudeの定期点検（3時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 0件（主役: なし）・一番通じる主役 0件・チェックで破棄した案 55件",
+      "report": "今日の投稿 1件（主役: なし）・一番通じる主役 0件・チェックで破棄した案 55件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -47,7 +56,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 0/0件",
+      "report": "図つきの投稿 0/1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡0部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴1部署・🟡1部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
