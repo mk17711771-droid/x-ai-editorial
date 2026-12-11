@@ -409,6 +409,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if miss:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
     errors += close_vs_24h_contrast(template, facts)
+    errors += forecast_news_contrast(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
     # （11/9 14:51「Wintermuteの空売りポジションの利益が…1億1,500万ドル超にが確認されていて、ステータスは確定」）
     for fid, field in PLACEHOLDER.findall(template):
@@ -767,6 +768,31 @@ def close_vs_24h_contrast(template: str, facts: dict[str, dict]) -> list[str]:
                           "比べるなら現物の終値と先物の今の価格で）")
             break
     return errors
+
+
+FORECAST_NEWS = re.compile(r"と予測|を予測|予測した|予測$|見通し|と見解|見方を示")
+FORECAST_CONTRAST = CONTRAST + ("温度差", "対立", "ギャップ", "逆行", "とは裏腹", "なのに")
+
+
+def forecast_news_contrast(template: str, facts: dict[str, dict]) -> list[str]:
+    """予測・見解のニュース（まだ起きていないこと）を、いまの値動きと対比していないか。
+    12/11 09:22「グレースケールが無期限先物の主流化を予測」と「COINの-6.33%」を「温度差」「真っ向から対立」と対比した
+    （予測は事実ではなく、株価の下げの反対の材料にも理由にもならない）→ 削除。"""
+    forecast = set()
+    for fid, f in facts.items():
+        fields = f.get("fields") or {}
+        if f.get("category") != "breaking_news":
+            continue
+        if re.search(r"予測|見解|見通し", str(fields.get("status", ""))) or FORECAST_NEWS.search(str(fields.get("headline", ""))):
+            forecast.add(fid)
+    if not forecast:
+        return []
+    for sentence in re.split(r"[。\n！？!?]", template):
+        used = {fid for fid, fld in PLACEHOLDER.findall(sentence) if fld in ("headline", "what")}
+        if used & forecast and any(w in PLACEHOLDER.sub("", sentence) for w in FORECAST_CONTRAST):
+            return ["予測・見解のニュース（まだ起きていないこと）を、いまの値動きと対比している（予測は値動きの理由にも反対の材料にもならない。"
+                    "使うなら「〜と予測した」とニュースとして書くだけにする）"]
+    return []
 
 
 def _stale_close_contrast(text: str) -> str:

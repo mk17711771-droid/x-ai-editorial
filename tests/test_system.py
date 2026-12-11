@@ -2829,3 +2829,18 @@ def test_republishing_sites_do_not_count_as_second_source():
     """12/11 06:51: Fortune 1社の予測記事を、転載サイト（Cryptonews.net）と合わせて2社の報道として速報にした。"""
     from aiedit import news_watch
     assert not news_watch._verified({"sources": ["Fortune", "Cryptonews.net"]})
+
+
+def test_forecast_news_is_not_contrasted_with_price_moves():
+    """12/11 09:22: 「グレースケールが無期限先物の主流化を予測」とCOINの-6.33%を「温度差」「対立」と対比した → 削除。"""
+    from aiedit import checks
+    facts = {"f2": {"category": "breaking_news", "fields": {"headline": "グレースケールのザック・パンドル氏、米国の無期限先物が主流になると予測",
+                                                            "status": "予測・見解"}},
+             "f1": {"category": "breaking_news", "fields": {"headline": "米11月のCPI、前年比+3.7%（前月比は-0.1%で予想どおり）", "status": "確定"}},
+             "f22": {"kind": "stock", "category": "big_move", "fields": {"symbol": "COIN", "change_pct": "-6.33%"}}}
+    bad = "その一方で「{{f2.headline}}」と報じられており、期待と足元の現物投げ売りとの間に温度差が生じている。"
+    assert any("予測" in e for e in checks.check_template(bad, facts))
+    ok = "「{{f2.headline}}」と報じられてる。"
+    assert not checks.forecast_news_contrast(ok, facts)
+    # 予想どおりの結果（確定した事実）は予測ではない
+    assert not checks.forecast_news_contrast("「{{f1.headline}}」の一方で、COINは{{f22.change_pct}}。", facts)
