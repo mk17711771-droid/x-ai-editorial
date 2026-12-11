@@ -415,6 +415,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
     errors += close_vs_24h_contrast(template, facts)
     errors += forecast_news_contrast(template, facts)
+    errors += not_live_news_as_live(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
     # （11/9 14:51「Wintermuteの空売りポジションの利益が…1億1,500万ドル超にが確認されていて、ステータスは確定」）
     for fid, field in PLACEHOLDER.findall(template):
@@ -803,6 +804,32 @@ def forecast_news_contrast(template: str, facts: dict[str, dict]) -> list[str]:
             return ["予測・見解のニュース（まだ起きていないこと）を、いまの値動きと対比している（予測は値動きの理由にも反対の材料にもならない。"
                     "使うなら「〜と予測した」とニュースとして書くだけにする）"]
     return []
+
+
+NOT_LIVE_STATUS = re.compile(r"テストネット|ベータ|試験|段階不明|未確認|testnet|beta", re.I)
+LIVE_CLAIM = re.compile(r"(使える|取引できる|利用できる|できるようになっ|使えるように|始まっ|稼働し|導入され|実装され|ローンチされ)(?![^。\n]{0,6}(予定|見込み|かも|か[、。]|かどうか))")
+
+
+def not_live_news_as_live(template: str, facts: dict[str, dict]) -> list[str]:
+    """テストネット・ベータ・段階不明の新機能を、本番で使えるように書いていないか。
+    12/11 0:51「Nillion、Hyperliquidにプライバシー注文機能を導入」「見えない状態で取引できるのは大きな変化」:
+    実際はテストネットだけの機能だった → 削除。"""
+    errors = []
+    for fid, f in facts.items():
+        fields = f.get("fields") or {}
+        status = str(fields.get("status", ""))
+        if f.get("category") != "breaking_news" or not NOT_LIVE_STATUS.search(status):
+            continue
+        if not re.search(r"\{\{\s*" + fid + r"\.", template):
+            continue
+        rendered = PLACEHOLDER.sub(lambda m: str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), "")), template)
+        if re.search(r"テストネット|testnet", status, re.I) and not re.search(r"テストネット|試験", rendered):
+            errors.append("テストネットの機能なのに、本文に「テストネット（試験用の環境）」と書いていない")
+        for sentence in re.split(r"[。\n！？!?]", rendered):
+            if LIVE_CLAIM.search(sentence) and not re.search(r"テストネット|試験|本番では|本番で使えるか|まだ", sentence):
+                errors.append("テストネット・段階不明の機能を、本番で使える・始まったように書いている。「テストネットで試せる段階」「本番で使えるかはまだ」と書く")
+                break
+    return errors
 
 
 def _stale_close_contrast(text: str) -> str:

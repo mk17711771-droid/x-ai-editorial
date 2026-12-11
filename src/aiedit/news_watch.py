@@ -438,6 +438,34 @@ MAJOR_OUTLETS = ("bloomberg", "reuters", "ロイター", "coindesk", "the block"
                  "cnbc", "decrypt", "日経", "nikkei", "coinpost", "cointelegraph", "fortune", "forbes", "axios", "barron")
 
 
+SOURCE_ALIASES = {"ロイター": "reuters", "ブルームバーグ": "bloomberg", "日経": "nikkei", "日本経済新聞": "nikkei",
+                  "コインデスク": "coindesk", "コインテレグラフ": "cointelegraph", "ザ・ブロック": "the block", "ディクリプト": "decrypt",
+                  "コインポスト": "coinpost", "あたらしい経済": "あたらしい経済", "ウォール・ストリート・ジャーナル": "wsj",
+                  "フィナンシャル・タイムズ": "financial times"}
+
+
+def _norm_source(name: str) -> str:
+    n = re.sub(r"\s+", "", str(name or "").lower())
+    for ja, en in SOURCE_ALIASES.items():
+        n = n.replace(ja.lower(), en.replace(" ", ""))
+    return n
+
+
+def real_sources(names: list[str], items: list[dict]) -> list[str]:
+    """AIが挙げた出典のうち、実際に読んだ記事・投稿の出典（items の source）にあるものだけを残す。
+    （12/11 0:51 Nillionの件: 記事は深潮TechFlow 1社だけだったのに、記事の主語の「Nillion」を2社目の出典に数えて
+    裏取り済みにし、テストネットの機能を「Hyperliquidに導入」と速報した → 削除）"""
+    have = [_norm_source(i.get("source")) for i in items if i.get("source")]
+    if not have:
+        return names
+    out = []
+    for n in names:
+        k = _norm_source(n)
+        if k and any(k == h or (len(k) >= 4 and k in h) or (len(h) >= 4 and h in k) for h in have):
+            out.append(n)
+    return out
+
+
 def _verified(story: dict) -> bool:
     outlets = {s.strip() for s in story.get("sources", []) if s and s.strip()
                and not any(a in s.lower() for a in AGGREGATORS)}
@@ -540,7 +568,11 @@ def run(payload: dict | None = None) -> dict:
         return result
 
     try:
-        stories = bind_event_stories(triage(new, _corroborate(new), hype), new)
+        related = _corroborate(new)
+        stories = bind_event_stories(triage(new, related, hype), new)
+        for st in stories:
+            if not st.get("_event"):
+                st["sources"] = real_sources(st.get("sources") or [], new + related)
     except Exception:
         # AIが一時的に使えないとき（11/4 Geminiの503）は、既読を取り消して次の見張りで判定し直す（ネタを取りこぼさない）
         for i in new:

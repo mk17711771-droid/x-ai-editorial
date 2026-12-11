@@ -746,7 +746,8 @@ def test_news_watch_verifies_and_queues(monkeypatch, isolated):
         {"story_key": "ice-tradexyz", "headline": "ICEがtrade[XYZ]に出資", "summary_ja": "…", "importance": 5,
          "official": False, "sources": ["CoinDesk", "Bloomberg"], "fields": {"what": "提携と出資"}},
         {"story_key": "minor", "headline": "解説記事", "importance": 2, "sources": ["X"]}]})
-    res = news_watch.run({"items": [{"title": "ICE teams up with trade.xyz", "source": "CoinDesk"}]})
+    res = news_watch.run({"items": [{"title": "ICE teams up with trade.xyz", "source": "CoinDesk"},
+                                    {"title": "ICE invests in trade.xyz", "source": "Bloomberg"}]})
     assert [s["story_key"] for s in res["stories"]] == ["ice-tradexyz"]
     assert "投稿を始めました" in res["actions"][0]
     assert store.read_json("news_facts.json")[0]["key"] == "news:ice-tradexyz"
@@ -2929,3 +2930,24 @@ def test_volume_growth_needs_volume_change_data():
     assert any("出来高の変化の材料" in e for e in checks.check_template(bad, facts))
     ok = "建玉が24時間で{{f18.oi_change_pct}}と急増。24時間の出来高は{{f18.volume}}。"
     assert not any("出来高" in e for e in checks.check_template(ok, facts))
+
+
+def test_story_subject_is_not_counted_as_second_source_and_testnet_not_written_as_live():
+    """12/11 0:51 Nillionの件: 記事は深潮TechFlow 1社だけなのに、AIが記事の主語の「Nillion」を出典に数えて裏取り済みにし、
+    テストネットだけの機能を「Hyperliquidに導入」「見えない状態で取引できる」と速報した → 削除。"""
+    from aiedit import checks, news_watch
+    items = [{"title": "Nillion 为 Hyperliquid 引入隐私订单", "source": "深潮TechFlow"},
+             {"title": "Hyperliquid revenue hits record", "source": "Crypto.news"}]
+    assert news_watch.real_sources(["深潮TechFlow", "Nillion"], items) == ["深潮TechFlow"]
+    assert not news_watch._verified({"sources": news_watch.real_sources(["深潮TechFlow", "Nillion"], items)})
+    # 訳した媒体名・公式の表記は残る
+    items2 = [{"title": "x", "source": "Reuters"}, {"title": "y", "source": "@HyperliquidX（公式）"}, {"title": "z", "source": "CoinPost"}]
+    assert news_watch.real_sources(["ロイター", "@HyperliquidX（公式）", "CoinPost"], items2) == ["ロイター", "@HyperliquidX（公式）", "CoinPost"]
+    facts = {"f1": {"category": "breaking_news", "fields": {"headline": "Nillion、Hyperliquid向けの隠れた決済注文をテストネットで公開",
+                                                            "status": "テストネット"}}}
+    bad = "「{{f1.headline}}」が面白い。\n\n自分の手札が見えない状態で取引できるのは大きな変化っぽい。"
+    assert any("本番で使える" in e for e in checks.check_template(bad, facts))
+    ok = "「{{f1.headline}}」。\n\n本番で使えるかはまだだけど、手札を隠せる仕組みは気になる。"
+    assert not checks.not_live_news_as_live(ok, facts)
+    facts2 = {"f1": {"category": "breaking_news", "fields": {"headline": "Nillion、Hyperliquidにプライバシー注文機能を導入", "status": "テストネット"}}}
+    assert any("テストネット" in e for e in checks.not_live_news_as_live("「{{f1.headline}}」が面白いな。", facts2))
