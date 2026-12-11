@@ -702,6 +702,12 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         tmpl = checks.relink(checks.fix_names(v.get("template", "")), usable)
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
+        # 全自動では、未検証の報道の見出し（confidence: headline）を本文に使った案は出せない（人の承認が要る）。
+        # 書き直させる（12/11 20:30 Reutersの見出し「投資家がAIトレードに嫌気」を本文に使った案だけが残り、承認待ちで枠を落とした）
+        if not errors and settings().get("mode") == "auto":
+            unverified = [fid for fid, _ in checks.PLACEHOLDER.findall(tmpl) if (usable.get(fid) or {}).get("confidence") == "headline"]
+            if unverified:
+                errors = ["裏取りしていない報道の見出しを本文に使っている（全自動では出せない）。見出しは使わず、数字の材料だけで書く"]
         if not errors and str(topic_key).startswith("news:"):
             errors = checks.news_fact_missing(tmpl, usable) or checks.news_unrelated_market(tmpl, usable)
             # 速報に添える市場の数字が、直近12時間に投稿した切り口と同じなら使わない（12/1 10:23 と 13:52 で $SOXL の建玉-52%・-53% を2回）

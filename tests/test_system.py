@@ -2883,3 +2883,22 @@ def test_old_paper_found_by_english_reports_and_source_labels_removed(monkeypatc
     assert not news_watch._reported_earlier({"story_key": "hyperliquid-lists-acn-perp", "headline": "上場", "summary_ja": ""})
     assert news_watch.own_headline("【速報】グーグル、ビットコイン量子解読の論文を発表 ―― 所要時間は21秒") == \
         "グーグル、ビットコイン量子解読の論文を発表、所要時間は21秒"
+
+
+def test_auto_mode_rewrites_draft_that_uses_unverified_headline(isolated, monkeypatch):
+    """12/11 20:30: Reutersの見出し（未検証）を本文に使った案だけが残り、人の承認待ちになって夜の長文の枠を落とした。
+    全自動では、未検証の見出しを使った案はその場で破棄し、数字の材料だけの案を選ぶ。"""
+    from aiedit import llm
+    monkeypatch.setenv("APPROVAL_MODE", "false")  # 本番と同じ全自動
+    settings.cache_clear()
+    facts = {"f1": {"id": "f1", "key": "headline:reuters", "kind": "news", "category": "headline", "confidence": "headline",
+                    "fields": {"headline": "投資家がAIトレードに嫌気"}},
+             "f2": {"id": "f2", "key": "stock:AMD:big_move", "kind": "stock", "category": "big_move", "confidence": "confirmed",
+                    "fields": {"symbol": "AMD", "change_pct": "-6.94%", "asof": "米国12/10終値"}}}
+    monkeypatch.setattr(llm, "generate_json", lambda s, u: {"best": 0, "variants": [
+        {"style": "考察型", "template": "「{{f1.headline}}」と報じられる中、$AMDが{{f2.change_pct}}（{{f2.asof}}）。"},
+        {"style": "速報型", "template": "$AMDが{{f2.change_pct}}（{{f2.asof}}）。半導体の主力がそろって売られた。"}]})
+    monkeypatch.setattr(pipeline.checks, "check_text", lambda *a, **k: [])
+    slot = {"id": "2030", "time": "20:47", "theme": "夜", "kind": "stock"}
+    w = pipeline._write_once(slot, "", "", [facts["f2"]], facts, "stock:AMD:big_move", "short", [])
+    assert w and "{{f1." not in w["template"] and not pipeline.needs_human({"template": w["template"], "facts": list(facts.values())})
