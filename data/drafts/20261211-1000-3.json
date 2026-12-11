@@ -1,0 +1,72 @@
+{
+  "id": "20261211-1000-3",
+  "slot_key": "20261211-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-11T00:58:42.602415+00:00",
+  "text": "$ZHIPU先物の資金調達率、年率-629.4%って何が起きてるんだ。\n\nHyperliquidのHIP-3で価格は24時間で-0.11%とほぼ動いてないのに、ショート側が猛烈なコストを払い続けてる。\n建玉も約601万ドルあるし、売り手の踏み上げ狙いなのか気になるな。",
+  "template": "${{f13.symbol}}先物の資金調達率、年率{{f13.funding_annual}}って何が起きてるんだ。\n\n{{f13.venue}}のHIP-3で価格は24時間で{{f13.change_pct}}とほぼ動いてないのに、ショート側が猛烈なコストを払い続けてる。\n建玉も{{f13.oi}}あるし、売り手の踏み上げ狙いなのか気になるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:ZHIPU:funding_extreme",
+  "angle": "AI関連銘柄の$ZHIPU先物で資金調達率が年率-629.4%と極端なショート過熱を記録。価格は-0.11%のほぼ横ばいの中で売り手が巨額コストを支払う異常値を追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 15,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 18
+  },
+  "total": 87,
+  "fact_ids": [
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ZHIPU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: ZHIPU（HIP-3株式等先物） 24時間騰落率-0.11%, 価格50.102, 建玉6008532USD, 24時間出来高6826084USD, 資金調達率(年率)-629.4%",
+      "fields": {
+        "coin": "ZHIPU",
+        "symbol": "ZHIPU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$50.10",
+        "change_pct": "-0.11%",
+        "oi": "約601万ドル",
+        "volume": "約683万ドル",
+        "funding_annual": "-629.4%",
+        "asof": "日本時間12/11(金) 09:57時点",
+        "asof_short": "09:57時点"
+      },
+      "raw": {
+        "mark": 50.102,
+        "change_pct": -0.106,
+        "oi_usd": 6008532,
+        "vol_usd": 6826084,
+        "funding_annual_pct": -629.39
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ZHIPU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+      },
+      "asof": "2026-12-11T00:57:40.497939+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ZHIPU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
