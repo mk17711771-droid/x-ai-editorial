@@ -17,7 +17,7 @@ import glob
 import re
 import statistics
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -174,6 +174,14 @@ def latest(days_back: int = 0, now: datetime | None = None) -> dict:
     return rows[-1] if rows else {}
 
 
+def _published_utc(published) -> str:
+    """記事の公開日時（+09:00 など）を、集計の at（UTC の ISO 形式）と文字列で比べられる形にする。"""
+    try:
+        return datetime.fromisoformat(str(published)).astimezone(timezone.utc).isoformat()
+    except (TypeError, ValueError):
+        return ""
+
+
 def note_delta(now: datetime | None = None, days: int = 7) -> dict:
     """noteのフォロワー・スキ・コメントの、days日前の集計からの増減。"""
     now = now or now_utc()
@@ -184,10 +192,14 @@ def note_delta(now: datetime | None = None, days: int = 7) -> dict:
     cut = (now.astimezone(JST) - timedelta(days=days)).strftime("%Y-%m-%d")
     base = next((r for r in reversed(rows) if r["day"] <= cut), rows[0])
     old = {a["key"]: a for a in base["note"].get("articles", [])}
-    likes = sum(int(a.get("likes") or 0) - int((old.get(a["key"]) or {}).get("likes") or 0)
-                for a in last["note"].get("articles", []))
+    # 比べられるのは、前の集計にもあった記事と、前の集計のあとに公開した記事だけ。前の集計で取りこぼした古い記事を
+    # 「増えた」と数えない（12/11 日報「1日でスキ+16」: 12/10 19時の集計は1ページ目の6本だけで、18本の集計と比べていた）
+    base_at = str(base.get("at", ""))
+    arts = [a for a in last["note"].get("articles", [])
+            if a["key"] in old or _published_utc(a.get("published")) > base_at]
+    likes = sum(int(a.get("likes") or 0) - int((old.get(a["key"]) or {}).get("likes") or 0) for a in arts)
     comments = sum(int(a.get("comments") or 0) - int((old.get(a["key"]) or {}).get("comments") or 0)
-                   for a in last["note"].get("articles", []) if a.get("comments") is not None)
+                   for a in arts if a.get("comments") is not None)
     fol = (last["note"].get("followers") or 0) - (base["note"].get("followers") or 0) if base["note"].get("followers") is not None else None
     return {"since": base["day"], "followers": last["note"].get("followers"), "followers_delta": fol,
             "likes_delta": likes, "comments_delta": comments, "span_days": (datetime.fromisoformat(last["day"]) - datetime.fromisoformat(base["day"])).days}

@@ -2902,3 +2902,19 @@ def test_auto_mode_rewrites_draft_that_uses_unverified_headline(isolated, monkey
     slot = {"id": "2030", "time": "20:47", "theme": "夜", "kind": "stock"}
     w = pipeline._write_once(slot, "", "", [facts["f2"]], facts, "stock:AMD:big_move", "short", [])
     assert w and "{{f1." not in w["template"] and not pipeline.needs_human({"template": w["template"], "facts": list(facts.values())})
+
+
+def test_note_delta_ignores_articles_missed_by_older_snapshot(isolated):
+    """12/11 21時の日報「1日でスキ+16」: 12/10 19時の集計は1ページ目の6本だけで、18本の集計と比べて古い記事のスキを増加と数えた。"""
+    from aiedit import numbers
+    base = {"at": "2026-12-10T10:00:00+00:00", "day": "2026-12-10", "slot": 19,
+            "note": {"followers": 38, "articles": [{"key": "a", "published": "2026-12-09T15:00:00+09:00", "likes": 2, "comments": 1}]}}
+    last = {"at": "2026-12-11T12:00:00+00:00", "day": "2026-12-11", "slot": 21,
+            "note": {"followers": 38, "articles": [
+                {"key": "a", "published": "2026-12-09T15:00:00+09:00", "likes": 3, "comments": 1},   # +1
+                {"key": "old", "published": "2026-11-14T09:00:00+09:00", "likes": 5, "comments": 0},  # 前の集計で取りこぼした古い記事
+                {"key": "new", "published": "2026-12-11T09:00:00+09:00", "likes": 2, "comments": 0}]}}  # 前の集計のあとに公開
+    store.append_jsonl("numbers/snapshots.jsonl", base)
+    store.append_jsonl("numbers/snapshots.jsonl", last)
+    d = numbers.note_delta(days=1)
+    assert d["likes_delta"] == 3 and d["comments_delta"] == 0
