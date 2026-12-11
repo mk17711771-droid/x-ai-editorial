@@ -1,0 +1,180 @@
+{
+  "id": "20261211-2030-2",
+  "slot_key": "20261211-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-11T12:19:05.561038+00:00",
+  "text": "半導体指数が-5.02%と急落する中で、なぜブロードコム（$AVGO）だけが+1.99%と逆行高を見せているのか。\n\n【いま起きてること】\n米国市場で半導体株が全面安の展開だ。指数全体が大きく値を下げる一方で、一部の銘柄にだけ資金が残る極端な二極化が起きている。これは単なるパニック売りではなく、セクター内での「質の選別」が加速している証拠かもしれない。\n\n【数字で見る】\n・半導体株指数（SOXX）：価格$128.74（米国12/10終値、前日終値比で-5.02%）\n・インテル（INTC）：価格$53.28（-7.42%）\n・TSMC（TSM）：価格$324.26（-5.03%）\n・ブロードコム（AVGO）：価格$322.66（+1.99%）\n\n【なぜ「歪み」なのか】\n指数全体が-5.02%と大きく崩れる局面では、通常はセクター全体から資金が抜ける。しかし、今回はインテル（INTC）の-7.42%という大幅な下落が指数を押し下げる一方で、AI関連の需要が堅調なブロードコムには逆に買いが集まっている。この「明暗」の激しさは、投資家が半導体という括りではなく、個別の成長性やファンダメンタルズをシビアに選別し始めている証拠とも読める。製造や汎用チップ寄りの銘柄から、より高付加価値なAIインフラ関連へ資金が移動している構造っぽい。パニック的な売りではなく、特定の銘柄への「資金の入れ替え」が起きている可能性が高いと見ている。\n\n【次に見るポイント】\n① 逆行高したAVGOが$322.66を維持して買いを吸い込み続けられるか\n② 大きく売られたINTCの安値$53.18付近での下げ止まり\n③ 指数SOXXが前日終値$135.55を奪還する動きが出るか",
+  "template": "半導体指数が{{f3.change_pct}}と急落する中で、なぜブロードコム（${{f6.symbol}}）だけが{{f6.change_pct}}と逆行高を見せているのか。\n\n【いま起きてること】\n米国市場で半導体株が全面安の展開だ。指数全体が大きく値を下げる一方で、一部の銘柄にだけ資金が残る極端な二極化が起きている。これは単なるパニック売りではなく、セクター内での「質の選別」が加速している証拠かもしれない。\n\n【数字で見る】\n・半導体株指数（{{f3.symbol}}）：価格{{f3.price}}（{{f3.asof}}、{{f3.basis}}で{{f3.change_pct}}）\n・インテル（${{f11.symbol}}）：価格{{f11.price}}（{{f11.change_pct}}）\n・TSMC（{{f7.symbol}}）：価格{{f7.price}}（{{f7.change_pct}}）\n・ブロードコム（{{f6.symbol}}）：価格{{f6.price}}（{{f6.change_pct}}）\n\n【なぜ「歪み」なのか】\n指数全体が{{f3.change_pct}}と大きく崩れる局面では、通常はセクター全体から資金が抜ける。しかし、今回はインテル（${{f11.symbol}}）の{{f11.change_pct}}という大幅な下落が指数を押し下げる一方で、AI関連の需要が堅調なブロードコムには逆に買いが集まっている。この「明暗」の激しさは、投資家が半導体という括りではなく、個別の成長性やファンダメンタルズをシビアに選別し始めている証拠とも読める。製造や汎用チップ寄りの銘柄から、より高付加価値なAIインフラ関連へ資金が移動している構造っぽい。パニック的な売りではなく、特定の銘柄への「資金の入れ替え」が起きている可能性が高いと見ている。\n\n【次に見るポイント】\n① 逆行高した{{f6.symbol}}が{{f6.price}}を維持して買いを吸い込み続けられるか\n② 大きく売られた{{f11.symbol}}の安値{{f11.low}}付近での下げ止まり\n③ 指数{{f3.symbol}}が前日終値{{f3.prev_close}}を奪還する動きが出るか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SOXX:big_move",
+  "angle": "半導体株指数（SOXX）が-5.02%と大きく売られる中、INTC（-7.42%）やTSM（-5.03%）の急落に対しAVGOが+1.99%と逆行高。セクター内で起きている資金流出入の明暗を深掘りする。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f3",
+    "f6",
+    "f11",
+    "f7"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格128.74, 前日比-5.02%, 前日終値135.55, 高値137.2, 安値128.56",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$128.74",
+        "change_pct": "-5.02%",
+        "prev_close": "$135.55",
+        "high": "$137.20",
+        "low": "$128.56",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 128.74,
+        "change_pct": -5.024,
+        "prev_close": 135.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-11T12:13:04.548672+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:AVGO:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AVGO 価格322.66, 前日比+1.99%, 前日終値316.37, 高値345.7, 安値322.03",
+      "fields": {
+        "symbol": "AVGO",
+        "price": "$322.66",
+        "change_pct": "+1.99%",
+        "prev_close": "$316.37",
+        "high": "$345.70",
+        "low": "$322.03",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 322.66,
+        "change_pct": 1.988,
+        "prev_close": 316.37
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AVGO"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-11T12:13:04.713227+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格53.28, 前日比-7.42%, 前日終値57.55, 高値56.99, 安値53.18",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$53.28",
+        "change_pct": "-7.42%",
+        "prev_close": "$57.55",
+        "high": "$56.99",
+        "low": "$53.18",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 53.28,
+        "change_pct": -7.42,
+        "prev_close": 57.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-11T12:13:04.992079+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:TSM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】TSM 価格324.26, 前日比-5.03%, 前日終値341.43, 高値340.58, 安値323.66",
+      "fields": {
+        "symbol": "TSM",
+        "price": "$324.26",
+        "change_pct": "-5.03%",
+        "prev_close": "$341.43",
+        "high": "$340.58",
+        "low": "$323.66",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 324.26,
+        "change_pct": -5.029,
+        "prev_close": 341.43
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSM"
+      },
+      "asof": "2026-12-11T12:13:04.768325+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2131363911785959483",
+  "posted_at": "2026-12-11T12:22:10.316363+00:00"
+}

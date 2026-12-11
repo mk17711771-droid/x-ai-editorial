@@ -1,0 +1,133 @@
+{
+  "id": "20261211-2030-3",
+  "slot_key": "20261211-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-11T12:22:08.112316+00:00",
+  "text": "半導体株全体が急調整を迎える中、なぜ決算直前のマイクロン（$MU）はSOXXより下げ渋っているのか。\n\n【いま起きてること】\n半導体セクターを代表するETFが-5.02%と大きく売り込まれる一方、メモリー大手のMUは-3.97%の下落に踏みとどまっている。決算発表を間近に控えた個別需給と、セクター全体の換金売りが衝突している状況だ。\n\n【数字で見る】（米国12/10終値）\n・MU現物：価格$709.77（前日終値比-3.97%、前日終値$739.08）\n・SOXX現物：価格$128.74（前日終値比-5.02%、前日終値$135.55）\n・MU決算：12/17(木)米国市場の取引終了後（予想EPS$39.39）\n\n【なぜ「歪み」なのか】\n指数であるSOXXが前日終値$135.55から価格$128.74へ大幅に崩れる中で、MUは下落率こそマイナスだがセクター全体と比べると下げ幅が抑えられている。\n市場全体のリスクオフによって前日終値$739.08から売りが先行したものの、12/17(木)に控える決算への期待感が下支えとして機能している可能性があると見ている。\nただし、決算前の不透明感から安値$705.00まで売り叩かれる場面もあり、売り買い双方のポジション調整が激しくぶつかり合っている印象だ。\nセクターの調整波に押されながらも、イベント前の思惑が株価の底堅さを作っている構図と推測される。\n\n【次に見るポイント】\n① MUが現値$709.77から前日終値$739.08の水準を回復できるか\n② SOXXの価格$128.74が反発し半導体株全般の売り圧力が和らぐか\n③ 決算予定日12/17(木)に向けた現物の値動き",
+  "template": "半導体株全体が急調整を迎える中、なぜ決算直前の${{f9.symbol}}は${{f3.symbol}}より下げ渋っているのか。\n\n【いま起きてること】\n半導体セクターを代表するETFが{{f3.change_pct}}と大きく売り込まれる一方、メモリー大手の${{f9.symbol}}は{{f9.change_pct}}の下落に踏みとどまっている。決算発表を間近に控えた個別需給と、セクター全体の換金売りが衝突している状況だ。\n\n【数字で見る】（{{f9.asof}}）\n・${{f9.symbol}}現物：価格{{f9.price}}（{{f9.basis}}{{f9.change_pct}}、前日終値{{f9.prev_close}}）\n・${{f3.symbol}}現物：価格{{f3.price}}（{{f3.basis}}{{f3.change_pct}}、前日終値{{f3.prev_close}}）\n・${{f22.symbol}}決算：{{f22.date}}{{f22.timing}}（予想EPS{{f22.eps_estimate}}）\n\n【なぜ「歪み」なのか】\n指数である${{f3.symbol}}が前日終値{{f3.prev_close}}から価格{{f3.price}}へ大幅に崩れる中で、${{f9.symbol}}は下落率こそマイナスだがセクター全体と比べると下げ幅が抑えられている。\n市場全体のリスクオフによって前日終値{{f9.prev_close}}から売りが先行したものの、{{f22.date}}に控える決算への期待感が下支えとして機能している可能性があると見ている。\nただし、決算前の不透明感から安値{{f9.low}}まで売り叩かれる場面もあり、売り買い双方のポジション調整が激しくぶつかり合っている印象だ。\nセクターの調整波に押されながらも、イベント前の思惑が株価の底堅さを作っている構図と推測される。\n\n【次に見るポイント】\n① ${{f9.symbol}}が現値{{f9.price}}から前日終値{{f9.prev_close}}の水準を回復できるか\n② ${{f3.symbol}}の価格{{f3.price}}が反発し半導体株全般の売り圧力が和らぐか\n③ 決算予定日{{f22.date}}に向けた現物の値動き",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:MU:big_move",
+  "angle": "12/17の決算発表が迫るMUが-3.97%と下落。半導体セクター全体（SOXX -5.02%）の調整の波を受ける中、決算前の先回り売りと需給の歪みを数字から追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f9",
+    "f22",
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格709.77, 前日比-3.97%, 前日終値739.08, 高値776.73, 安値705",
+      "fields": {
+        "symbol": "MU",
+        "price": "$709.77",
+        "change_pct": "-3.97%",
+        "prev_close": "$739.08",
+        "high": "$776.73",
+        "low": "$705.00",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 709.77,
+        "change_pct": -3.966,
+        "prev_close": 739.08
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-11T12:13:04.877351+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "stock:MU:earnings:2026-12-17",
+      "kind": "stock",
+      "category": "earnings_upcoming",
+      "summary": "決算予定: MU 米国時間2026-12-17 米国市場の取引終了後, 予想EPS 39.3915, 予想売上高 63819965208USD",
+      "fields": {
+        "symbol": "MU",
+        "date": "12/17(木)",
+        "timing": "米国市場の取引終了後",
+        "eps_estimate": "$39.39",
+        "revenue_estimate": "約638.2億ドル"
+      },
+      "raw": {
+        "date": "2026-12-17",
+        "eps_estimate": 39.3915
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub決算カレンダー",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-11T12:13:04.344567+00:00",
+      "confidence": "estimate",
+      "id": "f22"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格128.74, 前日比-5.02%, 前日終値135.55, 高値137.2, 安値128.56",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$128.74",
+        "change_pct": "-5.02%",
+        "prev_close": "$135.55",
+        "high": "$137.20",
+        "low": "$128.56",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 128.74,
+        "change_pct": -5.024,
+        "prev_close": 135.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-11T12:13:04.548672+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
