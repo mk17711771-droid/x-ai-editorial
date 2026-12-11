@@ -975,6 +975,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                 break
             if res not in ("stale", "rejected"):
                 break
+    elif cfg["mode"] == "auto":
+        # 全自動で人の承認が要る案しか残らなかった。管理者に承認依頼は送らず、10分後に枠を作り直す
+        # （12/11 20:30 未検証の見出しを使った案だけが残り、承認依頼のLINEが出て枠を落とした）
+        log.warning("全自動なのに人の承認が要る案しか残りませんでした。枠を作り直します（%s）", key)
+        if slot["id"] not in ("news", "newslong"):
+            schedule_slot_retry(slot, key)
     else:
         line.send_approval_request(drafts, cfg["limits"]["draft_expiry_hours"])
     return drafts
