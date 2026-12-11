@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-11T03:49:13.083666+00:00",
-  "at_jst": "12/11 12:49",
+  "at": "2026-12-11T04:08:18.169860+00:00",
+  "at_jst": "12/11 13:08",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 7回・ニュース 104件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -15.09%・QQQ -3.23%・SPY -2.93%",
+      "report": "市場の観測 7回・ニュース 104件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -15.34%・XYZ100 -2.87%・SP500 -2.54%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -17,11 +17,11 @@
       "name": "速報部",
       "watcher": "スピードの見張り",
       "status": "red",
-      "report": "今日の速報 2件（ネットに出てから投稿まで 平均120分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
+      "report": "今日の速報 3件（ネットに出てから投稿まで 平均91分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
       "findings": [
         {
           "level": "red",
-          "text": "速報の仕組みの異常: worker_unreachable",
+          "text": "速報の仕組みの異常: worker_watch_broken",
           "fix": "claude",
           "auto": "Claudeの定期点検（14時台）で原因を直して仕組みにする"
         }
@@ -36,7 +36,7 @@
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 4件（主役: NVDA・SOXL）・一番通じる主役 1件・チェックで破棄した案 82件",
+      "report": "今日の投稿 5件（主役: NVDA・SOXL）・一番通じる主役 1件・チェックで破棄した案 82件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -56,7 +56,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 4/4件",
+      "report": "図つきの投稿 5/5件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -145,7 +145,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（56）・HYPE（28）・BTC（24）・今日扱えた 1件",
+      "report": "いま話題: NVDA（56）・HYPE（28）・BTC（24）・今日扱えた 2件",
       "findings": [],
       "red_since": null,
       "auto": []
