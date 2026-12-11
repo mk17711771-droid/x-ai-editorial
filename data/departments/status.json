@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-11T08:28:34.649497+00:00",
-  "at_jst": "12/11 17:28",
+  "at": "2026-12-11T08:37:26.924164+00:00",
+  "at_jst": "12/11 17:37",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 9回・ニュース 119件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -15.34%・XYZ100 -2.87%・SP500 -2.54%",
+      "report": "市場の観測 10回・ニュース 130件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -15.34%・XYZ100 -2.87%・SP500 -2.54%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -16,11 +16,20 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "green",
+      "status": "red",
       "report": "今日の速報 2件（ネットに出てから投稿まで 平均120分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
-      "findings": [],
-      "red_since": null,
-      "auto": []
+      "findings": [
+        {
+          "level": "red",
+          "text": "速報の仕組みの異常: worker_unreachable",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        }
+      ],
+      "red_since": "2026-12-11T17:37:26.658897+09:00",
+      "auto": [
+        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "posting",
@@ -136,7 +145,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（57）・HYPE（28）・BTC（25）・今日扱えた 1件",
+      "report": "いま話題: NVDA（57）・HYPE（28）・BTC（28）・今日扱えた 1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡0部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴2部署・🟡0部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
