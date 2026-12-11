@@ -402,7 +402,9 @@ AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance square", "coingecko", "trad
                "investing.com", "yahoo", "msn", "smartnews", "gunosy", "livedoor", "goo",
                "pluang",  # 投資アプリのニュース転載（11/11 傾向記事を速報として出した）
                # 11/29 AIの自動まとめ・用語集サイト（「Bybitが事後報告の公表を拒否」を裏取り済みとして出した。主要な報道では確認できず）
-               "mlq.ai", "wisevoter", "altcoin buzz", "traders union", "coingabbar", "coinstats", "bitget news", "phemex")
+               "mlq.ai", "wisevoter", "altcoin buzz", "traders union", "coingabbar", "coinstats", "bitget news", "phemex",
+               # 12/11 他社の記事の転載サイト（Fortune 1社のグレースケールの予測を、転載と合わせて2社として出した）。cryptonews.com とは別
+               "cryptonews.net")
 
 
 BIG_INSTITUTIONS = re.compile(r"ブラックロック|フィデリティ|インターコンチネンタル|JPモルガン|ゴールドマン|日銀|金融庁|ナスダック|バンガード|ステート・ストリート|モルガン・スタンレー|"

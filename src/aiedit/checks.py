@@ -408,6 +408,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         miss = [n for n, fid in prev.items() if f"{{{{{fid}.asof}}}}" not in template]
         if miss:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
+    errors += close_vs_24h_contrast(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
     # （11/9 14:51「Wintermuteの空売りポジションの利益が…1億1,500万ドル超にが確認されていて、ステータスは確定」）
     for fid, field in PLACEHOLDER.findall(template):
@@ -744,6 +745,28 @@ def _stale_close_facts(template: str, facts: dict[str, dict], min_days: int = 2)
         if (today - close).days >= min_days and f.get("category") != "week_change":  # 週の振り返りは期間を書く前提
             out[str(f["fields"].get("symbol", fid))] = fid
     return out
+
+
+# 現物の「前日終値比」と、Hyperliquidの「24時間騰落率」を同じ文で比べる言葉（期間が違うので強弱を言えない）
+CLOSE_VS_24H_WORDS = CONTRAST + ("中で", "さらに", "より", "以上に", "上回", "下回", "強め", "弱め", "深く", "浅く",
+                                  "ねじれ", "とどま", "止ま", "差")
+
+
+def close_vs_24h_contrast(template: str, facts: dict[str, dict]) -> list[str]:
+    """米国株の前日終値比と、Hyperliquidの先物の24時間騰落率を、同じ文で比べていないか。
+    12/11 07:42 「NVDAの現物が-5.46%と下落する中で、なぜ先物は-7.69%とさらに深く沈み」→ 先物の今の価格（$125.51）は
+    現物の終値（$125.57）とほぼ同じ。24時間前の起点（前日の時間外の上昇後）が違うだけで、先物が深く売られたのではなかった。"""
+    errors = []
+    for sentence in re.split(r"[。\n！？!?]", template):
+        fields = PLACEHOLDER.findall(sentence)
+        stock = {fid for fid, fld in fields if fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "stock"
+                 and (facts.get(fid) or {}).get("category") != "week_change"}
+        hl = {fid for fid, fld in fields if fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "hl"}
+        if stock and hl and any(w in PLACEHOLDER.sub("", sentence) for w in CLOSE_VS_24H_WORDS):
+            errors.append("米国株の前日終値比と先物の24時間騰落率を同じ文で比べている（期間が違うので強弱・乖離は言えない。"
+                          "比べるなら現物の終値と先物の今の価格で）")
+            break
+    return errors
 
 
 def _stale_close_contrast(text: str) -> str:

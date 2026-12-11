@@ -2808,3 +2808,24 @@ def test_event_covered_by_result_post_is_not_reported_as_missed(isolated):
     rep = departments.watch_events(now)
     missed = [x for x in rep["findings"] if "扱えなかった" in x[1]]
     assert missed and "ブロードコム" not in missed[0][1] and "CPI" in missed[0][1]
+
+
+def test_close_change_vs_24h_change_contrast_rejected():
+    """12/11 07:42: NVDAの現物の前日終値比-5.46%と、先物の24時間騰落率-7.69%を「さらに深く沈み」と比べた。
+    先物の今の価格は現物の終値とほぼ同じで、24時間前の起点が違うだけだった（期間の違う数字の対比）→ 削除。"""
+    from aiedit import checks
+    facts = {"f6": {"kind": "stock", "category": "big_move", "fields": {"symbol": "NVDA", "change_pct": "-5.46%", "asof": "米国12/10終値"}},
+             "f42": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "NVDA", "change_pct": "-7.69%", "funding_annual": "+32.2%"}}}
+    bad = "NVDAの現物が{{f6.change_pct}}と下落する中で、なぜ先物は{{f42.change_pct}}とさらに深く沈んでいるのか。"
+    assert any("期間が違う" in e for e in checks.check_template(bad, facts))
+    bad2 = "現物の{{f6.change_pct}}という下落に対して、先物は{{f42.change_pct}}とやや強めに売られている。"
+    assert checks.close_vs_24h_contrast(bad2, facts)
+    # 別の行に並べるだけ・資金調達率との対比はよい
+    ok = "・現物：{{f6.change_pct}}（{{f6.asof}}）\n・先物の24時間：{{f42.change_pct}}\n現物が{{f6.change_pct}}と下げる中で、資金調達率は年率{{f42.funding_annual}}。"
+    assert not checks.close_vs_24h_contrast(ok, facts)
+
+
+def test_republishing_sites_do_not_count_as_second_source():
+    """12/11 06:51: Fortune 1社の予測記事を、転載サイト（Cryptonews.net）と合わせて2社の報道として速報にした。"""
+    from aiedit import news_watch
+    assert not news_watch._verified({"sources": ["Fortune", "Cryptonews.net"]})
