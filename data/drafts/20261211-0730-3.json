@@ -1,0 +1,176 @@
+{
+  "id": "20261211-0730-3",
+  "slot_key": "20261211-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "superseded",
+  "created_at": "2026-12-11T00:22:42.742496+00:00",
+  "text": "インテル（$INTC）が-7.42%と急落する中で、なぜ先物市場のANTでは資金調達率が年率-10.9%まで沈んでいるのか。\n\n【いま起きていること】\n米国市場でAI株全般への利益確定売りが強まり、半導体セクターの代表格が大幅安となった。この流れを受け、24時間取引が続くHyperliquidの株式先物市場（HIP-3）でも主要指数や関連銘柄に売り圧力が波及している。\n\n【数字で見る】\n・インテル現物：価格$53.28（米国12/10終値、前日終値比-7.42%）\n・ナスダック100先物（HIP-3）：価格$25,830（日本時間12/11(金) 09:18時点）\n・同先物騰落率：24時間で-4.14%\n・同先物建玉：約3.4億ドル\n・ANT先物（HIP-3）：価格$113.58（日本時間12/11(金) 09:18時点）\n・同先物資金調達率：年率-10.9%\n\n【なぜ「歪み」なのか】\n現物市場でINTCが-7.42%と売られた影響を受け、デリバティブ市場でも慎重姿勢が強まっている。\n指数先物のナスダック100では建玉約3.4億ドルを維持しつつ価格が-4.14%下落しているが、資金調達率は年率+2.2%と落ち着いた範囲にとどまる。\n一方で個別のANT先物では、24時間で-5.19%の下落に対して資金調達率が年率-10.9%までマイナス側に振れており、売り手側がコストを支払う形でショートポジションに寄っている様子が確認できる。\n\n【次に見るポイント】\n① INTC現物の価格$53.28からの下げ止まり\n② ANT先物の資金調達率年率-10.9%の偏りが解消されるか\n③ ナスダック100先物の建玉約3.4億ドルの増減傾向",
+  "template": "インテル（${{f13.symbol}}）が{{f13.change_pct}}と急落する中で、なぜ先物市場の$ANTでは資金調達率が{{f43.funding_annual}}まで沈んでいるのか。\n\n【いま起きていること】\n米国市場でAI株全般への利益確定売りが強まり、半導体セクターの代表格が大幅安となった。この流れを受け、24時間取引が続くHyperliquidの株式先物市場（HIP-3）でも主要指数や関連銘柄に売り圧力が波及している。\n\n【数字で見る】\n・インテル現物：価格{{f13.price}}（{{f13.asof}}、前日終値比{{f13.change_pct}}）\n・ナスダック100先物（HIP-3）：価格{{f41.price}}（{{f41.asof}}）\n・同先物騰落率：24時間で{{f41.change_pct}}\n・同先物建玉：{{f41.oi}}\n・ANT先物（HIP-3）：価格{{f43.price}}（{{f43.asof}}）\n・同先物資金調達率：年率{{f43.funding_annual}}\n\n【なぜ「歪み」なのか】\n現物市場で${{f13.symbol}}が{{f13.change_pct}}と売られた影響を受け、デリバティブ市場でも慎重姿勢が強まっている。\n指数先物の{{f41.symbol}}では建玉{{f41.oi}}を維持しつつ価格が{{f41.change_pct}}下落しているが、資金調達率は年率{{f41.funding_annual}}と落ち着いた範囲にとどまる。\n一方で個別のANT先物では、24時間で{{f43.change_pct}}の下落に対して資金調達率が年率{{f43.funding_annual}}までマイナス側に振れており、売り手側がコストを支払う形でショートポジションに寄っている様子が確認できる。\n\n【次に見るポイント】\n① INTC現物の価格{{f13.price}}からの下げ止まり\n② ANT先物の資金調達率{{f43.funding_annual}}の偏りが解消されるか\n③ ナスダック100先物の建玉{{f41.oi}}の増減傾向",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:INTC:big_move",
+  "angle": "インテル（$INTC）が-7.42%と半導体セクターで最大級の下落。AI株全般への利益確定売りが広がる中で、ナスダック100先物の建玉状況や、一部銘柄（ANT）で見られるショートへの偏りから、市場の「逃げ足の速さ」と次のサポートラインを考察します。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 87,
+  "fact_ids": [
+    "f13",
+    "f26",
+    "f41",
+    "f43"
+  ],
+  "facts": [
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格53.28, 前日比-7.42%, 前日終値57.55, 高値56.99, 安値53.18",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$53.28",
+        "change_pct": "-7.42%",
+        "prev_close": "$57.55",
+        "high": "$56.99",
+        "low": "$53.18",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 53.28,
+        "change_pct": -7.42,
+        "prev_close": 57.55
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-11T00:17:58.387112+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "news:8881107",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/11 08:00）: Stocks sell off with AI shares, bonds get safe-haven bid - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/11(金) 08:00"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1PbVRRbzZDZXZrUXNNOVNteFhjMDZlejdqMFREclFDS3V4cGtyQjVSWXlIVUJLVlk1Sk10MmRYZFVsV0hCX0VGR2VSbWQ2WDVZbmVfZVd0ZGdwOHVOWVNTVVVVRTdRSEFqN2o0OGxQTHpUUzBUellvZmZVaw?oc=5"
+      },
+      "asof": "2026-12-10T23:00:59+00:00",
+      "confidence": "headline",
+      "id": "f26"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-4.14%, 価格25830.0, 建玉335531411USD, 24時間出来高461677837USD, 資金調達率(年率)+2.2%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$25,830",
+        "change_pct": "-4.14%",
+        "oi": "約3.4億ドル",
+        "volume": "約4.6億ドル",
+        "funding_annual": "+2.2%",
+        "asof": "日本時間12/11(金) 09:18時点",
+        "asof_short": "09:18時点"
+      },
+      "raw": {
+        "mark": 25830.0,
+        "change_pct": -4.142,
+        "oi_usd": 335531411,
+        "vol_usd": 461677837,
+        "funding_annual_pct": 2.17
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-11T00:18:09.548986+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率-5.19%, 価格113.58, 建玉425109103USD, 24時間出来高300131192USD, 資金調達率(年率)-10.9%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$113.58",
+        "change_pct": "-5.19%",
+        "oi": "約4.3億ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "-10.9%",
+        "asof": "日本時間12/11(金) 09:18時点",
+        "asof_short": "09:18時点"
+      },
+      "raw": {
+        "mark": 113.58,
+        "change_pct": -5.192,
+        "oi_usd": 425109103,
+        "vol_usd": 300131192,
+        "funding_annual_pct": -10.85
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-11T00:18:09.549017+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1PbVRRbzZDZXZrUXNNOVNteFhjMDZlejdqMFREclFDS3V4cGtyQjVSWXlIVUJLVlk1Sk10MmRYZFVsV0hCX0VGR2VSbWQ2WDVZbmVfZVd0ZGdwOHVOWVNTVVVVRTdRSEFqN2o0OGxQTHpUUzBUellvZmZVaw?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

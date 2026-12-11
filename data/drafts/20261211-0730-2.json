@@ -1,0 +1,164 @@
+{
+  "id": "20261211-0730-2",
+  "slot_key": "20261211-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばんの“違和感”（決算での急落・急騰、明暗の分かれた銘柄）を主役に、HIP-3株式先物の建玉・資金調達率の歪みで読み解く。1行目は一番通じる主役と極端な数字",
+  "status": "posted",
+  "created_at": "2026-12-11T00:22:27.047691+00:00",
+  "text": "米CPI発表の直後、コインベース（$COIN）が前日終値比-6.33%と急落したのはなぜか。ロビンフッド（HOOD）も連れ安している。\n\n【いま起きてること】\n「米11月のCPI、前年比+3.7%（前月比は-0.1%で予想どおり）」の発表後、関連銘柄の現物市場では売りが先行した。\nその一方で「グレースケールのザック・パンドル氏、米国の無期限先物が主流になると予測」と報じられており、中長期のデリバティブ市場への期待と足元の現物投げ売りとの間に温度差が生じている。\n\n【数字で確認】（米国12/10終値）\n・COIN現物：前日終値比-6.33%（終値$100.59、安値$98.90）\n・HOOD現物：前日終値比-6.93%（終値$69.20、安値$69.08）\n\n【なぜ「歪み」なのか】\n短期的には指標発表に伴うポジション解消の売りが現物に集中したと見ている。\n現物株のCOINは安値$98.90、HOODも安値$69.08まで売られ、目先の調整圧力が浮き彫りになった。\nだが無期限先物（パーペチュアル）などのデリバティブインフラに対する長期の需要予測は依然として前向きだ。\n取引所銘柄の現物が売られる局面と、オンチェーン先物の主流化を見据える視線が真っ向から対立している状態っぽい。\n\n【次に見るポイント】\n① COIN現物が終値$100.59から下げ止まるか\n② HOOD現物が安値$69.08（米国12/10終値）を割り込まずに反発できるか",
+  "template": "米CPI発表の直後、コインベース（${{f22.symbol}}）が前日終値比{{f22.change_pct}}と急落したのはなぜか。ロビンフッド（${{f23.symbol}}）も連れ安している。\n\n【いま起きてること】\n「{{f1.headline}}」の発表後、関連銘柄の現物市場では売りが先行した。\nその一方で「{{f2.headline}}」と報じられており、中長期のデリバティブ市場への期待と足元の現物投げ売りとの間に温度差が生じている。\n\n【数字で確認】（{{f22.asof}}）\n・COIN現物：前日終値比{{f22.change_pct}}（終値{{f22.price}}、安値{{f22.low}}）\n・HOOD現物：前日終値比{{f23.change_pct}}（終値{{f23.price}}、安値{{f23.low}}）\n\n【なぜ「歪み」なのか】\n短期的には指標発表に伴うポジション解消の売りが現物に集中したと見ている。\n現物株のCOINは安値{{f22.low}}、HOODも安値{{f23.low}}まで売られ、目先の調整圧力が浮き彫りになった。\nだが無期限先物（パーペチュアル）などのデリバティブインフラに対する長期の需要予測は依然として前向きだ。\n取引所銘柄の現物が売られる局面と、オンチェーン先物の主流化を見据える視線が真っ向から対立している状態っぽい。\n\n【次に見るポイント】\n① COIN現物が終値{{f22.price}}から下げ止まるか\n② HOOD現物が安値{{f23.low}}（{{f23.asof}}）を割り込まずに反発できるか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:COIN:big_move",
+  "angle": "CPI発表後のリスクオフでコインベース（$COIN）が-6.33%の急落。ロビンフッド（$HOOD）も-6.93%と連れ安する中、Grayscaleが「パーペチュアル市場の主流化」を予測するなど、現物の売り圧力とオンチェーンデリバティブへの構造的な期待のギャップを数字で追います。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f22",
+    "f23",
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "stock:COIN:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】COIN 価格100.59, 前日比-6.33%, 前日終値107.39, 高値106.9599, 安値98.9",
+      "fields": {
+        "symbol": "COIN",
+        "price": "$100.59",
+        "change_pct": "-6.33%",
+        "prev_close": "$107.39",
+        "high": "$106.96",
+        "low": "$98.90",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 100.59,
+        "change_pct": -6.332,
+        "prev_close": 107.39
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "COIN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-11T00:17:59.121603+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "stock:HOOD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】HOOD 価格69.2, 前日比-6.93%, 前日終値74.35, 高値75.3, 安値69.0801",
+      "fields": {
+        "symbol": "HOOD",
+        "price": "$69.20",
+        "change_pct": "-6.93%",
+        "prev_close": "$74.35",
+        "high": "$75.30",
+        "low": "$69.08",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 69.2,
+        "change_pct": -6.927,
+        "prev_close": 74.35
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "HOOD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/HOOD"
+      },
+      "asof": "2026-12-11T00:17:59.307222+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "news:us-cpi-2026-11",
+      "kind": "hl",
+      "asof": "2026-12-10T15:12:55.637534+00:00",
+      "expires_at": "2026-12-11T01:12:55.637534+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-10T13:30:00Z",
+      "summary": "米労働統計局（BLS）が日本時間12/10(木)22時30分に11月の消費者物価指数（CPI）を発表。総合指数は前月比0.1%低下（市場予想どおり）、前年比は3.7%上昇。ガソリン価格の下落が全体を押し下げた。食品とエネルギーを除くコア指数は前月比0.2%上昇（予想どおり）、前年比2.9%上昇。",
+      "fields": {
+        "headline": "米11月のCPI、前年比+3.7%（前月比は-0.1%で予想どおり）",
+        "what": "ガソリン価格の下落で総合指数は前月比0.1%低下。食品とエネルギーを除くコア指数は前月比+0.2%・前年比+2.9%",
+        "status": "確定",
+        "who": "米労働統計局（BLS）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Bloomberg・WSJ・CNBC・OANDA証券・みんかぶ",
+        "url": "https://www.cnbc.com/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "news:grayscale-zach-pandl-us-perps-mainstream",
+      "kind": "hl",
+      "asof": "2026-12-10T21:27:19.972004+00:00",
+      "expires_at": "2026-12-12T09:27:19.972016+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-10T19:41:00Z",
+      "summary": "Grayscaleの調査責任者であるザック・パンドル氏は、米国内における無期限先物（パーペチュアル）市場が2027年に向けて主流になると予測した。従来の金融市場や規制の変化に伴い、オンチェーンデリバティブや株式Perpへの関心が高まっている。業界関係者からも米国市場での普及に期待が寄せられている。",
+      "fields": {
+        "headline": "グレースケールのザック・パンドル氏、米国の無期限先物が主流になると予測",
+        "what": "Grayscaleのリサーチ責任者が米国での無期限先物の本格普及を予測した",
+        "status": "予測・見解",
+        "who": "Grayscale"
+      },
+      "raw": {},
+      "source": {
+        "name": "Cryptonews.net・Fortune",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUFF3dEFvUkZiZUZrcnpkMjJXTDlYd1hDeUZPWjVWcGZmNzU5bVlZdmpHWXhfR0piUTJtRmhFamZhR3htRUkyLWM5ZFd5RGZWNG1sYThOQ0JVX2pnVGtyLU55R0VWUERneG9oNjJrWkFNTW1VSmlQaVVZWF80bHZHaHpoQ1RCdG5CclZ3SDJDWnp4Zw?oc=5"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    },
+    {
+      "name": "Bloomberg・WSJ・CNBC・OANDA証券・みんかぶ",
+      "url": "https://www.cnbc.com/"
+    },
+    {
+      "name": "Cryptonews.net・Fortune",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUFF3dEFvUkZiZUZrcnpkMjJXTDlYd1hDeUZPWjVWcGZmNzU5bVlZdmpHWXhfR0piUTJtRmhFamZhR3htRUkyLWM5ZFd5RGZWNG1sYThOQ0JVX2pnVGtyLU55R0VWUERneG9oNjJrWkFNTW1VSmlQaVVZWF80bHZHaHpoQ1RCdG5CclZ3SDJDWnp4Zw?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2131182865475875009",
+  "posted_at": "2026-12-11T00:22:45.539300+00:00"
+}
