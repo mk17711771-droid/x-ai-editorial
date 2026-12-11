@@ -1,0 +1,157 @@
+{
+  "id": "20261211-2030-1",
+  "slot_key": "20261211-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "pending",
+  "created_at": "2026-12-11T12:09:24.154665+00:00",
+  "text": "AI銘柄の上昇が一段落した局面で、なぜ$AMDやエヌビディア（NVDA）といった主力が揃って売り込まれたのか。\n\n【いま起きてること】\n米国株市場でAI関連株から資金が急激に離れる動きが出ている。「投資家がAIトレードに嫌気がし始めている」とReutersが報じる中、市場ではマイクロン（MU）の決算発表（12/17(木)）を前にポジションを畳む売りが先行している。\n\n【数字で見る】（※時点：米国12/10終値）\n・AMD現物：価格$407.45（前日比-6.94%）\n・NVDA現物：価格$125.57（前日比-5.46%）\n\n【なぜ「歪み」なのか】\nAMDが前日比-6.94%、NVDAが前日比-5.46%と、直近の反発から一転して大きな売り圧力に直面している。\nReutersの報道通りAI相場への警戒感が強まる中、12/17(木)のMU決算（売上高予想約638.2億ドル）を控えて一旦利益を確定させる動きが出たとみている。\n好決算への期待感よりも手元資金の確保を優先する現物市場の逃げ足の速さは、市場の警戒水準の高さを表している可能性がある。\n\n【次に見るポイント】\n① AMD現物の価格$407.45からの押し目買いの有無\n②12/17(木)のMU決算（売上高予想約638.2億ドル）に向けた思惑の広がり\n③ NVDAの安値$125.08近辺での底固め",
+  "template": "AI銘柄の上昇が一段落した局面で、なぜ${{f5.symbol}}や${{f4.symbol}}といった主力が揃って売り込まれたのか。\n\n【いま起きてること】\n米国株市場でAI関連株から資金が急激に離れる動きが出ている。「投資家がAIトレードに嫌気がし始めている」と{{f29.source}}が報じる中、市場では{{f22.symbol}}の決算発表（{{f22.date}}）を前にポジションを畳む売りが先行している。\n\n【数字で見る】（※時点：{{f5.asof}}）\n・${{f5.symbol}}現物：価格{{f5.price}}（前日比{{f5.change_pct}}）\n・${{f4.symbol}}現物：価格{{f4.price}}（前日比{{f4.change_pct}}）\n\n【なぜ「歪み」なのか】\n{{f5.symbol}}が前日比{{f5.change_pct}}、{{f4.symbol}}が前日比{{f4.change_pct}}と、直近の反発から一転して大きな売り圧力に直面している。\n{{f29.source}}の報道通りAI相場への警戒感が強まる中、{{f22.date}}の{{f22.symbol}}決算（売上高予想{{f22.revenue_estimate}}）を控えて一旦利益を確定させる動きが出たとみている。\n好決算への期待感よりも手元資金の確保を優先する現物市場の逃げ足の速さは、市場の警戒水準の高さを表している可能性がある。\n\n【次に見るポイント】\n① {{f5.symbol}}現物の価格{{f5.price}}からの押し目買いの有無\n② {{f22.date}}の{{f22.symbol}}決算（売上高予想{{f22.revenue_estimate}}）に向けた思惑の広がり\n③ {{f4.symbol}}の安値{{f4.low}}近辺での底固め",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "昨日までの反発から一転、AMDが-6.94%と急落。12/17のMU決算を前にAIトレードから資金が急速に引き揚げられている「逃げ足の速さ」を数字で追う。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 91,
+  "fact_ids": [
+    "f5",
+    "f4",
+    "f22",
+    "f29"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格407.45, 前日比-6.94%, 前日終値437.85, 高値446.5, 安値404.1",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$407.45",
+        "change_pct": "-6.94%",
+        "prev_close": "$437.85",
+        "high": "$446.50",
+        "low": "$404.10",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 407.45,
+        "change_pct": -6.943,
+        "prev_close": 437.85
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-11T12:06:41.139445+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格125.57, 前日比-5.46%, 前日終値132.82, 高値132.89, 安値125.08",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$125.57",
+        "change_pct": "-5.46%",
+        "prev_close": "$132.82",
+        "high": "$132.89",
+        "low": "$125.08",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 125.57,
+        "change_pct": -5.458,
+        "prev_close": 132.82
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-11T12:06:41.014698+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "stock:MU:earnings:2026-12-17",
+      "kind": "stock",
+      "category": "earnings_upcoming",
+      "summary": "決算予定: MU 米国時間2026-12-17 米国市場の取引終了後, 予想EPS 39.3915, 予想売上高 63819965208USD",
+      "fields": {
+        "symbol": "MU",
+        "date": "12/17(木)",
+        "timing": "米国市場の取引終了後",
+        "eps_estimate": "$39.39",
+        "revenue_estimate": "約638.2億ドル"
+      },
+      "raw": {
+        "date": "2026-12-17",
+        "eps_estimate": 39.3915
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub決算カレンダー",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-11T12:06:40.462670+00:00",
+      "confidence": "estimate",
+      "id": "f22"
+    },
+    {
+      "key": "news:8883569",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/11 19:02）: Dollar set for seventh consecutive weekly rise as investors sour on AI trade - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/11(金) 19:02"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQXV1Q3Q2R3JNLUpITFdVN05OTFJNcHVkOXdpV2VFNVFQTi1tVzhRVjBMaTgza3RnT3NsT3dKelNwdDBfdGFWbjRSbkZuSV96UExVcEctWnE0YmExOUdQdjBaSDF1ZUo2MmlYQjU4QXN4OGRNWThLTEZ0cy1HNmR5Zzlvb0VoR3dzclUxZFRqeFE?oc=5"
+      },
+      "asof": "2026-12-11T10:02:26+00:00",
+      "confidence": "headline",
+      "id": "f29"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQXV1Q3Q2R3JNLUpITFdVN05OTFJNcHVkOXdpV2VFNVFQTi1tVzhRVjBMaTgza3RnT3NsT3dKelNwdDBfdGFWbjRSbkZuSV96UExVcEctWnE0YmExOUdQdjBaSDF1ZUo2MmlYQjU4QXN4OGRNWThLTEZ0cy1HNmR5Zzlvb0VoR3dzclUxZFRqeFE?oc=5"
+    }
+  ],
+  "needs_human": true,
+  "model": "gemini-3.5-flash"
+}
