@@ -1,0 +1,113 @@
+{
+  "id": "20261211-1215-1",
+  "slot_key": "20261211-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "posted",
+  "created_at": "2026-12-11T03:43:17.577531+00:00",
+  "text": "$SOXLの先物が12:42時点で-15.09%と急落中。\n\n資金調達率は年率+248.9%と極端に高い水準。\n\n価格が大きく下げてもロング側が重い手数料を払い続けてる状態。ポジション解消の動きに警戒したい。",
+  "template": "${{f43.symbol}}の先物が{{f43.asof_short}}で{{f43.change_pct}}と急落中。\n\n資金調達率は年率{{f43.funding_annual}}と極端に高い水準。\n\n価格が大きく下げてもロング側が重い手数料を払い続けてる状態。ポジション解消の動きに警戒したい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXL:hip3_top",
+  "angle": "ナスダック100が-3.23%と下落する中で、$SOXLの先物市場が-15.09%まで急落し、資金調達率が年率+248.9%まで跳ね上がっている構造を解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f43",
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率-15.09%, 価格29.545, 建玉40262391USD, 24時間出来高255632832USD, 資金調達率(年率)+248.9%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$29.55",
+        "change_pct": "-15.09%",
+        "oi": "約4,026万ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "+248.9%",
+        "asof": "日本時間12/11(金) 12:42時点",
+        "asof_short": "12:42時点"
+      },
+      "raw": {
+        "mark": 29.545,
+        "change_pct": -15.086,
+        "oi_usd": 40262391,
+        "vol_usd": 255632832,
+        "funding_annual_pct": 248.86,
+        "us_change_pct": -15.229
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-11T03:42:41.600556+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    },
+    {
+      "key": "stock:QQQ:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】QQQ 価格632.6, 前日比-3.23%, 前日終値653.69, 高値657.43, 安値631.66",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$632.60",
+        "change_pct": "-3.23%",
+        "prev_close": "$653.69",
+        "high": "$657.43",
+        "low": "$631.66",
+        "asof": "米国12/10終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 632.6,
+        "change_pct": -3.226,
+        "prev_close": 653.69
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-11T03:42:33.555719+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2131233366238224461",
+  "posted_at": "2026-12-11T03:43:25.815928+00:00"
+}
