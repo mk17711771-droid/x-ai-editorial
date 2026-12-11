@@ -1,8 +1,12 @@
 {
-  "at": "2026-12-11T04:28:22.171139+00:00",
-  "at_jst": "12/11 13:28",
+  "at": "2026-12-11T04:37:31.111316+00:00",
+  "at_jst": "12/11 13:36",
   "ok": false,
   "issues": [
+    {
+      "type": "worker_unreachable",
+      "error": "HTTPSConnectionPool(host='x-ai-editorial-line.mk17711771.workers.dev', port=443): Read timed out. (read timeout=60)"
+    },
     {
       "type": "many_rejections",
       "n": 29,
