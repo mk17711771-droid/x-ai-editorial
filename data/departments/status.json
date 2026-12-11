@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-11T06:37:52.117445+00:00",
-  "at_jst": "12/11 15:37",
+  "at": "2026-12-11T06:49:01.368092+00:00",
+  "at_jst": "12/11 15:49",
   "departments": [
     {
       "id": "scout",
@@ -16,11 +16,20 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "green",
+      "status": "red",
       "report": "今日の速報 2件（ネットに出てから投稿まで 平均120分）・直した指摘: 06:51のグレースケールの予測は、転載サイトを2社目に数えて裏取りを待った分だけ遅れた。転載サイト（cryptonew",
-      "findings": [],
-      "red_since": null,
-      "auto": []
+      "findings": [
+        {
+          "level": "red",
+          "text": "速報の仕組みの異常: worker_unreachable",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        }
+      ],
+      "red_since": "2026-12-11T15:49:01.160756+09:00",
+      "auto": [
+        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "posting",
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡0部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴2部署・🟡0部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
