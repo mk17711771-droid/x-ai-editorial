@@ -859,8 +859,10 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                    for s in checks.CASHTAG.findall(p["text"])}
     # いちばん通じる主役（top_names）は20時間あければ使ってよい（checks.check_text と同じ基準）
     top_names = {n.upper() for n in checks.read_list("top_names.txt")}
+    # 速報に添えただけの一番通じる名前は数えない（12/11 06:51 グレースケールの予測の速報に $SOXL -16.64% を添えたため、
+    # SOXL が-16%動いた日の10時の枠で主役にできなかった。速報の主役はニュースで、SOXLは反応の数字）
     recent_top = {s.lstrip("$") for p in store.recent_posts(cfg["limits"].get("top_symbol_cooldown_hours", 20))
-                  for s in checks.CASHTAG.findall(p["text"])}
+                  if not checks.is_news_post(p) for s in checks.CASHTAG.findall(p["text"])}
     # BTC・ETH が±7%以上動いている日は、一番通じる主役と同じ間隔でよい（checks.BIG_MOVE_SYMS と同じ）
     checks.BIG_MOVE_SYMS.clear()
     checks.BIG_MOVE_SYMS.update(sym for f in facts_by_id.values()

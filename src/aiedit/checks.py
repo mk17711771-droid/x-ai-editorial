@@ -23,6 +23,11 @@ BOILERPLATE = re.compile(r"^[ \t]*[※＊*][^\n]*(推奨|自己責任|助言|勧
 ORPHAN_UNIT = re.compile(r"(?:^|[\s、。，,（(「：:・])(?:日|時間|週間|か月|ヶ月|人|倍|件)(?:以上|以下|以内|未満|前|間|ぶり)")
 
 
+def is_news_post(post: dict) -> bool:
+    """速報枠の投稿か（slot_key の末尾が news〜）。"""
+    return str(post.get("slot_key", "")).split("-")[-1].startswith("news")
+
+
 def weighted_length(text: str) -> int:
     """X（twitter-text v3）の文字数カウント。日本語など全角は2、半角英数は1。上限280。"""
     total = 0
@@ -956,7 +961,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     # いちばん通じる主役（top_names: QQQ・SOXLなど。中央値300）は、前日の同じ枠の後（20時間）なら続けて使ってよい
     # （11/19 20時台: 前夜21:10の$QQQから23.5時間で弾かれ、$SKHXが主役になった）
     top = {n.upper() for n in read_list("top_names.txt")}
-    recent_top = {t for p in store.recent_posts(cfg.get("top_symbol_cooldown_hours", 20)) for t in CASHTAG.findall(p["text"])}
+    recent_top = {t for p in store.recent_posts(cfg.get("top_symbol_cooldown_hours", 20)) if not is_news_post(p)
+                  for t in CASHTAG.findall(p["text"])}
     # BTC・ETH が±7%以上動いている日（急落・急騰の日）は、一番通じる主役と同じ間隔（10時間）でよい（12/4 BTCが2日続けて約-10%）
     top = top | BIG_MOVE_SYMS
     recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in top or t in recent_top}

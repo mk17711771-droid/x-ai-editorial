@@ -2844,3 +2844,19 @@ def test_forecast_news_is_not_contrasted_with_price_moves():
     assert not checks.forecast_news_contrast(ok, facts)
     # 予想どおりの結果（確定した事実）は予測ではない
     assert not checks.forecast_news_contrast("「{{f1.headline}}」の一方で、COINは{{f22.change_pct}}。", facts)
+
+
+def test_top_name_attached_to_news_post_does_not_block_regular_slot(monkeypatch):
+    """12/11 10時: 06:51 の速報（グレースケールの予測）に $SOXL -16.64% を添えただけで、SOXL が-16%動いた日の
+    通常の枠で SOXL を主役にできなかった（一番通じる主役の10時間の間隔に、速報に添えた銘柄も数えていた）。"""
+    from datetime import datetime, timedelta
+    from aiedit import checks, store
+    from aiedit.common import now_utc
+    posts = [{"text": "グレースケールが予測。足元の$SOXLは-16.64%", "slot_key": "20261211-news0650",
+              "posted_at": (now_utc() - timedelta(hours=3)).isoformat(), "topic_key": "news:grayscale"}]
+    monkeypatch.setattr(store, "recent_posts", lambda h: [p for p in posts if now_utc() - datetime.fromisoformat(p["posted_at"]) < timedelta(hours=h)])
+    text = "$SOXLの先物が-16.31%。\n\n半導体3倍の先物は資金調達率がプラスのまま、ロングのコストが残っている構図。"
+    assert not any("直近に投稿済み" in e for e in checks.check_text(text, "hl:xyz:SOXL:big_move"))
+    # 通常の枠で主役にしたばかりなら、これまでどおり間隔をあける
+    posts[0]["slot_key"] = "20261211-1000"
+    assert any("直近に投稿済み" in e for e in checks.check_text(text, "hl:xyz:SOXL:big_move"))
