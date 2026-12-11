@@ -220,25 +220,26 @@ const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://coint
 const FEED_KEY = /hyperliquid|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
 
 async function fetchFeeds(t) {
-  const out = [];
-  let lastErr = null;
-  for (const [url, name] of FEEDS) {
-    try {
-      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } });
-      if (!r.ok) throw new Error(`${name} HTTP ${r.status}`);
-      const xml = await r.text();
-      if (!FEED_KEY.test(xml)) continue;  // 関係する語がなければ読まない（処理を軽くする）
-      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-        const title = (((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]) || "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
-        if (!FEED_KEY.test(title)) continue;
-        const pub = (((m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]) || "").trim();
-        const age = t.getTime() - Date.parse(pub);
-        if (age >= 0 && age < 25 * 60000) out.push({ title, source: name, published: pub });
-      }
-    } catch (e) { lastErr = e; /* 次の回で */ }
-  }
-  if (!out.length && lastErr) throw lastErr;
-  return out;
+  // 4社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて
+  // 「Workerに届かない」と誤って🔴になった。1社が遅くても他の社の見出しは拾う）。失敗は、4社すべてが取れないときだけ
+  const res = await Promise.allSettled(FEEDS.map(async ([url, name]) => {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" }, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(`${name} HTTP ${r.status}`);
+    const xml = await r.text();
+    const out = [];
+    if (!FEED_KEY.test(xml)) return out;  // 関係する語がなければ読まない（処理を軽くする）
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const title = (((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]) || "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
+      if (!FEED_KEY.test(title)) continue;
+      const pub = (((m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]) || "").trim();
+      const age = t.getTime() - Date.parse(pub);
+      if (age >= 0 && age < 25 * 60000) out.push({ title, source: name, published: pub });
+    }
+    return out;
+  }));
+  const failed = res.filter((x) => x.status === "rejected");
+  if (failed.length === res.length) throw failed[failed.length - 1].reason;
+  return res.filter((x) => x.status === "fulfilled").flatMap((x) => x.value);
 }
 
 // 相場の急変（ハッキング・大きな発表は、報道より先に値動きに出る）。1時間でこの幅を超えたら原因を探しにいく
