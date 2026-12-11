@@ -1,0 +1,74 @@
+{
+  "id": "20261211-2300-3",
+  "slot_key": "20261211-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-11T14:17:12.427980+00:00",
+  "text": "今夜の米国株の開場を前に、韓国株ETF先物の$EWYで建玉の24時間変化が+138.0%と急増している。\n\n23:07時点の価格は$141.28で、24時間騰落率は-4.44%。一方で資金調達率は年率-81.6%までショート側に大きく偏っているな。",
+  "template": "今夜の米国株の開場を前に、韓国株ETF先物の$EWYで建玉の24時間変化が{{f16.oi_change_pct}}と急増している。\n\n{{f16.asof_short}}の価格は{{f16.price}}で、24時間騰落率は{{f16.change_pct}}。一方で資金調達率は年率{{f16.funding_annual}}までショート側に大きく偏っているな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:EWY:oi_change",
+  "angle": "米国株開場を控え、韓国株ETF先物$EWYの建玉が+138.0%と急増し資金調達率が年率-81.6%にショート偏重している異変を取り上げる。",
+  "scores": {
+    "novelty": 19,
+    "interest": 14,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f16"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:EWY:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+138.0%: EWY（HIP-3株式等先物） 24時間騰落率-4.44%, 価格141.28, 建玉50639562USD, 24時間出来高58552410USD, 資金調達率(年率)-81.6%",
+      "fields": {
+        "coin": "EWY",
+        "symbol": "EWY",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$141.28",
+        "change_pct": "-4.44%",
+        "oi": "約5,064万ドル",
+        "volume": "約5,855万ドル",
+        "funding_annual": "-81.6%",
+        "asof": "日本時間12/11(金) 23:07時点",
+        "asof_short": "23:07時点",
+        "oi_change_pct": "+138.0%"
+      },
+      "raw": {
+        "mark": 141.28,
+        "change_pct": -4.437,
+        "oi_usd": 50639562,
+        "vol_usd": 58552410,
+        "funding_annual_pct": -81.63,
+        "oi_change_pct": 138.04
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:EWY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+      },
+      "asof": "2026-12-11T14:07:11.586485+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
