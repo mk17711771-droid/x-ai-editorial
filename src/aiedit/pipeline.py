@@ -128,6 +128,33 @@ def regular_post_wait_seconds(slot_id: str) -> float:
     return max(0.0, min(wait, POST_GAP_MAX_WAIT_SECONDS))
 
 
+def defer_for_gap(slot: dict, key: str) -> bool:
+    """順番待ち（data-writer）の間に別の投稿が出て、直前の投稿との間隔が足りなくなったら、1回だけ出し直しに回す。
+    間隔の待ち（gap-wait）は順番待ちの前に測るので、待っている間に出た投稿に気づけない
+    （12/12 12:17 削除した枠の代わりの投稿の3分後に、12:20 昼の枠が出た。昼の枠は代わりの投稿が使ったSOXLを避け、25表示）。"""
+    if regular_post_wait_seconds(slot["id"]) <= 0:
+        return False
+    st = store.state()
+    done = list(st.get("gap_deferred") or [])
+    if key in done:
+        return False  # 出し直しは1回まで（次は間隔が足りなくても出す。枠を落とさない）
+    st["gap_deferred"] = (done + [key])[-30:]
+    store.save_state(st)
+    if os.environ.get("AIEDIT_NOW"):  # テストでは起動しない
+        return True
+    try:
+        from .health import _gh
+        r = _gh("/dispatches", method="POST", json={"event_type": "generate", "client_payload": {
+            "slot": slot["id"], "force": True, "by": "gap_defer"}})
+        ok = r.status_code < 300
+    except Exception as e:  # noqa: BLE001 起動できなければ今のまま出す
+        log.warning("間隔のための出し直しを起動できませんでした: %s", e)
+        ok = False
+    if ok:
+        log.info("直前の投稿から%d分あけるため、枠 %s を出し直しに回しました", int(settings()["limits"].get("post_gap_minutes", 0)), key)
+    return ok
+
+
 def recent_news_post(minutes: int) -> bool:
     return any(str(p.get("slot_key", "")).split("-")[-1].startswith("news")
                for p in store.recent_posts(minutes / 60))
@@ -823,6 +850,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         elif wait > 0:
             log.info("直前に速報を出したため、今回は見送ります")
             return []
+    if slot["id"] not in ("news", "newslong") and defer_for_gap(slot, key):
+        return []
     if slot["kind"] == "stock" and us_close_stale():
         # 週明けの月曜（米国の取引開始前）・祝日明けは、米国株の材料が2日以上前の終値しかない。
         # 24時間動いているHIP-3の株式先物を主役にする（11/9 月曜は朝・昼・夜の米国株の枠が期間の違う対比で全滅・削除）

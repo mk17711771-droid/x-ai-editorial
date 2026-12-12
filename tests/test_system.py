@@ -3034,3 +3034,25 @@ def test_only_x_fell_needs_comparison_range_and_index_not_explained_by_few_stock
     assert not any("比べた範囲" in e for e in checks.check_template(ok, facts))
     bad2 = "指数の{{f5.week_change_pct}}という数字は、テスラの{{f9.week_change_pct}}という穴を、ブロードコムの{{f11.week_change_pct}}が埋めることで成立している。"
     assert any("指数の動きを数銘柄" in e for e in checks.check_template(bad2, facts))
+
+
+def test_contrast_question_first_line_rejected():
+    """対比の問い（〜の裏で、なぜ〜）は削除が多い（12/12 の集計 27%）。対比なしの問いは表示が同じで削除が少ない。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "stock", "category": "week_change", "fields": {"symbol": "AVGO", "week_change_pct": "+10.60%"}},
+             "f2": {"kind": "stock", "category": "week_change", "fields": {"symbol": "NVDA", "week_change_pct": "-8.13%"}}}
+    bad = "ブロードコム（$AVGO）が{{f1.week_change_pct}}と急伸する裏で、なぜエヌビディアは{{f2.week_change_pct}}と沈んだのか。"
+    assert any("対比の問い" in e for e in checks.check_template(bad, facts))
+    ok = "エヌビディア（$NVDA）は今週{{f2.week_change_pct}}。半導体で何が起きた？"
+    assert not any("対比の問い" in e for e in checks.check_template(ok, facts))
+
+
+def test_regular_slot_defers_once_when_a_post_appeared_while_queued(isolated, monkeypatch):
+    """12/12 12:17 代わりの投稿の3分後に12:20 昼の枠が出た（間隔の待ちは順番待ちの前に測っていた）。
+    順番待ちのあとに間隔が足りなければ、1回だけ出し直しに回す。"""
+    from aiedit import pipeline
+    from aiedit.common import now_utc
+    store.append_jsonl("posts.jsonl", {"tweet_id": "1", "slot_key": "20261212-1000w", "posted_at": now_utc().isoformat(), "text": "x"})
+    slot = {"id": "1215w"}
+    assert pipeline.defer_for_gap(slot, "20261212-1215w") is True
+    assert pipeline.defer_for_gap(slot, "20261212-1215w") is False  # 2回目は出す

@@ -608,6 +608,12 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 moves[_sym(fid)] = max(moves.get(_sym(fid), 0), abs(raw["change_pct"]))
         if target in moves and any(v > moves[target] for k, v in moves.items() if k != target):
             errors.append(f"1行目で「{target}だけ」と書いているが、並べた材料に{target}より大きく動いた銘柄がある")
+    # 1行目の「〜の裏で／中で／一方で、なぜ〜」の対比の問いは使わない。疑問の1行目は対比なしの問いにする
+    # （12/12 の集計: 対比の問い 中央値102・削除27%（12/44）、対比なしの問い 104・22%、問いなし 79・13%。
+    #  対比の問いは期間の違う数字・根拠のない因果の削除が多い。12/11 07:42 NVDA・09:22 COIN、12/12 10:44 テスラ）
+    first0 = PLACEHOLDER.sub("◯", template.strip().split("\n")[0])
+    if re.search(r"(裏で|中で|一方で|なのに|に対し(て)?|をよそに)[^。\n]{0,50}なぜ", first0):
+        errors.append("1行目が「〜の裏で／中で、なぜ〜」の対比の問いになっている。対比せず「◯◯はなぜ今週-8%？」のように1つの主役の問いにするか、数字で言い切る")
     # 「Xだけが急落」は、比べた範囲（並べた◯銘柄の中で など）を書いたときだけ。材料は市場の一部なので「市場でXだけ」とは言えない
     # （12/12 10:44「ナスダック100先物が週間で-1.50%の中で、なぜテスラ（$TSLA）だけが-14.97%もの急落」: 今週は半導体株も大きく下げていた）
     for sen in re.split(r"[。\n！？!?]", PLACEHOLDER.sub("◯", template)):
