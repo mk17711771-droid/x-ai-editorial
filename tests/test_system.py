@@ -2288,7 +2288,8 @@ def test_note_tidy_parens_and_dependent_sentences():
     parts = ["買い手が払います。", "売り手が多いと{{f9.bad}}。", "その結果、マイナスへ沈みます。", "次の話。"]
     kept, dropped = checks.drop_with_dependents(parts, [False, True, False, False])
     assert kept == ["買い手が払います。", "次の話。"] and len(dropped) == 2
-    assert renumber_circled("## 見るポイント\n② A\n③ B\n## 次\n② C") == "## 見るポイント\n① A\n② B\n## 次\n① C"
+    # ①だけが残る並びは番号を外す（12/12）
+    assert renumber_circled("## 見るポイント\n② A\n③ B\n## 次\n② C") == "## 見るポイント\n① A\n② B\n## 次\nC"
 
 
 def test_recent_supporting_facts_not_reused_as_lead(monkeypatch):
@@ -3009,3 +3010,11 @@ def test_failed_measure_is_replaced_by_alternate(isolated):
     assert "別の対策に替えた" in depts[0]["auto"][0]
     assert "follow_question" in remedies.measures(now) and "follow_push" not in remedies.measures(now)
     assert "1行目を読み手が知りたい疑問" in remedies.measure_notes(now)
+
+
+def test_lone_circled_number_becomes_plain_paragraph():
+    """12/12 土曜の記事: 文を外したあとに「① 資金の逆流: …」だけが残り、②③がなかった。"""
+    from aiedit import note_article
+    t = "## A\n本文。\n\n① 資金の逆流: 金利の上昇は資金流出を招く。\n\n## B\n① 一つ目\n② 二つ目"
+    out = note_article.renumber_circled(t)
+    assert "\n金利の上昇は資金流出を招く。" in out and "① 一つ目" in out and "② 二つ目" in out

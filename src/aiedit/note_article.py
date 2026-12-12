@@ -361,6 +361,15 @@ def renumber_circled(text: str) -> str:
         if m:
             lines[i] = m.group(1) + CIRCLED[min(n, 8)] + ln[m.end():]
             n += 1
+    # 文を外して①だけが残った並びは、番号と小見出し（「① 資金の逆流: 」）を外して普通の段落にする
+    # （12/12 土曜の記事で ① だけが残り、②③がなかった）
+    starts = [i for i, ln in enumerate(lines) if re.match(r"^\s*①", ln)]
+    for i in starts:
+        j = i + 1
+        while j < len(lines) and not lines[j].startswith("#") and not re.match(r"^\s*[②-⑨]", lines[j]):
+            j += 1
+        if j >= len(lines) or lines[j].startswith("#"):
+            lines[i] = re.sub(r"^(\s*)①\s*(?:[^：:。]{1,15}[：:]\s*)?", r"\1", lines[i])
     return "\n".join(lines)
 
 
