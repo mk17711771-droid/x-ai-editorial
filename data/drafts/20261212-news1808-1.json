@@ -1,0 +1,60 @@
+{
+  "id": "20261212-news1808-1",
+  "slot_key": "20261212-news1808",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-12T09:11:33.358383+00:00",
+  "text": "【速報】「Hyperliquid、5205万HYPEをバーン（供給量の5.21%）」との報道。\n\nHyperliquidがこれだけの量をバーンしたっぽい。$HYPEの希少性が一気に高まる大きな動きだな。\n\n市場がこの需給変化をどう織り込んでいくのか、歪みを探るチャンスかも。",
+  "template": "【速報】「{{f1.headline}}」との報道。\n\n{{f1.who}}がこれだけの量をバーンしたっぽい。$HYPEの希少性が一気に高まる大きな動きだな。\n\n市場がこの需給変化をどう織り込んでいくのか、歪みを探るチャンスかも。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-burns-52m-hype",
+  "angle": "HYPEの大量バーン報道を速報枠としてピックアップ。トークン供給量の激減に伴う需給変化のインパクトを伝える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 15,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 85,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-burns-52m-hype",
+      "kind": "hl",
+      "asof": "2026-12-12T09:06:59.952214+00:00",
+      "expires_at": "2026-12-13T21:06:59.952224+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-12T07:35:39Z",
+      "summary": "Hyperliquidエコシステムにおいて、最大供給量の5.21%にあたる5205万HYPEがバーンされたことが報じられた。BinanceやTokenPostなどの複数メディアが伝えており、供給量減少に伴う市場への影響が注目されている。",
+      "fields": {
+        "headline": "Hyperliquid、5205万HYPEをバーン（供給量の5.21%）",
+        "what": "最大供給量の5.21%にあたる5205万HYPEがバーンされた",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Binance・www.tokenpost.com",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Binance・www.tokenpost.com",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "tweet_id": "2131678334497308833",
+  "posted_at": "2026-12-12T09:11:34.386141+00:00"
+}
