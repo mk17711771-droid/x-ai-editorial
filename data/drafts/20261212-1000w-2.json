@@ -1,0 +1,260 @@
+{
+  "id": "20261212-1000w-2",
+  "slot_key": "20261212-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "posted",
+  "created_at": "2026-12-12T03:16:25.455543+00:00",
+  "text": "今週の半導体市場でブロードコム（$AVGO）が+10.60%と急伸する裏で、なぜエヌビディア（NVDA）は-8.13%と沈んだのか。\n\n【いま起きてること】\n1週間の米株式市場では、半導体セクター内で激しい二極化が進んだ。\nさらに週末のHIP-3先物市場では、SOXL先物が+18.08%と急反発を見せる一方で、資金調達率は年率-44.8%と売り手に傾く奇妙なねじれが発生している。\n\n【数字で見る】米国12/11(金)終値\n・AVGO現物（12/4(金)〜12/11(金)の終値）：$350.80（+10.60%）\n・NVDA現物（12/4(金)〜12/11(金)の終値）：$127.53（-8.13%）\n・TSMC（TSM）現物（12/4(金)〜12/11(金)の終値）：$330.97（-7.66%）\n・SOXL先物（日本時間12/12(土) 12:15時点）：$34.28（24時間で+18.08%、年率-44.8%）\n\n【なぜ「歪み」なのか】\nセクター全体が一方向に動くのではなく、個別銘柄の間で資金の選別が起きた1週間だった。\n現物市場では主力のハードウェア関連が調整を迎える中、独自の強みを持つ銘柄へ資金が逃避した形に見える。\nさらに興味深いのは週末のデリバティブ市場だ。\nSOXL先物の価格が24時間で+18.08%と大きく買われているにもかかわらず、資金調達率は年率-44.8%とマイナス圏に沈んでいる。\nこれは先物主導の短期的な踏み上げ、あるいは現物の戻りを疑うヘッジのショートが強く意識されている構図とも読める。\n価格上昇と弱気ポジションが同居している点に、市場の迷いが凝縮されていると見ている。\n\n【次に見るポイント】\n① SOXL先物の資金調達率年率-44.8%が基準値方向へ戻るか\n② SOXL先物価格$34.28が急反発後の水準を保てるか\n③ 週明けの米国市場でNVDA現物価格$127.53が下げ止まるか",
+  "template": "今週の半導体市場で${{f11.symbol}}が{{f11.week_change_pct}}と急伸する裏で、なぜ${{f13.symbol}}は{{f13.week_change_pct}}と沈んだのか。\n\n【いま起きてること】\n1週間の米株式市場では、半導体セクター内で激しい二極化が進んだ。\nさらに週末のHIP-3先物市場では、${{f23.symbol}}先物が{{f23.change_pct}}と急反発を見せる一方で、資金調達率は年率{{f23.funding_annual}}と売り手に傾く奇妙なねじれが発生している。\n\n【数字で見る】{{f11.asof}}\n・AVGO現物（{{f11.period}}）：{{f11.price}}（{{f11.week_change_pct}}）\n・NVDA現物（{{f13.period}}）：{{f13.price}}（{{f13.week_change_pct}}）\n・TSM現物（{{f14.period}}）：{{f14.price}}（{{f14.week_change_pct}}）\n・SOXL先物（{{f23.asof}}）：{{f23.price}}（24時間で{{f23.change_pct}}、年率{{f23.funding_annual}}）\n\n【なぜ「歪み」なのか】\nセクター全体が一方向に動くのではなく、個別銘柄の間で資金の選別が起きた1週間だった。\n現物市場では主力のハードウェア関連が調整を迎える中、独自の強みを持つ銘柄へ資金が逃避した形に見える。\nさらに興味深いのは週末のデリバティブ市場だ。\nSOXL先物の価格が24時間で{{f23.change_pct}}と大きく買われているにもかかわらず、資金調達率は年率{{f23.funding_annual}}とマイナス圏に沈んでいる。\nこれは先物主導の短期的な踏み上げ、あるいは現物の戻りを疑うヘッジのショートが強く意識されている構図とも読める。\n価格上昇と弱気ポジションが同居している点に、市場の迷いが凝縮されていると見ている。\n\n【次に見るポイント】\n① SOXL先物の資金調達率年率{{f23.funding_annual}}が基準値方向へ戻るか\n② SOXL先物価格{{f23.price}}が急反発後の水準を保てるか\n③ 週明けの米国市場でNVDA現物価格{{f13.price}}が下げ止まるか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SOXL:big_move",
+  "angle": "今週の半導体市場で起きた「AVGO +10.60% vs NVDA -8.13%」という強烈な二極化と、週末にSOXL先物が+18.08%と急騰しながらも資金調達率が年率-44.8%とショートに傾く市場の歪みを紐解く。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f23",
+    "f11",
+    "f13",
+    "f14",
+    "f25",
+    "f42"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: SOXL（HIP-3株式等先物） 24時間騰落率+18.08%, 価格34.284, 建玉39060979USD, 24時間出来高162668380USD, 資金調達率(年率)-44.8%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$34.28",
+        "change_pct": "+18.08%",
+        "oi": "約3,906万ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "-44.8%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "oi_change_pct": "-3.0%"
+      },
+      "raw": {
+        "mark": 34.284,
+        "change_pct": 18.082,
+        "oi_usd": 39060979,
+        "vol_usd": 162668380,
+        "funding_annual_pct": -44.77,
+        "us_change_pct": 10.373,
+        "oi_change_pct": -2.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-12T03:15:10.243045+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "stock:AVGO:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "AVGO 1週間の値動き+10.60%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "AVGO",
+        "week_change_pct": "+10.60%",
+        "price": "$350.80",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 10.6
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-12T03:15:13.815077+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:NVDA:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "NVDA 1週間の値動き-8.13%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "NVDA",
+        "week_change_pct": "-8.13%",
+        "price": "$127.53",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -8.126
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-12T03:15:13.814995+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "stock:TSM:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "TSM 1週間の値動き-7.66%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "TSM",
+        "week_change_pct": "-7.66%",
+        "price": "$330.97",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -7.656
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSM"
+      },
+      "asof": "2026-12-12T03:15:13.815113+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:AVGO:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: AVGO（HIP-3株式等先物） 24時間騰落率+11.37%, 価格351.8, 建玉5256216USD, 24時間出来高5234521USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "AVGO",
+        "symbol": "AVGO",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$351.80",
+        "change_pct": "+11.37%",
+        "oi": "約526万ドル",
+        "volume": "約523万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "oi_change_pct": "-8.8%"
+      },
+      "raw": {
+        "mark": 351.8,
+        "change_pct": 11.368,
+        "oi_usd": 5256216,
+        "vol_usd": 5234521,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": 8.721,
+        "oi_change_pct": -8.84
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:AVGO",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+      },
+      "asof": "2026-12-12T03:15:10.243089+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+18.08%, 価格34.284, 建玉39060979USD, 24時間出来高162668380USD, 資金調達率(年率)-44.8%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$34.28",
+        "change_pct": "+18.08%",
+        "oi": "約3,906万ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "-44.8%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "oi_change_pct": "-3.0%"
+      },
+      "raw": {
+        "mark": 34.284,
+        "change_pct": 18.082,
+        "oi_usd": 39060979,
+        "vol_usd": 162668380,
+        "funding_annual_pct": -44.77,
+        "us_change_pct": 10.373,
+        "oi_change_pct": -2.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-12T03:15:10.243467+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2131589215393919122",
+  "posted_at": "2026-12-12T03:17:26.845237+00:00"
+}

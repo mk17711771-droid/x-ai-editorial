@@ -1,0 +1,299 @@
+{
+  "id": "20261212-1000w-3",
+  "slot_key": "20261212-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "superseded",
+  "created_at": "2026-12-12T03:17:23.996644+00:00",
+  "text": "上げているのは一部だけ。S&P500が週間で-2.29%下落する中で、銘柄ごとの明暗がかつてないほど激しくなっている。\n\n今週は指数全体が押し下げられたが、これは一律の売りではない。特定の銘柄が崩壊する裏で別の銘柄が買われるという、市場内部での激しい資金の入れ替えが起きている。\n\n【指数の下落と個別の乖離】（日本時間12/12(土) 12:15時点）\n・S&P500先物（HIP-3）：週間で-2.29%の下落\n・ハイテク指数先物（$XYZ100）：週間で-1.53%の下落\n・メタ（META）：現物が週間で+9.85%と逆行高\n・テスラ（TSLA）：現物が週間で-14.97%と大幅下落\n・スーパー・マイクロ・コンピューター（SMCI）：現物が週間で-12.03%の下落\n\n【歪みの構造を読み解く】\n指数の-2.29%という下げ幅以上に、個別銘柄のボラティリティが極端に高まっている。テスラ（TSLA）の-14.97%という大幅な下落が指数を重くする一方で、メタ（META）が+9.85%も買われるという「ねじれ」は、投資家がインデックス投資から個別選別へと舵を切っている可能性を示唆している。マクロ経済への不透明感から指数全体を売りつつも、相対的に強い銘柄にだけは資金を残そうとする、非常にシビアな選別眼が働いているっぽい。この歪みは、市場が次のトレンドを探すための「質のふるい落とし」を行っている局面とも見ている。\n\n【次に見るポイント】\n① メタの逆行高が他のハイテク銘柄へ波及するか\n② テスラの価格$349.17での反発の有無\n③ ハイテク指数先物の資金調達率年率+5.5%の推移",
+  "template": "上げているのは一部だけ。S&P500が週間で{{f6.week_change_pct}}下落する中で、銘柄ごとの明暗がかつてないほど激しくなっている。\n\n今週は指数全体が押し下げられたが、これは一律の売りではない。特定の銘柄が崩壊する裏で別の銘柄が買われるという、市場内部での激しい資金の入れ替えが起きている。\n\n【指数の下落と個別の乖離】（{{f5.asof}}）\n・S&P500先物（HIP-3）：週間で{{f6.week_change_pct}}の下落\n・ハイテク指数先物（${{f5.symbol}}）：週間で{{f5.week_change_pct}}の下落\n・メタ（${{f12.symbol}}）：現物が週間で{{f12.week_change_pct}}と逆行高\n・テスラ（${{f9.symbol}}）：現物が週間で{{f9.week_change_pct}}と大幅下落\n・スーパー・マイクロ・コンピューター（${{f10.symbol}}）：現物が週間で{{f10.week_change_pct}}の下落\n\n【歪みの構造を読み解く】\n指数の{{f6.week_change_pct}}という下げ幅以上に、個別銘柄のボラティリティが極端に高まっている。テスラ（${{f9.symbol}}）の{{f9.week_change_pct}}という大幅な下落が指数を重くする一方で、メタ（${{f12.symbol}}）が{{f12.week_change_pct}}も買われるという「ねじれ」は、投資家がインデックス投資から個別選別へと舵を切っている可能性を示唆している。マクロ経済への不透明感から指数全体を売りつつも、相対的に強い銘柄にだけは資金を残そうとする、非常にシビアな選別眼が働いているっぽい。この歪みは、市場が次のトレンドを探すための「質のふるい落とし」を行っている局面とも見ている。\n\n【次に見るポイント】\n① メタの逆行高が他のハイテク銘柄へ波及するか\n② テスラの価格{{f9.price}}での反発の有無\n③ ハイテク指数先物の資金調達率{{f20.funding_annual}}の推移",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "hl:xyz:XYZ100:week_change",
+  "angle": "週間でナスダック100先物（XYZ100）が-1.53%、S&P500が-2.29%と下落する中、TSLA（-14.97%）やSMCI（-12.03%）の崩壊とMETA（+9.85%）の逆行高という指数の内部崩壊・選別の歪みを検証する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f5",
+    "f6",
+    "f9",
+    "f10",
+    "f12",
+    "f20",
+    "f21"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-1.53%: XYZ100（HIP-3株式等先物）",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,329",
+        "change_pct": "+2.31%",
+        "oi": "約4.7億ドル",
+        "volume": "約5.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "week_change_pct": "-1.53%"
+      },
+      "raw": {
+        "mark": 26329.0,
+        "change_pct": 2.308,
+        "oi_usd": 470270894,
+        "vol_usd": 580110054,
+        "funding_annual_pct": 5.48,
+        "week_change_pct": -1.53
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-12T03:15:13.297588+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:xyz:SP500:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-2.29%: SP500（HIP-3株式等先物）",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,088",
+        "change_pct": "+1.11%",
+        "oi": "約4.8億ドル",
+        "volume": "約3.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "week_change_pct": "-2.29%"
+      },
+      "raw": {
+        "mark": 7088.3,
+        "change_pct": 1.113,
+        "oi_usd": 478826956,
+        "vol_usd": 384941404,
+        "funding_annual_pct": 5.48,
+        "week_change_pct": -2.29
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-12T03:15:13.472410+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:TSLA:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "TSLA 1週間の値動き-14.97%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "TSLA",
+        "week_change_pct": "-14.97%",
+        "price": "$349.17",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -14.971
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-12-12T03:15:13.815505+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "stock:SMCI:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "SMCI 1週間の値動き-12.03%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "SMCI",
+        "week_change_pct": "-12.03%",
+        "price": "$21.58",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -12.026
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SMCI"
+      },
+      "asof": "2026-12-12T03:15:13.815294+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "stock:META:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "META 1週間の値動き+9.85%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "META",
+        "week_change_pct": "+9.85%",
+        "price": "$687.34",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 9.851
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-12T03:15:13.815400+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+2.31%, 価格26329.0, 建玉470270894USD, 24時間出来高580110054USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,329",
+        "change_pct": "+2.31%",
+        "oi": "約4.7億ドル",
+        "volume": "約5.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "oi_change_pct": "+36.5%"
+      },
+      "raw": {
+        "mark": 26329.0,
+        "change_pct": 2.308,
+        "oi_usd": 470270894,
+        "vol_usd": 580110054,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 36.54
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-12T03:15:10.242961+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:xyz:SP500:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+1.11%, 価格7088.2, 建玉478820201USD, 24時間出来高384941404USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,088",
+        "change_pct": "+1.11%",
+        "oi": "約4.8億ドル",
+        "volume": "約3.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 12:15時点",
+        "asof_short": "12:15時点",
+        "oi_change_pct": "-3.2%"
+      },
+      "raw": {
+        "mark": 7088.2,
+        "change_pct": 1.111,
+        "oi_usd": 478820201,
+        "vol_usd": 384941404,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -3.17
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-12T03:15:10.242987+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SMCI"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
