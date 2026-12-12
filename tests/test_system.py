@@ -3065,3 +3065,4 @@ def test_cumulative_burn_is_not_breaking_news():
     assert news_watch.continuing_total(s)
     assert not news_watch.continuing_total({"headline": "Hyperliquid、HIP-3で新しい市場を上場", "sources": ["The Block", "CoinDesk"]})
     assert not news_watch.continuing_total({"headline": "1回きりのバーンを発表", "sources": ["@HyperliquidX（公式）"]})
+    assert not news_watch._verified({"sources": ["Binance", "www.tokenpost.com"]})  # Binanceのニュース欄は転載

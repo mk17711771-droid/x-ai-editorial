@@ -423,7 +423,8 @@ def _event_started_long_ago(story: dict) -> bool:
 
 
 # 他社の記事を集めて載せるだけのサイト（独立した報道として裏取りに数えない。11/2 まとめサイト2つだけの話題を確認済みとして2回投稿した）
-AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance square", "coingecko", "tradingview", "coinmarketcap", "kucoin",
+AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance", "coingecko", "tradingview", "coinmarketcap", "kucoin",
+               # 12/12 「Binance」だけの出典もBinanceのニュース欄（転載）。HYPEのバーンの累計を2社目に数えた
                "investing.com", "yahoo", "msn", "smartnews", "gunosy", "livedoor", "goo",
                "pluang",  # 投資アプリのニュース転載（11/11 傾向記事を速報として出した）
                # 11/29 AIの自動まとめ・用語集サイト（「Bybitが事後報告の公表を拒否」を裏取り済みとして出した。主要な報道では確認できず）
