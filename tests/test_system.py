@@ -2304,6 +2304,14 @@ def test_recent_supporting_facts_not_reused_as_lead(monkeypatch):
     keys = pipeline.recent_used_fact_keys(12)
     assert "stock:MSFT:big_move" in keys and "stock:QQQ:quote" in keys
     assert "stock:NVDA:quote" not in keys  # 材料にあっても本文で使っていないものは含めない
+    # 一番通じる名前（SOXL）を添えただけなら、6時間たてば主役にしてよい（12/12 12:17 の週の振り返りに添えたSOXLが夜まで使えなかった）
+    from datetime import timedelta
+    store.save_draft({"id": "20261212-1000w-2", "status": "posted", "template": "AVGO {{f1.week_change_pct}}、SOXL {{f2.change_pct}}",
+                      "facts": [{"id": "f1", "key": "stock:AVGO:week_change"}, {"id": "f2", "key": "hl:xyz:SOXL:big_move"}]})
+    store.record_post({"draft_id": "20261212-1000w-2", "posted_at": (now_utc() - timedelta(hours=7)).isoformat(),
+                       "topic_key": "stock:AVGO:week_change", "text": "y"})
+    keys = pipeline.recent_used_fact_keys(12)
+    assert "hl:xyz:SOXL:big_move" not in keys and "stock:AVGO:week_change" in keys
 
 
 def test_stock_slot_ranks_hip3_top_name_first():

@@ -523,10 +523,20 @@ def recent_used_fact_keys(hours: float = 12) -> set[str]:
     12/9 07:28 の長文で添えた「MSFT +3.99%・QQQ +0.86%」が、12:19 に主役（stock:MSFT:big_move）として同じ数字のまま出た
     （直近の切り口は主役の topic_key、直近の銘柄はキャッシュタグ1つだけを見ていた）。"""
     keys: set[str] = set()
+    # いちばん通じる名前（top_names）を添えた数字に使っただけなら、6時間たてば主役にしてよい（24時間の数字は入れ替わる）。
+    # 12/12 12:17 の週の振り返りに SOXL +◯%を添えたため、SOXLが+9.71%の日に夜まで主役にできなかった（見張り🟡「SOXLをまだ主役にしていない」）
+    top_names = {n.upper() for n in checks.read_list("top_names.txt")}
     for p in store.recent_posts(hours):
         d = store.load_draft(str(p.get("draft_id") or "")) or {}
         used = {fid for fid, _ in checks.PLACEHOLDER.findall(d.get("template", ""))}
-        keys |= {str(f.get("key")) for f in d.get("facts", []) if isinstance(f, dict) and f.get("id") in used and f.get("key")}
+        old = now_utc() - datetime.fromisoformat(p["posted_at"]) >= timedelta(hours=6) if p.get("posted_at") else False
+        for f in d.get("facts", []):
+            if not (isinstance(f, dict) and f.get("id") in used and f.get("key")):
+                continue
+            k = str(f.get("key"))
+            if old and k != str(p.get("topic_key") or "") and any(seg.upper() in top_names for seg in k.split(":")):
+                continue
+            keys.add(k)
     return keys
 
 
