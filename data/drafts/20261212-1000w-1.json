@@ -1,0 +1,257 @@
+{
+  "id": "20261212-1000w-1",
+  "slot_key": "20261212-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばんの“違和感”（大きく上げた・下げた銘柄、明暗）を「なぜ〜？」の問いで主役にし、HIP-3株式先物と米国株の数字で読み解く",
+  "status": "posted",
+  "created_at": "2026-12-12T01:43:59.908700+00:00",
+  "text": "ナスダック100先物が週間で-1.50%の下落に留まる中で、なぜテスラ（$TSLA）だけが-14.97%もの急落を見せたのか。\n\n【週間の資金の流れ】\n今週のハイテク市場は、指数だけでは見えない「猛烈な選別」が起きていた。メガテックの中でもAIインフラや収益性が評価された銘柄へ資金が集中する一方で、期待先行だった銘柄からは容赦なく資金が抜ける二極化が進んでいる。\n\n【数字で見る一週間】（米国12/11(金)終値）\n・テスラ（TSLA）：週間騰落率-14.97%\n・ブロードコム（AVGO）：週間騰落率+10.60%\n・メタ（META）：週間騰落率+9.85%\n・ナスダック100先物（HIP-3）：週間騰落率-1.50%\n・同先物の建玉変化：24時間で+39.3%\n\n【なぜ「歪み」なのか】\n指数の-1.50%という数字は、実はテスラの-14.97%という大きな穴を、ブロードコムの+10.60%やメタの+9.85%が埋めることで成立している。これはパニック的な全体売りではなく、投資家が「どのメガテックが生き残るか」をシビアに選別し、資金を大胆に入れ替えている証拠とも読める。特にHyperliquidの先物市場で建玉が+39.3%も増えているのは、週末の現物クローズ後もデリバティブ側で激しいポジションの奪い合いが続いている可能性が高い。この「ねじれ」は、来週の開場時にさらなる値動きの起点になるかもしれない。\n\n【次に見るポイント】\n① 急落したテスラの価格$349.17付近での攻防\n② 逆行高したブロードコムの価格$350.80の維持\n③ ナスダック100先物の建玉約4.7億ドルの推移",
+  "template": "ナスダック100先物が週間で{{f5.week_change_pct}}の下落に留まる中で、なぜテスラ（$TSLA）だけが{{f9.week_change_pct}}もの急落を見せたのか。\n\n【週間の資金の流れ】\n今週のハイテク市場は、指数だけでは見えない「猛烈な選別」が起きていた。メガテックの中でもAIインフラや収益性が評価された銘柄へ資金が集中する一方で、期待先行だった銘柄からは容赦なく資金が抜ける二極化が進んでいる。\n\n【数字で見る一週間】（{{f9.asof}}）\n・テスラ（$TSLA）：週間騰落率{{f9.week_change_pct}}\n・ブロードコム（$AVGO）：週間騰落率{{f11.week_change_pct}}\n・メタ（META）：週間騰落率{{f12.week_change_pct}}\n・ナスダック100先物（HIP-3）：週間騰落率{{f5.week_change_pct}}\n・同先物の建玉変化：24時間で{{f20.oi_change_pct}}\n\n【なぜ「歪み」なのか】\n指数の{{f5.week_change_pct}}という数字は、実はテスラの{{f9.week_change_pct}}という大きな穴を、ブロードコムの{{f11.week_change_pct}}やメタの{{f12.week_change_pct}}が埋めることで成立している。これはパニック的な全体売りではなく、投資家が「どのメガテックが生き残るか」をシビアに選別し、資金を大胆に入れ替えている証拠とも読める。特にHyperliquidの先物市場で建玉が{{f20.oi_change_pct}}も増えているのは、週末の現物クローズ後もデリバティブ側で激しいポジションの奪い合いが続いている可能性が高い。この「ねじれ」は、来週の開場時にさらなる値動きの起点になるかもしれない。\n\n【次に見るポイント】\n① 急落したテスラの価格{{f9.price}}付近での攻防\n② 逆行高したブロードコムの価格{{f11.price}}の維持\n③ ナスダック100先物の建玉{{f20.oi}}の推移",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:XYZ100:week_change",
+  "angle": "今週のハイテク市場で発生した「メガテックの明暗」。TSLAが週-14.97%と急落した一方で、META（週+9.85%）やAVGO（週+10.60%）へ資金が集中。ナスダック100先物（XYZ100）が週間-1.50%にとどまる裏で、なぜこれほどの個別選別が起きたのかを追う。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f5",
+    "f9",
+    "f11",
+    "f12",
+    "f20",
+    "f37"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-1.50%: XYZ100（HIP-3株式等先物）",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,338",
+        "change_pct": "+2.30%",
+        "oi": "約4.7億ドル",
+        "volume": "約5.9億ドル",
+        "funding_annual": "+15.6%",
+        "asof": "日本時間12/12(土) 10:42時点",
+        "asof_short": "10:42時点",
+        "week_change_pct": "-1.50%"
+      },
+      "raw": {
+        "mark": 26338.0,
+        "change_pct": 2.295,
+        "oi_usd": 469434384,
+        "vol_usd": 587509087,
+        "funding_annual_pct": 15.59,
+        "week_change_pct": -1.496
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-12T01:42:45.306438+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:TSLA:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "TSLA 1週間の値動き-14.97%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "TSLA",
+        "week_change_pct": "-14.97%",
+        "price": "$349.17",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": -14.971
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2026-12-12T01:42:45.923776+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "stock:AVGO:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "AVGO 1週間の値動き+10.60%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "AVGO",
+        "week_change_pct": "+10.60%",
+        "price": "$350.80",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 10.6
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2026-12-12T01:42:45.923274+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "stock:META:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "META 1週間の値動き+9.85%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "META",
+        "week_change_pct": "+9.85%",
+        "price": "$687.34",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 9.851
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-12T01:42:45.923661+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+2.30%, 価格26338.0, 建玉469386149USD, 24時間出来高587475506USD, 資金調達率(年率)+15.7%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,338",
+        "change_pct": "+2.30%",
+        "oi": "約4.7億ドル",
+        "volume": "約5.9億ドル",
+        "funding_annual": "+15.7%",
+        "asof": "日本時間12/12(土) 10:42時点",
+        "asof_short": "10:42時点",
+        "oi_change_pct": "+39.3%"
+      },
+      "raw": {
+        "mark": 26338.0,
+        "change_pct": 2.295,
+        "oi_usd": 469386149,
+        "vol_usd": 587475506,
+        "funding_annual_pct": 15.69,
+        "oi_change_pct": 39.33
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-12T01:42:41.591226+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+2.30%, 価格26338.0, 建玉469386149USD, 24時間出来高587475506USD, 資金調達率(年率)+15.7%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,338",
+        "change_pct": "+2.30%",
+        "oi": "約4.7億ドル",
+        "volume": "約5.9億ドル",
+        "funding_annual": "+15.7%",
+        "asof": "日本時間12/12(土) 10:42時点",
+        "asof_short": "10:42時点",
+        "oi_change_pct": "+39.3%"
+      },
+      "raw": {
+        "mark": 26338.0,
+        "change_pct": 2.295,
+        "oi_usd": 469386149,
+        "vol_usd": 587475506,
+        "funding_annual_pct": 15.69,
+        "oi_change_pct": 39.33
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-12T01:42:41.591747+00:00",
+      "confidence": "confirmed",
+      "id": "f37"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2131565712481100242",
+  "posted_at": "2026-12-12T01:44:03.356577+00:00"
+}
