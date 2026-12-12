@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 
 import markdown as md
 
-from . import charts, checks, improve, collect_hyperliquid, collect_stocks, learn, line, llm, research, store, traders
+from . import charts, checks, fmt, improve, collect_hyperliquid, collect_stocks, learn, line, llm, research, store, traders
 from .common import JST, env, log, now_utc, settings
 
 CHART = re.compile(r"!\[([^\]]*)\]\((chart:[^)\s]+)\)")
@@ -27,7 +27,7 @@ FOOTER = (
 THEMES = {
     2: "今週ここまででいちばん話題になった出来事（速報・決算・急変）の裏側で、Hyperliquidの上位トレーダー・資金調達率・建玉にどんな歪みが出ているか",
     # 12/4〜試み: 土曜は「検索される疑問」に今週の実データで答える形（検索からの長期の流入を作る。判定は効果が出るまで時間がかかるので2026年2月末）
-    5: "今週いちばん話題になった出来事を入口に、まだこのアカウントを知らない人が検索しそうな疑問（〜とは？〜はなぜ？〜の違いは？）を1つ選び、タイトルと最初の大見出しに入れて、今週の実データ（資金の流れ・HIP-3株式先物・米国株）で答える",
+    5: "今週いちばん話題になった出来事を入口に、まだこのアカウントを知らない人が検索しそうな疑問（〜とは？〜はなぜ？〜の違いは？）を1つ選び、タイトルと最初の大見出しに入れて、今週の実データ（BTCなどの1週間の値動き・資金の流れ・HIP-3株式先物・米国株）で答える。速報の材料は日付つきの過去の出来事として書き、今の値動きと取り違えない",
 }
 
 
@@ -65,12 +65,62 @@ def _week_news_facts() -> list[dict]:
     for f in store.read_json("news_facts.json", []) or []:
         if f.get("status") in ("skipped", "deleted") or now_utc() - datetime.fromisoformat(f["asof"]) > timedelta(days=7):
             continue
-        out.append({**f, "category": "news", "fields": {k: v for k, v in f["fields"].items() if isinstance(v, str)}})
+        # 速報は数日前の出来事のこともある。日付を付けて、今の出来事のように書かせない
+        # （12/12 土曜の記事: 12/9の「ビットコインが4.9万ドルを突破」を今の急騰のように書き、BTCが$46,679に下がっている今と食い違って作れなかった）
+        when = datetime.fromisoformat(f.get("first_reported_at") or f["asof"]).astimezone(JST)
+        date = f"{when.month}/{when.day}（{'月火水木金土日'[when.weekday()]}）"
+        fields = {k: v for k, v in f["fields"].items() if isinstance(v, str)}
+        fields["date"] = date
+        out.append({**f, "category": "news", "fields": fields,
+                    "summary": f"【{date}の出来事。今の値動きではない】" + str(f.get("summary", ""))})
     return out[-6:]
 
 
+WEEK_COINS = ("BTC", "ETH", "HYPE")
+
+
+def _week_price_facts() -> list[dict]:
+    """BTC・ETH・HYPEの1週間の値動き（始値・高値・安値・今の価格・騰落率）。
+    noteは「今週どう動いたか」が主題なのに、材料は24時間の数字だけで、1週間の流れを書く数字がなかった（12/12 土曜の記事が作れなかった）。"""
+    end = now_utc()
+    start = end - timedelta(days=7)
+    out = []
+    for coin in WEEK_COINS:
+        try:
+            cs = collect_hyperliquid.candles(coin, start, end, interval="4h")
+        except Exception as e:  # noqa: BLE001 取れなくても記事は書く
+            log.warning("1週間の値動きを取れませんでした %s: %s", coin, e)
+            continue
+        if not cs or len(cs) < 20:
+            continue
+        try:
+            o, c = float(cs[0].get("o", cs[0]["c"])), float(cs[-1]["c"])
+            hi = max(cs, key=lambda k: float(k.get("h", k["c"])))
+            lo = min(cs, key=lambda k: float(k.get("l", k["c"])))
+            hi_v, lo_v = float(hi.get("h", hi["c"])), float(lo.get("l", lo["c"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+
+        def day(k: dict) -> str:
+            t = datetime.fromtimestamp(int(k["t"]) / 1000, tz=JST)
+            return f"{t.month}/{t.day}"
+        period = f"{start.astimezone(JST).month}/{start.astimezone(JST).day}〜{end.astimezone(JST).month}/{end.astimezone(JST).day}"
+        out.append({
+            "key": f"week:{coin}", "kind": "hl", "category": "week_move",
+            "summary": f"{coin}の1週間（{period}）: 始値{fmt.usd_price(o)}→今{fmt.usd_price(c)}（{fmt.pct((c / o - 1) * 100)}）・"
+                       f"高値{fmt.usd_price(hi_v)}（{day(hi)}）・安値{fmt.usd_price(lo_v)}（{day(lo)}）",
+            "fields": {"coin": coin, "period": period, "week_open": fmt.usd_price(o), "price": fmt.usd_price(c),
+                       "week_change_pct": fmt.pct((c / o - 1) * 100), "week_high": fmt.usd_price(hi_v),
+                       "week_high_date": day(hi), "week_low": fmt.usd_price(lo_v), "week_low_date": day(lo)},
+            "raw": {"week_change_pct": round((c / o - 1) * 100, 2)},
+            "refresh": None, "source": {"name": "Hyperliquid", "url": ""}, "asof": end.isoformat(), "confidence": "confirmed",
+        })
+    return out
+
+
 def collect_facts() -> list[dict]:
-    raw = _week_news_facts() + collect_hyperliquid.collect() + traders.facts(max_age_hours=6) + _week_change_facts()
+    raw = (_week_news_facts() + _week_price_facts() + collect_hyperliquid.collect() + traders.facts(max_age_hours=6)
+           + _week_change_facts())
     if env("FINNHUB_API_KEY", required=False):
         raw += [f for f in collect_stocks.collect() if f["category"] in ("quote", "big_move", "earnings_upcoming")]
     for i, f in enumerate(raw, 1):

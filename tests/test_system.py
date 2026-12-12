@@ -2973,3 +2973,24 @@ def test_oi_change_words_match_sign_and_size():
     facts["f1"]["fields"]["oi_change_pct"] = "+3.2%"
     assert any("10%未満" in e for e in checks.check_template("建玉が24時間で{{f1.oi_change_pct}}と急増。", facts))
     assert not checks.check_template("建玉は24時間で{{f1.oi_change_pct}}と増えた。", facts)
+
+
+def test_note_article_gets_week_moves_and_dated_news(isolated, monkeypatch):
+    """12/12 土曜の記事: 12/9の「ビットコインが4.9万ドルを突破」を今の急騰のように書き（実際は$46,679に下がっていた）、
+    1週間の流れを書く数字もなく、3回とも作れなかった → 速報に日付・1週間の値動きの材料を付ける。"""
+    from datetime import timedelta
+    from aiedit import note_article, collect_hyperliquid
+    from aiedit.common import now_utc
+    store.write_json("news_facts.json", [
+        {"key": "news:btc", "asof": (now_utc() - timedelta(days=3)).isoformat(), "first_reported_at": "2026-12-09T14:00:00+00:00",
+         "status": "posted", "fields": {"headline": "ビットコインが4.9万ドルを突破"}, "summary": "s"}])
+    got = note_article._week_news_facts()
+    assert got[0]["fields"]["date"] == "12/9（水）" and "今の値動きではない" in got[0]["summary"]
+    t0 = int((now_utc() - timedelta(days=7)).timestamp() * 1000)
+    cs = [{"t": t0 + i * 4 * 3600_000, "o": str(44000 + i * 50), "h": str(44100 + i * 50 + (3000 if i == 20 else 0)),
+           "l": str(43900 + i * 50), "c": str(44050 + i * 50)} for i in range(42)]
+    monkeypatch.setattr(collect_hyperliquid, "candles", lambda coin, start, end, interval="1h": cs)
+    week = note_article._week_price_facts()
+    btc = next(f for f in week if f["fields"]["coin"] == "BTC")
+    assert btc["fields"]["week_open"] == "$44,000" and btc["fields"]["week_change_pct"].startswith("+")
+    assert btc["fields"]["week_high"] == "$48,100" and btc["category"] == "week_move"

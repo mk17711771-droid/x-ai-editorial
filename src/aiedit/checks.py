@@ -708,7 +708,7 @@ INDEX_PAIRS = {"ナスダック100": ("QQQ", "ナスダック"), "XYZ100": ("QQQ
 SECTOR_ETFS = ("SOXX", "SMH", "SOXL", "XLK", "XLF", "ARKK")
 
 
-PRICE_LABEL = re.compile(r"先物|HIP-3|終値|現物|引け|前日比")
+PRICE_LABEL = re.compile(r"先物|HIP-3|終値|現物|引け|前日比|高値|安値|始値|始ま|1週間|一週間|今週|週初")  # 週の値動き（12/12〜 note の week_move）は高値・安値などの言葉で区別できる
 
 
 def unlabeled_dual_prices(title: str, body: str) -> list[str]:
