@@ -211,6 +211,12 @@ def collect() -> list[dict]:
         if (m["coin"], category) in seen:
             return
         seen.add((m["coin"], category))
+        # 建玉の24時間変化は、どの材料にも付ける（12/12 07:24 BTCの建玉を「びくともしてない」と変化の材料なしで書いた。
+        # たまたま+0.1%で合っていたが、変化の数字があれば「24時間で+0.1%」と事実で書ける）
+        before = prev_oi.get(m["coin"])
+        if before and before > 1e6 and "extra_fields" not in kw:
+            ch = (m["oi_usd"] / before - 1) * 100
+            kw = {**kw, "extra_fields": {"oi_change_pct": fmt.pct(ch, 1)}, "extra_raw": {"oi_change_pct": round(ch, 2)}}
         facts.append(_fact(m, category, summary, **kw))
 
     def desc(m: dict) -> str:

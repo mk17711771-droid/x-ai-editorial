@@ -2951,3 +2951,25 @@ def test_story_subject_is_not_counted_as_second_source_and_testnet_not_written_a
     assert not checks.not_live_news_as_live(ok, facts)
     facts2 = {"f1": {"category": "breaking_news", "fields": {"headline": "Nillion、Hyperliquidにプライバシー注文機能を導入", "status": "テストネット"}}}
     assert any("テストネット" in e for e in checks.not_live_news_as_live("「{{f1.headline}}」が面白いな。", facts2))
+
+
+def test_oi_unchanged_claim_needs_oi_change_data():
+    """12/12 07:24「$BTC先物の建玉約20.5億ドルはびくともしてないな」: 建玉の変化の材料を使わずに「変わらない」と書いた。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "volume_top", "fields": {"coin": "BTC", "price": "$46,679", "oi": "約20.5億ドル",
+                                                                     "change_pct": "-1.55%"}}}
+    bad = "価格が{{f1.price}}まで沈んでも、${{f1.coin}}先物の建玉{{f1.oi}}はびくともしてないな。"
+    assert any("建玉の変化の材料" in e for e in checks.check_template(bad, facts))
+    facts["f1"]["fields"]["oi_change_pct"] = "+0.1%"
+    ok = "価格が{{f1.price}}まで沈んでも、${{f1.coin}}先物の建玉{{f1.oi}}は24時間で{{f1.oi_change_pct}}とびくともしてないな。"
+    assert not any("建玉の変化の材料" in e for e in checks.check_template(ok, facts))
+
+
+def test_oi_change_words_match_sign_and_size():
+    """建玉の24時間変化を全部の材料に付けたので、小さい・逆向きの変化で「急増」と書かないようにする。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "volume_top", "fields": {"coin": "BTC", "oi": "約20.5億ドル", "oi_change_pct": "-3.2%"}}}
+    assert any("マイナス" in e for e in checks.check_template("建玉が24時間で{{f1.oi_change_pct}}と拡大。", facts))
+    facts["f1"]["fields"]["oi_change_pct"] = "+3.2%"
+    assert any("10%未満" in e for e in checks.check_template("建玉が24時間で{{f1.oi_change_pct}}と急増。", facts))
+    assert not checks.check_template("建玉は24時間で{{f1.oi_change_pct}}と増えた。", facts)

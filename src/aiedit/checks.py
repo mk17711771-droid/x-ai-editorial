@@ -543,6 +543,26 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if not any(f in ("oi_change_pct", "volume_change_pct", "hip3_oi_change_pct", "total_oi_change_pct", "oi_change", "volume_change")
                    for f in fields_used):
             errors.append("建玉・出来高が「拡大・増加・膨らんだ」と書いているが、変化を示す材料（〜の24時間変化など）を使っていない")
+    # 建玉の変化の向き・大きさと言葉を合わせる（建玉の24時間変化を全部の材料に付けたので、小さい・逆向きの変化も材料に入る）
+    oi_vals = []
+    for fid, fld in PLACEHOLDER.findall(template):
+        if fld in ("oi_change_pct", "hip3_oi_change_pct", "total_oi_change_pct"):
+            try:
+                oi_vals.append(float(str(((facts.get(fid) or {}).get("fields") or {}).get(fld, "")).replace("%", "").replace("+", "")))
+            except ValueError:
+                pass
+    if oi_vals:
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(拡大|増加|膨らん|膨れ|急増|積み上が|膨張|伸び)", plain) and max(oi_vals) <= 0:
+            errors.append("建玉が「増えた」と書いているが、建玉の24時間変化はマイナス")
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(減少|縮小|急減|減っ|しぼ|萎)", plain) and min(oi_vals) >= 0:
+            errors.append("建玉が「減った」と書いているが、建玉の24時間変化はプラス")
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(急増|急拡大|膨れ上が|爆増|急減)", plain) and max(abs(v) for v in oi_vals) < 10:
+            errors.append("建玉の24時間変化が10%未満なのに「急増・急減」と書いている")
+    # 建玉が「びくともしない・変わらない・減っていない」も変化の主張。変化の材料（oi_change_pct）があるときだけ
+    # （12/12 07:24「$BTC先物の建玉約20.5億ドルはびくともしてないな」: 変化の材料なし。たまたま24時間で+0.1%だった）
+    if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(びくとも|動いていな|動いてな|変わらな|変わってな|横ばい|維持|減っていな|減ってな|崩れていな|崩れてな|踏みとどま|微動だに)", plain) and \
+            not any(f in ("oi_change_pct", "hip3_oi_change_pct", "total_oi_change_pct", "oi_change") for f in fields_all):
+        errors.append("建玉が「変わらない・びくともしない」と書いているが、建玉の変化の材料（oi_change_pct）を使っていない。「建玉は24時間で◯%」と数字で書く")
     # 出来高は「24時間の量」で、前日との比較の材料はない。建玉の変化率があっても、出来高が「拡大・膨らんだ」の根拠にはならない
     # （12/11 23:17「建玉が24時間で+57.5%…出来高は約2.6億ドルまで拡大」。12/9 10:44 METAも同じ型で8件）
     if re.search(r"出来高[^。\n]{0,25}(拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張|跳ね上が)", plain) and \
