@@ -558,6 +558,29 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append("建玉が「減った」と書いているが、建玉の24時間変化はプラス")
         if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(急増|急拡大|膨れ上が|爆増|急減)", plain) and max(abs(v) for v in oi_vals) < 10:
             errors.append("建玉の24時間変化が10%未満なのに「急増・急減」と書いている")
+    # 1銘柄の資金調達率を「HIP-3の基準値・平常の水準」として書かない（12/12 20:42「HIP-3の基準値（年率{{SOXLの資金調達率}}前後）」）
+    if re.search(r"(基準値|基準の水準|標準的な水準|平常値|ベースライン)[^。\n]{0,12}\{\{\s*f\d+\.funding_annual\s*\}\}", template) or \
+            re.search(r"\{\{\s*f\d+\.funding_annual\s*\}\}[^。\n]{0,6}(前後)?[^。\n]{0,4}(の)?(基準値|平常値|ベースライン)", template):
+        errors.append("1つの銘柄の資金調達率を「基準値・平常値」として書いている（基準値の材料はない）")
+    # 「市場最大・最大規模」は、順位の材料がないと言えない（12/12 20:42 NVDAの建玉約4.0億ドルを「市場最大規模」。S&P500 約4.8億ドルのほうが大きかった）
+    if re.search(r"(市場|HIP-3|全体|業界)[^。\n]{0,6}(最大|一番大きい|トップ|首位)|最大規模|最大級", plain0):
+        errors.append("「市場最大・最大規模」と書いているが、順位の材料がない（並べた材料の中だけで比べたなら「並べた中で」と書く）")
+    # 「資金が向かう・流れ込む・集まる」は、使った銘柄の建玉の24時間変化がプラスのときだけ（全体の数字ではなく銘柄の数字で）
+    # （12/12 20:42「周辺のレバレッジ商品へ資金が向かう構造」: SOXLの建玉は24時間で-5.6%、NVDAも-2.4%）
+    if re.search(r"資金が[^。\n]{0,6}(向か|流れ込|流入|集ま|集中|シフト|移っ)|へ資金|に資金が", plain0):
+        used_ids = {fid for fid, _ in PLACEHOLDER.findall(template)}
+        chs = []
+        for fid in used_ids:
+            f_ = facts.get(fid) or {}
+            if f_.get("category") == "overview":
+                continue
+            v = str((f_.get("fields") or {}).get("oi_change_pct", ""))
+            try:
+                chs.append(float(v.replace("%", "").replace("+", "")))
+            except ValueError:
+                pass
+        if chs and max(chs) <= 0:
+            errors.append("「資金が向かう・流れ込む」と書いているが、使った銘柄の建玉は24時間で減っている")
     # 建玉が「びくともしない・変わらない・減っていない」も変化の主張。変化の材料（oi_change_pct）があるときだけ
     # （12/12 07:24「$BTC先物の建玉約20.5億ドルはびくともしてないな」: 変化の材料なし。たまたま24時間で+0.1%だった）
     if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(びくとも|動いていな|動いてな|変わらな|変わってな|横ばい|維持|減っていな|減ってな|崩れていな|崩れてな|踏みとどま|微動だに)", plain) and \

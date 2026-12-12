@@ -3066,3 +3066,16 @@ def test_cumulative_burn_is_not_breaking_news():
     assert not news_watch.continuing_total({"headline": "Hyperliquid、HIP-3で新しい市場を上場", "sources": ["The Block", "CoinDesk"]})
     assert not news_watch.continuing_total({"headline": "1回きりのバーンを発表", "sources": ["@HyperliquidX（公式）"]})
     assert not news_watch._verified({"sources": ["Binance", "www.tokenpost.com"]})  # Binanceのニュース欄は転載
+
+
+def test_baseline_funding_largest_market_and_money_flow_need_data():
+    """12/12 20:42: 「HIP-3の基準値（年率{{SOXLの資金調達率}}前後）」「建玉は市場最大規模」（S&P500のほうが大きい）・
+    「周辺のレバレッジ商品へ資金が向かう」（SOXLの建玉は-5.6%）→ 削除。"""
+    from aiedit import checks
+    facts = {"f20": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "NVDA", "oi": "約4.0億ドル", "funding_annual": "+19.2%", "oi_change_pct": "-2.4%"}},
+             "f9": {"kind": "hl", "category": "big_move", "fields": {"coin": "SOXL", "funding_annual": "+5.5%", "change_pct": "+8.76%", "oi_change_pct": "-5.6%"}}}
+    assert any("基準値" in e for e in checks.check_template("NVDAは年率{{f20.funding_annual}}と、HIP-3の基準値（年率{{f9.funding_annual}}前後）を上回る。", facts))
+    assert any("市場最大" in e for e in checks.check_template("建玉は{{f20.oi}}と市場最大規模を保っている。", facts))
+    assert any("資金が向かう" in e for e in checks.check_template("${{f9.coin}}が{{f9.change_pct}}。周辺のレバレッジ商品へ資金が向かう構造だ。", facts))
+    facts["f9"]["fields"]["oi_change_pct"] = "+12.0%"
+    assert not any("資金が向かう" in e for e in checks.check_template("${{f9.coin}}が{{f9.change_pct}}。周辺のレバレッジ商品へ資金が向かう構造だ。", facts))
