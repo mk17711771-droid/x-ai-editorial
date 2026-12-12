@@ -387,7 +387,8 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if not m.group(2).startswith(("total", "sum", "hip3")) and len({f for f, _ in PLACEHOLDER.findall(template)}) > 1:
             errors.append(f"1つの材料（{m.group(1)}）の値を、複数の銘柄の「合計」のように書いている")
     # 「記録的」「歴史的」「過去最高」は、記録の材料（過去最高値・速報の記録）があるときだけ（11/8 SNDKの1週間-28.80%を「記録的な急落」と書いた）
-    if re.search(r"記録的|歴史的|過去最高|史上最高|史上最大|過去最大", PLACEHOLDER.sub("", template)):
+    # 「滅多に見られない・過去にない・前例のない」も過去との比較（12/12 21:19「過去の急落局面でも滅多に見られない歪み」）
+    if re.search(r"記録的|歴史的|過去最高|史上最高|史上最大|過去最大|滅多に(見られ|ない)|めったに(見られ|ない)|過去にない|前例のない|前代未聞|かつてない", PLACEHOLDER.sub("", template)):
         used = [facts[f] for f, _ in PLACEHOLDER.findall(template) if f in facts]
         if not any(f.get("category") in ("record", "ath", "breaking_news") or "記録" in str(f.get("summary", ""))
                    or "最高" in str(f.get("summary", "")) for f in used):
@@ -640,7 +641,9 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 「Xだけが急落」は、比べた範囲（並べた◯銘柄の中で など）を書いたときだけ。材料は市場の一部なので「市場でXだけ」とは言えない
     # （12/12 10:44「ナスダック100先物が週間で-1.50%の中で、なぜテスラ（$TSLA）だけが-14.97%もの急落」: 今週は半導体株も大きく下げていた）
     for sen in re.split(r"[。\n！？!?]", PLACEHOLDER.sub("◯", template)):
-        if re.search(r"だけ(が|は|で)?[^。\n]{0,15}(急落|急騰|暴落|下落|上昇|逆行|沈|跳ね|上げ|下げ|売られ|買われ|強|弱)", sen) and \
+        if (re.search(r"だけ(が|は|で)?[^。\n]{0,15}(急落|急騰|暴落|下落|上昇|逆行|沈|跳ね|上げ|下げ|売られ|買われ|強|弱|過熱|突出|際立|偏)", sen)
+                # 「上げたのは現物だけ」（12/12 21:19。先物も+7.95%上がっていた）
+                or re.search(r"(上げ|上が|買われ|下げ|下が|売られ|動い|伸び)[^。\n]{0,4}のは[^。\n]{0,12}だけ", sen)) and \
                 not re.search(r"(並べた|上の|この|材料の|挙げた)[^。\n]{0,12}(中で|うち)|(\d+|[二三四五六七八九十])(銘柄|社|つ)の?(中で|うち)", sen):
             errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた4銘柄の中で」のように範囲を書くか、「だけ」を使わない）")
             break

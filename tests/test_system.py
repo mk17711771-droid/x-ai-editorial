@@ -3079,3 +3079,12 @@ def test_baseline_funding_largest_market_and_money_flow_need_data():
     assert any("資金が向かう" in e for e in checks.check_template("${{f9.coin}}が{{f9.change_pct}}。周辺のレバレッジ商品へ資金が向かう構造だ。", facts))
     facts["f9"]["fields"]["oi_change_pct"] = "+12.0%"
     assert not any("資金が向かう" in e for e in checks.check_template("${{f9.coin}}が{{f9.change_pct}}。周辺のレバレッジ商品へ資金が向かう構造だ。", facts))
+
+
+def test_only_spot_rose_and_rarely_seen_claims_rejected():
+    """12/12 21:19「上げたのは現物だけ」（先物も+7.95%）・「主力のSOXLだけが…ショート過熱」・「過去の急落局面でも滅多に見られない歪み」→ 削除。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "big_move", "fields": {"coin": "SOXL", "change_pct": "+7.95%", "funding_annual": "-58.9%"}}}
+    assert any("比べた範囲" in e for e in checks.check_template("上げたのは現物だけ。${{f1.coin}}先物の資金調達率は年率{{f1.funding_annual}}。", facts))
+    assert any("比べた範囲" in e for e in checks.check_template("主力の${{f1.coin}}だけが年率{{f1.funding_annual}}という極端なショート過熱を見せている。", facts))
+    assert any("記録" in e for e in checks.check_template("${{f1.coin}}は{{f1.change_pct}}。過去の急落局面でも滅多に見られない歪みだ。", facts))
