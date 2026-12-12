@@ -1,0 +1,159 @@
+{
+  "id": "20261212-2030w-4",
+  "slot_key": "20261212-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "posted",
+  "created_at": "2026-12-12T12:31:21.999353+00:00",
+  "text": "$IRENの先物が-12.80%と売り込まれる裏で、先物市場に約1,036万ドルもの建玉が急速に積み上がっている。\n\n【いま起きてること】\n暗号資産マイニングからAIインフラへ舵を切るアイリス・エナジー（IREN）の無期限先物で、大規模なポジション攻防が起きている。価格の二桁下落と同時に建玉が+50.2%跳ね上がる異例の引き締めが進行中だ。\n\n【数字で見る】日本時間12/12(土) 21:23時点\n・アイリス・エナジー（IREN）：価格$12.32（24時間騰落率は-12.80%）\n・建玉変化：建玉約1,036万ドル（24時間変化率は+50.2%）\n・売買高と金利：出来高約1,170万ドル（資金調達率は年率+5.5%）\n・市場全体規模：HIP-3全体の建玉約42.4億ドル（24時間出来高は約23.9億ドル）\n\n【なぜ「歪み」なのか】\n急落局面において建玉が+50.2%増加する構造は、単なるパニック売りではなく激しい流動性の衝突を意味する。下落に乗じたショートの参入と、安値を狙う買い支えが同時に発生することで、建玉が約1,036万ドルまで急速に膨らんでいると考えられる。資金調達率が年率+5.5%と平静を保っているのは、市場の買い手と売り手が互いに拮抗している証拠とも読める。HIP-3市場全体の建玉変化率+6.2%と比較しても個別銘柄の動きが際立っており、週明けを見据えた大口の仕込みとヘッジが交錯している構図と見ている。\n\n【次に見るポイント】\n① IRENの価格$12.32水準での攻防と建玉約1,036万ドルの推移\n② 資金調達率年率+5.5%の急変動によるポジションの偏り\n③ HIP-3全体出来高約23.9億ドルに対するIREN出来高約1,170万ドルの割合の変化",
+  "template": "${{f6.symbol}}の先物が{{f6.change_pct}}と売り込まれる裏で、先物市場に{{f6.oi}}もの建玉が急速に積み上がっている。\n\n【いま起きてること】\n暗号資産マイニングからAIインフラへ舵を切るアイリス・エナジー（${{f6.symbol}}）の無期限先物で、大規模なポジション攻防が起きている。価格の二桁下落と同時に建玉が{{f6.oi_change_pct}}跳ね上がる異例の引き締めが進行中だ。\n\n【数字で見る】{{f6.asof}}\n・アイリス・エナジー（${{f6.symbol}}）：価格{{f6.price}}（24時間騰落率は{{f6.change_pct}}）\n・建玉変化：建玉{{f6.oi}}（24時間変化率は{{f6.oi_change_pct}}）\n・売買高と金利：出来高{{f6.volume}}（資金調達率は年率{{f6.funding_annual}}）\n・市場全体規模：HIP-3全体の建玉{{f23.hip3_oi}}（24時間出来高は{{f23.hip3_volume}}）\n\n【なぜ「歪み」なのか】\n急落局面において建玉が{{f6.oi_change_pct}}増加する構造は、単なるパニック売りではなく激しい流動性の衝突を意味する。下落に乗じたショートの参入と、安値を狙う買い支えが同時に発生することで、建玉が{{f6.oi}}まで急速に膨らんでいると考えられる。資金調達率が年率{{f6.funding_annual}}と平静を保っているのは、市場の買い手と売り手が互いに拮抗している証拠とも読める。HIP-3市場全体の建玉変化率{{f23.hip3_oi_change_pct}}と比較しても個別銘柄の動きが際立っており、週明けを見据えた大口の仕込みとヘッジが交錯している構図と見ている。\n\n【次に見るポイント】\n① ${{f6.symbol}}の価格{{f6.price}}水準での攻防と建玉{{f6.oi}}の推移\n② 資金調達率年率{{f6.funding_annual}}の急変動によるポジションの偏り\n③ HIP-3全体出来高{{f23.hip3_volume}}に対する${{f6.symbol}}出来高{{f6.volume}}の割合の変化",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "hl:xyz:IREN:oi_change",
+  "angle": "AIデータセンター・マイニング関連の$IRENが-12.80%と大きく下落する中、建玉が24時間で+50.2%（約1,035万ドル）急増した「量の異変」を分析し、投げ売りと下値買い攻防の背景を考察する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 82,
+  "fact_ids": [
+    "f6",
+    "f17",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:IREN:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: IREN（HIP-3株式等先物） 24時間騰落率-12.80%, 価格12.323, 建玉10359401USD, 24時間出来高11700145USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "IREN",
+        "symbol": "IREN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$12.32",
+        "change_pct": "-12.80%",
+        "oi": "約1,036万ドル",
+        "volume": "約1,170万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 21:23時点",
+        "asof_short": "21:23時点",
+        "oi_change_pct": "+50.2%"
+      },
+      "raw": {
+        "mark": 12.323,
+        "change_pct": -12.801,
+        "oi_usd": 10359401,
+        "vol_usd": 11700145,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -12.227,
+        "oi_change_pct": 50.22
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:IREN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+      },
+      "asof": "2026-12-12T12:23:06.236501+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:IREN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+50.2%: IREN（HIP-3株式等先物） 24時間騰落率-12.80%, 価格12.323, 建玉10359401USD, 24時間出来高11700145USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "IREN",
+        "symbol": "IREN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$12.32",
+        "change_pct": "-12.80%",
+        "oi": "約1,036万ドル",
+        "volume": "約1,170万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 21:23時点",
+        "asof_short": "21:23時点",
+        "oi_change_pct": "+50.2%"
+      },
+      "raw": {
+        "mark": 12.323,
+        "change_pct": -12.801,
+        "oi_usd": 10359401,
+        "vol_usd": 11700145,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -12.227,
+        "oi_change_pct": 50.22
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:IREN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+      },
+      "asof": "2026-12-12T12:23:06.236778+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9947626913USD, 24時間出来高合計5918440466USD, うちHIP-3市場2391515584USD, 上場銘柄数367",
+      "fields": {
+        "total_oi": "約99.5億ドル",
+        "total_volume": "約59.2億ドル",
+        "hip3_volume": "約23.9億ドル",
+        "hip3_volume_share": "40.4%",
+        "hip3_oi": "約42.4億ドル",
+        "hip3_oi_change_pct": "+6.2%",
+        "asof": "日本時間12/12(土) 21:23時点"
+      },
+      "raw": {
+        "total_oi": 9947626913,
+        "total_vol": 5918440466,
+        "hip3_vol": 2391515584,
+        "hip3_oi": 4239327079,
+        "hip3_oi_change_pct": 6.17
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-12T12:23:06.237125+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2131728623459832135",
+  "posted_at": "2026-12-12T12:31:24.311983+00:00"
+}
