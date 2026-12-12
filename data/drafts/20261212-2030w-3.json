@@ -1,0 +1,213 @@
+{
+  "id": "20261212-2030w-3",
+  "slot_key": "20261212-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント",
+  "status": "superseded",
+  "created_at": "2026-12-12T12:19:31.702666+00:00",
+  "text": "価格急落の裏で急拡大する建玉と、残存するロング過熱。週末のHIP-3市場で対照的な資金移動が起きている。\n\n【いま起きてること】\n米国株の現物市場が休む週末において、デリバティブ市場では個別の好悪や需給に応じたポジション調整が加速している。同じAI・インフラ関連であっても、資金の入り方と偏りの性質に大きな差が出ている。\n\n【数字で見る】日本時間12/12(土) 21:13時点\n・アイリス・エナジー（$IREN）：価格$12.33（24時間で-12.78%）、建玉約1,036万ドル（24時間変化率+50.3%）\n・クラウドフレア（NET）：価格$314.08（24時間で-8.97%）、資金調達率年率+72.8%（24時間変化率-17.2%）\n\n【なぜ「歪み」なのか】\nIRENは価格が24時間で-12.78%沈み込む中で、建玉が+50.3%と大幅に増えている。急落局面での売り崩し狙いと下値を拾う動きが同時に流入し、市場参加者の意向が激しく激突している様子が窺える。\n対照的にNETは建玉が-17.2%縮小して手仕舞いが優勢となっているが、資金調達率は年率+72.8%という極端な高水準にある。ロング保有者が高いコストを払い続けている状態であり、調整局面においてもロング主導の偏りが解消しきっていない点に需給の歪みを感じる。\n\n【次に見るポイント】\n① IRENの建玉高水準が維持される中での価格攻防\n② NETの高止まりする資金調達率年率+72.8%の解消ペース",
+  "template": "価格急落の裏で急拡大する建玉と、残存するロング過熱。週末のHIP-3市場で対照的な資金移動が起きている。\n\n【いま起きてること】\n米国株の現物市場が休む週末において、デリバティブ市場では個別の好悪や需給に応じたポジション調整が加速している。同じAI・インフラ関連であっても、資金の入り方と偏りの性質に大きな差が出ている。\n\n【数字で見る】{{f7.asof}}\n・アイリス・エナジー（${{f7.symbol}}）：価格{{f7.price}}（24時間で{{f7.change_pct}}）、建玉{{f7.oi}}（24時間変化率{{f7.oi_change_pct}}）\n・クラウドフレア（${{f8.symbol}}）：価格{{f8.price}}（24時間で{{f8.change_pct}}）、資金調達率年率{{f8.funding_annual}}（24時間変化率{{f8.oi_change_pct}}）\n\n【なぜ「歪み」なのか】\n${{f7.symbol}}は価格が24時間で{{f7.change_pct}}沈み込む中で、建玉が{{f7.oi_change_pct}}と大幅に増えている。急落局面での売り崩し狙いと下値を拾う動きが同時に流入し、市場参加者の意向が激しく激突している様子が窺える。\n対照的に${{f8.symbol}}は建玉が{{f8.oi_change_pct}}縮小して手仕舞いが優勢となっているが、資金調達率は年率{{f8.funding_annual}}という極端な高水準にある。ロング保有者が高いコストを払い続けている状態であり、調整局面においてもロング主導の偏りが解消しきっていない点に需給の歪みを感じる。\n\n【次に見るポイント】\n① ${{f7.symbol}}の建玉高水準が維持される中での価格攻防\n② ${{f8.symbol}}の高止まりする資金調達率年率{{f8.funding_annual}}の解消ペース",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "hl:xyz:IREN:big_move",
+  "angle": "AIインフラ関連の$IRENが-12.78%急落しながら建玉が+50.3%急増している点や、$NETの年率+72.8%というロング過熱など、個別HIP-3銘柄で発生している極端なポジション蓄積と資金移動を解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 15,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 83,
+  "fact_ids": [
+    "f7",
+    "f17",
+    "f8",
+    "f11"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:IREN:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: IREN（HIP-3株式等先物） 24時間騰落率-12.78%, 価格12.326, 建玉10361756USD, 24時間出来高11699150USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "IREN",
+        "symbol": "IREN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$12.33",
+        "change_pct": "-12.78%",
+        "oi": "約1,036万ドル",
+        "volume": "約1,170万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 21:13時点",
+        "asof_short": "21:13時点",
+        "oi_change_pct": "+50.3%"
+      },
+      "raw": {
+        "mark": 12.326,
+        "change_pct": -12.78,
+        "oi_usd": 10361756,
+        "vol_usd": 11699150,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -12.227,
+        "oi_change_pct": 50.26
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:IREN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+      },
+      "asof": "2026-12-12T12:13:54.451727+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:xyz:IREN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+50.3%: IREN（HIP-3株式等先物） 24時間騰落率-12.78%, 価格12.326, 建玉10361756USD, 24時間出来高11699150USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "IREN",
+        "symbol": "IREN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$12.33",
+        "change_pct": "-12.78%",
+        "oi": "約1,036万ドル",
+        "volume": "約1,170万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/12(土) 21:13時点",
+        "asof_short": "21:13時点",
+        "oi_change_pct": "+50.3%"
+      },
+      "raw": {
+        "mark": 12.326,
+        "change_pct": -12.78,
+        "oi_usd": 10361756,
+        "vol_usd": 11699150,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -12.227,
+        "oi_change_pct": 50.26
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:IREN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+      },
+      "asof": "2026-12-12T12:13:54.451909+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:xyz:NET:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: NET（HIP-3株式等先物） 24時間騰落率-8.97%, 価格314.08, 建玉7910915USD, 24時間出来高5894034USD, 資金調達率(年率)+72.8%",
+      "fields": {
+        "coin": "NET",
+        "symbol": "NET",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$314.08",
+        "change_pct": "-8.97%",
+        "oi": "約791万ドル",
+        "volume": "約589万ドル",
+        "funding_annual": "+72.8%",
+        "asof": "日本時間12/12(土) 21:13時点",
+        "asof_short": "21:13時点",
+        "oi_change_pct": "-17.2%"
+      },
+      "raw": {
+        "mark": 314.08,
+        "change_pct": -8.973,
+        "oi_usd": 7910915,
+        "vol_usd": 5894034,
+        "funding_annual_pct": 72.84,
+        "us_change_pct": -6.48,
+        "oi_change_pct": -17.23
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NET",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+      },
+      "asof": "2026-12-12T12:13:54.451743+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:NET:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: NET（HIP-3株式等先物） 24時間騰落率-8.97%, 価格314.08, 建玉7910915USD, 24時間出来高5894034USD, 資金調達率(年率)+72.8%",
+      "fields": {
+        "coin": "NET",
+        "symbol": "NET",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$314.08",
+        "change_pct": "-8.97%",
+        "oi": "約791万ドル",
+        "volume": "約589万ドル",
+        "funding_annual": "+72.8%",
+        "asof": "日本時間12/12(土) 21:13時点",
+        "asof_short": "21:13時点",
+        "oi_change_pct": "-17.2%"
+      },
+      "raw": {
+        "mark": 314.08,
+        "change_pct": -8.973,
+        "oi_usd": 7910915,
+        "vol_usd": 5894034,
+        "funding_annual_pct": 72.84,
+        "us_change_pct": -6.48,
+        "oi_change_pct": -17.23
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NET",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+      },
+      "asof": "2026-12-12T12:13:54.451797+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:IREN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NET"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
