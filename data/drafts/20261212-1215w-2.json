@@ -1,0 +1,75 @@
+{
+  "id": "20261212-1215w-2",
+  "slot_key": "20261212-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "superseded",
+  "created_at": "2026-12-12T03:20:08.126654+00:00",
+  "text": "マイクロン（$MU）の先物が+9.58%と急伸してるけど、中身が面白いな。\n\n価格が跳ねてるのに資金調達率は年率-34.7%とマイナス圏を維持。\n\n売り手がコストを払って耐えてる「歪み」が起きてるっぽい。\n建玉も約1.4億ドルまで増えてるし、このまま踏み上げるか注目。",
+  "template": "マイクロン（${{f9.symbol}}）の先物が{{f9.change_pct}}と急伸してるけど、中身が面白いな。\n\n価格が跳ねてるのに資金調達率は年率{{f9.funding_annual}}とマイナス圏を維持。\n\n売り手がコストを払って耐えてる「歪み」が起きてるっぽい。\n建玉も{{f9.oi}}まで増えてるし、このまま踏み上げるか注目。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:MU:big_move",
+  "angle": "MU先物が+9.58%急伸する一方で資金調達率は年率-34.7%と売り手コスト支払いが続く強気の歪みを解説する切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f9"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MU:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: MU（HIP-3株式等先物） 24時間騰落率+9.58%, 価格763.88, 建玉136237647USD, 24時間出来高105627550USD, 資金調達率(年率)-34.7%",
+      "fields": {
+        "coin": "MU",
+        "symbol": "MU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$763.88",
+        "change_pct": "+9.58%",
+        "oi": "約1.4億ドル",
+        "volume": "約1.1億ドル",
+        "funding_annual": "-34.7%",
+        "asof": "日本時間12/12(土) 12:18時点",
+        "asof_short": "12:18時点",
+        "oi_change_pct": "+6.5%"
+      },
+      "raw": {
+        "mark": 763.88,
+        "change_pct": 9.578,
+        "oi_usd": 136237647,
+        "vol_usd": 105627550,
+        "funding_annual_pct": -34.66,
+        "us_change_pct": 6.619,
+        "oi_change_pct": 6.49
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+      },
+      "asof": "2026-12-12T03:18:51.518953+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
