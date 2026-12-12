@@ -3098,3 +3098,14 @@ def test_baseline_funding_allowed_only_when_value_is_near_baseline():
     t = "${{f1.coin}}の資金調達率は年率{{f1.funding_annual}}で、HIP-3の基準値並み。"
     assert not any("基準値" in e for e in checks.check_template(t, near))
     assert any("基準値" in e for e in checks.check_template("HIP-3の基準値（年率{{f1.funding_annual}}前後）から大きく外れた。", far))
+
+
+def test_weekly_revenue_record_is_not_breaking_news():
+    """12/12 21:37「Hyperliquid、週次収益が過去最高の3280万ドルを記録」（12/6までの週・最初の報道は12/8）を速報として出した → 削除。
+    週・月の集計は出来事ではないので速報にしない。Substack と要約サイトは裏取りに数えない。"""
+    from aiedit import news_watch
+    s = {"headline": "Hyperliquid、週次収益が過去最高の3280万ドルを記録", "summary_ja": "", "sources": ["Substack", "Briefs Finance"]}
+    assert news_watch.continuing_total(s)
+    assert news_watch.continuing_total({"headline": "Hyperliquid weekly revenue hits record", "sources": ["The Block"]})
+    assert not news_watch.continuing_total({"headline": "Hyperliquid、HIP-3で新しい市場を上場", "sources": ["The Block", "CoinDesk"]})
+    assert any("substack" == a for a in news_watch.AGGREGATORS)

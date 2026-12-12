@@ -430,7 +430,9 @@ AGGREGATORS = ("biggo", "jinacoin", "mexc", "binance", "coingecko", "tradingview
                # 11/29 AIの自動まとめ・用語集サイト（「Bybitが事後報告の公表を拒否」を裏取り済みとして出した。主要な報道では確認できず）
                "mlq.ai", "wisevoter", "altcoin buzz", "traders union", "coingabbar", "coinstats", "bitget news", "phemex",
                # 12/11 他社の記事の転載サイト（Fortune 1社のグレースケールの予測を、転載と合わせて2社として出した）。cryptonews.com とは別
-               "cryptonews.net")
+               "cryptonews.net",
+               # 12/12 個人のニュースレター（Substack）と記事の要約サイト。4日前の週次収益の記録を「新しい話題」として2社に数えた
+               "substack", "briefs finance")
 
 
 BIG_INSTITUTIONS = re.compile(r"ブラックロック|フィデリティ|インターコンチネンタル|JPモルガン|ゴールドマン|日銀|金融庁|ナスダック|バンガード|ステート・ストリート|モルガン・スタンレー|"
@@ -505,13 +507,17 @@ def _posts_today() -> int:
 
 
 CONTINUING = re.compile(r"バーン|焼却|買い戻し|バイバック|burn|buyback|累計|累積|cumulative|all[- ]time", re.I)
+# 週・月ごとの集計（収益・手数料・出来高）は、集計サイト（DefiLlama など）の数字で出来事ではない。
+# 期間が終わってから数日遅れて記事になる（12/12 21:37「週次収益が過去最高の3280万ドル」は12/6までの週で、最初の報道は12/8）
+PERIODIC_STATS = re.compile(r"(週次|週間|月次|月間|四半期|先週|weekly|monthly|quarterly|last week)[^。\n]{0,20}(収益|収入|手数料|出来高|売上|利益|revenue|fees?|volume|earnings)"
+                            r"|(収益|収入|手数料|出来高|revenue|fees?|volume)[^。\n]{0,20}(週次|週間|月次|月間|weekly|monthly)", re.I)
 
 
 def continuing_total(story: dict) -> bool:
     """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字の話題なら True（公式の1回きりの発表は除く）。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
     official = any(("（公式）" in s or "（オンチェーン）" in s) for s in story.get("sources", []) if s)
-    return bool(CONTINUING.search(text)) and not official
+    return bool(CONTINUING.search(text) or PERIODIC_STATS.search(text)) and not official
 
 
 def own_headline(headline: str) -> str:
