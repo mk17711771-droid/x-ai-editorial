@@ -1,0 +1,74 @@
+{
+  "id": "20261212-2300w-2",
+  "slot_key": "20261212-2300w",
+  "slot_theme": "23:13 週末の夜: 週明けの米国市場の前に、HIP-3株式先物が示している方向（金曜終値との差・資金調達率の偏り）",
+  "status": "superseded",
+  "created_at": "2026-12-12T14:13:04.147461+00:00",
+  "text": "週末なのにエヌビディア（$NVDA）の先物出来高は約1.6億ドルに達してる。\n\nHyperliquidのHIP-3市場では建玉も約3.9億ドル残ったままで、先物価格は+1.13%の$127.70（23:11時点）。\n現物が休みの間もこれだけ商いがあるのは、週明けを睨んだポジション調整っぽい。",
+  "template": "週末なのに${{f23.symbol}}の先物出来高は{{f23.volume}}に達してる。\n\nHyperliquidのHIP-3市場では建玉も{{f23.oi}}残ったままで、先物価格は{{f23.change_pct}}の{{f23.price}}（{{f23.asof_short}}）。\n現物が休みの間もこれだけ商いがあるのは、週明けを睨んだポジション調整っぽい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NVDA:hip3_top",
+  "angle": "エヌビディア（$NVDA）の先物出来高が1.57億ドルを超えて推移している異変から、個別のハイテク主役の週末の熱量を捉える。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 85,
+  "fact_ids": [
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+1.13%, 価格127.7, 建玉393399804USD, 24時間出来高157912688USD, 資金調達率(年率)+4.0%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$127.70",
+        "change_pct": "+1.13%",
+        "oi": "約3.9億ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "+4.0%",
+        "asof": "日本時間12/12(土) 23:11時点",
+        "asof_short": "23:11時点",
+        "oi_change_pct": "-2.4%"
+      },
+      "raw": {
+        "mark": 127.7,
+        "change_pct": 1.132,
+        "oi_usd": 393399804,
+        "vol_usd": 157912688,
+        "funding_annual_pct": 4.01,
+        "oi_change_pct": -2.4
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-12T14:11:01.350883+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
