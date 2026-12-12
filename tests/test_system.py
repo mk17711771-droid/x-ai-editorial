@@ -3056,3 +3056,12 @@ def test_regular_slot_defers_once_when_a_post_appeared_while_queued(isolated, mo
     slot = {"id": "1215w"}
     assert pipeline.defer_for_gap(slot, "20261212-1215w") is True
     assert pipeline.defer_for_gap(slot, "20261212-1215w") is False  # 2回目は出す
+
+
+def test_cumulative_burn_is_not_breaking_news():
+    """12/12 18:11: HYPEのバーンの累計（5205万・最大供給量の5.21%）を、1回のバーンとして速報した → 削除。"""
+    from aiedit import news_watch
+    s = {"headline": "Hyperliquid、5205万HYPE（最大供給量の5.21%）をバーン", "summary_ja": "5205万HYPEがバーンされた", "sources": ["Binance", "TokenPost"]}
+    assert news_watch.continuing_total(s)
+    assert not news_watch.continuing_total({"headline": "Hyperliquid、HIP-3で新しい市場を上場", "sources": ["The Block", "CoinDesk"]})
+    assert not news_watch.continuing_total({"headline": "1回きりのバーンを発表", "sources": ["@HyperliquidX（公式）"]})

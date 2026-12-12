@@ -503,6 +503,16 @@ def _posts_today() -> int:
     return sum(1 for p in store.posts() if str(p.get("slot_key", "")).startswith(f"{today}-news"))
 
 
+CONTINUING = re.compile(r"バーン|焼却|買い戻し|バイバック|burn|buyback|累計|累積|cumulative|all[- ]time", re.I)
+
+
+def continuing_total(story: dict) -> bool:
+    """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字の話題なら True（公式の1回きりの発表は除く）。"""
+    text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
+    official = any(("（公式）" in s or "（オンチェーン）" in s) for s in story.get("sources", []) if s)
+    return bool(CONTINUING.search(text)) and not official
+
+
 def own_headline(headline: str) -> str:
     """報道機関の見出しの飾り（【速報】【独自】・「――」）を外す。他社の見出しをそのまま転載しない。
     【速報】を付けるかは、こちらが「ネットに出てから3時間以内」で決める（12/11 12:54 CoinPost の「【速報】…―― 所要時間は21秒」を
@@ -650,6 +660,11 @@ def run(payload: dict | None = None) -> dict:
         trend = re.search(r"(拡大|急増|増加|高水準|伸び|成長|人気)(して|が続|を続|傾向)?", s.get("headline", "")) and not re.search(
             r"(発表|開始|上場|承認|申請|提出|ハッキング|流出|停止|再開|買収|提携|記録|過去最高|突破|ローンチ|導入|採用)", story_text)
         if trend and not s.get("_event"):
+            continue
+        # 毎日続いている仕組みの累計（HYPEのバーン・買い戻しの累計、累計の取引高・収益など）は出来事ではない。公式の1回きりの発表だけ扱う
+        # （12/12 18:11「Hyperliquid、5205万HYPEをバーン（供給量の5.21%）」: 実際はこれまでの累計（直近24時間は約2.18万HYPE）で、
+        #  データの集計アカウントの数字を報道が「Burns 52.05 Million HYPE」と書いた見出しを1回のバーンとして速報した → 削除）
+        if not s.get("_event") and continuing_total(s):
             continue
         individual = (re.search(r"(トレーダー|クジラ|大口|whale|アドレス)[^。]{0,6}[0-9０-９一二三]\s*(名|人|人の|つ)", story_text)
                       # 特定のウォレット・特定の会社や人のポジションの損益を追う話題も扱わない（11/9 Wintermute のものとされるアドレスの空売り利益。
