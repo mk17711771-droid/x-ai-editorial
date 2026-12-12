@@ -1,0 +1,95 @@
+{
+  "id": "20261212-news2135-1",
+  "slot_key": "20261212-news2135",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-12T12:37:00.651217+00:00",
+  "text": "「Hyperliquid、週次収益が過去最高の3280万ドルを記録」と報じられている。\n\n実際のデータを見ると日本時間12/12(土) 21:35時点で建玉合計は約99.5億ドル、HIP-3出来高も約23.7億ドルと活況。\n\nニュース通りの利用拡大が実データにも表れてる感じだな。$HYPE",
+  "template": "「{{f1.headline}}」と報じられている。\n\n実際のデータを見ると{{f24.asof}}で建玉合計は{{f24.total_oi}}、HIP-3出来高も{{f24.hip3_volume}}と活況。\n\nニュース通りの利用拡大が実データにも表れてる感じだな。$HYPE",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-record-weekly-revenue-dec",
+  "angle": "Hyperliquidの週次収益が過去最高を更新したニュースに対し、全体建玉約99.48億ドルおよびHIP-3出来高23.73億ドルという実際の取引データから市場の裏付けを示す。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 89,
+  "fact_ids": [
+    "f1",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-record-weekly-revenue-dec",
+      "kind": "hl",
+      "asof": "2026-12-12T12:32:01.097501+00:00",
+      "expires_at": "2026-12-14T00:32:01.097514+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-12T12:23:51Z",
+      "summary": "Hyperliquidの週次収益が過去最高の3280万ドルを記録した。プラットフォームの利用拡大と取引量の増加が背景にある。",
+      "fields": {
+        "headline": "Hyperliquid、週次収益が過去最高の3280万ドルを記録",
+        "what": "週次収益が過去最高の3280万ドルに到達した。",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Substack・Briefs Finance",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計9948392002USD, 24時間出来高合計5879596823USD, うちHIP-3市場2373590705USD, 上場銘柄数368",
+      "fields": {
+        "total_oi": "約99.5億ドル",
+        "total_volume": "約58.8億ドル",
+        "hip3_volume": "約23.7億ドル",
+        "hip3_volume_share": "40.4%",
+        "hip3_oi": "約42.4億ドル",
+        "hip3_oi_change_pct": "+6.2%",
+        "asof": "日本時間12/12(土) 21:35時点"
+      },
+      "raw": {
+        "total_oi": 9948392002,
+        "total_vol": 5879596823,
+        "hip3_vol": 2373590705,
+        "hip3_oi": 4240113400,
+        "hip3_oi_change_pct": 6.19
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-12T12:35:15.811360+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Substack・Briefs Finance",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "tweet_id": "2131730038726766800",
+  "posted_at": "2026-12-12T12:37:01.664244+00:00"
+}
