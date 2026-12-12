@@ -388,7 +388,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"1つの材料（{m.group(1)}）の値を、複数の銘柄の「合計」のように書いている")
     # 「記録的」「歴史的」「過去最高」は、記録の材料（過去最高値・速報の記録）があるときだけ（11/8 SNDKの1週間-28.80%を「記録的な急落」と書いた）
     # 「滅多に見られない・過去にない・前例のない」も過去との比較（12/12 21:19「過去の急落局面でも滅多に見られない歪み」）
-    if re.search(r"記録的|歴史的|過去最高|史上最高|史上最大|過去最大|滅多に(見られ|ない)|めったに(見られ|ない)|過去にない|前例のない|前代未聞|かつてない", PLACEHOLDER.sub("", template)):
+    if re.search(r"記録的|歴史的|過去最高|史上最高|史上最大|過去最大|滅多に(見られ|ない)|めったに(見られ|ない)|過去にない|前例のない|前代未聞|かつてない|異例の", PLACEHOLDER.sub("", template)):
         used = [facts[f] for f, _ in PLACEHOLDER.findall(template) if f in facts]
         if not any(f.get("category") in ("record", "ath", "breaking_news") or "記録" in str(f.get("summary", ""))
                    or "最高" in str(f.get("summary", "")) for f in used):
@@ -560,9 +560,18 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(急増|急拡大|膨れ上が|爆増|急減)", plain) and max(abs(v) for v in oi_vals) < 10:
             errors.append("建玉の24時間変化が10%未満なのに「急増・急減」と書いている")
     # 1銘柄の資金調達率を「HIP-3の基準値・平常の水準」として書かない（12/12 20:42「HIP-3の基準値（年率{{SOXLの資金調達率}}前後）」）
-    if re.search(r"(基準値|基準の水準|標準的な水準|平常値|ベースライン)[^。\n]{0,12}\{\{\s*f\d+\.funding_annual\s*\}\}", template) or \
-            re.search(r"\{\{\s*f\d+\.funding_annual\s*\}\}[^。\n]{0,6}(前後)?[^。\n]{0,4}(の)?(基準値|平常値|ベースライン)", template):
-        errors.append("1つの銘柄の資金調達率を「基準値・平常値」として書いている（基準値の材料はない）")
+    # ただし、その値が本当に基準値の近く（HIP-3 +5.5%・通常 +11.0% の±1.0）なら事実なので通す（指示書にも基準値の説明がある。12/12 21:23 の出し直しで4案が破棄された）
+    base_ids = re.findall(r"(?:基準値|基準の水準|標準的な水準|平常値|ベースライン)[^。\n]{0,12}\{\{\s*(f\d+)\.funding_annual\s*\}\}", template) + \
+        re.findall(r"\{\{\s*(f\d+)\.funding_annual\s*\}\}[^。\n]{0,6}(?:前後)?[^。\n]{0,4}(?:の)?(?:基準値|平常値|ベースライン)", template)
+    for fid in base_ids:
+        fact = facts.get(fid) or {}
+        try:
+            v = float(str((fact.get("fields") or {}).get("funding_annual", "")).replace("%", "").replace("+", "").replace("年率", ""))
+        except ValueError:
+            v = None
+        if v is None or abs(v - funding_baseline(fact)) > 1.0:
+            errors.append("1つの銘柄の資金調達率を「基準値・平常値」として書いている（基準値の材料はない）")
+            break
     # 「市場最大・最大規模」は、順位の材料がないと言えない（12/12 20:42 NVDAの建玉約4.0億ドルを「市場最大規模」。S&P500 約4.8億ドルのほうが大きかった）
     if re.search(r"(市場|HIP-3|全体|業界)[^。\n]{0,6}(最大|一番大きい|トップ|首位)|最大規模|最大級", plain0):
         errors.append("「市場最大・最大規模」と書いているが、順位の材料がない（並べた材料の中だけで比べたなら「並べた中で」と書く）")

@@ -3088,3 +3088,13 @@ def test_only_spot_rose_and_rarely_seen_claims_rejected():
     assert any("比べた範囲" in e for e in checks.check_template("上げたのは現物だけ。${{f1.coin}}先物の資金調達率は年率{{f1.funding_annual}}。", facts))
     assert any("比べた範囲" in e for e in checks.check_template("主力の${{f1.coin}}だけが年率{{f1.funding_annual}}という極端なショート過熱を見せている。", facts))
     assert any("記録" in e for e in checks.check_template("${{f1.coin}}は{{f1.change_pct}}。過去の急落局面でも滅多に見られない歪みだ。", facts))
+
+
+def test_baseline_funding_allowed_only_when_value_is_near_baseline():
+    """HIP-3の基準値は本当に年率+5.5%前後。値が基準値の近くなら「基準値」と書いてよい（12/12 21:23 の出し直しで4案が過剰に破棄された）。"""
+    from aiedit import checks
+    near = {"f1": {"kind": "hl", "category": "big_move", "fields": {"coin": "SOXL", "market": "SOXL（HIP-3）", "funding_annual": "+5.5%", "change_pct": "+1.0%"}}}
+    far = {"f1": {"kind": "hl", "category": "big_move", "fields": {"coin": "SOXL", "market": "SOXL（HIP-3）", "funding_annual": "-58.9%", "change_pct": "+1.0%"}}}
+    t = "${{f1.coin}}の資金調達率は年率{{f1.funding_annual}}で、HIP-3の基準値並み。"
+    assert not any("基準値" in e for e in checks.check_template(t, near))
+    assert any("基準値" in e for e in checks.check_template("HIP-3の基準値（年率{{f1.funding_annual}}前後）から大きく外れた。", far))
