@@ -2994,3 +2994,18 @@ def test_note_article_gets_week_moves_and_dated_news(isolated, monkeypatch):
     btc = next(f for f in week if f["fields"]["coin"] == "BTC")
     assert btc["fields"]["week_open"] == "$44,000" and btc["fields"]["week_change_pct"].startswith("+")
     assert btc["fields"]["week_high"] == "$48,100" and btc["category"] == "week_move"
+
+
+def test_failed_measure_is_replaced_by_alternate(isolated):
+    """12/12: follow_push（夜の長文）の期間中もフォロワーは+0。効かなかった対策は、同じ指摘に対して自動で次の手に替える。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies
+    from aiedit.common import JST
+    now = datetime(2026, 12, 13, 19, 0, tzinfo=JST)
+    store.write_json("departments/measure_judgments.json", {
+        "follow_push@x": {"at": (now - timedelta(hours=1)).isoformat(), "verdict": "効かなかった", "key": "follow_push"}})
+    depts = [{"id": "growth", "findings": [{"level": "red", "text": "フォロワー", "fix": "follow_push"}]}]
+    remedies.apply(depts, now)
+    assert "別の対策に替えた" in depts[0]["auto"][0]
+    assert "follow_question" in remedies.measures(now) and "follow_push" not in remedies.measures(now)
+    assert "1行目を読み手が知りたい疑問" in remedies.measure_notes(now)

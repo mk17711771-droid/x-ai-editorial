@@ -35,6 +35,14 @@ MEASURES = {
                     "その日〜翌日の大きな予定（FOMC・CPI・決算など、材料にあるときだけ）を結びつけ、「このアカウントを見ていれば"
                     "毎日この数字が分かる」と感じる切り口にする（6週間でプロフィールのクリックが最も多かったのは、11/7 21時の SOXL の長文 866表示・5クリック）。"
                     "締めに「フォローして」「この続きも追う」などの一言は足さない（11/22〜23 に試してフォロワーが減った）。"),
+    # follow_push が効かなかったときの次の手（12/12 9時の分析: 1行目が読み手の疑問の投稿は 24時間表示の中央値105・
+    # プロフィールのクリック率0.24%、ほかは72.5・0.18%。11/20〜12/11 の212件）
+    "follow_question": (3, "フォロワーの対策: 1行目を読み手の疑問（なぜ〜？／〜とは？）にして、答えを数字1つで返す",
+                        "フォロワーが増えていない。昼（12時台）と夜（20時半・23時）の投稿は、1行目を読み手が知りたい疑問の形"
+                        "（「SOXLはなぜ今日〜？」「HIP-3の資金調達率とは？」など）にし、2行目で答えを材料の数字1つで返す"
+                        "（1行目が疑問の投稿: 中央値105・プロフィールのクリック率0.24%、ほか72.5・0.18%）。"
+                        "「現物が〜する中で、なぜ先物は〜」の対比の問い・理由が材料にない「なぜ」は使わない（12/11 の削除2件）。"
+                        "締めに「フォローして」などの一言は足さない。"),
     "ride_topic": (1, "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出す",
                    "いまニュースの見出し・Xの同ジャンルの伸びた投稿で話題の名前（data/hot_topics.json）が、今日まだ1件も投稿に出ていない。"
                    "材料にその名前があれば、その名前を主役にした候補を上位に出す（話題に乗る。数字は材料の差し込みだけ・引用投稿はしない）。"),
@@ -159,11 +167,18 @@ def _cooling(key: str, now: datetime) -> bool:
     return False
 
 
+# 効かなかった対策の次の手（同じ指摘に対して、自動で別の対策に替える）
+ALTERNATES = {"follow_push": ["follow_question"], "follow_question": ["follow_push"]}
+
+
 def _activate(key: str, now: datetime, by: str) -> str:
     days, label, _ = MEASURES[key]
     cur = store.read_json("departments/measures.json", {}) or {}
     act = measures(now)
     if key not in act and _cooling(key, now):
+        alt = next((a for a in ALTERNATES.get(key, []) if a in MEASURES and (a in act or not _cooling(a, now))), None)
+        if alt:
+            return f"{label}は前回効かなかった → 別の対策に替えた: " + _activate(alt, now, by)
         return f"{label}は前回効かなかった → Claudeの定期点検（{next_inspection(now)}）で別の対策に替える"
     if key in act:
         until = datetime.fromisoformat(act[key]["until"]).astimezone(JST)
