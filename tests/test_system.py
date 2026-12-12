@@ -1945,7 +1945,8 @@ def test_only_claim_requires_largest_move():
              "f2": {"kind": "hl", "raw": {"change_pct": -6.38}, "fields": {"coin": "xyz:NVDA", "change_pct": "-6.38%"}}}
     bad = "なぜ$NVDAだけがこれほど強烈な下落に見舞われているのか\n・MU {{f1.change_pct}}\n・NVDA {{f2.change_pct}}"
     assert any("だけ" in e for e in checks.check_template(bad, facts))
-    ok = "なぜ$MUだけがこれほど強烈な下落に見舞われているのか\n・MU {{f1.change_pct}}\n・NVDA {{f2.change_pct}}"
+    # 比べた範囲を書く（12/12〜。材料は市場の一部なので「市場で$MUだけ」とは言えない）
+    ok = "並べた2銘柄の中で、なぜ$MUだけがこれほど強烈な下落に見舞われているのか\n・MU {{f1.change_pct}}\n・NVDA {{f2.change_pct}}"
     assert not any("だけ" in e for e in checks.check_template(ok, facts))
 
 
@@ -3018,3 +3019,18 @@ def test_lone_circled_number_becomes_plain_paragraph():
     t = "## A\n本文。\n\n① 資金の逆流: 金利の上昇は資金流出を招く。\n\n## B\n① 一つ目\n② 二つ目"
     out = note_article.renumber_circled(t)
     assert "\n金利の上昇は資金流出を招く。" in out and "① 一つ目" in out and "② 二つ目" in out
+
+
+def test_only_x_fell_needs_comparison_range_and_index_not_explained_by_few_stocks():
+    """12/12 10:44: 「なぜテスラ（$TSLA）だけが-14.97%もの急落」（半導体株も下げていた）・
+    「指数の-1.50%は、テスラの穴をブロードコムやメタが埋めることで成立している」（寄与の材料はない）→ 削除。"""
+    from aiedit import checks
+    facts = {"f5": {"kind": "hl", "category": "week_change", "fields": {"symbol": "XYZ100", "week_change_pct": "-1.50%"}},
+             "f9": {"kind": "stock", "category": "week_change", "fields": {"symbol": "TSLA", "week_change_pct": "-14.97%"}},
+             "f11": {"kind": "stock", "category": "week_change", "fields": {"symbol": "AVGO", "week_change_pct": "+10.60%"}}}
+    bad = "ナスダック100先物が週間で{{f5.week_change_pct}}の下落に留まる中で、なぜテスラ（$TSLA）だけが{{f9.week_change_pct}}もの急落を見せたのか。"
+    assert any("比べた範囲" in e for e in checks.check_template(bad, facts))
+    ok = "並べた3銘柄の中で、テスラ（$TSLA）だけが{{f9.week_change_pct}}と大きく下げた。"
+    assert not any("比べた範囲" in e for e in checks.check_template(ok, facts))
+    bad2 = "指数の{{f5.week_change_pct}}という数字は、テスラの{{f9.week_change_pct}}という穴を、ブロードコムの{{f11.week_change_pct}}が埋めることで成立している。"
+    assert any("指数の動きを数銘柄" in e for e in checks.check_template(bad2, facts))

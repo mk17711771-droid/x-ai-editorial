@@ -608,6 +608,19 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 moves[_sym(fid)] = max(moves.get(_sym(fid), 0), abs(raw["change_pct"]))
         if target in moves and any(v > moves[target] for k, v in moves.items() if k != target):
             errors.append(f"1行目で「{target}だけ」と書いているが、並べた材料に{target}より大きく動いた銘柄がある")
+    # 「Xだけが急落」は、比べた範囲（並べた◯銘柄の中で など）を書いたときだけ。材料は市場の一部なので「市場でXだけ」とは言えない
+    # （12/12 10:44「ナスダック100先物が週間で-1.50%の中で、なぜテスラ（$TSLA）だけが-14.97%もの急落」: 今週は半導体株も大きく下げていた）
+    for sen in re.split(r"[。\n！？!?]", PLACEHOLDER.sub("◯", template)):
+        if re.search(r"だけ(が|は|で)?[^。\n]{0,15}(急落|急騰|暴落|下落|上昇|逆行|沈|跳ね|上げ|下げ|売られ|買われ|強|弱)", sen) and \
+                not re.search(r"(並べた|上の|この|材料の|挙げた)[^。\n]{0,12}(中で|うち)|(\d+|[二三四五六七八九十])(銘柄|社|つ)の?(中で|うち)", sen):
+            errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた4銘柄の中で」のように範囲を書くか、「だけ」を使わない）")
+            break
+    # 指数の動きを、数銘柄の動きで「埋めた・相殺した・支えた」と説明しない（指数は多くの銘柄の合計で、寄与の材料はない）
+    # （12/12 10:44「指数の-1.50%は、テスラの-14.97%の穴をブロードコムの+10.60%やメタの+9.85%が埋めることで成立している」）
+    idx_used = any(str(((facts.get(fid) or {}).get("fields") or {}).get("symbol", "")).upper() in ("XYZ100", "SP500", "QQQ", "SPY", "SOXX", "NDX", "SPX")
+                   for fid, _ in PLACEHOLDER.findall(template))
+    if idx_used and re.search(r"(指数|ナスダック|S&P|SP500|XYZ100)[^。\n]{0,60}(穴|埋め|相殺|帳消し|打ち消|支えられ|成立して|押し上げられ|押し下げられ)", plain0):
+        errors.append("指数の動きを数銘柄の値動きで「埋めた・相殺した・支えた」と説明している（指数は多くの銘柄の合計で、各銘柄の寄与の材料はない）")
     # 同じ銘柄の別の市場（xyz:NVDA と別の運営者の NVDA など）を、説明なしで2行に並べない
     # （11/23 20:40「NVDA $136.04 建玉5.3億ドル」「NVDA $136.13 建玉949万ドル」が並び、小さい市場の建玉+41.7%をNVDA全体のように書いた）
     seen_coin: dict[str, str] = {}
