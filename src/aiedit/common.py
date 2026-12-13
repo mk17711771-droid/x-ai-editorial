@@ -70,3 +70,11 @@ def fmt_jst(dt: datetime) -> str:
     """例: 10/26(月) 07:30"""
     d = dt.astimezone(JST)
     return f"{d.month}/{d.day}({WEEKDAYS_JA[d.weekday()]}) {d:%H:%M}"
+
+
+def slot_runs_on(slot: dict, day) -> bool:
+    """その日にこの枠があるか。days: weekday（平日）・weekend（土日）・sat（土曜だけ）・sun（日曜だけ）・manual（手動だけ）。
+    12/13〜 週の振り返り（1000w）を土曜だけにした（土日とも出して、日曜が前日の焼き直しになった）。"""
+    d = slot.get("days", "")
+    wd = day.weekday()
+    return {"weekday": wd < 5, "weekend": wd >= 5, "sat": wd == 5, "sun": wd == 6}.get(d, False)

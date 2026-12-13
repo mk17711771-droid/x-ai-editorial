@@ -18,10 +18,8 @@ GH_API = "https://api.github.com"
 
 
 def _slot_applies(slot: dict, day: datetime) -> bool:
-    if slot["days"] == "manual":
-        return False
-    weekend = day.weekday() >= 5
-    return not (slot["days"] == "weekday" and weekend or slot["days"] == "weekend" and not weekend)
+    from .common import slot_runs_on
+    return slot_runs_on(slot, day)
 
 
 def missed_slots(now: datetime | None = None) -> list[dict]:

@@ -3186,3 +3186,22 @@ def test_funding_value_needs_its_name():
     assert any("資金調達率" in e and "書かず" in e for e in checks.check_template("$SOXL先物は年率{{f1.funding_annual}}と高い。", facts))
     assert not any("書かず" in e for e in checks.check_template("$SOXL先物の資金調達率は年率{{f1.funding_annual}}。", facts))
     assert not any("書かず" in e for e in checks.check_template("年率{{f1.funding_annual}}のコストを払ってまで売る理由。", facts))
+
+
+def test_weekly_review_only_on_saturday_and_sunday_has_its_own_slot():
+    """12/13 日曜 10:31 の週の振り返りが前日（土曜）と同じ AVGO +10.60% の焼き直しになった → 週の振り返りは土曜だけ。日曜10時は別の枠。"""
+    from datetime import datetime
+    from aiedit import pipeline
+    from aiedit.common import JST, slot_runs_on
+    sat = datetime(2026, 12, 12, 10, 20, tzinfo=JST)
+    sun = datetime(2026, 12, 13, 10, 20, tzinfo=JST)
+    assert slot_runs_on({"days": "sat"}, sat) and not slot_runs_on({"days": "sat"}, sun)
+    assert slot_runs_on({"days": "weekend"}, sun) and not slot_runs_on({"days": "manual"}, sun)
+    import aiedit.pipeline as pl
+    for when, want in ((sat, "1000w"), (sun, "1000s")):
+        monkey = pl.now_jst
+        pl.now_jst = lambda w=when: w
+        try:
+            assert pl.pick_slot("auto")["id"] == want
+        finally:
+            pl.now_jst = monkey

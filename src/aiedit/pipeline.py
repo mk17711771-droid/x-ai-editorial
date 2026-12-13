@@ -39,8 +39,9 @@ def pick_slot(slot_id: str = "auto") -> dict | None:
         if s["days"] == "manual":
             continue  # 速報用の枠は手動で起動したときだけ
         start = slot_base(s, now)
-        weekend = start.weekday() >= 5  # 日付をまたいだ深夜の枠は、前日の曜日で判定する
-        if s["days"] == "weekday" and weekend or s["days"] == "weekend" and not weekend:
+        # 日付をまたいだ深夜の枠は、前日の曜日で判定する（土曜だけ・日曜だけの枠もある）
+        from .common import slot_runs_on
+        if not slot_runs_on(s, start):
             continue
         if start - timedelta(minutes=cfg.get("slot_early_minutes", 10)) <= now <= start + timedelta(minutes=cfg["slot_grace_minutes"]):
             if best is None or start > best[0]:
