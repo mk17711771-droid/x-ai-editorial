@@ -509,6 +509,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             if st_syms and hl_syms and not (st_syms & hl_syms):
                 errors.append(f"現物（{'・'.join(sorted(st_syms))}）と先物（{'・'.join(sorted(hl_syms))}）の別々の銘柄を1つの文で比べている")
                 break
+    # 1週間の変化どうしでも、米国株（金曜の終値までの5取引日）と Hyperliquid（いまから7日前まで）は期間が違う。1つの文で対比しない
+    # （12/13 14:16「SOLが{{SOLの1週間}}と沈む一方でCOINが{{COINの1週間}}と反応」: SOLは日曜までの7日、COINは金曜の終値まで）
+    for sent in re.split(r"(?<=[。\n])", template):
+        kinds = {(facts.get(fid) or {}).get("kind") for fid, fld in PLACEHOLDER.findall(sent) if fld == "week_change_pct"}
+        if {"stock", "hl"} <= kinds and re.search(r"一方|裏で|なのに|中で|対し|比べ|上回|下回|逆行|独歩|をよそに|反応", PLACEHOLDER.sub("◯", sent)):
+            errors.append("米国株の1週間（金曜の終値まで）と Hyperliquid の1週間（いまから7日前まで）は期間が違う。1つの文で対比しない")
+            break
     # 同じ速報の見出し（headline）と説明（what）がほぼ同じ内容なら、両方を書かない（12/5 1:15 HPCの意見書の速報で同じことを2回言った）
     for fid in {f for f, fld in PLACEHOLDER.findall(template) if fld == "headline"} & {f for f, fld in PLACEHOLDER.findall(template) if fld == "what"}:
         flds = (facts.get(fid) or {}).get("fields") or {}
@@ -660,7 +667,9 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     for sen in re.split(r"[。\n！？!?]", PLACEHOLDER.sub("◯", template)):
         if (re.search(r"だけ(が|は|で)?[^。\n]{0,15}(急落|急騰|暴落|下落|上昇|逆行|沈|跳ね|上げ|下げ|売られ|買われ|強|弱|過熱|突出|際立|偏)", sen)
                 # 「上げたのは現物だけ」（12/12 21:19。先物も+7.95%上がっていた）
-                or re.search(r"(上げ|上が|買われ|下げ|下が|売られ|動い|伸び)[^。\n]{0,4}のは[^。\n]{0,12}だけ", sen)) and \
+                or re.search(r"(上げ|上が|買われ|下げ|下が|売られ|動い|伸び)[^。\n]{0,4}のは[^。\n]{0,12}だけ", sen)
+                # 「独歩高・一人勝ち」も「だけ」と同じ（12/13 14:16「BTC先物が週足で+4.31%と独歩高」: 同じ投稿のコインベースは+6.80%）
+                or re.search(r"独歩(高|安)|一人勝ち|独り勝ち|一人負け|独り負け|唯一(の)?(上昇|下落|プラス|マイナス)", sen)) and \
                 not re.search(r"(並べた|上の|この|材料の|挙げた)[^。\n]{0,12}(中で|うち)|(\d+|[二三四五六七八九十])(銘柄|社|つ)の?(中で|うち)", sen):
             errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた4銘柄の中で」のように範囲を書くか、「だけ」を使わない）")
             break

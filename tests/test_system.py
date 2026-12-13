@@ -3205,3 +3205,20 @@ def test_weekly_review_only_on_saturday_and_sunday_has_its_own_slot():
             assert pl.pick_slot("auto")["id"] == want
         finally:
             pl.now_jst = monkey
+
+
+def test_lone_gainer_claim_needs_range():
+    """12/13 14:16「BTC先物が週足で+4.31%と独歩高」: 同じ投稿でコインベース（COIN）は+6.80% → 削除。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "week_change", "fields": {"coin": "BTC", "week_change_pct": "+4.31%"}}}
+    assert any("比べた範囲" in e for e in checks.check_template("米国株が軟調な中で、BTC先物が週足で{{f1.week_change_pct}}と独歩高。", facts))
+    assert any("比べた範囲" in e for e in checks.check_template("今週はBTCの一人勝ちだった（{{f1.week_change_pct}}）。", facts))
+
+
+def test_stock_week_and_hl_week_not_contrasted():
+    """12/13 14:16「SOLが-4.73%と沈む一方でCOINが+6.80%と反応」: SOLは日曜までの7日、COINは金曜の終値までの5取引日。"""
+    from aiedit import checks
+    facts = {"f4": {"kind": "hl", "category": "week_change", "fields": {"coin": "SOL", "week_change_pct": "-4.73%"}},
+             "f16": {"kind": "stock", "category": "week_change", "fields": {"symbol": "COIN", "week_change_pct": "+6.80%", "asof": "米国12/11(金)終値"}}}
+    assert any("期間が違う" in e for e in checks.check_template("SOLが{{f4.week_change_pct}}と沈む一方でCOINが{{f16.week_change_pct}}と反応している。", facts))
+    assert not any("期間が違う" in e for e in checks.check_template("COINは{{f16.week_change_pct}}。", facts))
