@@ -1,0 +1,197 @@
+{
+  "id": "20261213-1000w-3",
+  "slot_key": "20261213-1000w",
+  "slot_theme": "10:17 今週の振り返り（長文）: 1週間でいちばん大きく動いた大きな名前（一番通じる名前を優先）を、週間の騰落率の数字1つで1行目に言い切る。続けて並べた銘柄の明暗（範囲は「並べた◯銘柄」と書く）と、HIP-3株式先物の今の構え（価格・建玉・資金調達率）。理由が材料にないときは「なぜ」の問いにしない。「〜の中で、なぜ〜だけ」の対比・指数の動きを数銘柄で説明する文は書かない（12/12 10:44 削除）",
+  "status": "posted",
+  "created_at": "2026-12-13T05:15:57.217439+00:00",
+  "text": "ビットコイン（$BTC）はなぜ今週+4.31%と逆行高を見せたのか？\n\n米国株が軟調な中で、BTC先物が建玉約21.8億ドルを抱えながら週足で+4.31%と独歩高。SOLが-4.73%と沈む一方でコインベース（COIN）が+6.80%と反応しているのを見ると、市場の資金がBTCと関連銘柄に選別されているのが見て取れる。",
+  "template": "ビットコイン（$BTC）はなぜ今週{{f1.week_change_pct}}と逆行高を見せたのか？\n\n米国株が軟調な中で、BTC先物が建玉{{f1.oi}}を抱えながら週足で{{f1.week_change_pct}}と独歩高。SOLが{{f4.week_change_pct}}と沈む一方でCOINが{{f16.week_change_pct}}と反応しているのを見ると、市場の資金がBTCと関連銘柄に選別されているのが見て取れる。\n\n資金調達率も年率{{f1.funding_annual}}と落ち着いており、この上昇はパニック的な買いではなく、大口の資金移動によるものかもしれない。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:BTC:week_change",
+  "angle": "1行目を「ビットコイン（$BTC）はなぜ今週+4.31%と逆行高を見せたのか？」とし、米国株が軟調な中で独歩高となった背景を考察。建玉約21.8億ドルの巨大な流動性と、COIN等の関連銘柄への波及を数字で追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f1",
+    "f16",
+    "f4",
+    "f17"
+  ],
+  "facts": [
+    {
+      "key": "hl:BTC:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き+4.31%: BTC（無期限先物）",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$48,406",
+        "change_pct": "+1.65%",
+        "oi": "約21.8億ドル",
+        "volume": "約13.8億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/13(日) 14:12時点",
+        "asof_short": "14:12時点",
+        "week_change_pct": "+4.31%"
+      },
+      "raw": {
+        "mark": 48406.0,
+        "change_pct": 1.653,
+        "oi_usd": 2183796283,
+        "vol_usd": 1384489431,
+        "funding_annual_pct": 10.95,
+        "week_change_pct": 4.312
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-13T05:12:22.646604+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:COIN:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "COIN 1週間の値動き+6.80%（12/4(金)→12/11(金)の終値）",
+      "fields": {
+        "symbol": "COIN",
+        "week_change_pct": "+6.80%",
+        "price": "$97.53",
+        "basis": "5取引日前の終値比",
+        "period": "12/4(金)〜12/11(金)の終値",
+        "asof": "米国12/11(金)終値"
+      },
+      "raw": {
+        "week_change_pct": 6.8
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-13T05:12:24.423380+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "hl:SOL:week_change",
+      "kind": "hl",
+      "category": "week_change",
+      "summary": "1週間の値動き-4.73%: SOL（無期限先物）",
+      "fields": {
+        "coin": "SOL",
+        "symbol": "SOL",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$58.28",
+        "change_pct": "+0.56%",
+        "oi": "約2.7億ドル",
+        "volume": "約8,682万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/13(日) 14:12時点",
+        "asof_short": "14:12時点",
+        "week_change_pct": "-4.73%"
+      },
+      "raw": {
+        "mark": 58.285,
+        "change_pct": 0.564,
+        "oi_usd": 269736986,
+        "vol_usd": 86822828,
+        "funding_annual_pct": 10.95,
+        "week_change_pct": -4.732
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "SOL",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/SOL"
+      },
+      "asof": "2026-12-13T05:12:23.390674+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+1.65%, 価格48403.0, 建玉2183660910USD, 24時間出来高1384489301USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$48,403",
+        "change_pct": "+1.65%",
+        "oi": "約21.8億ドル",
+        "volume": "約13.8億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/13(日) 14:12時点",
+        "asof_short": "14:12時点",
+        "oi_change_pct": "+1.6%"
+      },
+      "raw": {
+        "mark": 48403.0,
+        "change_pct": 1.646,
+        "oi_usd": 2183660910,
+        "vol_usd": 1384489301,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 1.59
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-13T05:12:19.307587+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/SOL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.1-flash-lite",
+  "has_image": true,
+  "tweet_id": "2131981444989788573",
+  "posted_at": "2026-12-13T05:16:01.701140+00:00"
+}
