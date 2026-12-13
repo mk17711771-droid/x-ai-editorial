@@ -1,0 +1,60 @@
+{
+  "id": "20261213-news2329-1",
+  "slot_key": "20261213-news2329",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-13T14:30:57.151080+00:00",
+  "text": "【速報】Hyperliquid、新市場KREの取引を開始。\n\n米地銀株ETF（KRE）の無期限先物がHIP-3で取引可能になった模様。\nオンチェーンで地銀セクターのヘッジや取引ができる選択肢が増えたな。",
+  "template": "【速報】{{f1.headline}}。\n\n米地銀株ETF（KRE）の無期限先物がHIP-3で取引可能になった模様。\nオンチェーンで地銀セクターのヘッジや取引ができる選択肢が増えたな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-kre-perp",
+  "angle": "米地銀株ETF「KRE」の無期限先物がHyperliquid（HIP-3）に新しく上場した速報。株デリバティブ領域の拡充と実データを速やかに提示する。",
+  "scores": {
+    "novelty": 20,
+    "interest": 15,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-kre-perp",
+      "kind": "hl",
+      "asof": "2026-12-13T13:35:46.518125+00:00",
+      "expires_at": "2026-12-15T01:35:46.518135+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-13T13:35:14Z",
+      "summary": "Hyperliquidのオンチェーン上で、新しい市場「xyz:KRE」の無期限先物の取り扱いが新たに開始された。ユーザーはオンチェーンで同市場の取引が可能となっている。公式発表およびオンチェーンデータで確認された。",
+      "fields": {
+        "headline": "Hyperliquid、新市場「xyz:KRE」の取引を開始",
+        "what": "Hyperliquid上で新しい市場「xyz:KRE」の取引ができるようになった",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "tweet_id": "2132121100754518318",
+  "posted_at": "2026-12-13T14:30:58.096488+00:00"
+}
