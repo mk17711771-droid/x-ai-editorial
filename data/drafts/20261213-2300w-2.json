@@ -1,0 +1,119 @@
+{
+  "id": "20261213-2300w-2",
+  "slot_key": "20261213-2300w",
+  "slot_theme": "23:13 週末の夜: 週明けの米国市場の前に、HIP-3株式先物が示している方向（金曜終値との差・資金調達率の偏り）",
+  "status": "superseded",
+  "created_at": "2026-12-13T15:04:43.043318+00:00",
+  "text": "韓国株ETFの$EWY先物で、建玉が24時間で+23.5%急増してる。\n\n00:01時点で建玉は約1.0億ドルに到達。資金調達率は年率-31.3%とマイナス側に振れてるな。\n\n週明けの現物市場オープンを前に、ヘッジや売り込みのポジションが動いてるのかも。",
+  "template": "韓国株ETFの${{f12.symbol}}先物で、建玉が24時間で{{f12.oi_change_pct}}急増してる。\n\n{{f12.asof_short}}で建玉は{{f12.oi}}に到達。資金調達率は年率{{f12.funding_annual}}とマイナス側に振れてるな。\n\n週明けの現物市場オープンを前に、ヘッジや売り込みのポジションが動いてるのかも。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:EWY:oi_surge",
+  "angle": "韓国株ETF（$EWY）の先物市場で、なぜ建玉が24時間で+23.5%も急増しているのか？資金調達率は年率-65.6%までショートに傾いており、週明けを前にしたヘッジや売り崩しの動きを浮き彫りにする。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f12",
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:EWY:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+23.5%: EWY（HIP-3株式等先物） 24時間騰落率+0.02%, 価格141.09, 建玉103502269USD, 24時間出来高50532917USD, 資金調達率(年率)-31.3%",
+      "fields": {
+        "coin": "EWY",
+        "symbol": "EWY",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$141.09",
+        "change_pct": "+0.02%",
+        "oi": "約1.0億ドル",
+        "volume": "約5,053万ドル",
+        "funding_annual": "-31.3%",
+        "asof": "日本時間12/14(月) 00:01時点",
+        "asof_short": "00:01時点",
+        "oi_change_pct": "+23.5%"
+      },
+      "raw": {
+        "mark": 141.09,
+        "change_pct": 0.021,
+        "oi_usd": 103502269,
+        "vol_usd": 50532917,
+        "funding_annual_pct": -31.26,
+        "oi_change_pct": 23.47
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:EWY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+      },
+      "asof": "2026-12-13T15:01:21.856603+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "hl:xyz:EWY:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: EWY（HIP-3株式等先物） 24時間騰落率+0.02%, 価格141.09, 建玉103502269USD, 24時間出来高50532917USD, 資金調達率(年率)-31.3%",
+      "fields": {
+        "coin": "EWY",
+        "symbol": "EWY",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$141.09",
+        "change_pct": "+0.02%",
+        "oi": "約1.0億ドル",
+        "volume": "約5,053万ドル",
+        "funding_annual": "-31.3%",
+        "asof": "日本時間12/14(月) 00:01時点",
+        "asof_short": "00:01時点",
+        "oi_change_pct": "+23.5%"
+      },
+      "raw": {
+        "mark": 141.09,
+        "change_pct": 0.021,
+        "oi_usd": 103502269,
+        "vol_usd": 50532917,
+        "funding_annual_pct": -31.26,
+        "oi_change_pct": 23.47
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:EWY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+      },
+      "asof": "2026-12-13T15:01:21.856632+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
