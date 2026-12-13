@@ -3157,3 +3157,32 @@ def test_week_ahead_fact_on_weekend_evening():
     assert events.week_ahead_fact(datetime(2026, 12, 14, 20, 30, tzinfo=JST)) is None     # 平日は渡さない
     facts = {"f1": {**f, "id": "f1"}}
     assert not checks.check_template("{{f1.headline}}。\n\nどれも結果はまだ出ていない。", facts)
+
+
+def test_same_close_numbers_not_repeated_next_day():
+    """12/13 10:31 の週の振り返りが、前日12:17 と同じ「AVGO +10.60%・NVDA -8.13%」（金曜の終値の1週間の変化）で出た → 削除。"""
+    from datetime import timedelta
+    from aiedit import pipeline, store
+    from aiedit.common import now_utc
+    avgo = {"id": "f1", "key": "stock:AVGO:week_change", "kind": "stock", "category": "week_change",
+            "fields": {"symbol": "AVGO", "week_change_pct": "+10.60%", "asof": "米国12/11(金)終値"}}
+    soxl = {"id": "f2", "key": "hl:xyz:SOXL:big_move", "kind": "hl", "category": "big_move",
+            "fields": {"coin": "SOXL", "change_pct": "+9.71%", "asof": "日本時間12/12(土) 12:15時点"}}
+    store.save_draft({"id": "20261212-1000w-2", "status": "posted", "template": "{{f1.symbol}} {{f1.week_change_pct}}・SOXL {{f2.change_pct}}",
+                      "facts": [avgo, soxl]})
+    store.record_post({"draft_id": "20261212-1000w-2", "posted_at": (now_utc() - timedelta(hours=22)).isoformat(),
+                       "posted_at_jst": "2026-12-12 12:17", "topic_key": "hl:xyz:SOXL:big_move", "text": "x"})
+    errs = pipeline.repeated_fact_numbers("{{f1.symbol}}の{{f1.week_change_pct}}が今週の半導体を象徴", {"f1": avgo})
+    assert errs and "12-12 12:17" in errs[0]
+    # HIP-3 の数字は時点が変われば別の数字なので使ってよい
+    soxl_now = {**soxl, "fields": {**soxl["fields"], "change_pct": "+0.41%", "asof": "日本時間12/13(日) 10:18時点"}}
+    assert not pipeline.repeated_fact_numbers("$SOXL {{f2.change_pct}}", {"f2": soxl_now})
+
+
+def test_funding_value_needs_its_name():
+    """12/13 10:31「$SOXL先物は年率+21.3%と高い」: 資金調達率と書かず、値動きの利回りに読めた。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "SOXL", "market": "SOXL（HIP-3）", "funding_annual": "+21.3%", "change_pct": "+0.41%"}}}
+    assert any("資金調達率" in e and "書かず" in e for e in checks.check_template("$SOXL先物は年率{{f1.funding_annual}}と高い。", facts))
+    assert not any("書かず" in e for e in checks.check_template("$SOXL先物の資金調達率は年率{{f1.funding_annual}}。", facts))
+    assert not any("書かず" in e for e in checks.check_template("年率{{f1.funding_annual}}のコストを払ってまで売る理由。", facts))

@@ -543,6 +543,30 @@ def recent_used_fact_keys(hours: float = 12) -> set[str]:
     return keys
 
 
+def repeated_fact_numbers(tmpl: str, usable: dict[str, dict], hours: float = 120) -> list[str]:
+    """前の投稿とまったく同じ数字（同じ材料・同じ時点）を、また本文に使っていないか。
+    米国株の終値・1週間の変化は、次の終値まで数字が変わらない（週末は金曜の終値のまま）。
+    12/13 10:31 の週の振り返りが、前日12:17 と同じ「ブロードコム（AVGO）+10.60%・エヌビディア -8.13%」で出た
+    （前日の投稿の主役の記録は SOXL で、1週間の振り返りの間隔120時間に入らなかった）。速報・予定の材料は除く。"""
+    seen: dict[tuple[str, str], str] = {}
+    for p in store.recent_posts(hours):
+        d = store.load_draft(str(p.get("draft_id") or "")) or {}
+        used = {fid for fid, _ in checks.PLACEHOLDER.findall(d.get("template", ""))}
+        for f in d.get("facts", []):
+            if isinstance(f, dict) and f.get("id") in used and f.get("key"):
+                seen[(str(f["key"]), str((f.get("fields") or {}).get("asof", "")))] = str(p.get("posted_at_jst") or p.get("posted_at", ""))[5:16]
+    for fid in dict.fromkeys(fid for fid, _ in checks.PLACEHOLDER.findall(tmpl)):
+        f = usable.get(fid) or {}
+        if f.get("category") in ("breaking_news", "week_ahead") or not f.get("key"):
+            continue
+        asof = str((f.get("fields") or {}).get("asof", ""))
+        when = seen.get((str(f["key"]), asof))
+        if asof and when:
+            sym = (f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or f["key"]
+            return [f"{sym} の数字（{asof}）は {when} の投稿で使ったのと同じ。同じ数字を繰り返さず、別の材料・別の切り口にする"]
+    return []
+
+
 def recent_topic_keys(cfg: dict) -> set[str]:
     """直近に投稿した話題（topic_key）。話題ごとの間隔（ふつう24時間）のあいだは同じ話題を出さない。
     ただし、topic_key の銘柄が一番通じる名前（top_names）で、投稿の主役（キャッシュタグ）が別の銘柄だったときは、
@@ -787,6 +811,11 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 errors = [f"速報に添えた市場の数字（{usable[dup[0]]['key']}）は直近12時間に投稿済みの切り口。別の数字にする"]
         if not errors:
             errors = checks.trader_asof_missing(tmpl, usable)
+        if not errors:
+            errors = repeated_fact_numbers(tmpl, usable)
+        if not errors and fmt == "short" and len(re.findall(r"【[^】\n]{1,12}】", tmpl)) >= 2:
+            # 短文に長文の見出し（【いま起きてること】【数字で見る】）を詰めない（12/13 10:31 の週の振り返りが短文の形で見出しだけ並んだ）
+            errors = ["短文に長文の見出し（【いま起きてること】など）を並べている。短文は見出しなしの2〜3段落で書く"]
         if not errors:
             errors = checks.funding_direction_errors(tmpl, usable, prev_funding) + checks.funding_baseline_misread(tmpl, usable)
         text = checks.render(tmpl, usable) if not errors else tmpl

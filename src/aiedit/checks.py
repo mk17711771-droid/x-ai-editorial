@@ -572,6 +572,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if v is None or abs(v - funding_baseline(fact)) > 1.0:
             errors.append("1つの銘柄の資金調達率を「基準値・平常値」として書いている（基準値の材料はない）")
             break
+    # 資金調達率の値は「資金調達率」と書く。「SOXL先物は年率+21.3%と高い」だと値動きの利回りに読める
+    # （12/13 10:31。12月の126件のうち、名前のない「先物は年率◯%」が6件）。コスト・手数料として書くときは通す
+    for sen in re.split(r"(?<=[。\n])", template):
+        if re.search(r"\{\{\s*f\d+\.funding_annual\s*\}\}", sen) and \
+                not re.search(r"資金調達率|調達率|金利|FR|ファンディング|コスト|手数料|負担|払", PLACEHOLDER.sub("◯", sen)):
+            errors.append("資金調達率の値を「資金調達率」と書かずに置いている（「先物は年率◯%」は値動きに読める）。「資金調達率は年率◯%」と書く")
+            break
     # 「市場最大・最大規模」は、順位の材料がないと言えない（12/12 20:42 NVDAの建玉約4.0億ドルを「市場最大規模」。S&P500 約4.8億ドルのほうが大きかった）
     if re.search(r"(市場|HIP-3|全体|業界)[^。\n]{0,6}(最大|一番大きい|トップ|首位)|最大規模|最大級", plain0):
         errors.append("「市場最大・最大規模」と書いているが、順位の材料がない（並べた材料の中だけで比べたなら「並べた中で」と書く）")
