@@ -3222,3 +3222,10 @@ def test_stock_week_and_hl_week_not_contrasted():
              "f16": {"kind": "stock", "category": "week_change", "fields": {"symbol": "COIN", "week_change_pct": "+6.80%", "asof": "米国12/11(金)終値"}}}
     assert any("期間が違う" in e for e in checks.check_template("SOLが{{f4.week_change_pct}}と沈む一方でCOINが{{f16.week_change_pct}}と反応している。", facts))
     assert not any("期間が違う" in e for e in checks.check_template("COINは{{f16.week_change_pct}}。", facts))
+
+
+def test_nested_parens_flattened():
+    """12/13 21:03「オラクル（ORCL）の決算発表（米国12/14(月)の取引終了後（日本時間12/15(火)の早朝））」の二重の括弧。"""
+    from aiedit import checks
+    t = "①オラクル（ORCL）の決算発表（米国12/14(月)の取引終了後（日本時間12/15(火)の早朝））"
+    assert checks.tidy_parens(t) == "①オラクル（ORCL）の決算発表（米国12/14(月)の取引終了後、日本時間12/15(火)の早朝）"
