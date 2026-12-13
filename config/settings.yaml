@@ -26,7 +26,7 @@ slots:
   # 12/3 判定: 昼の「見方→理由①②③」は 47・29（それ以前の昼の中央値88.5）で中止。一番通じる主役×極端な数字の短文に戻す
   - { id: "1215", time: "12:26", kind: stock, days: weekday, theme: "市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る" }
   - { id: "2030", time: "20:47", kind: stock, days: weekday, format: long, theme: "考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点" }
-  - { id: "2030w", time: "20:47", kind: hl,   days: weekend, format: long, theme: "週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント" }
+  - { id: "2030w", time: "20:47", kind: hl,   days: weekend, format: long, theme: "週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント。材料に category: week_ahead（来週の大きな予定。公式の予定表で確認済み）があれば、【次に見るポイント】でその予定を差し込み（{{fN.event1}} など）で並べ、いまの先物の数字（建玉・資金調達率）と結びつける。予定の結果は予想しない" }
   # 11/7〜 週末も1日5投稿（週末は2枠＋noteだけで、1日5〜6投稿の方針と数字の両方で不足していた）。米国市場が閉まっている間もHIP-3の株式先物は動く＝週末だけの“歪み”
   - { id: "0730w", time: "07:42", kind: hl,   days: weekend, theme: "週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）" }
   - { id: "1215w", time: "12:26", kind: hl,   days: weekend, theme: "週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先" }

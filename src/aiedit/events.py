@@ -69,6 +69,29 @@ def context_facts(now: datetime | None = None) -> list[dict]:
     return out
 
 
+def week_ahead_fact(now: datetime | None = None) -> dict | None:
+    """週末の夕方〜夜（土日の17時〜）は、これから7日の大きな予定をまとめた材料を1つ渡す（来週見るべきポイントの長文用）。
+    12/13 の外部リサーチ（data/trends.md）: 同ジャンルでは「週末の相場とイベントの予定を箇条書きで端的に並べる」投稿が伸びている。
+    日付・時刻は公式の予定表で確かめた events.json の値を差し込みで書く（AIに日付を書かせない）。"""
+    now = now or now_utc()
+    j = now.astimezone(JST)
+    if j.weekday() < 5 or j.hour < 17:
+        return None
+    evs = upcoming(now, 24 * 7)
+    if len(evs) < 2:
+        return None
+    items = [f"{e['name']}（{_label(e)}）" for e in evs[:5]]
+    return {
+        "key": "event:week_ahead:" + j.strftime("%Y%m%d"), "kind": "hl", "category": "week_ahead", "status": "context",
+        "asof": now.isoformat(), "expires_at": (now + timedelta(hours=12)).isoformat(),
+        "summary": "これから7日の大きな予定（公式の予定表で確認済み。結果はまだ出ていない）: " + "・".join(items),
+        "fields": {"headline": "来週の大きな予定は" + "・".join(items), "count": f"{len(items)}つ",
+                   **{f"event{i + 1}": it for i, it in enumerate(items)},
+                   "status": "予定（結果は未発表）"},
+        "raw": {}, "source": {"name": "公式の予定表（events.json）"}, "refresh": None, "confidence": "confirmed",
+    }
+
+
 def focus_text(now: datetime | None = None) -> str:
     """いま扱う予定があるときの、編集長・執筆AIへの指示（期間限定の話題）。"""
     evs = active(now)

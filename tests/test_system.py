@@ -3117,3 +3117,43 @@ def test_weekly_revenue_record_is_not_breaking_news():
     assert news_watch.continuing_total({"headline": "Hyperliquid weekly revenue hits record", "sources": ["The Block"]})
     assert not news_watch.continuing_total({"headline": "Hyperliquid、HIP-3で新しい市場を上場", "sources": ["The Block", "CoinDesk"]})
     assert any("substack" == a for a in news_watch.AGGREGATORS)
+
+
+def test_top_name_topic_key_with_other_lead_cools_down_in_6_hours():
+    """12/12 12:17 の週の振り返り（主役は $AVGO）の topic_key が hl:xyz:SOXL:big_move だったため、
+    SOXLが+9.71%の日の夜と翌朝7時の枠で、SOXLを主役にできなかった。主役が別の銘柄なら6時間で使えるようにする。"""
+    from datetime import timedelta
+    from aiedit import pipeline, store
+    from aiedit.common import now_utc, settings
+    store.record_post({"draft_id": "20261212-1000w-2", "posted_at": (now_utc() - timedelta(hours=8)).isoformat(),
+                       "topic_key": "hl:xyz:SOXL:big_move", "text": "今週の半導体でブロードコム（$AVGO）が+10.60%"})
+    store.record_post({"draft_id": "20261212-1215w-1", "posted_at": (now_utc() - timedelta(hours=8)).isoformat(),
+                       "topic_key": "hl:xyz:SP500:volume_top", "text": "$SP500の先物建玉、約4.8億ドル"})
+    keys = pipeline.recent_topic_keys(settings())
+    assert "hl:xyz:SOXL:big_move" not in keys      # 添えただけ → 6時間で使える
+    assert "hl:xyz:SP500:volume_top" in keys       # 主役だった → 24時間あける
+
+
+def test_noni_naze_first_line_rejected():
+    """12/13 07:39「価格が-0.05%と膠着してるのに、なぜ建玉は動かないのか」: 横ばいどうしで謎のない対比の問い。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "hip3_top", "fields": {"symbol": "NVDA", "change_pct": "-0.05%", "oi": "約4.0億ドル", "oi_change_pct": "-0.3%"}}}
+    errs = checks.check_template("エヌビディア（${{f1.symbol}}）の価格が{{f1.change_pct}}と膠着してるのに、なぜ建玉{{f1.oi}}は動かないのか。", facts)
+    assert any("対比の問い" in e for e in errs)
+
+
+def test_week_ahead_fact_on_weekend_evening():
+    """12/13〜 週末の夜（土日17時〜）は「来週の大きな予定」をまとめた材料を渡す（同ジャンルで予定の箇条書きが伸びている）。"""
+    from datetime import datetime
+    from aiedit import events, store, checks
+    from aiedit.common import JST
+    store.write_json("events.json", [
+        {"key": "earnings-orcl", "name": "オラクル（ORCL）の決算発表", "at": "2026-12-15T06:05:00+09:00", "when": "12/15(火)の早朝"},
+        {"key": "earnings-mu", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00", "when": "12/18(金)の早朝"},
+        {"key": "boj-2026-12", "name": "日銀の金融政策決定会合の結果発表", "at": "2026-12-18T12:00:00+09:00", "when": "12/18(金)"}])
+    f = events.week_ahead_fact(datetime(2026, 12, 13, 20, 30, tzinfo=JST))
+    assert f and f["category"] == "week_ahead" and "オラクル" in f["fields"]["headline"] and f["fields"]["count"] == "3つ"
+    assert events.week_ahead_fact(datetime(2026, 12, 13, 9, 0, tzinfo=JST)) is None      # 朝は渡さない
+    assert events.week_ahead_fact(datetime(2026, 12, 14, 20, 30, tzinfo=JST)) is None     # 平日は渡さない
+    facts = {"f1": {**f, "id": "f1"}}
+    assert not checks.check_template("{{f1.headline}}。\n\nどれも結果はまだ出ていない。", facts)

@@ -243,6 +243,9 @@ def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
         from . import events
         have = {str(f.get("key")) for f in store.read_json("news_facts.json", []) or []}
         out += [e for e in events.context_facts(now) if e["key"] not in have and e["key"].replace("event:", "news:") not in have]
+        wk = events.week_ahead_fact(now)  # 週末の夜は「来週の大きな予定」をまとめた材料も渡す（12/13〜）
+        if wk:
+            out.append(wk)
     return out
 
 
@@ -537,6 +540,27 @@ def recent_used_fact_keys(hours: float = 12) -> set[str]:
             if old and k != str(p.get("topic_key") or "") and any(seg.upper() in top_names for seg in k.split(":")):
                 continue
             keys.add(k)
+    return keys
+
+
+def recent_topic_keys(cfg: dict) -> set[str]:
+    """直近に投稿した話題（topic_key）。話題ごとの間隔（ふつう24時間）のあいだは同じ話題を出さない。
+    ただし、topic_key の銘柄が一番通じる名前（top_names）で、投稿の主役（キャッシュタグ）が別の銘柄だったときは、
+    その名前は添えただけなので6時間で使えるようにする（12/12 12:17 の週の振り返りは $AVGO が主役なのに topic_key が
+    hl:xyz:SOXL:big_move で、SOXLが+9.71%の日の夜と翌朝7時の枠で「直近に投稿済みの話題」として飛ばされた）。"""
+    longest = max([cfg["limits"]["same_topic_cooldown_hours"], *cfg["limits"].get("topic_cooldown_overrides", {}).values()])
+    top_names = {n.upper() for n in checks.read_list("top_names.txt")}
+    keys: set[str] = set()
+    for p in store.recent_posts(longest):
+        t = p.get("topic_key") or ""
+        hours = checks.topic_cooldown_hours(t)
+        tags = {c.lstrip("$").upper() for c in checks.CASHTAG.findall(p.get("text", ""))}
+        names = {seg.upper() for seg in t.split(":")} & top_names
+        if names and tags and not (names & tags):
+            hours = min(hours, 6)
+        if now_utc() - datetime.fromisoformat(p["posted_at"]) < timedelta(hours=hours):
+            # 旧形式（traders:funnel:日付）も、定番企画の名前で除外する
+            keys |= {t, t.rsplit(":", 1)[0] if t.startswith("traders:funnel:") else t}
     return keys
 
 
@@ -892,13 +916,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
             _close(old_draft, "superseded")
         seq += 1
 
-    longest = max([cfg["limits"]["same_topic_cooldown_hours"], *cfg["limits"].get("topic_cooldown_overrides", {}).values()])
-    recent_topics = set()
-    for p in store.recent_posts(longest):
-        t = p.get("topic_key") or ""
-        if now_utc() - datetime.fromisoformat(p["posted_at"]) < timedelta(hours=checks.topic_cooldown_hours(t)):
-            # 旧形式（traders:funnel:日付）も、定番企画の名前で除外する
-            recent_topics |= {t, t.rsplit(":", 1)[0] if t.startswith("traders:funnel:") else t}
+    recent_topics = recent_topic_keys(cfg)
     recent_topics |= recent_used_fact_keys(12)
     recent_syms = {s.lstrip("$") for p in store.recent_posts(cfg["limits"].get("same_symbol_cooldown_hours", 18))
                    for s in checks.CASHTAG.findall(p["text"])}
