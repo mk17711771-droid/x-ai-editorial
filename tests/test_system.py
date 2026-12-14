@@ -3401,3 +3401,36 @@ def test_listing_story_for_already_listed_market_is_old(monkeypatch):
     news_watch.run({"universe": ["io:OAI", "xyz:NVDA", "xyz:KRE"], "items": [{"title": "Hyperliquid lists xyz:KRE", "source": "onchain"}]})
     assert "XYZ:KRE" not in {n.upper() for n in news_watch._PREV_UNIVERSE}
     assert not news_watch._already_listed({"headline": "【速報】Hyperliquid、新市場「KRE」の取引を開始"})
+
+
+def test_pre_release_articles_are_not_the_event_result(isolated, monkeypatch):
+    """12/15 06:07: オラクルの決算（06:05）の結果として、05:59 に出た「オラクル決算控えビットコイン4.7万ドル割れ、米国株も上げ幅縮小」を
+    速報にした。発表の時刻より前の記事・「〜控え」「ahead of」の記事は結果ではない。発表のあとの結果の記事は今までどおり速報の候補。"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-14T21:07:00+00:00")
+    store.write_json("events.json", [{"key": "earnings-orcl-2026-12-14", "name": "オラクル（ORCL）の決算発表",
+                                      "at": "2026-12-15T06:05:00+09:00", "who": "オラクル（ORCL）"}])
+    monkeypatch.setattr(news_watch, "_dispatch_news_slot", lambda: True)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "_reported_earlier", lambda s: False)
+    pre = {"story_key": "orcl-btc", "headline": "オラクル決算控えビットコイン4.7万ドル割れ、米国株も上げ幅縮小", "summary_ja": "オラクルの決算発表を控え…",
+           "importance": 4, "buzz_fit": 4, "in_scope": True, "fresh": True, "sources": ["CRYPTO TIMES", "TheStreet"]}
+    monkeypatch.setattr(news_watch, "triage", lambda new, ctx, hype, focus=None: [] if focus else [dict(pre)])
+    items = [{"title": "Bitcoin slips below $47K ahead of Oracle earnings", "source": "TheStreet",
+              "published": "Mon, 14 Dec 2026 20:59:26 GMT", "event": "earnings-orcl-2026-12-14"},
+             {"title": "オラクル決算控えビットコイン4.7万ドル割れ", "source": "CRYPTO TIMES",
+              "published": "Mon, 14 Dec 2026 21:01:00 GMT", "event": "earnings-orcl-2026-12-14"}]
+    res = news_watch.run({"items": items})
+    assert not res["actions"] and not store.read_json("news_facts.json", [])
+    # 発表のあとの結果の記事は速報の候補（予想を上回る・expected などの語があっても結果として扱う）
+    post = {"story_key": "orcl", "headline": "オラクル、予想を上回る決算", "summary_ja": "…", "importance": 4, "fresh": True,
+            "sources": ["CNBC", "Reuters"], "fields": {"headline": "オラクル、予想を上回る決算", "what": "…"}}
+    monkeypatch.setattr(news_watch, "triage", lambda new, ctx, hype, focus=None: [dict(post)])
+    items = [{"title": "Oracle revenue beats expectations, shares jump after hours", "source": "CNBC",
+              "published": "Mon, 14 Dec 2026 21:12:00 GMT", "event": "earnings-orcl-2026-12-14"},
+             {"title": "Oracle results top estimates on cloud demand", "source": "Reuters",
+              "published": "Mon, 14 Dec 2026 21:14:00 GMT", "event": "earnings-orcl-2026-12-14"}]
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-14T21:20:00+00:00")
+    res = news_watch.run({"items": items})
+    assert [s["story_key"] for s in res["stories"]] == ["earnings-orcl-2026-12-14"]

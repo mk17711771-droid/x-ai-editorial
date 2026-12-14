@@ -309,6 +309,19 @@ def _to_iso(published: str | None) -> str | None:
     return t.astimezone(timezone.utc).isoformat() if t.tzinfo else None
 
 
+# 発表の前の記事（「オラクル決算控え〜」「決算を前に」「ahead of earnings」）は結果ではない
+# （12/15 06:07 オラクルの決算の結果として、05:59 に出た「オラクル決算控えビットコイン4.7万ドル割れ」を速報にした）
+PRE_RESULT = re.compile(r"控え|を前に|に向け|待ち|発表前|ahead of|preview|awaits?|to report|set to report|eyes|looms?", re.I)
+
+
+def _event_time(meta: dict) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(meta.get("at")))
+        return t if t.tzinfo else None
+    except (TypeError, ValueError):
+        return None
+
+
 def bind_event_stories(stories: list[dict], new: list[dict]) -> list[dict]:
     """new_items のうち予定された発表の結果（event 付き）を、必ず1つの話題にする。
     AIの話題があればそれに結び付け（同じ発表の話題が複数なら1つにまとめる）、なければ発表だけでもう一度まとめさせる。
@@ -322,9 +335,20 @@ def bind_event_stories(stories: list[dict], new: list[dict]) -> list[dict]:
     metas = {e.get("key"): e for e in store.read_json("events.json", []) or [] if isinstance(e, dict)}
     for ev, items in evs.items():
         meta = metas.get(ev, {"key": ev})
+        at = _event_time(meta)
+        # 発表の時刻より前に出た記事・「〜控え」「〜を前に」の記事は結果ではないので外す
+        items = [i for i in items if not PRE_RESULT.search(str(i.get("title", "")))
+                 and not (at and _to_iso(i.get("published")) and datetime.fromisoformat(_to_iso(i.get("published"))) < at)]
+        pat = _event_pattern(ev, meta)
+        # 発表の前の記事をもとにした話題（「オラクル決算控え〜」）は、予定の結果としても通常の速報としても出さない
+        stories = [x for x in stories if not (PRE_RESULT.search(x.get("headline", "")) and pat
+                                              and re.search(pat, f"{x.get('headline', '')} {x.get('summary_ja', '')}", re.I))]
+        if not items:
+            log.info("予定（%s）の記事は発表の前のものだけなので、結果として扱いません", ev)
+            stories = [x for x in stories if not (x.get("story_key") == ev or x.get("event") == ev)]
+            continue
         srcs = {str(i.get("source", "")).strip() for i in items if str(i.get("source", "")).strip()}
         official = any(i.get("official") for i in items)
-        pat = _event_pattern(ev, meta)
         mine = [x for x in stories if x.get("story_key") == ev or x.get("event") == ev
                 or (pat and re.search(pat, f"{x.get('headline', '')} {x.get('summary_ja', '')}", re.I))]
         if mine:
