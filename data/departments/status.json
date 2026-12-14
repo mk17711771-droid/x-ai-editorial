@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-14T08:47:45.655829+00:00",
-  "at_jst": "12/14 17:47",
+  "at": "2026-12-14T09:07:22.227188+00:00",
+  "at_jst": "12/14 18:07",
   "departments": [
     {
       "id": "scout",
@@ -135,11 +135,20 @@
       "id": "topic",
       "name": "話題便乗部",
       "watcher": "話題の見張り",
-      "status": "green",
+      "status": "yellow",
       "report": "いま話題: BTC（36）・NVDA（29）・HYPE（29）・今日扱えた 0件",
-      "findings": [],
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "今日の話題の名前（BTC・NVDA・HYPE）をまだ1件も扱っていない",
+          "fix": "ride_topic",
+          "auto": "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出すは前回効かなかった → Claudeの定期点検（21時台）で別の対策に替える"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出すは前回効かなかった → Claudeの定期点検（21時台）で別の対策に替える"
+      ]
     },
     {
       "id": "experiments",
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡1部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
