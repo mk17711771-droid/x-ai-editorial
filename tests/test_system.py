@@ -3324,3 +3324,9 @@ def test_ride_topic_has_a_fallback_measure():
     store.write_json("departments/measure_judgments.json", {
         "ride_topic@x": {"at": (now - timedelta(days=2)).isoformat(), "verdict": "効かなかった", "key": "ride_topic"}})
     assert "別の対策に替えた" in remedies._activate("ride_topic", now, "topic") and "top_lead" in remedies.measures(now)
+    # 12/14 21時: top_lead も12/12に効かなかった（7日間使わない）→ 主役は変えずに話題の名前を添える対策（topic_mention）
+    store.write_json("departments/measures.json", {})
+    store.write_json("departments/measure_judgments.json", {
+        f"{k}@x": {"at": (now - timedelta(days=2)).isoformat(), "verdict": "効かなかった", "key": k} for k in ("ride_topic", "top_lead")})
+    assert "別の対策に替えた" in remedies._activate("ride_topic", now, "topic") and "topic_mention" in remedies.measures(now)
+    assert "話題の名前" in remedies.measure_notes(now)
