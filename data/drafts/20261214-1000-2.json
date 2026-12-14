@@ -1,0 +1,74 @@
+{
+  "id": "20261214-1000-2",
+  "slot_key": "20261214-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-14T01:46:35.088276+00:00",
+  "text": "$BTC先物の建玉約20.2億ドルと24時間出来高約20.0億ドルがほぼ同額。\n\n10:43時点のHyperliquidで価格は$47,542と膠着中。\n資金調達率も年率-0.7%と極めてニュートラルな水準だな。\nこの拮抗がどっちに崩れるか見極めたい。",
+  "template": "${{f1.symbol}}先物の建玉{{f1.oi}}と24時間出来高{{f1.volume}}がほぼ同額。\n\n{{f1.asof_short}}の{{f1.venue}}で価格は{{f1.price}}と膠着中。\n資金調達率も年率{{f1.funding_annual}}と極めてニュートラルな水準だな。\nこの拮抗がどっちに崩れるか見極めたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:BTC:volume_top",
+  "angle": "47,000ドル台で推移するビットコイン（$BTC）先物において、建玉が約20.19億ドル、24時間出来高が約19.95億ドルと拮抗する水準で維持され、資金調達率は年率-0.7%とニュートラルな均衡が続いている歪みのなさを伝える。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 85,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-0.55%, 価格47541.6, 建玉2019452329USD, 24時間出来高1995203711USD, 資金調達率(年率)-0.7%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$47,542",
+        "change_pct": "-0.55%",
+        "oi": "約20.2億ドル",
+        "volume": "約20.0億ドル",
+        "funding_annual": "-0.7%",
+        "asof": "日本時間12/14(月) 10:43時点",
+        "asof_short": "10:43時点",
+        "oi_change_pct": "-7.7%"
+      },
+      "raw": {
+        "mark": 47541.6,
+        "change_pct": -0.551,
+        "oi_usd": 2019452329,
+        "vol_usd": 1995203711,
+        "funding_annual_pct": -0.7,
+        "oi_change_pct": -7.74
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-14T01:43:06.680382+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}

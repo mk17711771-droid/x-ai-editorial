@@ -1,0 +1,74 @@
+{
+  "id": "20261214-1000-3",
+  "slot_key": "20261214-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-14T01:47:19.989349+00:00",
+  "text": "$UNIの先物、建玉が24時間で+39.9%も跳ねてるな。\n\nHyperliquidで価格は24時間で+3.71%の$3.99だけど、建玉は約1,760万ドルまで増えてる（10:43時点）。\nこの上昇についていく形で大口のポジションが入ってきたっぽい。",
+  "template": "${{f9.coin}}の先物、建玉が24時間で{{f9.oi_change_pct}}も跳ねてるな。\n\n{{f9.venue}}で価格は24時間で{{f9.change_pct}}の{{f9.price}}だけど、建玉は{{f9.oi}}まで増えてる（{{f9.asof_short}}）。\nこの上昇についていく形で大口のポジションが入ってきたっぽい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:UNI:oi_change",
+  "angle": "DeFi大手UNIの無期限先物で、価格が24時間で+3.71%上昇するなか建玉が+39.9%急増（約1,760万ドル）している異変を取り上げる。",
+  "scores": {
+    "novelty": 18,
+    "interest": 14,
+    "evidence": 20,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 82,
+  "fact_ids": [
+    "f9"
+  ],
+  "facts": [
+    {
+      "key": "hl:UNI:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+39.9%: UNI（無期限先物） 24時間騰落率+3.71%, 価格3.987, 建玉17604471USD, 24時間出来高8215631USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "UNI",
+        "symbol": "UNI",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$3.99",
+        "change_pct": "+3.71%",
+        "oi": "約1,760万ドル",
+        "volume": "約822万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/14(月) 10:43時点",
+        "asof_short": "10:43時点",
+        "oi_change_pct": "+39.9%"
+      },
+      "raw": {
+        "mark": 3.987,
+        "change_pct": 3.712,
+        "oi_usd": 17604471,
+        "vol_usd": 8215631,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 39.87
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "UNI",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/UNI"
+      },
+      "asof": "2026-12-14T01:43:06.680663+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/UNI"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
