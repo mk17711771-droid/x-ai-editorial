@@ -8,6 +8,11 @@ from . import store
 from .common import read_list, settings
 
 PLACEHOLDER = re.compile(r"\{\{\s*(f\d+)\.(\w+)\s*\}\}")
+
+# 米国以外が本来の上場先の HIP-3 銘柄（12/14 23:19 キオクシアを「今夜の米国株」と書いた）。KORU・EWY などの米国のETFは含めない
+NON_US_NAMES = {"KIOXIA": "キオクシア", "SKHX": "SKハイニックス", "SKHY": "SKハイニックス", "SMSN": "サムスン電子", "HYUNDAI": "現代自動車",
+                "SOFTBANK": "ソフトバンクグループ", "CAMBRICON": "カンブリコン", "GIGADEV": "ギガデバイス", "RELIANCE": "リライアンス",
+                "JIO": "ジオ", "KR200": "韓国の株価指数", "JP225": "日経225", "NIFTY": "インドの株価指数"}
 DIGIT = re.compile(r"[0-9０-９]")
 PLACEHOLDER_ANY = re.compile(r"(\{\{[^}]*\}\})")
 KANJI_QUANTITY = re.compile(r"[一二三四五六七八九十百千万億兆]+(?:割|%|％|倍|億|万|兆|ドル|円|ポイント|銘柄|ヶ月|か月|年)"
@@ -661,6 +666,18 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # （12/12 の集計: 対比の問い 中央値102・削除27%（12/44）、対比なしの問い 104・22%、問いなし 79・13%。
     #  対比の問いは期間の違う数字・根拠のない因果の削除が多い。12/11 07:42 NVDA・09:22 COIN、12/12 10:44 テスラ）
     first0 = PLACEHOLDER.sub("◯", template.strip().split("\n")[0])
+    # 米国以外に上場している銘柄（日本・韓国・中国・インド）を「今夜の米国株」の主役にしない
+    # （12/14 23:19「今夜の米国株、キオクシア（$KIOXIA）の先物価格が-3.81%の下落」: キオクシアは東証の銘柄 → 削除）
+    if re.search(r"米国株|米株|米国市場|ナスダック市場|NY市場", first0):
+        line0 = template.strip().split("\n")[0]
+        syms = {m.upper() for m in re.findall(r"\$([A-Za-z][A-Za-z0-9]*)", line0)}
+        for fid, field in PLACEHOLDER.findall(line0):
+            fl = (facts.get(fid) or {}).get("fields") or {}
+            syms |= {str(fl.get(k, "")).split(":")[-1].upper() for k in ("symbol", "coin") if fl.get(k)}
+        syms |= {k for k, v in NON_US_NAMES.items() if v in line0}
+        bad = sorted(syms & set(NON_US_NAMES))
+        if bad:
+            errors.append(f"{'・'.join(NON_US_NAMES[b] for b in bad)}は米国の上場ではない（日本・韓国・中国などの銘柄）。1行目で「米国株」と結びつけない")
     # 「〜してるのに、なぜ」も同じ（12/13 07:39「価格が-0.05%と膠着してるのに、なぜ建玉は動かないのか」: 横ばいどうしで謎がない問い）
     # 12/14 21:44「ビットコインが下落する局面で、なぜ$HYPEの建玉は+3.7%増えているのか？」（局面で、なぜ も同じ対比の問い）
     if re.search(r"(裏で|中で|なかで|一方で|局面で|状況で|場面で|最中に|さなかに|なのに|(て|た|る|い)のに|に対し(て)?|をよそに)[^。\n]{0,50}なぜ", first0):

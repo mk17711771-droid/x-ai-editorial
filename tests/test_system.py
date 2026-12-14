@@ -3363,3 +3363,14 @@ def test_event_first_candidate_is_not_skipped_as_recent(monkeypatch):
     ok = {"f1": {"kind": "hl", "category": "breaking_news", "fields": f["fields"]}}
     assert not any("埋め込んで" in e for e in checks.check_template("{{f1.event}}を前に、先物の建玉が動いている。", ok))
     assert any("埋め込んで" in e for e in checks.check_template("{{f1.headline}}を前に、先物の建玉が動いている。", ok))
+
+
+def test_non_us_listing_not_called_us_stock():
+    """12/14 23:19「今夜の米国株、キオクシア（$KIOXIA）の先物価格が-3.81%の下落」: キオクシアは東証の銘柄 → 削除。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "hip3_top", "fields": {"symbol": "xyz:KIOXIA", "coin": "KIOXIA", "change_pct": "-3.81%"}},
+             "f2": {"kind": "hl", "category": "hip3_top", "fields": {"symbol": "xyz:SOXL", "coin": "SOXL", "change_pct": "-2.12%"}}}
+    assert any("米国の上場ではない" in e for e in checks.check_template("今夜の米国株、キオクシア（${{f1.coin}}）の先物価格が{{f1.change_pct}}の下落。", facts))
+    assert any("米国の上場ではない" in e for e in checks.check_template("今夜の米国株、$KIOXIAの先物が{{f1.change_pct}}。", facts))
+    assert not any("米国の上場ではない" in e for e in checks.check_template("今夜の米国株、${{f2.coin}}の先物が{{f2.change_pct}}。", facts))
+    assert not any("米国の上場ではない" in e for e in checks.check_template("キオクシア（${{f1.coin}}）の先物が{{f1.change_pct}}。\n米国株の開場前に。", facts))
