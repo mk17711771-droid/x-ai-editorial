@@ -1,0 +1,108 @@
+{
+  "id": "20261214-2300-2",
+  "slot_key": "20261214-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-14T15:18:04.556479+00:00",
+  "text": "オラクルの決算発表を前に、$SP500先物の建玉が約5.0億ドルまで積み上がってる。\n\n・SP500：$7,110（24時間騰落率+0.09%）\n・建玉変化：+4.7%\n・出来高：約1.8億ドル\n\n【オラクル（ORCL）の決算発表は米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）。】",
+  "template": "オラクルの決算発表を前に、${{f22.coin}}先物の建玉が{{f22.oi}}まで積み上がってる。\n\n・${{f22.coin}}：{{f22.price}}（24時間騰落率{{f22.change_pct}}）\n・建玉変化：{{f22.oi_change_pct}}\n・出来高：{{f22.volume}}\n\n【{{f1.headline}}。】\n\n資金調達率も年率{{f22.funding_annual}}と安定してるし、開場後のボラティリティに備えてる印象だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "S&P500先物の24時間騰落率と、オラクルの決算発表を控えた市場の構えを組み合わせて解説する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 88,
+  "fact_ids": [
+    "f22",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.09%, 価格7109.7, 建玉497623317USD, 24時間出来高183540224USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,110",
+        "change_pct": "+0.09%",
+        "oi": "約5.0億ドル",
+        "volume": "約1.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/15(火) 00:16時点",
+        "asof_short": "00:16時点",
+        "oi_change_pct": "+4.7%"
+      },
+      "raw": {
+        "mark": 7109.7,
+        "change_pct": 0.089,
+        "oi_usd": 497623317,
+        "vol_usd": 183540224,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 4.66
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-14T15:16:12.761529+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "event:earnings-orcl-2026-12-14",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-14T15:16:12.762009+00:00",
+      "expires_at": "2026-12-15T06:05:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "オラクル（ORCL）の決算発表が米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "オラクル（ORCL）の決算発表は米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）",
+        "what": "オラクル（ORCL）の決算発表が米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）",
+        "event": "オラクル（ORCL）の決算発表",
+        "when": "米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）",
+        "status": "予定（結果は未発表）",
+        "who": "オラクル（ORCL）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Finnhub（決算の予定）",
+        "url": "https://finnhub.io/"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Finnhub（決算の予定）",
+      "url": "https://finnhub.io/"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.1-flash-lite",
+  "has_image": true,
+  "tweet_id": "2132495354230710300",
+  "posted_at": "2026-12-14T15:18:07.214533+00:00"
+}
