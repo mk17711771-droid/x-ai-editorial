@@ -569,7 +569,6 @@ def add_fact(story: dict) -> None:
 
 # 上場の報道の確かめ（12/15 02:45「【初】HyperliquidでOpenAI先物が上場、評価額は1.42兆ドル」: io:OAI は前から上場していて、
 # 報道は「上場後に評価額が1.42兆ドルまで上がった」話だった）。未上場企業の名前と、Hyperliquid の銘柄名の対応
-LISTING_WORDS = re.compile(r"上場|取引(を)?開始|取り扱い開始|新市場|リスト|listing|lists|listed|launch", re.I)
 PREIPO_ALIASES = {"openai": ("OAI", "OPENAI"), "オープンai": ("OAI", "OPENAI"), "anthropic": ("ANTH", "ANT"), "アンソロピック": ("ANTH", "ANT"),
                   "spacex": ("SPCX", "SPACEX"), "スペースx": ("SPCX", "SPACEX"), "xai": ("XAI",)}
 _PREV_UNIVERSE: set[str] = set()
