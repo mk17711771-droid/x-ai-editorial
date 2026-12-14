@@ -3374,3 +3374,11 @@ def test_non_us_listing_not_called_us_stock():
     assert any("米国の上場ではない" in e for e in checks.check_template("今夜の米国株、$KIOXIAの先物が{{f1.change_pct}}。", facts))
     assert not any("米国の上場ではない" in e for e in checks.check_template("今夜の米国株、${{f2.coin}}の先物が{{f2.change_pct}}。", facts))
     assert not any("米国の上場ではない" in e for e in checks.check_template("キオクシア（${{f1.coin}}）の先物が{{f1.change_pct}}。\n米国株の開場前に。", facts))
+
+
+def test_whole_line_in_brackets_is_unwrapped():
+    """12/15 00:18 の深夜の枠の最後の行が「【オラクル（ORCL）の決算発表は米国12/14(月)の取引終了後（日本時間12/15(火)の早朝）。】」だった。"""
+    from aiedit import checks
+    t = "建玉が約5.0億ドル。\n\n【オラクル（ORCL）の決算発表は米国12/14(月)の取引終了後、日本時間12/15(火)の早朝。】"
+    assert checks.tidy_parens(t).endswith("\nオラクル（ORCL）の決算発表は米国12/14(月)の取引終了後、日本時間12/15(火)の早朝。")
+    assert checks.tidy_parens("【いま起きてること】\n本文。") == "【いま起きてること】\n本文。"
