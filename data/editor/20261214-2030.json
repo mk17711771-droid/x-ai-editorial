@@ -2,61 +2,63 @@
   {
     "fact_ids": [
       "f1",
-      "f22",
-      "f11",
-      "f9",
-      "f23"
-    ],
-    "topic_key": "hl:xyz:SOXL:funding_swing",
-    "angle": "オラクル（$ORCL）の決算を前に、半導体3倍ETF（$SOXL）やアジア半導体勢（$SKHX, $KIOXIA）の先物市場で起きている「強気の歪み」を数字で可視化する。",
-    "scores": {
-      "novelty": 20,
-      "interest": 20,
-      "evidence": 20,
-      "utility": 20,
-      "insight": 20
-    },
-    "total": 100,
-    "reason": "最優先の主役であるSOXLと、今夜最大の注目イベントであるオラクル決算を組み合わせ、アジア勢の極端な資金調達率から市場の「構え」を鋭く分析できている。"
-  },
-  {
-    "fact_ids": [
-      "f1",
       "f6",
-      "f4",
       "f18",
-      "f17"
+      "f4",
+      "f2",
+      "f5"
     ],
-    "topic_key": "hl:xyz:SP500:volume_top",
-    "angle": "オラクル（$ORCL）の決算発表が米国12/14(月)の取引終了後に予定される中、S&P500やナスダック100の先物市場（HIP-3）で見られる「ヘッジの売り」と膠着状態を数字で追う。",
+    "topic_key": "hl:xyz:SP500:funding_swing",
+    "angle": "オラクル（ORCL）の決算発表を前に、S&P500先物（$SP500）の資金調達率がマイナスに振れている「市場の警戒感」を1行目の問いから深掘りする。",
     "scores": {
       "novelty": 18,
       "interest": 19,
       "evidence": 20,
       "utility": 18,
-      "insight": 18
+      "insight": 19
     },
-    "total": 93,
-    "reason": "指数を主役に据え、決算前の市場全体のセンチメントを資金調達率のマイナス（ショート優勢）から解説する実用性の高い切り口。"
+    "total": 94,
+    "reason": "最優先の主役（SP500）と、管理者の指示であるオラクル決算前の構えを組み合わせ、1行目の疑問形と具体的なFRの数字を両立させているため。"
   },
   {
     "fact_ids": [
-      "f11",
-      "f9",
       "f1",
-      "f12",
+      "f4",
+      "f17",
+      "f22",
+      "f10",
       "f19"
     ],
-    "topic_key": "hl:xyz:SKHX:funding_extreme",
-    "angle": "SKハイニックス（$SKHX）やキオクシア（$KIOXIA）など、アジア半導体銘柄の先物市場で発生している「年率200%超」の極端なロング過熱から、米国株決算への波及期待を読み解く。",
+    "topic_key": "hl:xyz:XYZ100:funding_swing",
+    "angle": "ハイテク指数先物（$XYZ100）の資金調達率が年率-13.2%と売り優勢な現状を、オラクル決算というAIインフラの重要イベントと結びつけて解説する。",
     "scores": {
-      "novelty": 19,
-      "interest": 16,
+      "novelty": 17,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "指数主役かつ、FRのマイナス幅がSP500より大きく、ハイテク・半導体読者の関心が高い「AI投資の継続性」という文脈に合致するため。"
+  },
+  {
+    "fact_ids": [
+      "f22",
+      "f10",
+      "f9",
+      "f1",
+      "f19"
+    ],
+    "topic_key": "hl:xyz:SOXL:funding_extreme",
+    "angle": "$SOXLの下落に対し、一部の半導体個別銘柄（SKHX, KIOXIA）で極端なロング過熱が起きている「セクター内の需給のねじれ」を主軸にする。",
+    "scores": {
+      "novelty": 16,
+      "interest": 20,
       "evidence": 20,
       "utility": 17,
-      "insight": 19
+      "insight": 18
     },
     "total": 91,
-    "reason": "個別銘柄の極端な数字（FR +219%）をフックに、米国市場外での資金の動きをHyperliquid独自のデータで浮き彫りにしている。"
+    "reason": "半導体読者に最も通じるSOXLを主役にしつつ、SKハイニックス等の異常なFR（+62.8%）という強い歪みを取り上げており、読者の引きが強いため。"
   }
 ]
