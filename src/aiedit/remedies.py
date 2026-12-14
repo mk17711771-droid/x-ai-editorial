@@ -168,7 +168,9 @@ def _cooling(key: str, now: datetime) -> bool:
 
 
 # 効かなかった対策の次の手（同じ指摘に対して、自動で別の対策に替える）
-ALTERNATES = {"follow_push": ["follow_question"], "follow_question": ["follow_push"]}
+# 12/14: フォロワーの2つの対策がどちらも効かなかったときは、表示の山を作る（top_lead）。221件の24時間の記録で
+# プロフィールのクリック率は枠に関係なく0.13〜0.41%とほぼ一定で、クリックは表示の大きい投稿に集まる（866表示で5クリック）
+ALTERNATES = {"follow_push": ["follow_question", "top_lead"], "follow_question": ["follow_push", "top_lead"]}
 
 
 def _activate(key: str, now: datetime, by: str) -> str:

@@ -345,7 +345,12 @@ def targets_progress(now: datetime) -> dict:
     return {"period": f"{start:%m/%d}〜{end:%m/%d}", "avg_impressions": round(sum(totals) / len(totals)) if totals else None,
             "target_impressions": t.get("daily_impressions"), "followers": fl[-1].get("followers") if fl else None,
             "target_followers": t.get("followers"), "days": len(days), "posts_ok_days": posts_ok, "deleted": len(deleted),
-            "days_left": (end - now.date()).days}
+            "max_deleted": t.get("max_deleted"), "days_left": (end - now.date()).days}
+
+
+def _avg_text(p: dict) -> str:
+    """期間が始まったばかりで確定した日がないときは「—」（12/14 新しい期間の前日に None と出ないように）。"""
+    return "—" if p.get("avg_impressions") is None else str(p["avg_impressions"])
 
 
 def watch_growth(now: datetime) -> dict:
@@ -358,12 +363,19 @@ def watch_growth(now: datetime) -> dict:
             need = p["target_followers"] - p["followers"]
             lvl = "red" if p["days_left"] >= 0 and need > max(p["days_left"], 0) * 1 else "yellow"
             f.append((lvl, f"フォロワー {p['followers']}人（目標{p['target_followers']}まで あと{need}人・残り{max(p['days_left'], 0)}日）", "follow_push"))
+        if p.get("max_deleted") is not None and p["deleted"] > int(p["max_deleted"]):
+            # 12/1〜12/14 は削除15件（目標0）。削除の原因はチェックの抜けなので、Claudeの定期点検でチェックを足して直す
+            f.append(("yellow", f"削除 {p['deleted']}件（目標{p['max_deleted']}件まで）", "claude"))
+        if p["days_left"] < 0:
+            # 期間が終わったまま古い目標で点検し続けない（12/14 9時の点検で次の期間を決めた）
+            f.append(("yellow", f"目標の期間（{p['period']}）が終わった。次の期間の目標が未設定", "claude"))
     meets = sorted((store.DATA_DIR / "improve").glob("*-weekly.json")) + sorted((store.DATA_DIR / "improve").glob("*-monthly.json"))
     last = max((m.name[:8] for m in meets), default="")
     if not last or last < (now - timedelta(days=8)).strftime("%Y%m%d"):
         f.append(("yellow", "週次の改善会議が8日以上開かれていない", "claude"))
-    rep = (f"目標（{p['period']}）: 1日の表示の平均 {p['avg_impressions']}/{p['target_impressions']}・"
-           f"フォロワー {p['followers']}/{p['target_followers']}・5件以上の日 {p['posts_ok_days']}/{p['days']}日・削除 {p['deleted']}件") if p else "目標の設定なし"
+    rep = (f"目標（{p['period']}）: 1日の表示の平均 {_avg_text(p)}/{p['target_impressions']}・"
+           f"フォロワー {p['followers']}/{p['target_followers']}・5件以上の日 {p['posts_ok_days']}/{p['days']}日・削除 {p['deleted']}件"
+           + (f"/{p['max_deleted']}件まで" if p.get("max_deleted") is not None else "")) if p else "目標の設定なし"
     return {"report": rep, "findings": f}
 
 
@@ -702,7 +714,7 @@ def compose_report(now: datetime | None = None, rec: dict | None = None) -> list
         lines.append(f"フォロワー {fl[-1]['followers']}人（前日比{fl[-1]['followers'] - fl[-2]['followers']:+d}）")
     p = targets_progress(now)
     if p:
-        lines.append(f"目標（{p['period']}）: 表示の平均 {p['avg_impressions']}/{p['target_impressions']}・フォロワー {p['followers']}/{p['target_followers']}")
+        lines.append(f"目標（{p['period']}）: 表示の平均 {_avg_text(p)}/{p['target_impressions']}・フォロワー {p['followers']}/{p['target_followers']}")
     try:  # noteの数字（定時集計。公開の情報。12/10 管理者の指示: スクショや確認をしなくても数字が分かるように）
         from . import numbers
         snap = next((r for r in reversed(store.read_jsonl("numbers/snapshots.jsonl")) if r.get("note")), None)

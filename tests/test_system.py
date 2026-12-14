@@ -3229,3 +3229,56 @@ def test_nested_parens_flattened():
     from aiedit import checks
     t = "①オラクル（ORCL）の決算発表（米国12/14(月)の取引終了後（日本時間12/15(火)の早朝））"
     assert checks.tidy_parens(t) == "①オラクル（ORCL）の決算発表（米国12/14(月)の取引終了後、日本時間12/15(火)の早朝）"
+
+
+def test_target_period_end_and_deletions_are_flagged(monkeypatch):
+    """12/14 9時: 12/1〜12/14 の目標の期間が終わった。期間が過ぎたまま古い目標で点検し続けない（🟡でClaudeが次の期間を決める）。
+    削除は目標の件数を超えたら🟡（12/1〜12/14 は15件）。期間の前日は表示の平均を「—」と出す（None と出さない）。"""
+    from datetime import datetime
+    from aiedit import departments, store
+    from aiedit.common import JST
+    monkeypatch.setattr(departments, "config", lambda: {"targets": {"from": "2026-12-15", "to": "2026-12-28", "daily_impressions": 750,
+                                                                    "followers": 1245, "posts_per_day": 5, "max_deleted": 1}})
+    store.append_jsonl("followers.jsonl", {"date": "2026-12-14", "followers": 1237})
+    before = departments.watch_growth(datetime(2026, 12, 14, 21, 0, tzinfo=JST))
+    assert "表示の平均 —/750" in before["report"] and "None" not in before["report"]
+    assert not any("期間" in t for _, t, _ in before["findings"])
+    for i in (1, 2):
+        store.write_json(f"drafts/20261216-1215-{i}.json", {"id": f"20261216-1215-{i}", "status": "deleted"})
+    monkeypatch.setattr(departments, "now_utc", lambda: datetime(2026, 12, 17, 9, 0, tzinfo=JST))
+    mid = departments.watch_growth(datetime(2026, 12, 17, 9, 0, tzinfo=JST))
+    assert any("削除 2件（目標1件まで）" in t and fix == "claude" for _, t, fix in mid["findings"])
+    monkeypatch.setattr(departments, "now_utc", lambda: datetime(2026, 12, 29, 9, 0, tzinfo=JST))
+    after = departments.watch_growth(datetime(2026, 12, 29, 9, 0, tzinfo=JST))
+    assert any("期間（12/15〜12/28）が終わった" in t and fix == "claude" for _, t, fix in after["findings"])
+
+
+def test_follower_measures_fall_back_to_top_lead_when_both_failed():
+    """12/14: フォロワーの2つの対策（follow_push・follow_question）がどちらも効かなかったら、表示の山を作る top_lead に替える
+    （プロフィールのクリック率は枠に関係なくほぼ一定で、クリックは表示の大きい投稿に集まる）。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    now = datetime(2026, 12, 16, 18, 0, tzinfo=JST)
+    store.write_json("departments/measure_judgments.json", {
+        f"{k}@x": {"at": (now - timedelta(days=1)).isoformat(), "verdict": "効かなかった", "key": k} for k in ("follow_push", "follow_question")})
+    msg = remedies._activate("follow_push", now, "growth")
+    assert "別の対策に替えた" in msg and "top_lead" in remedies.measures(now)
+
+
+def test_six_week_old_event_resurfacing_is_not_breaking_news(monkeypatch):
+    """12/14 08:46: 「テザー社、バイナンス関連のセキュリティインシデントで15.6億ドル超のUSDTを凍結」（Pluang・TokenPost）が
+    速報の候補になった。実際は10/29 のバイナンスのハックの直後の凍結（6週間前）。30日の検索では古い報道が見つからない → 90日まで探す。"""
+    from datetime import timedelta
+    from aiedit import news_watch
+    from aiedit.common import now_utc
+    old = (now_utc() - timedelta(days=46)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+    seen = []
+
+    def items(q, w, lang="ja"):
+        seen.append(w)
+        return [{"title": "Tether freezes $971M USDT amid suspected Binance hack", "published": old}] if w == "when:90d" and lang == "en" else []
+    monkeypatch.setattr(news_watch.sources, "news_items", items)
+    story = {"story_key": "tether-freezes-1-56b-binance-security", "headline": "テザー社、バイナンス関連のセキュリティインシデントで15.6億ドル超のUSDTを凍結",
+             "summary_ja": ""}
+    assert news_watch._reported_earlier(story) and "when:90d" in seen

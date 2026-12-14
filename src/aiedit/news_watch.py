@@ -388,11 +388,14 @@ def _reported_earlier_en(story: dict) -> bool:
     if len(words) < 3 or not rare or EN_MOVE.search(key):
         return False
     query = " ".join(([rare[0]] + [w for w in words if w != rare[0]])[:3])
-    for it in sources.news_items(query, "when:30d", lang="en"):
-        title = set(re.findall(r"[a-z0-9]+", (it.get("title") or "").lower()))
-        hit = [w for w in words if w in title]
-        if _hours_since(it.get("published")) > STORY_FRESH_HOURS and len(hit) >= 3 and any(w in hit for w in rare):
-            return True
+    # 12/14: 30日だけでは、6週間前の出来事の焼き直し（10/29 バイナンスのハックでテザーが15.6億ドル分を凍結 → 12/14 に Pluang・TokenPost が
+    # 「テザー社、15.6億ドル超のUSDTを凍結」と再び報じ、速報の候補になった）を見つけられない。90日までさかのぼる
+    for window in ("when:30d", "when:90d"):
+        for it in sources.news_items(query, window, lang="en"):
+            title = set(re.findall(r"[a-z0-9]+", (it.get("title") or "").lower()))
+            hit = [w for w in words if w in title]
+            if _hours_since(it.get("published")) > STORY_FRESH_HOURS and len(hit) >= 3 and any(w in hit for w in rare):
+                return True
     return False
 
 
