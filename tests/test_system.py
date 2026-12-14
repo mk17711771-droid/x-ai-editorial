@@ -3282,3 +3282,45 @@ def test_six_week_old_event_resurfacing_is_not_breaking_news(monkeypatch):
     story = {"story_key": "tether-freezes-1-56b-binance-security", "headline": "テザー社、バイナンス関連のセキュリティインシデントで15.6億ドル超のUSDTを凍結",
              "summary_ja": ""}
     assert news_watch._reported_earlier(story) and "when:90d" in seen
+
+
+def test_same_forecast_report_days_later_is_not_new_news(isolated, monkeypatch):
+    """12/14 17:27「グレースケール、ハイパーリキッドの米国展開を2027年と予測」（あたらしい経済）が速報の候補になった。
+    12/10 に発表され 12/11 06:51 に投稿済みの「2027年の見通し」レポートの焼き直し（共通の語が「グレースケール」1つで、同じ出来事と判定できなかった）。"""
+    from datetime import timedelta
+    from aiedit import news_watch
+    from aiedit.common import now_utc
+    t = (now_utc() - timedelta(days=4)).isoformat()
+    old = "グレースケールのザック・パンドル氏、米国の無期限先物が主流になると予測"
+    store.write_json("news_facts.json", [{"key": "news:grayscale-zach-pandl-us-perps-mainstream", "asof": t, "status": "posted",
+                                          "summary": "Grayscaleの調査責任者であるザック・パンドル氏は、米国内における無期限先物市場が2027年に向けて主流になると予測した。",
+                                          "fields": {"headline": old, "who": "Grayscale"}}])
+    store.write_json("news/stories.json", {"grayscale-zach-pandl-us-perps-mainstream": {"at": t, "posts": 1, "posted_or_queued": True,
+                                                                                        "last_post_at": t, "headline": old}})
+    monkeypatch.setattr(news_watch, "triage", lambda *a: [{"story_key": "grayscale-hyperliquid-us-launch-2027",
+                        "headline": "グレースケール、ハイパーリキッドの米国展開を2027年と予測",
+                        "summary_ja": "グレースケールは2027年の見通しで、ハイパーリキッドが米国で利用できるようになると予測した",
+                        "importance": 4, "buzz_fit": 4, "in_scope": True, "fresh": True, "new_development": True,
+                        "sources": ["あたらしい経済", "CoinPost"]}])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_reported_earlier", lambda s: False)
+    out = news_watch.run({"items": [{"title": "グレースケール、ハイパーリキッドの米国展開を2027年と予測", "source": "あたらしい経済"}]})
+    assert not out["actions"] and "grayscale-hyperliquid-us-launch-2027" not in store.read_json("news/stories.json", {})
+    assert [f["story_key"] for f in store.read_jsonl("news/followups.jsonl")] == ["grayscale-zach-pandl-us-perps-mainstream"]
+    # 別の会社の予測は別の出来事。同じ会社でも予測でない発表は same_forecast では結ばない
+    assert not news_watch.same_forecast("ビットワイズ、2027年にビットコイン20万ドルを予測", old)
+    assert not news_watch.same_forecast("グレースケール、HYPEのETFを申請", old)
+    # 20分後の見張りが同じ見出しを別の名前で数えない
+    assert news_watch.same_forecast("グレースケール、ハイパーリキッドの米国展開を2027年と予測", "グレースケール、ハイパーリキッドの米国展開を2027年と予測")
+
+
+def test_ride_topic_has_a_fallback_measure():
+    """12/14 18時: 話題便乗部の🟡（ride_topic は12/12に効かなかった）が「Claudeの点検で別の対策に替える」のまま残った → 自動で top_lead に替える。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    now = datetime(2026, 12, 14, 18, 0, tzinfo=JST)
+    store.write_json("departments/measure_judgments.json", {
+        "ride_topic@x": {"at": (now - timedelta(days=2)).isoformat(), "verdict": "効かなかった", "key": "ride_topic"}})
+    assert "別の対策に替えた" in remedies._activate("ride_topic", now, "topic") and "top_lead" in remedies.measures(now)

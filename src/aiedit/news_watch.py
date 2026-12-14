@@ -231,7 +231,24 @@ ACTOR_ALIASES = [("hyperliquid", "ハイパーリキッド"), ("binance", "バ�
                  ("kraken", "クラーケン"), ("blackrock", "ブラックロック"), ("fidelity", "フィデリティ"), ("ripple", "リップル"),
                  ("tether", "テザー"), ("circle", "サークル"), ("robinhood", "ロビンフッド"), ("frb", "fed", "fomc", "連邦準備"),
                  ("sec", "証券取引委員会"), ("cftc", "商品先物取引委員会"), ("日銀", "日本銀行", "boj"), ("金融庁", "fsa"),
-                 ("trade[xyz]", "tradexyz", "trade.xyz")]
+                 ("trade[xyz]", "tradexyz", "trade.xyz"), ("grayscale", "グレースケール"), ("bitwise", "ビットワイズ"),
+                 ("jpmorgan", "jpモルガン"), ("goldman", "ゴールドマン"), ("standard chartered", "スタンダードチャータード")]
+
+# 予測・見通しのレポート（12/14 17:27「グレースケール、ハイパーリキッドの米国展開を2027年と予測」は、12/10 に発表され
+# 12/11 06:51 に投稿済みの「2027年の見通し」レポートの焼き直し。共通の語が「グレースケール」1つで同じ出来事と判定できなかった）
+FORECAST = re.compile(r"予測|見通し|予想|展望|アウトルック|レポート|報告書|outlook|forecast|predict", re.I)
+
+
+def same_forecast(headline: str, old_text: str) -> bool:
+    """同じ当事者の予測・見通し（同じレポートを数日かけて各社が報じる）。日数の範囲は呼び出し側（SAME_EVENT_DAYS）で絞る。"""
+    if not (FORECAST.search(headline or "") and FORECAST.search(old_text or "")):
+        return False
+    a = _actor(headline).lower()
+    if len(a) < 3:
+        return False
+    low = (old_text or "").lower()
+    names = next((g for g in ACTOR_ALIASES if any(x in a for x in g)), (a,))
+    return any(x in low for x in names)
 
 
 def _actor(headline: str) -> str:
@@ -630,6 +647,8 @@ def run(payload: dict | None = None) -> dict:
                          if not different_listing(s.get("headline", ""), f["fields"].get("headline", ""))
                          and (similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
                               or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
+                                  and same_forecast(s.get("headline", ""), f"{f['fields'].get('headline', '')} {f.get('summary', '')}"))
+                              or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
                                   and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}")
                                   and not (now_utc() - datetime.fromisoformat(f["asof"]) > timedelta(hours=24)
                                            and different_actor(text, f["fields"].get("headline", "")))))), None)
@@ -637,9 +656,11 @@ def run(payload: dict | None = None) -> dict:
                 same = next((k for k, h in handled.items() if h.get("headline")
                              and not different_listing(s.get("headline", ""), h["headline"])
                              and now_utc() - datetime.fromisoformat(h["at"]) < timedelta(days=SAME_EVENT_DAYS)
-                             and same_event(text, h["headline"])
-                             and not (now_utc() - datetime.fromisoformat(h["at"]) > timedelta(hours=24)
-                                      and different_actor(text, h["headline"]))), None)
+                             # 12/14: 20分後の見張りが、同じ見出しの話題を別の名前（-expansion-2027 と -launch-2027）で2回数えた → 見出しの近さでもそろえる
+                             and (similarity(s.get("headline", ""), h["headline"]) >= 0.6 or same_forecast(s.get("headline", ""), h["headline"])
+                                  or (same_event(text, h["headline"])
+                                      and not (now_utc() - datetime.fromisoformat(h["at"]) > timedelta(hours=24)
+                                               and different_actor(text, h["headline"]))))), None)
             if not same:  # 事件（ハッキング・流出など）の後日談は、日がたっても同じ事件の続報として扱う（自動では出さない）
                 same = same_incident(text, known_keys)
             if same:

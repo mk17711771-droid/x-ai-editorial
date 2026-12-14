@@ -171,7 +171,9 @@ def _cooling(key: str, now: datetime) -> bool:
 # 効かなかった対策の次の手（同じ指摘に対して、自動で別の対策に替える）
 # 12/14: フォロワーの2つの対策がどちらも効かなかったときは、表示の山を作る（top_lead）。221件の24時間の記録で
 # プロフィールのクリック率は枠に関係なく0.13〜0.41%とほぼ一定で、クリックは表示の大きい投稿に集まる（866表示で5クリック）
-ALTERNATES = {"follow_push": ["follow_question", "top_lead"], "follow_question": ["follow_push", "top_lead"]}
+# 12/14 18時: 話題に乗る対策（ride_topic）は12/12に「効かなかった」と判定され、次の手がなく「Claudeの点検で替える」のまま残った。
+# 話題の名前を主役にして伸びなかったときは、表示が実証済みの一番通じる名前を主役にする（中央値146、ほか64〜76）
+ALTERNATES = {"follow_push": ["follow_question", "top_lead"], "follow_question": ["follow_push", "top_lead"], "ride_topic": ["top_lead"]}
 
 
 def _activate(key: str, now: datetime, by: str) -> str:
