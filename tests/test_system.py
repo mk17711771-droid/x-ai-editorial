@@ -3382,3 +3382,22 @@ def test_whole_line_in_brackets_is_unwrapped():
     t = "建玉が約5.0億ドル。\n\n【オラクル（ORCL）の決算発表は米国12/14(月)の取引終了後、日本時間12/15(火)の早朝。】"
     assert checks.tidy_parens(t).endswith("\nオラクル（ORCL）の決算発表は米国12/14(月)の取引終了後、日本時間12/15(火)の早朝。")
     assert checks.tidy_parens("【いま起きてること】\n本文。") == "【いま起きてること】\n本文。"
+
+
+def test_listing_story_for_already_listed_market_is_old(monkeypatch):
+    """12/15 02:45「【初】HyperliquidでOpenAI先物が上場、評価額は1.42兆ドル」: io:OAI は前から上場していた（上場後の値上がりの記事）。
+    本当の新規上場（今回の見張りで一覧に加わった銘柄）は通す。"""
+    from aiedit import news_watch, store
+    store.write_json("hl_universe.json", ["io:OAI", "xyz:NVDA"])
+    news_watch._PREV_UNIVERSE.clear()
+    news_watch._PREV_UNIVERSE.update(store.read_json("hl_universe.json", []))
+    assert news_watch._already_listed({"headline": "【初】HyperliquidでOpenAI先物が上場、評価額は1.42兆ドル"})
+    assert not news_watch._already_listed({"headline": "【速報】Hyperliquid、新市場「xyz:KRE」の取引を開始"})
+    assert not news_watch._already_listed({"headline": "OpenAI、新しいモデルを発表", "summary_ja": "Hyperliquidの先物も上昇"})
+    # run() は一覧を更新する前の銘柄と比べる（オンチェーンの新規上場を古い話にしない）
+    monkeypatch.setattr(news_watch, "triage", lambda *a: [])
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch.sources, "news_items", lambda *a, **k: [])
+    news_watch.run({"universe": ["io:OAI", "xyz:NVDA", "xyz:KRE"], "items": [{"title": "Hyperliquid lists xyz:KRE", "source": "onchain"}]})
+    assert "XYZ:KRE" not in {n.upper() for n in news_watch._PREV_UNIVERSE}
+    assert not news_watch._already_listed({"headline": "【速報】Hyperliquid、新市場「KRE」の取引を開始"})

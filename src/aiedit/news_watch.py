@@ -567,9 +567,35 @@ def add_fact(story: dict) -> None:
     store.write_json("news_facts.json", facts)
 
 
+# 上場の報道の確かめ（12/15 02:45「【初】HyperliquidでOpenAI先物が上場、評価額は1.42兆ドル」: io:OAI は前から上場していて、
+# 報道は「上場後に評価額が1.42兆ドルまで上がった」話だった）。未上場企業の名前と、Hyperliquid の銘柄名の対応
+LISTING_WORDS = re.compile(r"上場|取引(を)?開始|取り扱い開始|新市場|リスト|listing|lists|listed|launch", re.I)
+PREIPO_ALIASES = {"openai": ("OAI", "OPENAI"), "オープンai": ("OAI", "OPENAI"), "anthropic": ("ANTH", "ANT"), "アンソロピック": ("ANTH", "ANT"),
+                  "spacex": ("SPCX", "SPACEX"), "スペースx": ("SPCX", "SPACEX"), "xai": ("XAI",)}
+_PREV_UNIVERSE: set[str] = set()
+
+
+def _already_listed(story: dict) -> bool:
+    """Hyperliquid の「上場」の報道なのに、その銘柄が今回の見張りより前から上場の一覧（hl_universe.json）にあれば古い話。
+    本当の新規上場は Worker がオンチェーンで先に見つける（その回の一覧の更新前と比べるので、オンチェーンの新規上場は通る）。"""
+    head = story.get("headline", "")
+    text = f"{head} {story.get('summary_ja', '')}"
+    if not _PREV_UNIVERSE or not LISTING_WORDS.search(head) or not re.search(r"hyperliquid|ハイパーリキッド|hip-3|trade\[?xyz\]?", text, re.I):
+        return False
+    names = {n.split(":")[-1].upper() for n in _PREV_UNIVERSE}
+    cands = {w.upper() for w in re.findall(r"[A-Za-z][A-Za-z0-9]{1,9}", head)} - {"HYPERLIQUID", "HIP", "XYZ", "TRADE", "IPO", "PERP", "DEX"}
+    low = head.lower()
+    for k, v in PREIPO_ALIASES.items():
+        if k in low:
+            cands |= set(v)
+    return bool(cands & names)
+
+
 def run(payload: dict | None = None) -> dict:
     payload = payload or {}
     seen = store.read_json("news/seen.json", {})
+    _PREV_UNIVERSE.clear()
+    _PREV_UNIVERSE.update(store.read_json("hl_universe.json", []) or [])
     result = {"at": now_utc().isoformat(), "new": 0, "stories": [], "actions": []}
 
     if payload.get("flush"):
@@ -680,6 +706,9 @@ def run(payload: dict | None = None) -> dict:
         # 機械の確認: 同じ出来事の報道が3時間より前にすでにあれば、もう速報ではない（11/1 9月発表のKrakenの件を速報扱いした）
         # 予定された発表の結果は、発表の時刻で新しさを決めた（毎月のCPIなどは前月の報道があっても古い話ではない）
         if not s.get("_event") and _reported_earlier(s):
+            continue
+        # 上場の報道なのに、その銘柄は前から上場している（12/15 02:45 OpenAI の先物 io:OAI）
+        if not s.get("_event") and _already_listed(s):
             continue
         # 文中の出来事の時刻（「日本時間午前11時から開始」）が3時間より前なら、もう速報ではない（12/7 17:43 米国株の23時間取引）
         if not s.get("_event") and _event_started_long_ago(s):
