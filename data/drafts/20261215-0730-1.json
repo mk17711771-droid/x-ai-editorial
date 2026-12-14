@@ -1,0 +1,180 @@
+{
+  "id": "20261215-0730-1",
+  "slot_key": "20261215-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-14T22:40:36.225015+00:00",
+  "text": "インテル（$INTC）は前夜の終値が$51.86となり、主要半導体の中で最大の下落幅となる前日比-5.11%を記録した。\n\n【いま起きてること】\n半導体セクター全体で売りが優勢となり、インテルをはじめとする主要銘柄の下落が目立つ一日となった。SOXXやARMも揃って値を下げており、市場全体の警戒感が高まっている。\n\n【数字で見る】米国12/14終値時点\n・インテル（INTC）：終値$51.86（前日比-5.11%）\n・SOXX：終値$129.36（前日比-3.28%）\n・ARM：終値$151.90（前日比-3.22%）\n・エヌビディア（NVDA）：終値$123.62（前日比-3.07%）\n\n【なぜ「歪み」なのか】\nインテルが前日比-5.11%と他社を上回る下落を記録した一方で、SOXXも-3.28%とセクター全体で水準を切り下げている。個別銘柄の調整がセクター全体の重荷となっており、強気姿勢を維持していた買い手側がポジションを再評価せざるを得ない状況っぽい。\n\n【次に見るポイント】\n①INTCの前日比-5.11%という下落トレンドが継続するかどうか\n②半導体指数（SOXX）の価格$129.36付近での攻防\n③関連銘柄への売り波及の広がり",
+  "template": "インテル（$INTC）は前夜の終値が{{f13.price}}となり、主要半導体の中で最大の下落幅となる前日比{{f13.change_pct}}を記録した。\n\n【いま起きてること】\n半導体セクター全体で売りが優勢となり、インテルをはじめとする主要銘柄の下落が目立つ一日となった。SOXXやARMも揃って値を下げており、市場全体の警戒感が高まっている。\n\n【数字で見る】{{f13.asof}}時点\n・インテル（INTC）：終値{{f13.price}}（前日比{{f13.change_pct}}）\n・SOXX：終値{{f5.price}}（前日比{{f5.change_pct}}）\n・ARM（ARM）：終値{{f12.price}}（前日比{{f12.change_pct}}）\n・NVDA：終値{{f6.price}}（前日比{{f6.change_pct}}）\n\n【なぜ「歪み」なのか】\nインテルが前日比{{f13.change_pct}}と他社を上回る下落を記録した一方で、SOXXも{{f5.change_pct}}とセクター全体で水準を切り下げている。個別銘柄の調整がセクター全体の重荷となっており、強気姿勢を維持していた買い手側がポジションを再評価せざるを得ない状況っぽい。\n\n【次に見るポイント】\n①$INTCの前日比{{f13.change_pct}}という下落トレンドが継続するかどうか\n②半導体指数（SOXX）の価格{{f5.price}}付近での攻防\n③関連銘柄への売り波及の広がり",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "stock:INTC:big_move",
+  "angle": "主要半導体の中で前夜最大の下落幅を記録したインテル（$INTC）の終値51.86ドル（前日比-5.11%）に着目。SOXXやARMなどセクター全体の売り波及と、半導体市場が抱える警戒感の広がりを整理する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 84,
+  "fact_ids": [
+    "f13",
+    "f5",
+    "f12",
+    "f6"
+  ],
+  "facts": [
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格51.86, 前日比-5.11%, 前日終値54.65, 高値55.2983, 安値51.78",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$51.86",
+        "change_pct": "-5.11%",
+        "prev_close": "$54.65",
+        "high": "$55.30",
+        "low": "$51.78",
+        "asof": "米国12/14終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 51.86,
+        "change_pct": -5.105,
+        "prev_close": 54.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-14T22:38:32.926151+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格129.36, 前日比-3.28%, 前日終値133.75, 高値136.815, 安値129.25",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$129.36",
+        "change_pct": "-3.28%",
+        "prev_close": "$133.75",
+        "high": "$136.81",
+        "low": "$129.25",
+        "asof": "米国12/14終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 129.36,
+        "change_pct": -3.282,
+        "prev_close": 133.75
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-14T22:38:31.803317+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:ARM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ARM 価格151.9, 前日比-3.22%, 前日終値156.95, 高値162.285, 安値151.58",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$151.90",
+        "change_pct": "-3.22%",
+        "prev_close": "$156.95",
+        "high": "$162.28",
+        "low": "$151.58",
+        "asof": "米国12/14終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 151.9,
+        "change_pct": -3.218,
+        "prev_close": 156.95
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-14T22:38:32.858464+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格123.62, 前日比-3.07%, 前日終値127.53, 高値129.67, 安値123.54",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$123.62",
+        "change_pct": "-3.07%",
+        "prev_close": "$127.53",
+        "high": "$129.67",
+        "low": "$123.54",
+        "asof": "米国12/14終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 123.62,
+        "change_pct": -3.066,
+        "prev_close": 127.53
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-14T22:38:31.905204+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2132606719536582812",
+  "posted_at": "2026-12-14T22:40:38.757204+00:00"
+}
