@@ -3140,6 +3140,10 @@ def test_noni_naze_first_line_rejected():
     facts = {"f1": {"kind": "hl", "category": "hip3_top", "fields": {"symbol": "NVDA", "change_pct": "-0.05%", "oi": "約4.0億ドル", "oi_change_pct": "-0.3%"}}}
     errs = checks.check_template("エヌビディア（${{f1.symbol}}）の価格が{{f1.change_pct}}と膠着してるのに、なぜ建玉{{f1.oi}}は動かないのか。", facts)
     assert any("対比の問い" in e for e in errs)
+    # 12/14 21:44「ビットコインが下落する局面で、なぜ$HYPEの建玉は+3.7%増えているのか？」
+    errs = checks.check_template("ビットコインが下落する局面で、なぜ${{f1.symbol}}の建玉は{{f1.oi_change_pct}}増えているのか？", facts)
+    assert any("対比の問い" in e for e in errs)
+    assert not any("対比の問い" in e for e in checks.check_template("${{f1.symbol}}の建玉はなぜ24時間で{{f1.oi_change_pct}}？", facts))
 
 
 def test_week_ahead_fact_on_weekend_evening():
