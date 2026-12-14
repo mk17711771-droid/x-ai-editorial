@@ -3330,3 +3330,32 @@ def test_ride_topic_has_a_fallback_measure():
         f"{k}@x": {"at": (now - timedelta(days=2)).isoformat(), "verdict": "効かなかった", "key": k} for k in ("ride_topic", "top_lead")})
     assert "別の対策に替えた" in remedies._activate("ride_topic", now, "topic") and "topic_mention" in remedies.measures(now)
     assert "話題の名前" in remedies.measure_notes(now)
+
+
+def test_event_first_candidate_is_not_skipped_as_recent(monkeypatch):
+    """12/14 20:47: 1つ目の材料が予定（オラクルの決算・銘柄なし）の候補は主役が「」になり、1巡目で1件失敗すると「」が避ける銘柄に入って、
+    2巡目と短文の書き直しで同じ形の候補がすべて「直近に投稿済み」で飛ばされ、夜の長文の枠を落とした。予定の材料には短い event・when を付ける。"""
+    from datetime import datetime
+    from aiedit import checks, events, pipeline
+    from aiedit.common import JST
+    facts = {"f1": {"fields": {"headline": "オラクル（ORCL）の決算発表は日本時間12/15(火)午前6時5分"}},
+             "f9": {"fields": {"symbol": "xyz:KIOXIA", "coin": "KIOXIA"}}}
+    assert pipeline._cand_symbol({"fact_ids": ["f1", "f9"]}, facts) == "KIOXIA"
+    assert pipeline._cand_symbol({"fact_ids": ["f1"]}, facts) == ""
+    tried: set = set()
+    calls = []
+    monkeypatch.setattr(pipeline, "run_writer", lambda slot, cand, fb: calls.append(cand["topic_key"]) or None)
+    cfg = {"limits": {"max_candidates_per_slot": 3}}
+    cands = [{"topic_key": "a", "fact_ids": ["f1"]}, {"topic_key": "b", "fact_ids": ["f1"]}]
+    pipeline._write_drafts({"id": "2030"}, cands, "k", 1, facts, set(), set(), tried, cfg)
+    assert "" not in tried and calls == ["a", "b"]
+    calls.clear()
+    pipeline._write_drafts({"id": "2030"}, cands, "k", 1, facts, set(), set(tried), tried, cfg)  # 2巡目（1巡目の失敗を避ける）
+    assert calls == ["a", "b"]
+    monkeypatch.setattr(events, "active", lambda now=None: [{"key": "earnings-orcl-2026-12-14", "name": "オラクル（ORCL）の決算発表",
+                                                             "at": "2026-12-15T06:05:00+09:00", "who": "オラクル（ORCL）"}])
+    f = events.context_facts(datetime(2026, 12, 14, 20, 0, tzinfo=JST))[0]
+    assert f["fields"]["event"] == "オラクル（ORCL）の決算発表" and f["fields"]["when"]
+    ok = {"f1": {"kind": "hl", "category": "breaking_news", "fields": f["fields"]}}
+    assert not any("埋め込んで" in e for e in checks.check_template("{{f1.event}}を前に、先物の建玉が動いている。", ok))
+    assert any("埋め込んで" in e for e in checks.check_template("{{f1.headline}}を前に、先物の建玉が動いている。", ok))

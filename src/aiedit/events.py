@@ -62,7 +62,9 @@ def context_facts(now: datetime | None = None) -> list[dict]:
             "asof": (now or now_utc()).isoformat(), "expires_at": _at(e).isoformat(),
             "first_reported_at": str(e.get("announced_at") or "2026-01-01T00:00:00Z"),
             "summary": f"{e['name']}が{when}に予定されている（{e.get('detail', '')}）。結果はまだ出ていない。",
+            # event・when は文の途中で使える短い言葉（12/14 20:47 の長文が「{{headline}}後の〜」と見出しを文に埋め込み、全案破棄で枠を落とした）
             "fields": {"headline": f"{e['name']}は{when}", "what": f"{e['name']}が{when}に予定されている（{e.get('detail', '')}）",
+                       "event": e["name"], "when": when,
                        "status": "予定（結果は未発表）", "who": e.get("who", "")},
             "raw": {}, "source": e.get("source", {}), "refresh": None, "confidence": "confirmed",
         })

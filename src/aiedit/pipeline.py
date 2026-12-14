@@ -640,11 +640,14 @@ def moved_again_syms(facts: list[dict], used: dict[str, float] | None = None) ->
 
 
 def _cand_symbol(cand: dict, facts_by_id: dict[str, dict]) -> str:
-    """候補の主役の銘柄（1つ目の材料の銘柄）。"""
-    for fid in cand.get("fact_ids", [])[:1]:
+    """候補の主役の銘柄（銘柄のある最初の材料の銘柄）。
+    12/14 20:47: 1つ目の材料が予定（オラクルの決算。銘柄なし）の候補は主役が「」になり、1巡目で1件失敗すると「」が避ける銘柄に入って、
+    2巡目と短文の書き直しで同じ形の候補がすべて「直近に投稿済み」として飛ばされ、夜の長文の枠を落とした。"""
+    for fid in cand.get("fact_ids", []):
         f = facts_by_id.get(fid) or {}
         sym = (f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or ""
-        return str(sym).split(":")[-1].lstrip("$")
+        if sym:
+            return str(sym).split(":")[-1].lstrip("$")
     return ""
 
 
@@ -856,11 +859,13 @@ def _write_drafts(slot: dict, cands: list[dict], key: str, seq: int, facts_by_id
         if cand.get("topic_key") in recent_topics:
             log.info("候補 %s は直近に投稿済みの話題なので飛ばします", cand.get("topic_key"))
             continue
-        if slot["id"] != "news" and _cand_symbol(cand, facts_by_id) in recent_syms:
+        sym = _cand_symbol(cand, facts_by_id)
+        if slot["id"] != "news" and sym and sym in recent_syms:
             # 主役の銘柄を直近に出している候補は、書かせる前に飛ばす（11/3 23時 $SKHXの案を何度も書かせて枠を落とした）
             log.info("候補 %s は主役の銘柄を直近に投稿済みなので飛ばします", cand.get("topic_key"))
             continue
-        tried_syms.add(_cand_symbol(cand, facts_by_id))
+        if sym:
+            tried_syms.add(sym)
         w = run_writer(slot, cand, facts_by_id)
         if not w:
             continue
@@ -969,7 +974,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     checks.MOVED_AGAIN_SYMS.clear()
     checks.MOVED_AGAIN_SYMS.update(moved_again_syms(list(facts_by_id.values()), used_moves))
     stale = lambda c: not moved_again(lead(c), used_moves) and (  # noqa: E731
-        c.get("topic_key") in recent_topics or (slot["id"] != "news" and _cand_symbol(c, facts_by_id) in recent_syms))
+        c.get("topic_key") in recent_topics or (slot["id"] != "news" and (_cand_symbol(c, facts_by_id) or "-") in recent_syms))
     if cands and all(stale(c) for c in cands):
         log.info("候補がすべて直近に投稿済みの話題・銘柄なので、編集をやり直します")
         all_cands = run_editor(slot, facts, exclude=recent_topics,
