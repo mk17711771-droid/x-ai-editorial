@@ -3492,3 +3492,13 @@ def test_top_name_big_move_candidate_is_added_when_editor_missed_it():
     small = {**facts, "f2": {**facts["f2"], "raw": {"change_pct": -1.2}}}
     assert pipeline.add_top_move_candidate(cands, small, slot, 80) == cands  # 小さい動きは足さない
     assert pipeline.add_top_move_candidate(cands, facts, {"id": "news", "kind": "hl"}, 80) == cands  # 速報枠は対象外
+
+
+def test_open_interest_level_alone_in_first_line_is_rejected():
+    """12/15 14時の分析: 1行目が建玉の水準だけ（「$SP500の先物建玉、週末なのに約4.8億ドルも入ってるな」）は一番通じる名前でも39〜81表示。"""
+    bad = "$SP500の先物建玉、週末なのに約4.8億ドルも入ってるな。\n\n12:18時点で資金調達率は年率+10.9%。"
+    assert any("建玉の水準" in e for e in checks.check_text(bad, "hl:xyz:SP500:hip3_top"))
+    ok = "今夜の米国株開場前、$SOXL先物の建玉が24時間で+57.5%と急増している。\n\n建玉は約3,400万ドル。"
+    assert not any("建玉の水準" in e for e in checks.check_text(ok, "hl:xyz:SOXL:oi_change"))
+    news = "【速報】Hyperliquid、新市場の建玉が約1億ドルに\n\n取引開始から1日で到達した。"
+    assert not any("建玉の水準" in e for e in checks.check_text(news, "news:x"))
