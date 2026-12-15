@@ -1,0 +1,74 @@
+{
+  "id": "20261215-2300-5",
+  "slot_key": "20261215-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-15T15:23:29.097829+00:00",
+  "text": "エヌビディア（$NVDA）の先物が24時間で-5.87%の下落を記録してる。\n\n00:20時点で価格は$120.97、建玉は約3.7億ドル。\n24時間変化率は-3.3%で、出来高は約2.0億ドル。\n資金調達率は年率+5.8%と大きな偏りは見られない。\n\n今夜の米国市場オープンを前に、ポジションの整理が少しずつ進んでるっぽいな。",
+  "template": "エヌビディア（$NVDA）の先物が24時間で{{f26.change_pct}}の下落を記録してる。\n\n{{f26.asof_short}}で価格は{{f26.price}}、建玉は{{f26.oi}}。\n24時間変化率は{{f26.oi_change_pct}}で、出来高は{{f26.volume}}。\n資金調達率は年率{{f26.funding_annual}}と大きな偏りは見られない。\n\n今夜の米国市場オープンを前に、ポジションの整理が少しずつ進んでるっぽいな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NVDA:hip3_top",
+  "angle": "今夜の米国株、エヌビディア（$NVDA）の先物はなぜ24時間で-5.87%と沈んでいるのか？",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-5.87%, 価格120.97, 建玉370430137USD, 24時間出来高200253739USD, 資金調達率(年率)+5.8%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$120.97",
+        "change_pct": "-5.87%",
+        "oi": "約3.7億ドル",
+        "volume": "約2.0億ドル",
+        "funding_annual": "+5.8%",
+        "asof": "日本時間12/16(水) 00:20時点",
+        "asof_short": "00:20時点",
+        "oi_change_pct": "-3.3%"
+      },
+      "raw": {
+        "mark": 120.97,
+        "change_pct": -5.875,
+        "oi_usd": 370430137,
+        "vol_usd": 200253739,
+        "funding_annual_pct": 5.83,
+        "oi_change_pct": -3.26
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-15T15:20:42.795670+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite"
+}
