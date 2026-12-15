@@ -1,0 +1,103 @@
+{
+  "id": "20261216-0730-2",
+  "slot_key": "20261216-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "superseded",
+  "created_at": "2026-12-15T22:35:49.330506+00:00",
+  "text": "米国市場でコインベース（$COIN）の株価が前日比-4.64%と急落した。\n\n【市況の動き】\n暗号資産関連銘柄に売りが集中し、コインベース（COIN）やロビンフッド（HOOD）が揃って大きく値を下げた。市場全体のリスク回避姿勢が暗号資産インフラ企業へ影響を与えている。\n\n【数字で見る】米国12/15終値時点\n・コインベース（COIN）：終値$90.30（前日比-4.64%）\n・ロビンフッド（HOOD）：終値$63.93（前日比-4.51%）\n\n【構造的な歪み】\nコインベースが前日比-4.64%、ロビンフッドが前日比-4.51%と、暗号資産取扱大手が同時に売られた。高値$94.40から安値$88.85まで価格を下げる展開がみられ、上値の重さが際立つ。関連銘柄全般に及ぶ下げは、市場参加者のポジション手仕舞いが背景にある可能性があると見ている。\n\n【次に見るポイント】\n① コインベースの株価$90.30付近での攻防\n② ロビンフッドの前日比-4.51%からの回復力\n③ 暗号資産市場へのボラティリティ波及の有無",
+  "template": "米国市場でコインベース（${{f20.symbol}}）の株価が前日比{{f20.change_pct}}と急落した。\n\n【市況の動き】\n暗号資産関連銘柄に売りが集中し、コインベース（${{f20.symbol}}）やロビンフッド（${{f21.symbol}}）が揃って大きく値を下げた。市場全体のリスク回避姿勢が暗号資産インフラ企業へ影響を与えている。\n\n【数字で見る】{{f20.asof}}時点\n・コインベース（${{f20.symbol}}）：終値{{f20.price}}（前日比{{f20.change_pct}}）\n・ロビンフッド（${{f21.symbol}}）：終値{{f21.price}}（前日比{{f21.change_pct}}）\n\n【構造的な歪み】\nコインベースが前日比{{f20.change_pct}}、ロビンフッドが前日比{{f21.change_pct}}と、暗号資産取扱大手が同時に売られた。高値{{f20.high}}から安値{{f20.low}}まで価格を下げる展開がみられ、上値の重さが際立つ。関連銘柄全般に及ぶ下げは、市場参加者のポジション手仕舞いが背景にある可能性があると見ている。\n\n【次に見るポイント】\n① コインベースの株価{{f20.price}}付近での攻防\n② ロビンフッドの前日比{{f21.change_pct}}からの回復力\n③ 暗号資産市場へのボラティリティ波及の有無",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:COIN:big_move",
+  "angle": "前夜の米国市場でコインベース（$COIN）が-4.64%、ロビンフッド（$HOOD）が-4.51%と暗号資産関連銘柄がそろって大きく売られた異変に着目し、ハイテク・暗号資産市場全体のボラティリティ波及を追う。",
+  "scores": {
+    "novelty": 17,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 81,
+  "fact_ids": [
+    "f20",
+    "f21"
+  ],
+  "facts": [
+    {
+      "key": "stock:COIN:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】COIN 価格90.3, 前日比-4.64%, 前日終値94.69, 高値94.4, 安値88.85",
+      "fields": {
+        "symbol": "COIN",
+        "price": "$90.30",
+        "change_pct": "-4.64%",
+        "prev_close": "$94.69",
+        "high": "$94.40",
+        "low": "$88.85",
+        "asof": "米国12/15終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 90.3,
+        "change_pct": -4.636,
+        "prev_close": 94.69
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "COIN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-15T22:33:10.105449+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "stock:HOOD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】HOOD 価格63.93, 前日比-4.51%, 前日終値66.95, 高値67.86, 安値63.9",
+      "fields": {
+        "symbol": "HOOD",
+        "price": "$63.93",
+        "change_pct": "-4.51%",
+        "prev_close": "$66.95",
+        "high": "$67.86",
+        "low": "$63.90",
+        "asof": "米国12/15終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 63.93,
+        "change_pct": -4.511,
+        "prev_close": 66.95
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "HOOD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/HOOD"
+      },
+      "asof": "2026-12-15T22:33:10.219214+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
