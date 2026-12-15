@@ -1,0 +1,106 @@
+{
+  "id": "20261215-news1528-1",
+  "slot_key": "20261215-news1528",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-15T06:28:39.689837+00:00",
+  "text": "$BTCの24時間出来高、約36.3億ドルに到達。\n\n「ビットコインが4万5000ドル台を割り込む」後の動きがかなり激しいな。\n価格は$44,096で-7.10%の下落だけど、建玉は+0.3%とほぼ動いてない。\n投げ売りというより、まだポジションを抱えたまま耐えてる人が多そうだ。",
+  "template": "${{f2.symbol}}の24時間出来高、{{f2.volume}}に到達。\n\n「{{f1.headline}}」後の動きがかなり激しいな。\n価格は{{f2.price}}で{{f2.change_pct}}の下落だけど、建玉は{{f2.oi_change_pct}}とほぼ動いてない。\n投げ売りというより、まだポジションを抱えたまま耐えてる人が多そうだ。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:bitcoin-45k-break-dec-2026",
+  "angle": "ビットコインはなぜ24時間で-7.10%と急落したのか？マクロ経済の逆風を受けて下落し、価格は44,096.5ドル、24時間の出来高は約36.3億ドルに到達している。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "news:bitcoin-45k-break-dec-2026",
+      "kind": "hl",
+      "asof": "2026-12-15T06:27:01.462762+00:00",
+      "expires_at": "2026-12-16T18:27:01.462775+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-15T04:43:00Z",
+      "summary": "ドル高の進行や中国の景気減速への懸念が重なり、ビットコインが4万5000ドル台を割り込んで下落した。マクロ経済の逆風を受けて暗号資産市場全体でボラティリティが高まっている。",
+      "fields": {
+        "headline": "ビットコインが4万5000ドル台を割り込む",
+        "what": "ドル高と中国景気減速の重なりによりビットコインが4万5000ドルを下抜け",
+        "status": "確定",
+        "who": "Bitcoin"
+      },
+      "raw": {},
+      "source": {
+        "name": "BigGo ファイナンス・CryptoTicker.io・CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNeWNKVzZJZHY3NHJFdld3RGpjVWFaTUpMd3RyY3l4N1RQb3RaSDdJbFR1alp1NXA3RG16Y1d5OHBNcWRyX2VTWEZDZWhDeVpiUFJkZk5aaUY3MlRkRlk4SExzcnlNTlpjR21ZSkJxVWZodC1QZ29aSVdScGJkWlFXM05zR3N0a1c3RVZVUHFYemx5RVZpcmZSVnR5RmdVd2F1V2xjSWxtU2N1YWlaU2M3UXlSNl9OMEktMUZaODQzVFJHbExUQ2pwT1BsTGNSb0k2NHBvS1VQSGlibDQ"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-7.10%, 価格44096.5, 建玉2025655127USD, 24時間出来高3631714127USD, 資金調達率(年率)-5.9%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$44,096",
+        "change_pct": "-7.10%",
+        "oi": "約20.3億ドル",
+        "volume": "約36.3億ドル",
+        "funding_annual": "-5.9%",
+        "asof": "日本時間12/15(火) 15:28時点",
+        "asof_short": "15:28時点",
+        "oi_change_pct": "+0.3%"
+      },
+      "raw": {
+        "mark": 44096.5,
+        "change_pct": -7.099,
+        "oi_usd": 2025655127,
+        "vol_usd": 3631714127,
+        "funding_annual_pct": -5.9,
+        "oi_change_pct": 0.27
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-15T06:28:14.827478+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BigGo ファイナンス・CryptoTicker.io・CoinDesk",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNeWNKVzZJZHY3NHJFdld3RGpjVWFaTUpMd3RyY3l4N1RQb3RaSDdJbFR1alp1NXA3RG16Y1d5OHBNcWRyX2VTWEZDZWhDeVpiUFJkZk5aaUY3MlRkRlk4SExzcnlNTlpjR21ZSkJxVWZodC1QZ29aSVdScGJkWlFXM05zR3N0a1c3RVZVUHFYemx5RVZpcmZSVnR5RmdVd2F1V2xjSWxtU2N1YWlaU2M3UXlSNl9OMEktMUZaODQzVFJHbExUQ2pwT1BsTGNSb0k2NHBvS1VQSGlibDQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2132724509656383982",
+  "posted_at": "2026-12-15T06:28:42.116517+00:00"
+}
