@@ -933,9 +933,9 @@ def test_news_same_event_and_list_triage(isolated, monkeypatch):
     from aiedit import news_watch
     assert news_watch.same_event("バイナンスで出金を一時停止 影響額は約63億ドル", "バイナンスで史上最大規模の63億ドルハッキング")
     assert not news_watch.same_event("Hyperliquidで新しい市場が上場", "Hyperliquidの建玉が過去最高 HYPE")
-    monkeypatch.setattr(news_watch.llm, "generate_json", lambda *a, **k: [{"story_key": "x"}, "bad"])
+    monkeypatch.setattr(news_watch.llm, "generate_json", lambda *a, **k: [{"story_key": "x", "headline": "h"}, "bad"])
     monkeypatch.setattr(news_watch.store, "read_json", lambda *a, **k: [])
-    assert news_watch.triage([], [], None) == [{"story_key": "x"}]
+    assert news_watch.triage([], [], None) == [{"story_key": "x", "headline": "h"}]
 
 
 def test_news_slot_ignores_skipped_facts(isolated):
@@ -3502,3 +3502,38 @@ def test_open_interest_level_alone_in_first_line_is_rejected():
     assert not any("建玉の水準" in e for e in checks.check_text(ok, "hl:xyz:SOXL:oi_change"))
     news = "【速報】Hyperliquid、新市場の建玉が約1億ドルに\n\n取引開始から1日で到達した。"
     assert not any("建玉の水準" in e for e in checks.check_text(news, "news:x"))
+
+
+def test_news_triage_story_without_headline_does_not_crash(monkeypatch):
+    """12/15 16:45 予備のモデルが headline のない話題を返し、add_fact で KeyError になって速報の見張りが止まった。"""
+    from aiedit import news_watch
+    monkeypatch.setattr(llm, "generate_json", lambda *a, **k: {"stories": [
+        {"story_key": "a", "fields": {"headline": "見出しは fields だけ"}, "importance": 4},
+        {"story_key": "b", "importance": 5},  # 見出しがどこにもない → 捨てる
+        {"headline": "story_key がない"},
+        "壊れた行",
+    ]})
+    got = news_watch.triage([], [], None)
+    assert [s["story_key"] for s in got] == ["a"] and got[0]["headline"] == "見出しは fields だけ"
+    news_watch.add_fact({"story_key": "c", "fields": {"headline": "【速報】fields の見出し"}, "sources": []})
+    facts = store.read_json("news_facts.json", [])
+    assert facts[-1]["fields"]["headline"] == "fields の見出し" and facts[-1]["summary"] == "fields の見出し"
+
+
+def test_price_level_story_is_confirmed_by_hyperliquid_price():
+    """12/15 13:43 のBTCの4万5000ドル割れを、報道が2社そろうまで待って106分遅れで投稿した。価格の節目は Hyperliquid の価格で確かめる。"""
+    from aiedit import news_watch
+    mids = {"BTC": "44096.0", "ETH": "1425.0", "HYPE": "59.3"}
+    assert news_watch._price_level("ビットコインが4万5000ドル台を割り込む") == 45000
+    assert news_watch._price_level("Bitcoin falls below $45K") == 45000
+    assert news_watch._price_level("イーサリアムが1,500ドルを割る") == 1500
+    assert news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドル台を割り込む"}, mids)
+    assert news_watch._price_level_confirmed({"headline": "Bitcoin slips under $45,000 as dollar strengthens"}, mids)
+    assert not news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドルを突破"}, mids)  # 今の価格と合わない
+    assert not news_watch._price_level_confirmed({"headline": "ビットコインが10万ドル割れ"}, mids)  # 節目から遠い
+    assert not news_watch._price_level_confirmed({"headline": "ビットコイン、ETFに5億ドルの流入"}, mids)  # 価格の節目の話ではない
+    assert news_watch._price_level_confirmed({"headline": "HYPEが60ドルを割り込む"}, mids)
+    s = {"headline": "ビットコインが4万5000ドル台を割り込む", "sources": ["Pluang"]}
+    assert not news_watch._verified(s)
+    s["sources"].append("Hyperliquidの価格（オンチェーン）")
+    assert news_watch._verified(s)

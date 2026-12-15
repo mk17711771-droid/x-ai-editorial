@@ -212,8 +212,26 @@ def triage(new: list[dict], context: list[dict], hype_1h: float | None, focus: d
                    "見出し（headline・fields.headline）には、報道の見出しにある結果の数字を入れてください（自分で計算しない）。")
     out = llm.generate_json(system, json.dumps(payload, ensure_ascii=False), fast=True)
     if isinstance(out, list):  # AIが {"stories": [...]} ではなく配列だけを返すことがある（10/30 20:46に停止）
-        return [s for s in out if isinstance(s, dict)]
-    return [s for s in out.get("stories", []) if isinstance(s, dict)]
+        return _usable_stories(out)
+    return _usable_stories(out.get("stories", []))
+
+
+def _usable_stories(items: list) -> list[dict]:
+    """AIの答えの形をそろえる。見出し（headline）が上にない話題は fields の見出しで補い、どちらもなければ捨てる。
+    12/15 16:45 予備のモデル（3.5-flash-lite）が headline のない話題を返し、add_fact の story["headline"] で KeyError になり、
+    速報の見張りが1回止まった。"""
+    out = []
+    for s in items if isinstance(items, list) else []:
+        if not isinstance(s, dict):
+            continue
+        fields = s.get("fields") if isinstance(s.get("fields"), dict) else {}
+        head = str(s.get("headline") or fields.get("headline") or "").strip()
+        if not head or not s.get("story_key"):
+            log.info("見出しか story_key のない話題を捨てます: %s", str(s)[:120])
+            continue
+        s["headline"] = head
+        out.append(s)
+    return out
 
 
 # どの話題にも出てくる語（同じ出来事かの判定には使わない）
@@ -529,6 +547,51 @@ def _verified(story: dict) -> bool:
     return len(outlets) >= 2
 
 
+PRICE_COINS = {"BTC": r"ビットコイン|BTC|Bitcoin", "ETH": r"イーサリアム|イーサ|ETH|Ether", "SOL": r"ソラナ|SOL|Solana",
+               "HYPE": r"HYPE|ハイプ"}
+PRICE_DOWN = re.compile(r"割れ|割り込|下回|を切|下抜け|below|falls? under|drops? under|slips? under", re.I)
+PRICE_UP = re.compile(r"突破|超え|上回|回復|台に乗|above|tops|surpass|breaks? \$", re.I)
+
+
+def _price_level(text: str) -> float | None:
+    """見出しの価格の節目（「4万5000ドル」「4.5万ドル」「$45,000」「$45K」）。"""
+    m = re.search(r"([0-9]+(?:\.[0-9]+)?)万([0-9]{1,4})?\s*ドル", text)
+    if m:
+        return float(m.group(1)) * 10000 + float(m.group(2) or 0)
+    m = re.search(r"\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kK])?|([0-9][0-9,]*(?:\.[0-9]+)?)\s*ドル", text)
+    if m:
+        num = float((m.group(1) or m.group(3)).replace(",", ""))
+        return num * 1000 if m.group(2) else num
+    return None
+
+
+def _price_level_confirmed(story: dict, mids: dict | None = None) -> bool:
+    """「ビットコインが4万5000ドル割れ」のような価格の節目の話題は、Hyperliquid の今の価格（こちらが直接取る一次情報）で確かめる。
+    12/15 13:43 に出たBTCの4万5000ドル割れを、報道が2社そろうのを待って15:28に投稿した（106分の遅れ）。"""
+    head = str(story.get("headline", ""))
+    up, down = bool(PRICE_UP.search(head)), bool(PRICE_DOWN.search(head))
+    if up == down:
+        return False
+    coin = next((c for c, pat in PRICE_COINS.items() if re.search(pat, head)), None)
+    level = _price_level(head)
+    if not coin or not level:
+        return False
+    if mids is None:
+        try:
+            from .collect_hyperliquid import _info
+            mids = _info({"type": "allMids"})
+        except Exception as e:  # noqa: BLE001  取れなければ報道の裏取りを待つ
+            log.info("Hyperliquidの価格を取得できません: %s", e)
+            return False
+    try:
+        px = float((mids or {}).get(coin))
+    except (TypeError, ValueError):
+        return False
+    if not 0.85 * level <= px <= 1.15 * level:  # 節目から遠い（読み取りの誤り・別の通貨）ときは使わない
+        return False
+    return px < level if down else px > level
+
+
 def _notify(story: dict, action: str) -> None:
     line.notify(f"🚨 速報をキャッチ（{'確認済み' if _verified(story) else '確認中'}）\n\n{story['headline']}\n\n"
                 f"{story.get('summary_ja', '')[:400]}\n\n出典: {'・'.join(story.get('sources', [])[:4])}\n→ {action}")
@@ -579,13 +642,14 @@ def add_fact(story: dict) -> None:
     if any(f["key"] == key for f in facts):
         return
     fields = {k: v for k, v in (story.get("fields") or {}).items() if isinstance(v, str) and v}
-    fields.setdefault("headline", story["headline"])
+    if not fields.get("headline"):
+        fields["headline"] = story.get("headline", "")
     fields["headline"] = own_headline(fields["headline"])
     facts.append({
         "key": key, "kind": "hl", "asof": now_utc().isoformat(),
         "expires_at": (now_utc() + timedelta(hours=36)).isoformat(), "status": "pending",
         "first_reported_at": story.get("first_reported_at") or now_utc().isoformat(),
-        "summary": story.get("summary_ja", story["headline"]), "fields": fields, "raw": {},
+        "summary": story.get("summary_ja") or fields["headline"], "fields": fields, "raw": {},
         "source": {"name": "・".join(story.get("sources", [])[:4]), "url": story.get("url", "")},
     })
     store.write_json("news_facts.json", facts)
@@ -759,6 +823,9 @@ def run(payload: dict | None = None) -> dict:
         if not s.get("story_key") or not hot or s.get("in_scope") is False or s.get("fresh") is False or individual:
             continue
         prev = handled.get(s["story_key"], {})
+        if not _verified(s) and _price_level_confirmed(s):
+            s["sources"] = list(s.get("sources") or []) + ["Hyperliquidの価格（オンチェーン）"]
+            log.info("価格の節目の話題を Hyperliquid の価格で確かめました: %s", s.get("headline"))
         verified = _verified(s)
         posts = prev.get("posts", 1 if prev.get("posted_or_queued") else 0)
         if posts:
