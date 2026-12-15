@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T00:07:27.479322+00:00",
-  "at_jst": "12/15 09:07",
+  "at": "2026-12-15T00:27:29.365846+00:00",
+  "at_jst": "12/15 09:27",
   "departments": [
     {
       "id": "scout",
@@ -16,46 +16,28 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "red",
-      "report": "今日の速報 1件（ネットに出てから投稿まで 平均16分）",
-      "findings": [
-        {
-          "level": "red",
-          "text": "速報の仕組みの異常: announced_not_posted",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（12時台）で原因を直して仕組みにする"
-        }
-      ],
-      "red_since": "2026-12-15T06:50:51.085844+09:00",
-      "auto": [
-        "Claudeの定期点検（12時台）で原因を直して仕組みにする"
-      ]
+      "status": "green",
+      "report": "今日の速報 1件（ネットに出てから投稿まで 平均16分）・直した指摘: 12/15 06:27 オラクル決算の結果を拾ったが、材料にORCLの数字がなく（xyz:ORCLは上場）NVDA・SO",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
-      "status": "yellow",
-      "report": "今日の投稿 3件（主役: SP500・INTC）・一番通じる主役 1件・チェックで破棄した案 126件",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "SOXLが-9.85%（24時間）と大きく動いているのに、今日まだ主役にしていない",
-          "fix": "top_lead",
-          "auto": "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（12時台）で別の対策に替える"
-        }
-      ],
+      "status": "green",
+      "report": "今日の投稿 3件（主役: SP500・INTC）・一番通じる主役 1件・チェックで破棄した案 126件・直した指摘: 12/15 07:40 編集長がSOXL -9.85%を候補にせずINTCが主役に。一番通じる名前が±5%以上動いたら候",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（12時台）で別の対策に替える"
-      ]
+      "auto": []
     },
     {
       "id": "review",
       "name": "校閲部",
       "watcher": "品質の見張り",
       "status": "green",
-      "report": "削除 12件（7日）・今日見つけたミスを仕組みにした件数 5件",
+      "report": "削除 12件（7日）・今日見つけたミスを仕組みにした件数 7件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -173,7 +155,7 @@
       "name": "実験部",
       "watcher": "判定の見張り",
       "status": "green",
-      "report": "試している最中 8件・判定待ちを過ぎたもの 0件",
+      "report": "試している最中 9件・判定待ちを過ぎたもの 0件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -193,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡3部署・自動の対処 4件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
