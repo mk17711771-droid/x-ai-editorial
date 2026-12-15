@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T09:07:30.075443+00:00",
-  "at_jst": "12/15 18:07",
+  "at": "2026-12-15T09:26:03.790946+00:00",
+  "at_jst": "12/15 18:26",
   "departments": [
     {
       "id": "scout",
@@ -16,20 +16,11 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "yellow",
-      "report": "今日の速報 2件（ネットに出てから投稿まで 平均61分）",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "ネットに出てから投稿まで1時間を超えた速報 1件（最大106分）",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
-        }
-      ],
+      "status": "green",
+      "report": "今日の速報 2件（ネットに出てから投稿まで 平均61分）・直した指摘: 12/15 13:43 のBTCの4万5000ドル割れを、報道2社を待って15:28に投稿。価格の節目の話題は Hype",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "Claudeの定期点検（21時台）で原因を直して仕組みにする"
-      ]
+      "auto": []
     },
     {
       "id": "posting",
@@ -46,7 +37,7 @@
       "name": "校閲部",
       "watcher": "品質の見張り",
       "status": "green",
-      "report": "削除 12件（7日）・今日見つけたミスを仕組みにした件数 7件",
+      "report": "削除 12件（7日）・今日見つけたミスを仕組みにした件数 9件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -114,26 +105,11 @@
       "id": "system",
       "name": "システム保守部",
       "watcher": "稼働の見張り",
-      "status": "yellow",
-      "report": "失敗した処理 1件・停止 なし",
-      "findings": [
-        {
-          "level": "yellow",
-          "text": "error: news-watch（12/15 16:47）",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
-        },
-        {
-          "level": "yellow",
-          "text": "workflow_failed: news-watch（12/15 16:45）",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（21時台）で原因を直して仕組みにする"
-        }
-      ],
+      "status": "green",
+      "report": "失敗した処理 1件・停止 なし・直した指摘: 12/15 16:45 予備のモデルが見出しのない話題を返し、速報の見張りが KeyError で1回止まった。AIの答",
+      "findings": [],
       "red_since": null,
-      "auto": [
-        "Claudeの定期点検（21時台）で原因を直して仕組みにする"
-      ]
+      "auto": []
     },
     {
       "id": "events",
@@ -199,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡4部署・自動の対処 4件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
