@@ -1,0 +1,74 @@
+{
+  "id": "20261215-2300-3",
+  "slot_key": "20261215-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "superseded",
+  "created_at": "2026-12-15T14:46:29.641178+00:00",
+  "text": "今夜の米国株でモデルナ（$MRNA）先物の建玉が24時間で+40.2%急増。\n\n23:41時点で価格が-3.85%と下落する裏で一気にポジションが積み上がってる。\n資金調達率は年率+0.8%と落ち着いてるし、売り買いの激しいぶつかり合いっぽいな。",
+  "template": "今夜の米国株でモデルナ（${{f16.symbol}}）先物の建玉が24時間で{{f16.oi_change_pct}}急増。\n\n{{f16.asof_short}}で価格が{{f16.change_pct}}と下落する裏で一気にポジションが積み上がってる。\n資金調達率は{{f16.funding_annual}}と落ち着いてるし、売り買いの激しいぶつかり合いっぽいな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:MRNA:oi_change",
+  "angle": "今夜の米国株開場前、モデルナ（$MRNA）の先物市場で建玉がなぜ24時間で+40.2%も急増しているのか。価格下落の裏で急増するポジションの偏りに着目する切り口。",
+  "scores": {
+    "novelty": 17,
+    "interest": 15,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 82,
+  "fact_ids": [
+    "f16"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MRNA:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+40.2%: MRNA（HIP-3株式等先物） 24時間騰落率-3.85%, 価格226.21, 建玉11308790USD, 24時間出来高7127514USD, 資金調達率(年率)+0.8%",
+      "fields": {
+        "coin": "MRNA",
+        "symbol": "MRNA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$226.21",
+        "change_pct": "-3.85%",
+        "oi": "約1,131万ドル",
+        "volume": "約713万ドル",
+        "funding_annual": "+0.8%",
+        "asof": "日本時間12/15(火) 23:41時点",
+        "asof_short": "23:41時点",
+        "oi_change_pct": "+40.2%"
+      },
+      "raw": {
+        "mark": 226.21,
+        "change_pct": -3.855,
+        "oi_usd": 11308790,
+        "vol_usd": 7127514,
+        "funding_annual_pct": 0.77,
+        "oi_change_pct": 40.18
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MRNA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MRNA"
+      },
+      "asof": "2026-12-15T14:41:39.219149+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MRNA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
