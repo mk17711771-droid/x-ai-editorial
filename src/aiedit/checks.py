@@ -881,6 +881,31 @@ def _stale_close_facts(template: str, facts: dict[str, dict], min_days: int = 2)
     return out
 
 
+def add_close_asof(template: str, facts: dict[str, dict]) -> str:
+    """Hyperliquid の今の数字と並べた米国株の終値に、終値の時点（{{fN.asof}}）がなければ、最初に使った箇所の後ろに足す
+    （「{{f3.change_pct}}」→「{{f3.change_pct}}（{{f3.asof}}）」、すでに括弧があれば「（{{f3.change_pct}}・{{f3.asof}}）」）。
+    12/15 20:30 の夜の長文: 18案のうち「MSFT・AAPLは米国の終値…終値の時点を書く」だけで破棄された案が長文2・短文1あり、
+    長文を出せずに短文で出した。直せる書き漏れは破棄せずに直す。"""
+    used_ids = {fid for fid, _ in PLACEHOLDER.findall(template)}
+    if not any((facts.get(f) or {}).get("kind") == "hl" for f in used_ids):
+        return template
+    for _, fid in _stale_close_facts(template, facts, min_days=1).items():
+        tag = f"{{{{{fid}.asof}}}}"
+        if tag in template:
+            continue
+        m = re.search(r"\{\{\s*" + re.escape(fid) + r"\.\w+\s*\}\}", template)
+        if not m:
+            continue
+        pos = m.end()
+        if template[pos:pos + 1] == "（":
+            j = template.find("）", pos)
+            if j != -1 and "\n" not in template[pos:j]:
+                template = template[:j] + "・" + tag + template[j:]
+                continue
+        template = template[:pos] + "（" + tag + "）" + template[pos:]
+    return template
+
+
 # 現物の「前日終値比」と、Hyperliquidの「24時間騰落率」を同じ文で比べる言葉（期間が違うので強弱を言えない）
 CLOSE_VS_24H_WORDS = CONTRAST + ("中で", "さらに", "より", "以上に", "上回", "下回", "強め", "弱め", "深く", "浅く",
                                   "ねじれ", "とどま", "止ま", "差")

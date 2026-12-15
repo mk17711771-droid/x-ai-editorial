@@ -3537,3 +3537,22 @@ def test_price_level_story_is_confirmed_by_hyperliquid_price():
     assert not news_watch._verified(s)
     s["sources"].append("Hyperliquidの価格（オンチェーン）")
     assert news_watch._verified(s)
+
+
+def test_missing_close_date_is_added_not_rejected():
+    """12/15 20:30 の夜の長文: 米国株の終値の時点（{{fN.asof}}）の書き漏れだけで長文の案が破棄され、短文で出した。書き漏れは直す。"""
+    facts = {
+        "f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "XYZ100", "change_pct": "-0.91%"}},
+        "f2": {"id": "f2", "kind": "stock", "category": "big_move",
+               "fields": {"symbol": "MSFT", "change_pct": "-2.66%", "price": "$410.20", "asof": "米国10/23(金)終値"}},
+        "f3": {"id": "f3", "kind": "stock", "category": "quote",
+               "fields": {"symbol": "AAPL", "change_pct": "-1.77%", "asof": "米国10/25(日)終値"}},
+    }
+    t = "ナスダック100先物は{{f1.change_pct}}。\n・MSFT：{{f2.price}}（{{f2.change_pct}}）\nアップルは{{f3.change_pct}}にとどまった。"
+    assert any("終値の時点" in e for e in checks.check_template(t, facts))
+    fixed = checks.add_close_asof(t, facts)
+    assert "（{{f2.change_pct}}・{{f2.asof}}）" in fixed and "{{f3.change_pct}}（{{f3.asof}}）" in fixed
+    assert not any("終値の時点" in e for e in checks.check_template(fixed, facts))
+    assert checks.add_close_asof(fixed, facts) == fixed  # 2回目は何もしない
+    only_stock = "MSFTは{{f2.change_pct}}。"
+    assert checks.add_close_asof(only_stock, facts) == only_stock  # Hyperliquid の数字と並べないときは足さない
