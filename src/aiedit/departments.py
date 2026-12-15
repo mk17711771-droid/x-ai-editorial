@@ -335,7 +335,9 @@ def targets_progress(now: datetime) -> dict:
     while d <= last:
         day = d.strftime("%Y-%m-%d")
         tot, _, n = _day_total(day)
-        if n:
+        # 全部の投稿の24時間後の数字がそろった日だけを平均に入れる（2日たっても欠けがある日は、そろった分で数える）。
+        # 12/16 3時: 12/15 の7件のうち24時間後がそろったのは00:18の1件（238）だけで、「1日の表示の平均 238（目標750）」と🟡を出した
+        if n and (n >= len(_posts_on(day)) or d <= (now - timedelta(days=2)).date()):
             totals.append(tot)
         posts_ok += len(_posts_on(day)) >= int(t.get("posts_per_day", 5))
         days.append(day)

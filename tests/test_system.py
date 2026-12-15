@@ -3556,3 +3556,21 @@ def test_missing_close_date_is_added_not_rejected():
     assert checks.add_close_asof(fixed, facts) == fixed  # 2回目は何もしない
     only_stock = "MSFTは{{f2.change_pct}}。"
     assert checks.add_close_asof(only_stock, facts) == only_stock  # Hyperliquid の数字と並べないときは足さない
+
+
+def test_target_average_counts_only_days_with_all_24h_numbers(monkeypatch):
+    """12/16 3時: 12/15 の7件のうち24時間後の数字は1件（238）だけなのに「1日の表示の平均 238（目標750）」と🟡を出した。"""
+    from datetime import datetime
+    from aiedit import departments, store
+    from aiedit.common import JST
+    monkeypatch.setattr(departments, "config", lambda: {"targets": {"from": "2026-12-15", "to": "2026-12-28", "daily_impressions": 750,
+                                                                    "followers": 1245, "posts_per_day": 5, "max_deleted": 4}})
+    for i, t in enumerate(("00:18", "07:40", "10:19")):
+        store.append_jsonl("posts.jsonl", {"tweet_id": str(i), "posted_at_jst": f"2026-12-15 {t}", "text": "x"})
+    store.write_json("metrics.json", {"0": {"24h": {"impressions": 238}}})
+    p = departments.targets_progress(datetime(2026, 12, 16, 3, 7, tzinfo=JST))
+    assert p["avg_impressions"] is None  # まだそろっていない
+    store.write_json("metrics.json", {"0": {"24h": {"impressions": 238}}, "1": {"24h": {"impressions": 82}}, "2": {"24h": {"impressions": 65}}})
+    assert departments.targets_progress(datetime(2026, 12, 16, 12, 0, tzinfo=JST))["avg_impressions"] == 385
+    store.write_json("metrics.json", {"0": {"24h": {"impressions": 238}}})
+    assert departments.targets_progress(datetime(2026, 12, 17, 9, 0, tzinfo=JST))["avg_impressions"] == 238  # 2日たったらそろった分で数える
