@@ -222,6 +222,15 @@ def normalize_cashtags(text: str, limit: int = 1) -> str:
     return CASHTAG.sub(sub, text)
 
 
+NEWS_EMBED = re.compile(r"(?<!「)(\{\{\s*f\d+\.(?:headline|what)\s*\}\})(?![」。！？!?\n]|\s*$)")
+
+
+def quote_embedded_news(template: str) -> str:
+    """速報の見出し・説明を文の途中に置いた原稿は、「」で囲んで読める形に直す（「{{f1.headline}}を受けて」→「「…」を受けて」）。
+    12/15 06:27〜 オラクル決算の速報で、3回の書き直しの18案のうち9案が「見出しを助詞でつないで埋め込んでいる」で破棄された。"""
+    return NEWS_EMBED.sub(r"「\1」", template)
+
+
 def relink(template: str, facts: dict[str, dict]) -> str:
     """AIが材料の値をそのまま書き写した箇所（例:「日本時間10/27(火) 21:45時点」）を差し込み記号に戻す。
 

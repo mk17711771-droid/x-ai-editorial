@@ -255,6 +255,14 @@ def collect(kind: str, weekly: bool = False, pending_news: bool = False) -> list
     # 「合計…以上」「落ち込んだ」「利確」「2人のポジション」「1銘柄の平均レバレッジを全体のように」）。noteの記事では引き続き使う
     raw = collect_stocks.collect() if kind == "stock" else collect_hyperliquid.collect() + (traders.facts() if settings().get("x_use_traders", False) else [])
     raw = news_facts(pending_only=pending_news, weekly=weekly) + raw  # 確認済みの速報（あれば最優先の材料）
+    news = [f for f in raw if f.get("category") == "breaking_news"]
+    if news:
+        # 速報の当事者の銘柄が Hyperliquid にあれば、その数字を材料に足す（12/15 オラクル決算の速報を出せなかった反省）
+        have = {str((f.get("fields") or {}).get("symbol") or "").upper() for f in raw} - {""}
+        try:
+            raw += collect_hyperliquid.party_facts(news, have)
+        except requests.RequestException as e:
+            log.warning("速報の当事者の市場を取得できません: %s", e)
     if weekly:
         # 週の振り返り: 1週間の値動き（Hyperliquidの主要銘柄・HIP-3と、記録した米国株の終値）
         try:
@@ -272,6 +280,24 @@ def collect(kind: str, weekly: bool = False, pending_news: bool = False) -> list
         f["id"] = f"f{i}"
         facts.append(f)
     return facts
+
+
+def news_party_ids(fact_ids: list[str], news: list[dict], facts_by_id: dict[str, dict]) -> list[str]:
+    """速報を主役にした候補の材料を、速報と当事者の銘柄の数字だけにする。当事者の市場（news_party）があれば足す。
+    12/15 06:27〜 オラクル決算の速報に、編集長が NVDA・SOXL・XYZ100 の数字を組み合わせ、3回とも全案が
+    「当事者ではない銘柄の数字を添えている」で破棄された。当事者の名前がない速報（市場全体の話）はそのまま。"""
+    named, allowed = checks.news_parties({f["id"]: f for f in news})
+    if not named:
+        return list(fact_ids)
+    def sym(i: str) -> str:
+        fl = (facts_by_id.get(i) or {}).get("fields") or {}
+        return str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+    news_ids = {f["id"] for f in news}
+    kept = [i for i in fact_ids if i in news_ids or not sym(i) or sym(i) in allowed]
+    for i, f in facts_by_id.items():
+        if f.get("category") == "news_party" and sym(i) in allowed and i not in kept:
+            kept.append(i)
+    return kept
 
 
 def _facts_for_llm(facts: list[dict], with_fields: bool) -> str:
@@ -404,7 +430,8 @@ def run_editor(slot: dict, facts: list[dict], exclude: set[str] | None = None, m
         user += f"\n\n# 必ず守ること\n{must}"
     if any(f.get("category") == "breaking_news" for f in facts):
         user += ("\n\n# 確認済みの速報あり（category: breaking_news）。このアカウントのテーマ（Hyperliquid・xyz）に直結するなら最優先で検討し、"
-                 "速報の事実（何が起きたか）＋このアカウントの実データ（価格・建玉・資金調達率）を組み合わせる。未確定の部分（規制当局の承認待ちなど）は断定しない")
+                 "速報の事実（何が起きたか）＋このアカウントの実データ（価格・建玉・資金調達率）を組み合わせる。未確定の部分（規制当局の承認待ちなど）は断定しない。"
+                 "組み合わせる数字は、速報の当事者の銘柄（category: news_party があればそれ）だけ。当事者ではない銘柄の数字は添えない")
     recent_angles = [angle_family(p.get("topic_key", "")) for p in store.recent_posts(36)][-2:]
     if len(recent_angles) == 2 and recent_angles[0] == recent_angles[1]:
         user += (f"\n\n# 直近2件の切り口が同じ（{ANGLE_NAMES.get(recent_angles[0], recent_angles[0])}）。"
@@ -483,6 +510,40 @@ def _is_extreme(fact: dict) -> bool:
         except (TypeError, ValueError):
             return 0.0
     return v("funding_annual_pct") >= 50 or v("change_pct") >= 3 or v("oi_change_pct") >= 15
+
+
+TOP_MOVE_PCT = 5.0
+
+
+def add_top_move_candidate(cands: list[dict], facts_by_id: dict[str, dict], slot: dict, min_total: int) -> list[dict]:
+    """一番通じる名前（top_names）が24時間で±5%以上動いているのに、編集長がそれを主役にした候補を出さなかったら、自動で足す。
+    12/15 07:40 SOXL が-9.85%（材料にあった）なのに、編集長の候補は SOXX・NVDA・QQQ・INTC だけで、INTC が主役になった。
+    11/1〜12/14 の24時間表示の中央値: 一番通じる名前×±5%以上 142.5（28件）・ほかの銘柄×±5%以上 76（73件）。
+    並べ替え（rank_candidates）で一番通じる主役が先になる。直近に出した銘柄の間隔の確かめ（stale・_write_drafts）はそのまま効く。"""
+    if slot["id"] in ("news", "newslong"):
+        return cands
+    top = {n.upper() for n in checks.read_list("top_names.txt")}
+    have = {_cand_symbol(c, facts_by_id).upper() for c in cands}
+    best = None
+    for fid, f in facts_by_id.items():
+        if f.get("kind") not in ("hl", "stock") or f.get("category") in ("week_change", "news_party"):
+            continue
+        fl = f.get("fields") or {}
+        sym = str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+        try:
+            chg = float((f.get("raw") or {}).get("change_pct") or 0)
+        except (TypeError, ValueError):
+            continue
+        if sym in top and abs(chg) >= TOP_MOVE_PCT and (best is None or abs(chg) > abs(best[2])):
+            best = (fid, sym, chg)
+    if not best or best[1] in have:
+        return cands
+    fid, sym, chg = best
+    log.info("一番通じる名前 %s が%+.2f%%動いているのに候補がないため、主役にした候補を足します", sym, chg)
+    return cands + [{"fact_ids": [fid], "topic_key": facts_by_id[fid]["key"],
+                     "angle": f"一番通じる名前の{sym}が24時間で{chg:+.2f}%と大きく動いた。この動きを主役に、なぜ・どこまでを材料の数字で書く",
+                     "scores": {}, "total": max([int(c.get("total") or 0) for c in cands] + [min_total]),
+                     "reason": "一番通じる名前の大きな動き（編集長の候補になかったため自動で追加）"}]
 
 
 def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict, repeat: str | None = None) -> list[dict]:
@@ -788,7 +849,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         for fid, _ in checks.PLACEHOLDER.findall(v.get("template", "")):
             if fid in facts_by_id:
                 usable[fid] = facts_by_id[fid]
-        tmpl = checks.relink(checks.fix_names(v.get("template", "")), usable)
+        tmpl = checks.quote_embedded_news(checks.relink(checks.fix_names(v.get("template", "")), usable))
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
         # 全自動では、未検証の報道の見出し（confidence: headline）を本文に使った案は出せない（人の承認が要る）。
@@ -985,6 +1046,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 11/7 $SOXL 820・11/8 $MU 106。馴染みの薄い銘柄は点数が高くても伸びない）
     big = {n.upper() for n in checks.read_list("big_names.txt")}
     cands.sort(key=lambda c: (_cand_symbol(c, facts_by_id).upper() in big, c["total"]), reverse=True)
+    cands = add_top_move_candidate(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
     # 切り口が3回続かないように、直近2件と同じ系統の候補は後回しにする
     recent_angles = [angle_family(p.get("topic_key", "")) for p in store.recent_posts(36)][-2:]
     repeat = recent_angles[0] if len(recent_angles) == 2 and recent_angles[0] == recent_angles[1] else None
@@ -999,6 +1061,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
             for c in cs:
                 news = [facts_by_id[i] for i in c.get("fact_ids", []) if facts_by_id.get(i, {}).get("category") == "breaking_news"]
                 if news:
+                    c["fact_ids"] = news_party_ids(c.get("fact_ids", []), news, facts_by_id)
                     # 解説の長文は速報とは別の話題として扱う（速報を出した直後でも「投稿済みの話題」で止めない）
                     c["topic_key"] = news[0]["key"] + (":long" if slot["id"] == "newslong" else "")
                     out.append(c)

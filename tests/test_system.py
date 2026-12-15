@@ -3434,3 +3434,61 @@ def test_pre_release_articles_are_not_the_event_result(isolated, monkeypatch):
     monkeypatch.setenv("AIEDIT_NOW", "2026-12-14T21:20:00+00:00")
     res = news_watch.run({"items": items})
     assert [s["story_key"] for s in res["stories"]] == ["earnings-orcl-2026-12-14"]
+
+
+def test_news_party_market_is_added_and_unrelated_symbols_dropped(monkeypatch):
+    """12/15 06:27 オラクル決算の速報: 材料に ORCL の数字がなく、NVDA・SOXL を組み合わせて全案が破棄された。
+    当事者の市場（xyz:ORCL）を材料に足し、速報の候補からは当事者ではない銘柄の数字を外す。"""
+    markets = [
+        {"coin": "xyz:ORCL", "dex": "xyz", "mark": 210.5, "change_pct": 8.2, "oi_usd": 3e7, "vol_usd": 9e7, "funding_annual_pct": 10.9},
+        {"coin": "io:ORCL", "dex": "io", "mark": 210.1, "change_pct": 8.0, "oi_usd": 1e6, "vol_usd": 2e6, "funding_annual_pct": 10.9},
+        {"coin": "xyz:NVDA", "dex": "xyz", "mark": 124.4, "change_pct": -3.0, "oi_usd": 3.8e8, "vol_usd": 1.8e8, "funding_annual_pct": 20.2},
+    ]
+    monkeypatch.setattr(collect_hyperliquid, "fetch_markets", lambda: markets)
+    news = {"id": "f1", "key": "news:earnings-orcl", "category": "breaking_news", "kind": "news",
+            "fields": {"headline": "オラクル決算、クラウド売上高146%増", "what": "売上高が予想を上回った"}}
+    got = collect_hyperliquid.party_facts([news], have={"NVDA"})
+    assert [f["fields"]["symbol"] for f in got] == ["ORCL"]
+    assert got[0]["category"] == "news_party" and got[0]["refresh"]["coin"] == "xyz:ORCL"  # 建玉の大きい市場
+    assert collect_hyperliquid.party_facts([news], have={"ORCL"}) == []  # 既に材料にあれば足さない
+    party = {**got[0], "id": "f3"}
+    nvda = {"id": "f2", "key": "hl:xyz:NVDA:hip3_top", "category": "hip3_top", "kind": "hl", "fields": {"coin": "NVDA", "symbol": "NVDA"}}
+    overview = {"id": "f4", "key": "hl:market:overview", "category": "overview", "kind": "hl", "fields": {"total_oi": "約98億ドル"}}
+    by_id = {"f1": news, "f2": nvda, "f3": party, "f4": overview}
+    assert pipeline.news_party_ids(["f1", "f2", "f4"], [news], by_id) == ["f1", "f4", "f3"]
+    # 当事者の名前がない速報（市場全体の話）はそのまま
+    market_news = {**news, "fields": {"headline": "米CPIが予想を上回る", "what": "物価の伸びが加速"}}
+    assert pipeline.news_party_ids(["f1", "f2"], [market_news], {**by_id, "f1": market_news}) == ["f1", "f2"]
+
+
+def test_embedded_news_headline_is_quoted_not_rejected():
+    """12/15 オラクル決算の速報で、18案のうち9案が「見出しを助詞でつないで埋め込んでいる」で破棄された。「」で囲んで直す。"""
+    facts = {"f1": {"id": "f1", "category": "breaking_news", "kind": "news",
+                    "fields": {"headline": "オラクル決算、クラウド売上高146%増", "what": "売上高が予想を上回った"}}}
+    for t in ("{{f1.headline}}を受けて、時間外で動いている", "{{f1.what}}が確認された", "{{f1.headline}}直後の値動き"):
+        assert checks.check_template(t, facts)  # 直さなければ破棄される
+        fixed = checks.quote_embedded_news(t)
+        assert fixed.startswith("「{{f1.") and not checks.check_template(fixed, facts), fixed
+    for t in ("{{f1.headline}}。\n次", "「{{f1.headline}}」を受けて", "【速報】{{f1.headline}}"):
+        assert checks.quote_embedded_news(t) == t
+
+
+def test_top_name_big_move_candidate_is_added_when_editor_missed_it():
+    """12/15 07:40 SOXL -9.85%（材料にあった）を編集長が候補にせず、INTC が主役になった。一番通じる名前の±5%以上の動きは自動で候補に足す。"""
+    facts = {
+        "f1": {"id": "f1", "key": "stock:INTC:big_move", "kind": "stock", "category": "big_move",
+               "fields": {"symbol": "INTC"}, "raw": {"change_pct": -5.11}},
+        "f2": {"id": "f2", "key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "category": "hip3_top",
+               "fields": {"coin": "SOXL", "symbol": "SOXL"}, "raw": {"change_pct": -9.848}},
+        "f3": {"id": "f3", "key": "hl:xyz:SP500:hip3_top", "kind": "hl", "category": "hip3_top",
+               "fields": {"coin": "SP500", "symbol": "SP500"}, "raw": {"change_pct": -1.26}},
+    }
+    slot = {"id": "0730", "kind": "stock"}
+    cands = [{"fact_ids": ["f1"], "topic_key": "stock:INTC:big_move", "total": 84}]
+    out = pipeline.add_top_move_candidate(cands, facts, slot, 80)
+    assert [c["topic_key"] for c in out] == ["stock:INTC:big_move", "hl:xyz:SOXL:hip3_top"] and out[1]["total"] == 84
+    assert pipeline.rank_candidates(out, facts, slot)[0]["topic_key"] == "hl:xyz:SOXL:hip3_top"  # 一番通じる主役が先
+    assert pipeline.add_top_move_candidate(out, facts, slot, 80) == out  # 既に候補にあれば足さない
+    small = {**facts, "f2": {**facts["f2"], "raw": {"change_pct": -1.2}}}
+    assert pipeline.add_top_move_candidate(cands, small, slot, 80) == cands  # 小さい動きは足さない
+    assert pipeline.add_top_move_candidate(cands, facts, {"id": "news", "kind": "hl"}, 80) == cands  # 速報枠は対象外

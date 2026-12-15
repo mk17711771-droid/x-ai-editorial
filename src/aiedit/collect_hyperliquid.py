@@ -290,6 +290,32 @@ def collect() -> list[dict]:
     return facts
 
 
+def party_facts(news: list[dict], have: set[str]) -> list[dict]:
+    """速報の当事者の銘柄（見出し・説明に名前が出る会社）が Hyperliquid にあれば、その市場の数字を材料にする。
+    12/15 06:27 オラクル決算の結果を拾ったのに、材料に ORCL の数字がなく、編集長が NVDA・SOXL の数字を組み合わせて
+    「当事者ではない銘柄」で全案が破棄され、3回とも出せなかった（xyz:ORCL は上場している）。have: 既にある銘柄（大文字）。"""
+    from . import checks
+    named: set[str] = set()
+    for f in news:
+        n, _ = checks.news_parties({"x": f})
+        named |= {s.upper() for s in n}
+    named -= {s.upper() for s in have}
+    if not named:
+        return []
+    best: dict[str, dict] = {}
+    for m in fetch_markets():
+        name = display_name(m).upper()
+        if name in named and (name not in best or m["oi_usd"] > best[name]["oi_usd"]):
+            best[name] = m
+    out = []
+    for name, m in sorted(best.items()):
+        out.append(_fact(m, "news_party",
+                         f"速報の当事者の市場: {display_name(m)}（{'HIP-3株式等先物' if m['dex'] else '無期限先物'}） "
+                         f"24時間騰落率{m['change_pct']:+.2f}%（発表前の値動きも含む）, 価格{m['mark']}, 建玉{round(m['oi_usd'])}USD, "
+                         f"24時間出来高{round(m['vol_usd'])}USD"))
+    return out
+
+
 def candles(coin: str, start: datetime, end: datetime, interval: str = "1h") -> list[dict]:
     """チャート用のローソク足。"""
     return _info({"type": "candleSnapshot", "req": {
