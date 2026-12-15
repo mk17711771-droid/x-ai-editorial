@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T07:25:57.093029+00:00",
-  "at_jst": "12/15 16:25",
+  "at": "2026-12-15T08:05:58.792700+00:00",
+  "at_jst": "12/15 17:05",
   "ok": false,
   "issues": [
     {
@@ -31,6 +31,19 @@
           ]
         }
       ]
+    },
+    {
+      "type": "error",
+      "command": "news-watch",
+      "error": "KeyError: 'headline'",
+      "at": "2026-12-15T07:47:04.580255+00:00"
+    },
+    {
+      "type": "workflow_failed",
+      "name": "news-watch",
+      "event": "repository_dispatch",
+      "at": "2026-12-15T07:45:58Z",
+      "id": 49490937342
     },
     {
       "type": "many_rejections",

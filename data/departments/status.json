@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T07:25:57.235827+00:00",
-  "at_jst": "12/15 16:25",
+  "at": "2026-12-15T08:05:59.037819+00:00",
+  "at_jst": "12/15 17:05",
   "departments": [
     {
       "id": "scout",
@@ -114,11 +114,26 @@
       "id": "system",
       "name": "システム保守部",
       "watcher": "稼働の見張り",
-      "status": "green",
-      "report": "失敗した処理 0件・停止 なし",
-      "findings": [],
+      "status": "yellow",
+      "report": "失敗した処理 1件・停止 なし",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "error: news-watch（12/15 16:47）",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        },
+        {
+          "level": "yellow",
+          "text": "workflow_failed: news-watch（12/15 16:45）",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "events",
@@ -184,7 +199,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡3部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴0部署・🟡4部署・自動の対処 4件",
       "findings": [],
       "red_since": null,
       "auto": []
