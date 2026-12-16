@@ -838,6 +838,15 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
     best = out.get("best", 0)
     prev_funding = recent_funding()
     order = ([best] if isinstance(best, int) and 0 <= best < len(variants) else []) + list(range(len(variants)))
+    # 実行中の数字の対策（1行目を疑問に・夜は予定の切り口など）の形の案を先に試す（12/16: follow_question の期間に、
+    # 疑問の1行目の案があっても執筆AIの「best」が別の案で、対策がほとんど投稿に出ていなかった）
+    try:
+        from . import remedies
+        pref = remedies.prefer_measure_variants(slot["id"], [str(v.get("template", "")) if isinstance(v, dict) else "" for v in variants])
+    except Exception as e:  # noqa: BLE001  対策の読み込みの失敗で原稿を止めない
+        log.warning("数字の対策の案の並べ替えに失敗: %s", e)
+        pref = []
+    order = pref + order
     tried = set()
     for idx in order:
         if idx in tried:

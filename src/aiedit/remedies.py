@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 from . import store
@@ -61,6 +62,61 @@ MEASURES = {
                    "いまニュースの見出し・Xの同ジャンルの伸びた投稿で話題の名前（data/hot_topics.json）が、今日まだ1件も投稿に出ていない。"
                    "材料にその名前があれば、その名前を主役にした候補を上位に出す（話題に乗る。数字は材料の差し込みだけ・引用投稿はしない）。"),
 }
+
+
+# 対策が投稿に出たかの見分け方（実験部・12/16）。対策の期間に、その対策の形で出た投稿が少なければ「効かなかった」と判定しない。
+# 12/16: follow_question（12/12〜15）の期間に、昼と夜の枠で1行目が疑問の投稿は少数だけ。実行されていない対策を判定して
+# 7日間使えなくしていた（効いたかどうかが分からないまま外れる）
+QUESTION_LINE = re.compile(r"なぜ|とは|のか|？|\?")
+TOP_WORDS = ("SOXL", "ナスダック100", "S&P500", "SP500", "XYZ100", "QQQ", "SPY", "TQQQ")
+EVENT_WORDS = re.compile(r"を前に|控え|予定|発表前|発表は|決算発表")
+MEASURE_FORM = {
+    # key: (対象の枠, 投稿がその形か（本文 → bool）)
+    "follow_question": (("1215", "2030", "2300"), lambda t: bool(QUESTION_LINE.search(t.split("\n")[0]))),
+    "top_lead": (None, lambda t: any(w in t.split("\n")[0] for w in TOP_WORDS)),
+    "event_night": (("2030", "2300"), lambda t: bool(EVENT_WORDS.search(t))),
+}
+MIN_FOLLOWED = 0.3
+
+
+def _slot_of(slot_key: str) -> str:
+    """'20261215-1215w' → '1215'。"""
+    m = re.search(r"-(\d{4})", str(slot_key))
+    return m.group(1) if m else ""
+
+
+def follows_measure(key: str, text: str, slot_id: str = "") -> bool | None:
+    """投稿（または原稿）がその対策の形か。対象の枠でない・見分け方がない対策は None。"""
+    form = MEASURE_FORM.get(key)
+    if not form or (form[0] and _slot_of(f"-{slot_id}") not in form[0]):
+        return None
+    return form[1](text)
+
+
+def followed_share(key: str, since: datetime, until: datetime) -> tuple[int, int]:
+    """対策の期間の、対象の枠の投稿の数と、そのうち対策の形で出た数。"""
+    n = k = 0
+    for p in store.posts():
+        try:
+            at = datetime.fromisoformat(str(p.get("posted_at")))
+            inside = since <= at <= until
+        except (ValueError, TypeError):
+            continue
+        if p.get("deleted") or not inside:
+            continue
+        f = follows_measure(key, str(p.get("text", "")), _slot_of(p.get("slot_key", "")))
+        if f is None:
+            continue
+        n += 1
+        k += bool(f)
+    return n, k
+
+
+def prefer_measure_variants(slot_id: str, templates: list[str], now: datetime | None = None) -> list[int]:
+    """実行中の対策の形の案の番号（執筆AIが出した案のうち、先に試すもの）。"""
+    act = measures(now)
+    return [i for i, t in enumerate(templates)
+            if any(follows_measure(k, t, slot_id) for k in act if k in MEASURE_FORM)]
 
 
 def _state() -> dict:
@@ -150,8 +206,11 @@ def judge_measures(now: datetime | None = None) -> list[str]:
             d += timedelta(days=1)
         before = [(since.date() - timedelta(days=k)).strftime("%Y-%m-%d") for k in range(7, 0, -1)]
         a, b = _period_stats(during), _period_stats(before)
+        n_slot, n_form = followed_share(r["key"], since, until) if r["key"] in MEASURE_FORM else (0, 0)
         if not a["n_days"] or not b["avg"]:
             verdict = "数字が足りず判定できない"
+        elif n_slot >= 3 and n_form / n_slot < MIN_FOLLOWED:
+            verdict = f"対策の形で出た投稿が少なく判定しない（対象の枠 {n_slot}件のうち {n_form}件）"
         else:
             ratio = a["avg"] / b["avg"]
             fol_up = a["fol"] is not None and b["fol"] is not None and a["fol"] > b["fol"] + 0.5

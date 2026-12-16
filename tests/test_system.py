@@ -3316,6 +3316,36 @@ def test_failed_measure_stops_its_running_rerun_and_falls_back_to_event_night(mo
     assert "別の対策に替えた" in msg and "event_night" in remedies.measures(judge + timedelta(minutes=3))
 
 
+def test_measure_not_followed_in_posts_is_not_judged_and_variants_follow_it():
+    """12/16: follow_question（12/12〜15）の期間、昼と夜の枠の9件のうち1行目が疑問の投稿は1件だけだった。
+    対策の形で出た投稿が少ないときは「効かなかった」と判定しない（7日間使えなくしない）。原稿では対策の形の案を先に試す。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    since = datetime(2026, 12, 12, 16, 0, tzinfo=JST)
+    remedies._activate("follow_question", since, "growth")
+    metrics = {}
+    for d in range(5, 16):
+        day = f"2026-12-{d:02d}"
+        for slot, h in (("1215", 3), ("2030", 11)):
+            tid = f"t{day}{slot}"
+            store.append_jsonl("posts.jsonl", {"tweet_id": tid, "posted_at_jst": f"{day} {h + 9:02d}:30",
+                                               "posted_at": f"{day}T{h:02d}:30:00+00:00", "slot_key": f"{day.replace('-', '')}-{slot}",
+                                               "text": "$SOXLは24時間で+5.0%。\n次"})
+            metrics[tid] = {"24h": {"impressions": 600 if d < 12 else 300, "profile_clicks": 1}}
+    store.write_json("metrics.json", metrics)
+    n, k = remedies.followed_share("follow_question", since, since + timedelta(days=3))
+    assert n >= 3 and k == 0
+    out = remedies.judge_measures(since + timedelta(days=4, hours=4))
+    assert len(out) == 1 and "判定しない" in out[0] and "効かなかった" not in out[0]
+    assert not remedies._cooling("follow_question", since + timedelta(days=4, hours=5))
+    now = since + timedelta(hours=1)
+    temps = ["$SOXLは24時間で+5.0%。", "$SOXLはなぜ24時間で+5.0%？\n答え"]
+    assert remedies.prefer_measure_variants("1215", temps, now) == [1]
+    assert remedies.prefer_measure_variants("0730", temps, now) == []  # 対象の枠でない
+    assert remedies.prefer_measure_variants("1215", temps, since + timedelta(days=5)) == []  # 期間が終わった
+
+
 def test_six_week_old_event_resurfacing_is_not_breaking_news(monkeypatch):
     """12/14 08:46: 「テザー社、バイナンス関連のセキュリティインシデントで15.6億ドル超のUSDTを凍結」（Pluang・TokenPost）が
     速報の候補になった。実際は10/29 のバイナンスのハックの直後の凍結（6週間前）。30日の検索では古い報道が見つからない → 90日まで探す。"""
