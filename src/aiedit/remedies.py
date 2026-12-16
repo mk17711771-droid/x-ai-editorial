@@ -50,6 +50,13 @@ MEASURES = {
                       "主役（1行目）は変えずに、材料にその名前があれば、2〜3行目か【次に見るポイント】にその名前の数字を1つ添える"
                       "（名前は日本語で書き、キャッシュタグは主役の1つだけ。数字は材料の差し込みだけ・引用投稿はしない）。"
                       "話題の名前を主役にした日（12/10〜11）は表示が下がったため、主役は入れ替えない。"),
+    # フォロワーの対策（follow_push・follow_question）と top_lead がすべて「効かなかった」ときの次の手（12/16 12時）。
+    # 11/24〜12/15 の24時間表示の中央値: 夜の「予定を前にした」投稿 216（11件）・夜のそれ以外 91（38件）。クリックは表示の大きい投稿に集まる
+    "event_night": (3, "夜の枠を「これからの大きな予定（決算・日銀・FOMCなど）を前にした」切り口に寄せる",
+                    "フォロワーが増えていない。夜（20時半・23時）の枠は、材料にこれからの予定（category: breaking_news・status: context）が"
+                    "あれば、その予定を前にした切り口の候補を最上位に出す（「{{fN.event}}を前に、$SP500先物の建玉は24時間で+4.7%」のように、"
+                    "予定と一番通じる名前の数字1つを1行目で結ぶ。夜の予定を前にした投稿の24時間表示の中央値216・夜のそれ以外91）。"
+                    "結果の予想（上がる・下がる・好決算など）は書かない。締めに「フォローして」などの一言は足さない。"),
     "ride_topic": (1, "いま話題の名前（ニュース・Xで多い名前）を主役にした投稿を出す",
                    "いまニュースの見出し・Xの同ジャンルの伸びた投稿で話題の名前（data/hot_topics.json）が、今日まだ1件も投稿に出ていない。"
                    "材料にその名前があれば、その名前を主役にした候補を上位に出す（話題に乗る。数字は材料の差し込みだけ・引用投稿はしない）。"),
@@ -157,6 +164,15 @@ def judge_measures(now: datetime | None = None) -> list[str]:
                 f"1日の表示 平均{a['avg']}（前の7日 {b['avg']}{ratio_txt}）{rate}{fol} → {verdict}"
                 + ("。7日間は使わず、定期点検で別の対策に替える" if verdict == "効かなかった" else
                    "。効いた型として定期点検で指示・チェックに固定する" if verdict == "効いた" else ""))
+        if verdict == "効かなかった":
+            # 判定を待つ間に同じ対策をもう一度始めていたら（期間が切れても見張りの指摘が続くと、判定の前に同じ対策が入る）、
+            # その回もここで止める（12/16: follow_question の 12/12〜15 の回の判定前に、12/15〜18 の回が始まっていた）
+            cur = store.read_json("departments/measures.json", {}) or {}
+            run = cur.get(r["key"])
+            if run and datetime.fromisoformat(run["until"]) > now and datetime.fromisoformat(run["since"]) > since:
+                run["until"] = now.isoformat()
+                store.write_json("departments/measures.json", cur)
+                line += "（同じ対策の実行中の回も止めた）"
         exp = store.read_text("experiments.md", "")
         store.write_text("experiments.md", exp.rstrip("\n") + "\n" + line + "\n")
         done[jid] = {"at": now.isoformat(), "verdict": verdict, "key": r["key"], "during": a, "before": b}
@@ -179,7 +195,8 @@ def _cooling(key: str, now: datetime) -> bool:
 # プロフィールのクリック率は枠に関係なく0.13〜0.41%とほぼ一定で、クリックは表示の大きい投稿に集まる（866表示で5クリック）
 # 12/14 18時: 話題に乗る対策（ride_topic）は12/12に「効かなかった」と判定され、次の手がなく「Claudeの点検で替える」のまま残った。
 # 話題の名前を主役にして伸びなかったときは、表示が実証済みの一番通じる名前を主役にする（中央値146、ほか64〜76）
-ALTERNATES = {"follow_push": ["follow_question", "top_lead"], "follow_question": ["follow_push", "top_lead"], "ride_topic": ["top_lead", "topic_mention"]}
+ALTERNATES = {"follow_push": ["follow_question", "top_lead", "event_night"], "follow_question": ["follow_push", "top_lead", "event_night"],
+              "event_night": ["follow_question", "follow_push", "top_lead"], "ride_topic": ["top_lead", "topic_mention"]}
 
 
 def _activate(key: str, now: datetime, by: str) -> str:

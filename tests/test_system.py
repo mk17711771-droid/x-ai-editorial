@@ -3286,6 +3286,36 @@ def test_follower_measures_fall_back_to_top_lead_when_both_failed():
     assert "別の対策に替えた" in msg and "top_lead" in remedies.measures(now)
 
 
+def test_failed_measure_stops_its_running_rerun_and_falls_back_to_event_night(monkeypatch):
+    """12/16: follow_question（12/12〜15）の判定の前に、同じ対策の次の回（12/15〜18）が始まっていた。
+    「効かなかった」と判定したら実行中の回も止め、フォロワーの手が尽きたら夜の予定の切り口（event_night）に替える。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    first = datetime(2026, 12, 12, 16, 0, tzinfo=JST)
+    remedies._activate("follow_question", first, "growth")
+    rerun = datetime(2026, 12, 15, 16, 10, tzinfo=JST)
+    remedies._activate("follow_question", rerun, "growth")
+    assert "follow_question" in remedies.measures(rerun + timedelta(hours=1))
+    posts, metrics = [], {}
+    days = [(f"2026-12-{d:02d}", 600) for d in range(5, 12)] + [("2026-12-13", 300), ("2026-12-14", 300), ("2026-12-15", 300)]
+    for day, imp in days:
+        posts.append({"tweet_id": f"t{day}", "posted_at_jst": f"{day} 10:00", "posted_at": f"{day}T01:00:00+00:00", "slot_key": "x", "text": "a"})
+        metrics[f"t{day}"] = {"24h": {"impressions": imp, "profile_clicks": 1}}
+    for p in posts:
+        store.append_jsonl("posts.jsonl", p)
+    store.write_json("metrics.json", metrics)
+    judge = datetime(2026, 12, 16, 18, 30, tzinfo=JST)
+    out = remedies.judge_measures(judge)
+    assert len(out) == 1 and "効かなかった" in out[0] and "実行中の回も止めた" in out[0]
+    assert "follow_question" not in remedies.measures(judge + timedelta(minutes=1))
+    store.write_json("departments/measure_judgments.json", {
+        **(store.read_json("departments/measure_judgments.json", {}) or {}),
+        **{f"{k}@x": {"at": (judge - timedelta(days=1)).isoformat(), "verdict": "効かなかった", "key": k} for k in ("follow_push", "top_lead")}})
+    msg = remedies._activate("follow_question", judge + timedelta(minutes=2), "growth")
+    assert "別の対策に替えた" in msg and "event_night" in remedies.measures(judge + timedelta(minutes=3))
+
+
 def test_six_week_old_event_resurfacing_is_not_breaking_news(monkeypatch):
     """12/14 08:46: 「テザー社、バイナンス関連のセキュリティインシデントで15.6億ドル超のUSDTを凍結」（Pluang・TokenPost）が
     速報の候補になった。実際は10/29 のバイナンスのハックの直後の凍結（6週間前）。30日の検索では古い報道が見つからない → 90日まで探す。"""
