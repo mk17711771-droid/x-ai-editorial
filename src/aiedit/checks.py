@@ -225,10 +225,20 @@ def normalize_cashtags(text: str, limit: int = 1) -> str:
 NEWS_EMBED = re.compile(r"(?<!「)(\{\{\s*f\d+\.(?:headline|what)\s*\}\})(?![」。！？!?\n]|\s*$)")
 
 
+QUOTE_AFTER = re.compile(r"\s*(と|という|との|を受け|を前に|直後|後|前|の(速報|報道|ニュース|発表|見出し)|が(確認|伝わ|報じ|出|明らか|発表))")
+
+
 def quote_embedded_news(template: str) -> str:
     """速報の見出し・説明を文の途中に置いた原稿は、「」で囲んで読める形に直す（「{{f1.headline}}を受けて」→「「…」を受けて」）。
-    12/15 06:27〜 オラクル決算の速報で、3回の書き直しの18案のうち9案が「見出しを助詞でつないで埋め込んでいる」で破棄された。"""
-    return NEWS_EMBED.sub(r"「\1」", template)
+    12/15 06:27〜 オラクル決算の速報で、3回の書き直しの18案のうち9案が「見出しを助詞でつないで埋め込んでいる」で破棄された。
+    囲むのは引用として読める形（「…」を受けて・という・直後・が確認された など）だけ。見出しを述語にした文
+    （「ビットコインが「ビットコインが4万5000ドル台を割り込む」し」「前年比「…」という」）は囲んでも読めないので直さない
+    （チェックで外れる。12/16 水曜のnote記事に3か所残った）。"""
+    def rep(m: re.Match) -> str:
+        if template[:m.start()].endswith(("が", "比")) or not QUOTE_AFTER.match(template, m.end()):
+            return m.group(0)
+        return f"「{m.group(1)}」"
+    return NEWS_EMBED.sub(rep, template)
 
 
 def relink(template: str, facts: dict[str, dict]) -> str:

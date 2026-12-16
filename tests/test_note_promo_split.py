@@ -50,5 +50,5 @@ def test_note_sentence_drop_uses_whole_article_rules():
     out, dropped = checks.drop_unsafe_sentences(body, facts)
     assert "なぜビットコインは急落したのか" in out
     assert dropped == ["上位トレーダーは123人が売っていた。"]
-    fixed = checks.quote_embedded_news("ビットコインが{{f6.headline}}となり、相場は荒れた。")
-    assert fixed == "ビットコインが「{{f6.headline}}」となり、相場は荒れた。" and not checks.check_template(fixed, facts)
+    fixed = checks.quote_embedded_news("今週は{{f6.headline}}という出来事があった。")
+    assert fixed == "今週は「{{f6.headline}}」という出来事があった。" and not checks.check_template(fixed, facts)

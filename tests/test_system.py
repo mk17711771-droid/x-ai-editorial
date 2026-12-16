@@ -3487,6 +3487,9 @@ def test_embedded_news_headline_is_quoted_not_rejected():
         assert fixed.startswith("「{{f1.") and not checks.check_template(fixed, facts), fixed
     for t in ("{{f1.headline}}。\n次", "「{{f1.headline}}」を受けて", "【速報】{{f1.headline}}"):
         assert checks.quote_embedded_news(t) == t
+    # 見出しを述語にした文は囲んでも読めない（12/16 note「ビットコインが「ビットコインが4万5000ドル台を割り込む」し」）→ 直さずに外す
+    for t in ("ビットコインが{{f1.headline}}し、緊張が走った", "なぜビットコインは{{f1.headline}}のか", "売上高が前年比{{f1.headline}}という伸び"):
+        assert checks.quote_embedded_news(t) == t and checks.check_template(t, facts)
 
 
 def test_top_name_big_move_candidate_is_added_when_editor_missed_it():
