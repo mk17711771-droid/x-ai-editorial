@@ -172,7 +172,8 @@ def write(theme: str | None = None) -> dict | None:
     for attempt in range(3):
         prompt = user if not errors else user + "\n\n# 前回の原稿で直すべき点\n- " + "\n- ".join(errors)
         out = llm.generate_json(system, prompt, quality=True)
-        title_t, body_t = checks.relink(out.get("title", ""), by_id), checks.relink(out.get("markdown", ""), by_id)
+        # 速報の見出しを文の途中に埋め込んだ文は「」で囲んで直す（12/16 水曜の記事:「ビットコインが{{f6.headline}}となり」が外れた）
+        title_t, body_t = (checks.quote_embedded_news(checks.relink(out.get(k, ""), by_id)) for k in ("title", "markdown"))
         # 記事は公開前に人が読むので、項目名の誤りだけで全体を捨てず、その文を外して使う
         body_t, dropped = checks.repair_fields(body_t, by_id)
         if dropped:

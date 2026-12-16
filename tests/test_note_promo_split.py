@@ -37,3 +37,18 @@ def test_crypto_two_prices_at_different_times_are_not_dual_price_error():
     assert not checks.unlabeled_dual_prices("【ビットコイン急落の裏側】BTCが$44,256",
                                             "ビットコイン（BTC）は1週間で-6.45%の下落となり、$43,670まで値を下げた。")
     assert checks.unlabeled_dual_prices("【決算の裏側】NVDAが$161.75", "注目のNVDAは$161.75で推移。\nNVDAは$155.46だった。")
+
+
+def test_note_sentence_drop_uses_whole_article_rules():
+    """12/16 水曜の記事: 「急落」と書いた文が、価格の材料を同じ文に持たないだけで全部外れ（16・9・17文）、3回とも破棄された。
+    記事全体で価格の材料を使っていれば、1文ずつは外さない。データ以外の数字の文は今までどおり外す。見出しの埋め込みは「」で直す。"""
+    from aiedit import checks
+    facts = {"f6": {"kind": "hl", "category": "breaking_news", "fields": {"headline": "ビットコインが4万5000ドル台を割り込む"}},
+             "f7": {"kind": "hl", "category": "week_move", "fields": {"coin": "BTC", "week_change_pct": "-6.45%", "week_low": "$43,670"}}}
+    body = ("ビットコインは1週間で{{f7.week_change_pct}}、安値{{f7.week_low}}をつけた。\n"
+            "なぜビットコインは急落したのか、その背景を見ていく。\n上位トレーダーは123人が売っていた。")
+    out, dropped = checks.drop_unsafe_sentences(body, facts)
+    assert "なぜビットコインは急落したのか" in out
+    assert dropped == ["上位トレーダーは123人が売っていた。"]
+    fixed = checks.quote_embedded_news("ビットコインが{{f6.headline}}となり、相場は荒れた。")
+    assert fixed == "ビットコインが「{{f6.headline}}」となり、相場は荒れた。" and not checks.check_template(fixed, facts)

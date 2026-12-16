@@ -354,17 +354,26 @@ LABEL_WRONG = {"安値": "high", "高値": "low", "売り比率": "long_ratio", 
 LABELED = re.compile(r"(安値|高値|売り比率|買い比率)(?:は|が|も|の)?[\s:：]?\{\{(f\d+)\.(\w+)\}\}")
 
 
+def _err_kind(e: str) -> str:
+    """誤りの種類（「データ以外の数字が含まれている: ['4']」の「:」より前）。"""
+    return e.split(":")[0]
+
+
 def drop_unsafe_sentences(template: str, facts: dict[str, dict]) -> tuple[str, list[str]]:
     """データ以外の数字・不正な差し込みを含む文だけを外す（note記事用。記事は公開前に人が読むので、全体は捨てない）。
     11/4 今週の速報の説明文の数字（63億ドルなど）をAIが直接書き、3回とも記事ごと破棄されて水曜の記事が出なかった。"""
     dropped: list[str] = []
     lines = []
+    # 記事全体で出る誤りの種類だけで外す。「急落と書いたのに価格の材料がない」のような投稿全体で見る決まりを1文ずつ当てると、
+    # 価格を別の文で書いた記事でも「急落」の文がすべて外れる（12/16 水曜の記事: 16・9・17文が外れて3回とも「多すぎる」で破棄）
+    whole = {_err_kind(e) for e in check_template(template, facts)}
     for ln in template.split("\n"):
         if not ln.strip() or ln.lstrip().startswith("!["):
             lines.append(ln)
             continue
         parts = re.split(r"(?<=[。！？])", ln)
-        kept, out = drop_with_dependents(parts, [bool(s.strip()) and bool(check_template(s, facts)) for s in parts])
+        kept, out = drop_with_dependents(parts, [bool(s.strip()) and any(_err_kind(e) in whole for e in check_template(s, facts))
+                                                 for s in parts])
         dropped += out
         new = "".join(kept)
         if new.strip() and new.strip() not in ("-", "・", "#", "##", "###"):
