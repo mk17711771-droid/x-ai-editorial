@@ -813,6 +813,9 @@ SECTOR_ETFS = ("SOXX", "SMH", "SOXL", "XLK", "XLF", "ARKK")
 PRICE_LABEL = re.compile(r"先物|HIP-3|終値|現物|引け|前日比|高値|安値|始値|始ま|1週間|一週間|今週|週初")  # 週の値動き（12/12〜 note の week_move）は高値・安値などの言葉で区別できる
 
 
+NO_CLOSE_COINS = {"BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "BNB", "PURR", "ENA", "SUI", "AVAX", "LINK"}
+
+
 def unlabeled_dual_prices(title: str, body: str) -> list[str]:
     """同じ銘柄に違う価格が2つ出るのに、どちらが先物・終値かを書いていない文（11/18 noteの記事: NVDAの$161.75（HIP-3先物）と
     $155.46（現物の終値）を「NVDAは」とだけ書き、公開後の確認で食い違いと指摘された）。"""
@@ -829,6 +832,10 @@ def unlabeled_dual_prices(title: str, body: str) -> list[str]:
                 by_sym.setdefault(sym, {}).setdefault(m.group(2), []).append(sen)
     bad = []
     for sym, prices in by_sym.items():
+        if sym in NO_CLOSE_COINS:
+            # 暗号資産には米国の終値がない（先物か終値かの取り違えが起きない）。12/16 note の記事が
+            # 「BTCが$44,256」（今）と「$43,670まで値を下げました」（期間の終わり）で全案破棄された
+            continue
         if len(prices) >= 2:
             bad += [f"{sym}: {sen.strip()[:60]}" for sens in prices.values() for sen in sens if not PRICE_LABEL.search(sen)]
     return bad

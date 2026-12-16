@@ -13,3 +13,27 @@ def test_promo_hook_prefers_title_symbol_and_dedupes():
     import re
     s = "SOXL（SOXL）は24時間騰落率が+10.13%に達しました。"
     assert re.sub(r"(?<![A-Za-z0-9])([A-Z0-9]{2,6})（\1）", r"\1", "であるSOXL（SOXL）は") == "であるSOXLは"
+
+
+def test_note_article_drops_only_the_line_with_context_error():
+    """12/12・12/16 の水土の記事が「複数の銘柄を並べたあと、f37 だけの値（long_ratio）を銘柄名なしで」で全案破棄された。
+    1文だけでは出ない（前の箇条書きとのつながりで出る）誤りは、その行だけを外して記事は残す。箇条書き・見出しは残す。"""
+    from aiedit import checks, note_article
+    facts = {"f1": {"kind": "hl", "category": "smart_money", "fields": {"coin": "BTC", "long_ratio": "62%"}},
+             "f2": {"kind": "hl", "category": "smart_money", "fields": {"coin": "ETH", "long_ratio": "40%"}}}
+    body = ("## 上位トレーダーの集計\n・{{f1.coin}}：ロング比率{{f1.long_ratio}}\n・{{f2.coin}}：ロング比率{{f2.long_ratio}}\n"
+            "全体ではロング比率{{f1.long_ratio}}と買いに傾いている。\n過去の成績です。今後も同じとは限りません。")
+    title = "【BTCの1週間】上位トレーダーは買い？売り？"
+    assert checks.check_template(title + "\n" + body, facts)
+    out, gone = note_article.drop_error_lines(title, body, facts)
+    assert gone == ["全体ではロング比率{{f1.long_ratio}}と買いに傾いている。"]
+    assert "・{{f1.coin}}" in out and "## 上位トレーダーの集計" in out
+    assert not checks.check_template(title + "\n" + out, facts)
+
+
+def test_crypto_two_prices_at_different_times_are_not_dual_price_error():
+    """暗号資産には米国の終値がないので、今の価格と期間の終わりの価格が並んでも先物・終値の取り違えにはならない（12/16 note）。"""
+    from aiedit import checks
+    assert not checks.unlabeled_dual_prices("【ビットコイン急落の裏側】BTCが$44,256",
+                                            "ビットコイン（BTC）は1週間で-6.45%の下落となり、$43,670まで値を下げた。")
+    assert checks.unlabeled_dual_prices("【決算の裏側】NVDAが$161.75", "注目のNVDAは$161.75で推移。\nNVDAは$155.46だった。")

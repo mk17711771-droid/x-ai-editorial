@@ -224,6 +224,14 @@ def write(theme: str | None = None) -> dict | None:
                 body_t = "\n".join(paras)
                 log.info("誤りのある文だけを外しました: %s", dropped_bad[:5])
                 errors = checks.check_template(title_t + "\n" + body_t, by_id)
+        if errors and not checks.check_template(title_t, by_id):
+            # 前後の行とのつながりで出る誤り（銘柄を並べたあとの比率など）は、1文だけ見ても出ないので外せない。
+            # 外すと誤りが消える行を探して外す（12/12・12/16 の記事が「f37 だけの値（long_ratio）を銘柄名なしで」で全案破棄）
+            body_t, gone = drop_error_lines(title_t, body_t, by_id)
+            if gone:
+                log.info("誤りの出る行を外しました: %s", gone)
+                body_t = fix_enumeration_counts(renumber_circled(body_t))
+                errors = checks.check_template(title_t + "\n" + body_t, by_id)
         if errors:
             continue
         title = checks.render(title_t, by_id)
@@ -311,6 +319,33 @@ def write(theme: str | None = None) -> dict | None:
     store.write_json(f"note_articles/{article_id}/meta.json", meta)
     notify(meta)
     return meta
+
+
+LIST_LINE = ("・", "-", "①", "②", "③", "④", "⑤", "*")
+
+
+def drop_error_lines(title_t: str, body_t: str, by_id: dict, limit: int = 6) -> tuple[str, list[str]]:
+    """外すと check_template の誤りが減る（新しい誤りは増えない）行を、上から順に外す。
+    地の文の行を先に試し、箇条書きの行（並べた材料そのもの）は最後に試す。見出し・図の指定の行は外さない。"""
+    lines = body_t.split("\n")
+    errs = checks.check_template(title_t + "\n" + body_t, by_id)
+    gone: list[str] = []
+    for bullets in (False, True):
+        i = 0
+        while errs and i < len(lines) and len(gone) < limit:
+            ln = lines[i].strip()
+            if (not ln or ln.startswith(("#", "!", "<", "|")) or CHART.search(ln)
+                    or ln.startswith(LIST_LINE) != bullets):
+                i += 1
+                continue
+            trial = lines[:i] + lines[i + 1:]
+            e2 = checks.check_template(title_t + "\n" + "\n".join(trial), by_id)
+            if len(e2) < len(errs) and set(e2) <= set(errs):
+                gone.append(ln[:40])
+                lines, errs = trial, e2
+                continue
+            i += 1
+    return "\n".join(lines), gone
 
 
 INTRO_SECTIONS = (("3行でまとめると", r"(3|３|三)行(で)?まとめ"), ("この記事でわかること", r"この記事で(わか|分か)ること"))
