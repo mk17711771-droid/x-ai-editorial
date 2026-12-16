@@ -1,0 +1,74 @@
+{
+  "id": "20261216-1000-2",
+  "slot_key": "20261216-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-16T01:03:10.466218+00:00",
+  "text": "$SOXSの建玉はなぜ24時間で+49.1%も急増してるのか。\n\nHyperliquidの株式先物（HIP-3）で、SOXSの価格は+5.62%の$55.16。\n資金調達率は年率+143.5%まで跳ね上がっており、半導体株の下落を見越したポジションの傾きが数字に出ている。\n\nこの偏りがどう解消されるか見ておく。",
+  "template": "$SOXSの建玉はなぜ24時間で{{f19.oi_change_pct}}も急増してるのか。\n\nHyperliquidの{{f19.market}}で、${{f19.symbol}}の価格は{{f19.change_pct}}の{{f19.price}}。\n資金調達率は年率{{f19.funding_annual}}まで跳ね上がっており、半導体株の下落を見越したポジションの傾きが数字に出ている。\n\nこの偏りがどう解消されるか見ておく。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXS:oi_change",
+  "angle": "$SOXSの建玉はなぜ24時間で+49.1%も急増？資金調達率は年率+143.5%に跳ね上がり、半導体株安を見越したロング（買）ポジションの急増が確認できます。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+49.1%: SOXS（HIP-3株式等先物） 24時間騰落率+5.62%, 価格55.159, 建玉5389553USD, 24時間出来高14686604USD, 資金調達率(年率)+143.5%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$55.16",
+        "change_pct": "+5.62%",
+        "oi": "約539万ドル",
+        "volume": "約1,469万ドル",
+        "funding_annual": "+143.5%",
+        "asof": "日本時間12/16(水) 10:01時点",
+        "asof_short": "10:01時点",
+        "oi_change_pct": "+49.1%"
+      },
+      "raw": {
+        "mark": 55.159,
+        "change_pct": 5.616,
+        "oi_usd": 5389553,
+        "vol_usd": 14686604,
+        "funding_annual_pct": 143.5,
+        "oi_change_pct": 49.1
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-16T01:01:25.073373+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
