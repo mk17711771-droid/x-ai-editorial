@@ -1,0 +1,112 @@
+{
+  "id": "20261216-2030-2",
+  "slot_key": "20261216-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-16T11:56:09.319631+00:00",
+  "text": "アーム（$ARM）の株価が$156.44へ上昇する中、デリバティブ市場でねじれが生じている。\n\n【市場の状況】\n米国現物市場でアーム株が前日比+2.99%と買いを集める一方で、HIP-3市場の先物取引では空売り側のコスト負担が目立つ。異なる市場間で投資家の見解が分かれている動きが確認できる。\n\n【数字で見る】米国12/15終値時点 / 日本時間12/16(水) 20:44時点\n・アーム（ARM）：終値$156.44（前日比+2.99%）\n・ANT先物：価格$134.27（24時間で+8.99%）\n・ANT先物：資金調達率は年率-21.6%\n・ANT先物：24時間出来高約4.7億ドル\n・ANT先物：建玉24時間変化+7.8%\n\n【歪みの背景】\nANTの無期限先物では、資金調達率が年率-21.6%とマイナス推移を見せている。売り手が手数料を支払いながらポジションを維持する背景には、現物上昇に対する戻り売り狙いやリスクヘッジの思惑が存在する可能性がある。24時間出来高も約4.7億ドルと盛り上がり、建玉24時間変化が+7.8%となっていることから、ショートポジションが清算されずに残っている展開とも捉えられる。現物の高値$162.83に向けた強気姿勢と、先物市場における弱気姿勢の対比が鮮明だ。\n\n【次に見るポイント】\n① ARM現物の安値$154.16を基準とした下値支持\n② ANT先物における資金調達率年率-21.6%の偏り解消\n③ 建玉24時間変化+7.8%におけるポジション整理",
+  "template": "アーム（${{f11.symbol}}）の株価が{{f11.price}}へ上昇する中、デリバティブ市場でねじれが生じている。\n\n【市場の状況】\n米国現物市場でアーム株が前日比{{f11.change_pct}}と買いを集める一方で、HIP-3市場の先物取引では空売り側のコスト負担が目立つ。異なる市場間で投資家の見解が分かれている動きが確認できる。\n\n【数字で見る】{{f11.asof}}時点 / {{f41.asof}}\n・アーム（${{f11.symbol}}）：終値{{f11.price}}（前日比{{f11.change_pct}}）\n・${{f41.symbol}}先物：価格{{f41.price}}（24時間で{{f41.change_pct}}）\n・${{f41.symbol}}先物：資金調達率は年率{{f41.funding_annual}}\n・${{f41.symbol}}先物：24時間出来高{{f41.volume}}\n・${{f41.symbol}}先物：建玉24時間変化{{f41.oi_change_pct}}\n\n【歪みの背景】\n${{f41.symbol}}の無期限先物では、資金調達率が年率{{f41.funding_annual}}とマイナス推移を見せている。売り手が手数料を支払いながらポジションを維持する背景には、現物上昇に対する戻り売り狙いやリスクヘッジの思惑が存在する可能性がある。24時間出来高も{{f41.volume}}と盛り上がり、建玉24時間変化が{{f41.oi_change_pct}}となっていることから、ショートポジションが清算されずに残っている展開とも捉えられる。現物の高値{{f11.high}}に向けた強気姿勢と、先物市場における弱気姿勢の対比が鮮明だ。\n\n【次に見るポイント】\n① ${{f11.symbol}}現物の安値{{f11.low}}を基準とした下値支持\n② ${{f41.symbol}}先物における資金調達率年率{{f41.funding_annual}}の偏り解消\n③ 建玉24時間変化{{f41.oi_change_pct}}におけるポジション整理",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:ARM:funding_extreme",
+  "angle": "アーム（$ARM）が+2.99%と上昇する一方で、HIP-3の関連銘柄（$ANT）先物で資金調達率が年率-21.6%という極端なショート過熱が起きている。現物と先物の「ねじれ」を解説する。",
+  "scores": {
+    "novelty": 20,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 14,
+    "insight": 15
+  },
+  "total": 85,
+  "fact_ids": [
+    "f11",
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "stock:ARM:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "ARM 価格156.44, 前日比+2.99%, 前日終値151.9, 高値162.8275, 安値154.16",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$156.44",
+        "change_pct": "+2.99%",
+        "prev_close": "$151.90",
+        "high": "$162.83",
+        "low": "$154.16",
+        "asof": "米国12/15終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 156.44,
+        "change_pct": 2.989,
+        "prev_close": 151.9
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-16T11:44:09.550415+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+8.99%, 価格134.27, 建玉556598465USD, 24時間出来高468441744USD, 資金調達率(年率)-21.6%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$134.27",
+        "change_pct": "+8.99%",
+        "oi": "約5.6億ドル",
+        "volume": "約4.7億ドル",
+        "funding_annual": "-21.6%",
+        "asof": "日本時間12/16(水) 20:44時点",
+        "asof_short": "20:44時点",
+        "oi_change_pct": "+7.8%"
+      },
+      "raw": {
+        "mark": 134.27,
+        "change_pct": 8.994,
+        "oi_usd": 556598465,
+        "vol_usd": 468441744,
+        "funding_annual_pct": -21.57,
+        "us_change_pct": 4.878,
+        "oi_change_pct": 7.8
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-16T11:44:14.510339+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

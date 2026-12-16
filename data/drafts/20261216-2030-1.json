@@ -1,0 +1,175 @@
+{
+  "id": "20261216-2030-1",
+  "slot_key": "20261216-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-16T11:51:25.788335+00:00",
+  "text": "$MU（米国12/15終値）の現物終値は前日比+0.49%。メモリ大手の決算発表を前に市場はどう構えているのか。\n\n【何が起きてるか】\nマイクロン（MU）の決算発表は米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）。\n半導体セクター全体で調整色が意識される中、現物市場とHIP-3のメモリ関連先物では極端なポジションの偏りを作らない慎重な値動きが見られる。\n\n【数字で見る】日本時間12/16(水) 20:44時点\n・マイクロン（MU）現物：終値$743.26（前日終値比+0.49%）\n・マイクロン予想売上高：約638.5億ドル（予想EPS $39.39）\n・SKハイニックス（SKHX）先物：価格$871.13（24時間騰落率+1.36%）\n・SKハイニックス建玉：約1.5億ドル（24時間変化-5.3%）\n・SKハイニックス資金調達率：年率+5.5%（24時間出来高約2.1億ドル）\n\n【なぜ「歪み」なのか】\nメモリ市場の指標となる大型イベントを前にしながら、先物市場の需給は極めてニュートラルに保たれている。\nHIP-3のSKHX先物における資金調達率は年率+5.5%と、株式先物の基準値付近にとどまっている状態だ。\n建玉の24時間変化も-5.3%とポジションの縮小が見られ、レバレッジをかけて上方向や下方向に賭ける動きは限定的と見ている。\n現物のマイクロンの終値が$743.26と小幅なプラスを維持する一方で、先物市場では嵐の前の静けさのようにポジション調整が進んでいる印象を受ける。\n大きな材料を控えて参加者が過度な傾きを避け、リスクを落として結果を待つ構えに入っている可能性がある。\n\n【次に見るポイント】\n①米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）に控えるマイクロン（MU）の決算発表の結果\n②決算通過後のSKハイニックス先物建玉（現在約1.5億ドル）の増減\n③資金調達率年率+5.5%からの乖離の発生",
+  "template": "${{f10.symbol}}（{{f10.asof}}）の現物終値は前日比{{f10.change_pct}}。メモリ大手の決算発表を前に市場はどう構えているのか。\n\n【何が起きてるか】\n{{f1.headline}}。\n半導体セクター全体で調整色が意識される中、現物市場とHIP-3のメモリ関連先物では極端なポジションの偏りを作らない慎重な値動きが見られる。\n\n【数字で見る】{{f43.asof}}\n・マイクロン（{{f10.symbol}}）現物：終値{{f10.price}}（{{f10.basis}}{{f10.change_pct}}）\n・マイクロン予想売上高：{{f23.revenue_estimate}}（予想EPS {{f23.eps_estimate}}）\n・SKハイニックス（${{f43.symbol}}）先物：価格{{f43.price}}（24時間騰落率{{f43.change_pct}}）\n・SKハイニックス建玉：{{f43.oi}}（24時間変化{{f43.oi_change_pct}}）\n・SKハイニックス資金調達率：年率{{f43.funding_annual}}（24時間出来高{{f43.volume}}）\n\n【なぜ「歪み」なのか】\nメモリ市場の指標となる大型イベントを前にしながら、先物市場の需給は極めてニュートラルに保たれている。\nHIP-3の${{f43.symbol}}先物における資金調達率は年率{{f43.funding_annual}}と、株式先物の基準値付近にとどまっている状態だ。\n建玉の24時間変化も{{f43.oi_change_pct}}とポジションの縮小が見られ、レバレッジをかけて上方向や下方向に賭ける動きは限定的と見ている。\n現物のマイクロンの終値が{{f10.price}}と小幅なプラスを維持する一方で、先物市場では嵐の前の静けさのようにポジション調整が進んでいる印象を受ける。\n大きな材料を控えて参加者が過度な傾きを避け、リスクを落として結果を待つ構えに入っている可能性がある。\n\n【次に見るポイント】\n①{{f1.when}}に控える{{f1.event}}の結果\n②決算通過後のSKハイニックス先物建玉（現在{{f43.oi}}）の増減\n③資金調達率年率{{f43.funding_annual}}からの乖離の発生",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:MU:earnings_prep",
+  "angle": "マイクロン（$MU）の決算を控え、半導体セクターが軟調な中でMUが逆行高となっている点に注目。HIP-3のSKハイニックス（$SKHX）先物の需給と合わせ、メモリ市場の「構え」を分析する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f1",
+    "f10",
+    "f23",
+    "f43"
+  ],
+  "facts": [
+    {
+      "key": "event:earnings-mu-2026-12-17",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-16T11:44:10.897422+00:00",
+      "expires_at": "2026-12-18T06:05:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "マイクロン（MU）の決算発表が米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "マイクロン（MU）の決算発表は米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）",
+        "what": "マイクロン（MU）の決算発表が米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）に予定されている（会社の決算。AI・半導体・米国株の流れを左右する）",
+        "event": "マイクロン（MU）の決算発表",
+        "when": "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）",
+        "status": "予定（結果は未発表）",
+        "who": "マイクロン（MU）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Finnhub（決算の予定）",
+        "url": "https://finnhub.io/"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:MU:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MU 価格743.26, 前日比+0.49%, 前日終値739.65, 高値776.59, 安値742",
+      "fields": {
+        "symbol": "MU",
+        "price": "$743.26",
+        "change_pct": "+0.49%",
+        "prev_close": "$739.65",
+        "high": "$776.59",
+        "low": "$742.00",
+        "asof": "米国12/15終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 743.26,
+        "change_pct": 0.488,
+        "prev_close": 739.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-16T11:44:09.439299+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "stock:MU:earnings:2026-12-17",
+      "kind": "stock",
+      "category": "earnings_upcoming",
+      "summary": "決算予定: MU 米国時間2026-12-17 米国市場の取引終了後, 予想EPS 39.3884, 予想売上高 63849053984USD",
+      "fields": {
+        "symbol": "MU",
+        "date": "12/17(木)",
+        "timing": "米国市場の取引終了後",
+        "eps_estimate": "$39.39",
+        "revenue_estimate": "約638.5億ドル"
+      },
+      "raw": {
+        "date": "2026-12-17",
+        "eps_estimate": 39.3884
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub決算カレンダー",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-16T11:44:08.469368+00:00",
+      "confidence": "estimate",
+      "id": "f23"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+1.36%, 価格871.13, 建玉151429240USD, 24時間出来高210186359USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$871.13",
+        "change_pct": "+1.36%",
+        "oi": "約1.5億ドル",
+        "volume": "約2.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/16(水) 20:44時点",
+        "asof_short": "20:44時点",
+        "oi_change_pct": "-5.3%"
+      },
+      "raw": {
+        "mark": 871.13,
+        "change_pct": 1.364,
+        "oi_usd": 151429240,
+        "vol_usd": 210186359,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -5.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-16T11:44:14.510381+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub（決算の予定）",
+      "url": "https://finnhub.io/"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub決算カレンダー",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2133169314757038404",
+  "posted_at": "2026-12-16T11:56:11.878263+00:00"
+}
