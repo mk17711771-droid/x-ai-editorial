@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-16T15:47:39.397610+00:00",
-  "at_jst": "12/17 00:47",
+  "at": "2026-12-16T16:07:22.386905+00:00",
+  "at_jst": "12/17 01:07",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 0回・ニュース 0件を収集",
+      "report": "市場の観測 0回・ニュース 0件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +10.00%・SP500 -0.78%・XYZ100 -0.05%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -17,7 +17,7 @@
       "name": "速報部",
       "watcher": "スピードの見張り",
       "status": "green",
-      "report": "今日の速報 0件",
+      "report": "今日の速報 1件（ネットに出てから投稿まで 平均22分）",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -26,11 +26,20 @@
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
-      "status": "green",
-      "report": "今日の投稿 0件（主役: なし）・一番通じる主役 0件・チェックで破棄した案 45件",
-      "findings": [],
+      "status": "yellow",
+      "report": "今日の投稿 1件（主役: なし）・一番通じる主役 0件・チェックで破棄した案 45件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "SOXLが+10.00%（24時間）と大きく動いているのに、今日まだ主役にしていない",
+          "fix": "top_lead",
+          "auto": "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（3時台）で別の対策に替える"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（3時台）で別の対策に替える"
+      ]
     },
     {
       "id": "review",
@@ -47,7 +56,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 0/0件",
+      "report": "図つきの投稿 1/1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -136,7 +145,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（25）・BTC（22）・ORCL（14）・今日扱えた 0件",
+      "report": "いま話題: NVDA（25）・BTC（22）・ORCL（14）・今日扱えた 1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡1部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
