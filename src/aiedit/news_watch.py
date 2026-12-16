@@ -300,8 +300,9 @@ def same_event(a: str, b: str) -> bool:
 # 予定された大きな発表（data/events.json）の結果は、AIの判定に任せきりにせず必ず速報の候補にする
 # （12/10 22:30 の米CPI: 34件の報道を拾ったのに、AIの重要度の基準に「発表の結果」がなく、毎月の発表は「前にも報道があった」とされ、出なかった。
 #   12/10 4:00 のFOMCも同じく拾えず手動で出した）
-EVENT_IMPORTANCE = (("fomc-", 5), ("us-cpi-", 5), ("us-jobs-", 5), ("boj-", 5), ("earnings-", 4))
+EVENT_IMPORTANCE = (("fomc-", 5), ("us-cpi-", 5), ("us-jobs-", 5), ("us-pce-", 5), ("boj-", 5), ("earnings-", 4))
 EVENT_WORDS = (("fomc-", r"FOMC|FRB|Fed|利上げ|利下げ|政策金利|据え置"), ("us-cpi-", r"CPI|消費者物価|インフレ|物価"),
+               ("us-pce-", r"PCE|個人消費支出|コアPCE|personal consumption"),
                ("us-jobs-", r"雇用統計|非農業|失業率|雇用者"), ("boj-", r"日銀|日本銀行|金融政策決定会合"))
 
 

@@ -2563,8 +2563,15 @@ def test_worker_watches_scheduled_event_results():
     from pathlib import Path
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
     q = src.split("function eventQueries")[1].split("\nfunction ")[0]
-    for kind in ("fomc-", "us-cpi-", "us-jobs-", "boj-", "earnings-"):
+    for kind in ("fomc-", "us-cpi-", "us-jobs-", "us-pce-", "boj-", "earnings-"):
         assert kind in q
+    # 予定表の種類（キーの頭）は、Workerの検索語と速報の見張りの重要度の両方にある（12/17 PCE を足した）
+    import json as _json
+    from aiedit import news_watch
+    kinds = {e["key"].rsplit("-", 2)[0] + "-" for e in _json.loads(Path(__file__).resolve().parents[1].joinpath("data/events.json").read_text(encoding="utf-8"))
+             if not e["key"].startswith("earnings-")}
+    for kind in kinds:
+        assert kind in q and any(kind == pre for pre, _ in news_watch.EVENT_IMPORTANCE), kind
     assert "federalreserve.gov/feeds/press_monetary.xml" in src
     watch = src.split("async function newsWatch")[1].split("\nasync function ")[0]
     assert "eventResults(env, t, fallback)" in watch and "[...results," in watch

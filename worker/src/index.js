@@ -349,6 +349,8 @@ function eventQueries(e) {
                                      ["(FRB OR FOMC) (利上げ OR 利下げ OR 据え置き OR 政策金利)", "ja"]];
   if (k.startsWith("us-cpi-")) return [["(CPI OR \"consumer price index\" OR \"consumer prices\") inflation", "en"], ["米消費者物価指数 OR 米CPI", "ja"]];
   if (k.startsWith("us-jobs-")) return [["\"nonfarm payrolls\" OR \"jobs report\" OR \"unemployment rate\"", "en"], ["米雇用統計", "ja"]];
+  // 12/17〜: 米PCE（FRBが一番重視する物価の統計。BEAの公式の予定表で確認して events.json に入れる）
+  if (k.startsWith("us-pce-")) return [["(PCE OR \"personal consumption expenditures\") (inflation OR prices)", "en"], ["米PCE OR 個人消費支出", "ja"]];
   if (k.startsWith("boj-")) return [["日銀 (利上げ OR 据え置き OR 政策金利 OR 金融政策決定会合)", "ja"], ["\"Bank of Japan\" (rate OR rates OR policy)", "en"]];
   const m = k.match(/^earnings-([a-z0-9.]+)-/);
   if (m) {
