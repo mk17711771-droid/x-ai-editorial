@@ -213,6 +213,9 @@ def split_sentences(line: str) -> list[str]:
     return out
 
 
+COIN_JA = {"BTC": ["ビットコイン"], "ETH": ["イーサリアム"], "SOL": ["ソラナ"], "HYPE": ["ハイパーリキッド"], "XRP": ["リップル"]}
+
+
 def promote_text(meta: dict, url: str) -> str:
     """公開したnote記事をXで知らせる文（数字はタイトル・リード文＝実データから作った原稿のものだけ）。"""
     md_path = store.DATA_DIR / f"note_articles/{meta['id']}/article.md"
@@ -241,8 +244,16 @@ def promote_text(meta: dict, url: str) -> str:
     # タイトルの主役の銘柄（top_names でなくても。12/9 タイトルは BTC なのに、記事中の NATGAS の文が1行目になった）
     title_syms = [t for t in re.findall(r"(?<![A-Za-z])([A-Z]{2,6})(?![A-Za-z])", str(meta.get("title", ""))) if t not in ("HIP", "AI")]
     numeric = [x for x in numeric if not re.match(r"^(例えば|たとえば|特に|実際|実際に|つまり|このため|そのため|その結果|これにより|しかし|ただし|ところが)、", x)] or numeric
+    # タイトルの主役は日本語名（ビットコイン・エヌビディアなど）で書かれた文も同じ主役として数える
+    # （12/16 19:36 タイトルは BTC なのに、本文は「ビットコイン」と書いていたため、S&P500 の文が1行目になった）
+    names = {**COIN_JA}
+    for ln in read_list("ticker_ja.txt"):
+        tk, _, nm = ln.partition("\t")
+        if tk.strip() and nm.strip():
+            names.setdefault(tk.strip().upper(), []).append(nm.strip())
+    title_pats = [rf"(?<![A-Z]){re.escape(t)}(?![A-Z])" + "".join(f"|{re.escape(n)}" for n in names.get(t, [])) for t in title_syms]
     hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in title_top)), "") or \
-        next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x) for t in title_syms)), "") or \
+        next((x for x in numeric if any(re.search(pat, x) for pat in title_pats)), "") or \
         next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in top)), "") or \
         next((x for x in numeric if re.search(r"[A-Z]{2,}|エヌビディア|ハイパーリキッド|Hyperliquid", x)), numeric[0] if numeric else "")
     hook = re.sub(r"^(また|さらに|一方で|一方|そして|なお|例えば|たとえば|特に|実際に|実際)、", "", hook)

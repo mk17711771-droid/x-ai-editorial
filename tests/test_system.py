@@ -2519,6 +2519,18 @@ def test_headline_must_close_the_sentence():
     assert errs(bad) and not errs(ok1) and not errs(ok2)
 
 
+def test_note_promo_uses_title_coin_written_in_japanese(tmp_path):
+    """12/16 19:36 タイトルは「BTCが-6.23%」なのに、本文は「ビットコイン」と書いていたため、S&P500 の資金調達率の文が紹介の1行目になった。
+    タイトルの銘柄は日本語名で書かれた文も同じ主役として優先する。"""
+    from aiedit import note_check, store
+    art = store.DATA_DIR / "note_articles/20261216-0926"
+    art.mkdir(parents=True, exist_ok=True)
+    (art / "article.md").write_text("# t\n\nHyperliquidのHIP-3の株式先物でも、SP500の資金調達率は年率-13.0%とマイナス圏にあります。\n\n"
+                                    "ビットコインの資金調達率は年率-11.6%とマイナスで、売りを持つ側が手数料を払う状態です。\n", encoding="utf-8")
+    text = note_check.promote_text({"id": "20261216-0926", "title": "【急落の裏側】BTCが-6.23%、オンチェーンに出た歪み"}, "https://note.com/x")
+    assert text.startswith("ビットコインの資金調達率は年率-11.6%")
+
+
 def test_note_promo_does_not_start_with_for_example(tmp_path):
     """12/9 19:45 noteの紹介が「例えば、商品先物市場のNATGASでは…」で始まった（タイトルの主役は BTC）。
     1行目は「例えば」などで始めず、タイトルの銘柄の文を優先する。"""
