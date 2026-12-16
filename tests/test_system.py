@@ -2434,6 +2434,22 @@ def test_events_become_context_material_before_release():
     assert events.context_facts(datetime(2026, 12, 10, 23, 0, tzinfo=JST)) == []
 
 
+def test_night_slots_see_events_36_hours_ahead():
+    """12/16〜: 夜の「予定を前にした」投稿は24時間後の表示の中央値216（夜のそれ以外は91）。
+    夜（20時〜翌2時）は36時間先の予定（翌々日の早朝の決算など）も材料にする。昼は今までどおり18時間前から。"""
+    from datetime import datetime
+    from aiedit import events, store
+    from aiedit.common import JST
+    store.write_json("events.json", [
+        {"key": "earnings-mu", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00",
+         "when": "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）"}])
+    store.write_json("news_facts.json", [])
+    assert events.active(datetime(2026, 12, 16, 20, 30, tzinfo=JST))  # 33.5時間前の夜
+    assert not events.active(datetime(2026, 12, 16, 15, 0, tzinfo=JST))  # 昼は18時間前から
+    assert not events.active(datetime(2026, 12, 16, 9, 0, tzinfo=JST))
+    assert events.active(datetime(2026, 12, 17, 12, 30, tzinfo=JST))  # 18時間を切った昼
+
+
 def test_hot_names_from_news_and_x_research():
     """話題便乗部: ニュースの見出しとXの伸びた投稿に多い大きな名前を、多い順に出す（社名・日本語名でも数える）。"""
     from datetime import datetime

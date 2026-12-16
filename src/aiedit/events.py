@@ -14,6 +14,10 @@ from . import store
 from .common import JST, now_utc
 
 DEFAULT_PRE_HOURS = 18
+# 夜（日本時間20時〜翌2時）は、36時間先までの予定を前もって扱う（12/16〜試み・12/23に判定）。
+# 11/24〜12/15 の24時間後の表示（中央値）: 夜の「予定を前にした」投稿 216（11件）、夜のそれ以外 91（38件）。
+# 昼の予定の投稿は51（3件）で効いていない。夜の枠は一番読まれるので、翌々日の早朝の発表（決算など）も前の晩から材料にする
+NIGHT_PRE_HOURS = 36
 
 
 def all_events() -> list[dict]:
@@ -39,8 +43,11 @@ def active(now: datetime | None = None) -> list[dict]:
     """いま前もって扱う予定（発表の pre_hours 時間前から発表の時刻まで）。"""
     now = now or now_utc()
     cov = _covered()
+    h = now.astimezone(JST).hour
+    night = h >= 20 or h < 2
     return [e for e in upcoming(now, 24 * 30)
-            if _at(e) - timedelta(hours=float(e.get("pre_hours", DEFAULT_PRE_HOURS))) <= now and e["key"] not in cov]
+            if _at(e) - timedelta(hours=max(float(e.get("pre_hours", DEFAULT_PRE_HOURS)), NIGHT_PRE_HOURS if night else 0)) <= now
+            and e["key"] not in cov]
 
 
 def _label(e: dict) -> str:
