@@ -1,0 +1,114 @@
+{
+  "id": "20261216-1215-1",
+  "slot_key": "20261216-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "posted",
+  "created_at": "2026-12-16T03:30:03.627007+00:00",
+  "text": "ナスダック100連動の$QQQが前日比-0.83%（米国12/15終値）で引けた裏で、HIP-3の先物市場はどう動いているのか。\n\n・QQQ終値：$626.53\n・ナスダック100価格：$25,904（-0.75%）\n・建玉24時間変化：-13.1%",
+  "template": "ナスダック100連動の$QQQが前日比{{f2.change_pct}}（{{f2.asof}}）で引けた裏で、HIP-3の先物市場はどう動いているのか。\n\n・QQQ終値：{{f2.price}}\n・{{f40.coin}}価格：{{f40.price}}（{{f40.change_pct}}）\n・建玉24時間変化：{{f40.oi_change_pct}}\n\nインフレ指標を意識した利上げ懸念がハイテク株全体に波及しているものの、先物の資金調達率は年率{{f40.funding_annual}}と大きな偏りはないみたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100: PPI_impact",
+  "angle": "$QQQが-0.83%と続落し、PPIを受けた利上げ懸念がハイテク株の重しとなっている現状を、先物市場の基準値付近の需給（+5.5%）と合わせて解説する。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 15
+  },
+  "total": 87,
+  "fact_ids": [
+    "f2",
+    "f40"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格626.53, 前日比-0.83%, 前日終値631.8, 高値639.23, 安値626.34",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$626.53",
+        "change_pct": "-0.83%",
+        "prev_close": "$631.80",
+        "high": "$639.23",
+        "low": "$626.34",
+        "asof": "米国12/15終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 626.53,
+        "change_pct": -0.834,
+        "prev_close": 631.8
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-16T03:27:46.998006+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.75%, 価格25904.0, 建玉416803686USD, 24時間出来高415212141USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$25,904",
+        "change_pct": "-0.75%",
+        "oi": "約4.2億ドル",
+        "volume": "約4.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/16(水) 12:27時点",
+        "asof_short": "12:27時点",
+        "oi_change_pct": "-13.1%"
+      },
+      "raw": {
+        "mark": 25904.0,
+        "change_pct": -0.747,
+        "oi_usd": 416803686,
+        "vol_usd": 415212141,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -13.11
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-16T03:27:52.952828+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2133041950089715929",
+  "posted_at": "2026-12-16T03:30:05.791546+00:00"
+}
