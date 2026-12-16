@@ -52,3 +52,14 @@ def test_note_sentence_drop_uses_whole_article_rules():
     assert dropped == ["上位トレーダーは123人が売っていた。"]
     fixed = checks.quote_embedded_news("今週は{{f6.headline}}という出来事があった。")
     assert fixed == "今週は「{{f6.headline}}」という出来事があった。" and not checks.check_template(fixed, facts)
+
+
+def test_open_interest_increase_wording_needs_change_material():
+    """12/16 23:36「建玉が{{f10.oi}}まで増えてて」: 増えた根拠（24時間の変化）なしで「増え」と書いた。「増え・減っ」も変化の言い方として確かめる。"""
+    from aiedit import checks
+    facts = {"f10": {"kind": "hl", "category": "big_move",
+                     "fields": {"coin": "SOXL", "oi": "約4,035万ドル", "oi_change_pct": "+3.3%", "price": "$35.19"}}}
+    bad = "$SOXLの価格は{{f10.price}}。建玉が{{f10.oi}}まで増えてて、関心が高まってる。"
+    ok = "$SOXLの価格は{{f10.price}}。建玉は24時間で{{f10.oi_change_pct}}増えて{{f10.oi}}。"
+    assert any("変化を示す材料" in e for e in checks.check_template(bad, facts))
+    assert not any("変化を示す材料" in e for e in checks.check_template(ok, facts))

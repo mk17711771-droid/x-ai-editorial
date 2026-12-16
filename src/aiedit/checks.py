@@ -579,7 +579,9 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     if re.search(r"(建玉|オープンインタレスト|規模|出来高|ポジション|ショート|ロング|売り|買い)[^。\n]{0,25}(拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張)", plain) or \
             re.search(r"資金(の)?(流入|流出)が(続|加速|強ま|止ま)|資金が(集中|殺到|流れ込)", plain) or \
             re.search(r"(ポジション|ロング|ショート)[^。\n]{0,10}(構築|積み増し|形成)?が?(加速|強まって|膨らん|活発化)", plain) or \
-            re.search(r"(拡大|増加|膨らん|急増|積み上が)[^。\n]{0,10}(建玉|オープンインタレスト)", plain):
+            re.search(r"(拡大|増加|膨らん|急増|積み上が)[^。\n]{0,10}(建玉|オープンインタレスト)", plain) or \
+            re.search(r"(建玉|オープンインタレスト|出来高)[^。\n]{0,25}(増え|増して|減っ|減り|減少|縮小|萎ん)", plain):
+        # 12/16 23:36「建玉が{{oi}}まで増えてて」: 「増え・減っ」も変化の言い方（変化の材料なしで書かない）
         # 変化の材料は、建玉・出来高を出している材料と同じもの（11/27 07:55 SKHXの建玉を「積み上がっている」と書き、MUの騰落率で通っていた）
         pairs = PLACEHOLDER.findall(template)
         oi_ids = {fid for fid, f in pairs if f in ("oi", "volume", "hip3_oi", "total_oi", "total_volume")} or {fid for fid, _ in pairs}
