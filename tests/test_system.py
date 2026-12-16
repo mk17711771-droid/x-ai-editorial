@@ -457,7 +457,7 @@ def test_note_article_generated_with_images_and_copy_link(wired, isolated, monke
                                                         "avg_leverage": 17.0, "pos_n": 26, "net_usd": -6.9e8}], "positions": {}})
     calls = []
 
-    def fake(system, user):
+    def fake(system, user, **k):
         calls.append(user)
         facts = json.loads(user.split("# 材料（この差し込み記号だけ使える）\n")[1].split("\n\n# ")[0])
         eth = next(f["id"] for f in facts if f["category"] == "smart_money")

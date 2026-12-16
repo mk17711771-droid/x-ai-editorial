@@ -279,3 +279,18 @@ def test_news_headline_and_what_repeated():
 def test_note_template_headings_with_three_allowed():
     from aiedit import checks
     assert checks.check_template("### 3行でまとめると\n- この記事でわかること3つ", {}) == []
+
+
+def test_model_order_quality_puts_full_models_before_lite():
+    """12/16 水曜のnote記事: 主モデルが朝から429で、軽量モデルの原稿がチェックを通らず2回とも記事なし。
+    note記事（quality）は pro など軽量でないモデルを軽量モデルより先に試す。速報の見張り（fast）は軽量から。"""
+    from aiedit import llm
+    models = ["gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest",
+              "gemini-3.1-flash-lite", "gemini-pro-latest", "gemma-4-26b-a4b-it"]
+    q = llm.model_order(models, quality=True)
+    assert q.index("gemini-pro-latest") < q.index("gemini-flash-lite-latest")
+    assert q[0] == "gemini-flash-latest" and q[-1].startswith("gemma")
+    f = llm.model_order(models, fast=True)
+    assert f[0] == "gemini-flash-lite-latest" and f[-1].startswith("gemma")
+    assert llm.model_order(models) == models
+    assert sorted(q) == sorted(models) == sorted(f)

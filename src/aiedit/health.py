@@ -234,13 +234,15 @@ def run() -> dict:
     issues += worker_checks()
     issues += system_audit()
     issues += announced_not_posted(actions)
-    # note記事が作れていなければ、見回りのたびに作り直す（18時まで・1日3回まで）
+    # note記事が作れていなければ、見回りのたびに作り直す（17時までは1日3回・17〜21時はさらに2回まで）
     # （11/21 7:40 Geminiの混雑で軽量モデルが短い原稿しか書けず、3回とも「本文が短すぎる」で記事なし）
-    if any(i.get("type") == "note_article_missing" for i in issues) and now.hour < 18:
+    # 12/16: 朝はGeminiの主モデルが1日の枠切れ（429）のことが多く、3回とも枠のない時間に使い切っていた。
+    # 無料枠が戻る17時（日本時間）以降にも2回まで作り直す（21時まで）
+    if any(i.get("type") == "note_article_missing" for i in issues) and now.hour < 21:
         st_n = store.state()
         tries = st_n.get("note_retries", {})
         today = f"{now:%Y-%m-%d}"
-        if tries.get(today, 0) < 3:
+        if tries.get(today, 0) < (3 if now.hour < 17 else 5):
             try:
                 r = _gh("/dispatches", method="POST", json={"event_type": "note_article", "client_payload": {"by": "health"}})
                 if r.status_code < 300:
