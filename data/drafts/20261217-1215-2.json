@@ -1,0 +1,111 @@
+{
+  "id": "20261217-1215-2",
+  "slot_key": "20261217-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-17T03:45:17.558270+00:00",
+  "text": "$SPYが前日比+1.10%（米国12/16終値）の$696.15まで上昇したのに対し、HIP-3のSP500先物は年率+5.5%と中立的な資金調達率を保っている。\n\nポジションの偏りが起きにくく、参加者が冷静に相場を見極めている段階っぽい。",
+  "template": "$SPYが前日比{{f3.change_pct}}（{{f3.asof}}）の{{f3.price}}まで上昇したのに対し、HIP-3の${{f43.coin}}先物は年率{{f43.funding_annual}}と中立的な資金調達率を保っている。\n\nポジションの偏りが起きにくく、参加者が冷静に相場を見極めている段階っぽい。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "stock:SPY:quote",
+  "angle": "$SPYが前日比+1.10%と堅調に推移する一方、先物市場（$SP500）の資金調達率は年率+5.5%と平常水準にとどまる市場の冷静さを伝える。",
+  "scores": {
+    "novelty": 15,
+    "interest": 17,
+    "evidence": 17,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 80,
+  "fact_ids": [
+    "f3",
+    "f43"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格696.15, 前日比+1.10%, 前日終値688.57, 高値698.62, 安値687.76",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$696.15",
+        "change_pct": "+1.10%",
+        "prev_close": "$688.57",
+        "high": "$698.62",
+        "low": "$687.76",
+        "asof": "米国12/16終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 696.15,
+        "change_pct": 1.101,
+        "prev_close": 688.57
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-17T03:43:49.135724+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.93%, 価格7001.5, 建玉446072454USD, 24時間出来高509987787USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,002",
+        "change_pct": "+0.93%",
+        "oi": "約4.5億ドル",
+        "volume": "約5.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/17(木) 12:43時点",
+        "asof_short": "12:43時点",
+        "oi_change_pct": "-3.4%"
+      },
+      "raw": {
+        "mark": 7001.5,
+        "change_pct": 0.925,
+        "oi_usd": 446072454,
+        "vol_usd": 509987787,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -3.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-17T03:43:59.340916+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
