@@ -791,7 +791,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"存在しないフィールド {fid}.{field}（{fid}で使えるのは: {', '.join(facts[fid]['fields'])}）")
     if "{{" in PLACEHOLDER.sub("", template) or "}}" in PLACEHOLDER.sub("", template):
         errors.append("差し込み記号の書式が不正")
-    stripped = PLACEHOLDER.sub("", template)
+    stripped = PLACEHOLDER.sub("", lever3_stripped(template, facts))
     for term in sorted(read_list("allowed_numeric_terms.txt"), key=len, reverse=True):
         stripped = stripped.replace(term, "")
     if DIGIT.search(stripped):
@@ -809,6 +809,23 @@ US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "0
 BIG_MOVE_SYMS: set[str] = set()
 # 前に投稿したときから変化率が大きく動き直した銘柄（pipeline.moved_again_syms が入れる）。直近に主役にしていても通す
 MOVED_AGAIN_SYMS: set[str] = set()
+
+
+LEVER3_SYMS = {"SOXL", "TQQQ", "SOXS", "SQQQ", "SPXL", "UPRO"}
+LEVER3 = re.compile(r"(?:ブル|ベア)3倍(?:レバレッジ|レバ)?(?:型|ETF)?|3倍(?:レバレッジ|レバ)(?:型|ETF)?|3倍(?:型|ETF|ブル|ベア)")
+
+
+def lever3_stripped(template: str, facts: dict) -> str:
+    """「3倍レバレッジ型の$SOXL」「半導体ブル3倍」は商品の説明（決まった事実）なので、データ以外の数字として数えない。
+    3倍の商品（LEVER3_SYMS）を言っている文の中だけ外す（12/17 07:30 の長文で「3倍レバレッジ型の$SOXL」の案が破棄された）。"""
+    out = []
+    for sen in re.split(r"(?<=[。\n！？])", template):
+        names = set(re.findall(r"[A-Z]{3,5}", PLACEHOLDER.sub("", sen)))
+        for fid, fld in PLACEHOLDER.findall(sen):
+            f = (facts.get(fid) or {}).get("fields") or {}
+            names.add(str(f.get("symbol") or f.get("coin") or "").split(":")[-1].upper())
+        out.append(LEVER3.sub("", sen) if names & LEVER3_SYMS else sen)
+    return "".join(out)
 
 
 def moved_again_topic(topic_key: str) -> bool:

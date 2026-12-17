@@ -2716,6 +2716,18 @@ def test_moved_again_lead_is_not_skipped_before_writing(isolated, monkeypatch):
         checks.MOVED_AGAIN_SYMS.clear()
 
 
+def test_three_times_leveraged_etf_description_is_not_a_stray_number():
+    """12/17 07:30: 「3倍レバレッジ型の$SOXL」が「データ以外の数字 ['3']」で破棄された。3倍の商品を言う文の中だけ通す。"""
+    facts = {"f48": {"fields": {"coin": "xyz:SOXL", "symbol": "SOXL", "price": "$35.1"}},
+             "f5": {"fields": {"symbol": "SOXX", "change_pct": "+7.1%"}}}
+    ok = "HIP-3の先物市場でも3倍レバレッジ型の$SOXLに商いが集中している。・半導体ブル3倍先物（{{f48.symbol}}）：{{f48.price}}"
+    assert not any("データ以外の数字" in e for e in checks.check_template(ok, facts))
+    # 3倍の商品でない銘柄・レバレッジの倍率の話には使わせない
+    assert any("データ以外の数字" in e for e in checks.check_template("3倍レバレッジ型の$SOXXは{{f5.change_pct}}。", facts))
+    assert any("データ以外の数字" in e for e in checks.check_template("SOXLは3倍の値動き。{{f48.price}}", facts))  # 商品の説明の形だけ通す
+    assert any("データ以外の数字" in e for e in checks.check_template("最大10倍のレバレッジで{{f48.price}}", facts))
+
+
 def test_old_story_with_different_actor_is_a_new_event(isolated, monkeypatch):
     """12/10: 「CoinbaseやRippleなど83社、ポスト量子の共通ロードマップ公表」を、6日前の
     「Hyperliquid、耐量子暗号への移行を優先事項として発表」の続報にまとめ、速報にしなかった（共通の語は「量子」だけ）。"""
