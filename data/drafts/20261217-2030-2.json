@@ -1,0 +1,177 @@
+{
+  "id": "20261217-2030-2",
+  "slot_key": "20261217-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-17T12:22:36.551212+00:00",
+  "text": "$ARMはなぜ米国12/16終値に+9.17%も急伸したのか？\n\n【いま起きてること】\n米国市場で半導体セクターに強烈な買い戻しが入った。SOXXが+6.57%と跳ねる中で、特に設計IPを握るアームへの資金集中が際立っている。セクター全体が底を打ったような動きを見せているが、銘柄ごとに上昇幅には明確な差が出ているな。\n\n【数字で見る】米国12/16終値時点\n・アーム（ARM）現物：終値$170.79（+9.17%）\n・半導体株指数（SOXX）現物：終値$136.84（+6.57%）\n・TSMC（TSM）現物：終値$333.40（+5.04%）\n・ASML現物：終値$1,329（+4.52%）\n\n【なぜ「歪み」なのか】\n指数全体の上げ幅を大きく上回るARMの動きは、AI需要の恩恵が製造や装置といった目に見えるハードウェアだけでなく、より上流の設計ライセンスへと一気に波及した結果と見ている。安値$162.48から高値$173.31まで一気に駆け上がった勢いは、これまでの調整局面で積み上がっていた売りポジションの買い戻しを強制的に誘発した可能性が高い。製造のTSMが+5.04%の上昇に留まる中で、設計側のARMが突出しているのは、将来的なロイヤリティ収入の拡大を市場が先読みし始めている証拠とも取れるな。\n\n【次に見るポイント】\n①アーム現物の終値$170.79からさらに高値を更新する展開になるか\n②急伸した主要銘柄におけるHIP-3先物市場の資金調達率の乖離状況\n③指数SOXXの反発に伴う、出遅れている半導体関連銘柄への資金循環",
+  "template": "${{f12.symbol}}`はなぜ`{{f12.asof}}`に`{{f12.change_pct}}`も急伸したのか？\n\n【いま起きてること】\n米国市場で半導体セクターに強烈な買い戻しが入った。`${{f5.symbol}}`が`{{f5.change_pct}}`と跳ねる中で、特に設計IPを握るアームへの資金集中が際立っている。セクター全体が底を打ったような動きを見せているが、銘柄ごとに上昇幅には明確な差が出ているな。\n\n【数字で見る】`{{f12.asof}}`時点\n・アーム（ARM）現物：終値`{{f12.price}}`（`{{f12.change_pct}}`）\n・半導体株指数（SOXX）現物：終値`{{f5.price}}`（`{{f5.change_pct}}`）\n・TSMC（TSM）現物：終値`{{f9.price}}`（`{{f9.change_pct}}`）\n・ASML現物：終値`{{f10.price}}`（`{{f10.change_pct}}`）\n\n【なぜ「歪み」なのか】\n指数全体の上げ幅を大きく上回るARMの動きは、AI需要の恩恵が製造や装置といった目に見えるハードウェアだけでなく、より上流の設計ライセンスへと一気に波及した結果と見ている。安値`{{f12.low}}`から高値`{{f12.high}}`まで一気に駆け上がった勢いは、これまでの調整局面で積み上がっていた売りポジションの買い戻しを強制的に誘発した可能性が高い。製造の`${{f9.symbol}}`が`{{f9.change_pct}}`の上昇に留まる中で、設計側のARMが突出しているのは、将来的なロイヤリティ収入の拡大を市場が先読みし始めている証拠とも取れるな。\n\n【次に見るポイント】\n①アーム現物の終値`{{f12.price}}`からさらに高値を更新する展開になるか\n②急伸した主要銘柄におけるHIP-3先物市場の資金調達率の乖離状況\n③指数`{{f5.symbol}}`の反発に伴う、出遅れている半導体関連銘柄への資金循環",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:ARM:big_move",
+  "angle": "アーム（$ARM）はなぜ前日比+9.17%と急伸したのか？TSM（+5.04%）やASML（+4.52%）を含めた主要半導体・IP関連銘柄への資金一括流入の構造を浮き彫りにする。",
+  "scores": {
+    "novelty": 17,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 82,
+  "fact_ids": [
+    "f12",
+    "f5",
+    "f9",
+    "f10"
+  ],
+  "facts": [
+    {
+      "key": "stock:ARM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ARM 価格170.79, 前日比+9.17%, 前日終値156.44, 高値173.3099, 安値162.4771",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$170.79",
+        "change_pct": "+9.17%",
+        "prev_close": "$156.44",
+        "high": "$173.31",
+        "low": "$162.48",
+        "asof": "米国12/16終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 170.79,
+        "change_pct": 9.173,
+        "prev_close": 156.44
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-17T12:09:46.981826+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格136.84, 前日比+6.57%, 前日終値128.4, 高値138.25, 安値132.085",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$136.84",
+        "change_pct": "+6.57%",
+        "prev_close": "$128.40",
+        "high": "$138.25",
+        "low": "$132.09",
+        "asof": "米国12/16終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 136.84,
+        "change_pct": 6.573,
+        "prev_close": 128.4
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-17T12:09:46.245243+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:TSM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】TSM 価格333.4, 前日比+5.04%, 前日終値317.41, 高値335.94, 安値326.09",
+      "fields": {
+        "symbol": "TSM",
+        "price": "$333.40",
+        "change_pct": "+5.04%",
+        "prev_close": "$317.41",
+        "high": "$335.94",
+        "low": "$326.09",
+        "asof": "米国12/16終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 333.4,
+        "change_pct": 5.038,
+        "prev_close": 317.41
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "TSM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSM"
+      },
+      "asof": "2026-12-17T12:09:46.662938+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "stock:ASML:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ASML 価格1329.46, 前日比+4.52%, 前日終値1271.99, 高値1341.55, 安値1305.28",
+      "fields": {
+        "symbol": "ASML",
+        "price": "$1,329",
+        "change_pct": "+4.52%",
+        "prev_close": "$1,272",
+        "high": "$1,342",
+        "low": "$1,305",
+        "asof": "米国12/16終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 1329.46,
+        "change_pct": 4.518,
+        "prev_close": 1271.99
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ASML"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ASML"
+      },
+      "asof": "2026-12-17T12:09:46.759909+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ASML"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
