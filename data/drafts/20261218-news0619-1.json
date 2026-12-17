@@ -1,0 +1,104 @@
+{
+  "id": "20261218-news0619-1",
+  "slot_key": "20261218-news0619",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-17T21:21:03.087765+00:00",
+  "text": "【速報】マイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録。\n\n好決算を受けてHyperliquidの$MU先物市場も動いてる。\n06:19時点の価格は$822.56（+2.22%）。\n24時間の出来高は約1.9億ドルに達して、建玉は約9,785万ドル。",
+  "template": "【速報】{{f1.headline}}。\n\n好決算を受けてHyperliquidの${{f28.coin}}先物市場も動いてる。\n{{f28.asof_short}}の価格は{{f28.price}}（{{f28.change_pct}}）。\n24時間の出来高は{{f28.volume}}に達して、建玉は{{f28.oi}}。\n\n資金調達率は年率{{f28.funding_annual}}で、売り手がややコストを払う形になってるな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:earnings-mu-2026-12-17",
+  "angle": "Googleトレンド入りしているマイクロン（$MU）の過去最高決算と、それに対する時間外の市場の反応（先物価格）を数字で提示する速報切り口。",
+  "scores": {
+    "novelty": 20,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 19,
+    "insight": 15
+  },
+  "total": 90,
+  "fact_ids": [
+    "f1",
+    "f28"
+  ],
+  "facts": [
+    {
+      "key": "news:earnings-mu-2026-12-17",
+      "kind": "hl",
+      "asof": "2026-12-17T21:17:04.048401+00:00",
+      "expires_at": "2026-12-19T09:17:04.048411+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-17T21:05:00+00:00",
+      "summary": "マイクロン・テクノロジーが発表した第1四半期（FQ1 2027）決算は、売上高が前年同期比で4倍超となる過去最高の636億1000万ドルとなり、市場予想を上回りました。AI需要が牽引して好業績となったものの、時間外取引では株価が下落する動きとなっています。",
+      "fields": {
+        "headline": "マイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録",
+        "what": "マイクロン・テクノロジーが第1四半期の売上高636億1000万ドルの好決算を発表した。",
+        "status": "確定",
+        "who": "マイクロン・テクノロジー（Micron Technology）"
+      },
+      "raw": {},
+      "source": {
+        "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:MU:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: MU（HIP-3株式等先物） 24時間騰落率+2.22%（発表前の値動きも含む）, 価格822.56, 建玉97854468USD, 24時間出来高185565615USD",
+      "fields": {
+        "coin": "MU",
+        "symbol": "MU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$822.56",
+        "change_pct": "+2.22%",
+        "oi": "約9,785万ドル",
+        "volume": "約1.9億ドル",
+        "funding_annual": "-5.3%",
+        "asof": "日本時間12/18(金) 06:19時点",
+        "asof_short": "06:19時点"
+      },
+      "raw": {
+        "mark": 822.56,
+        "change_pct": 2.225,
+        "oi_usd": 97854468,
+        "vol_usd": 185565615,
+        "funding_annual_pct": -5.33
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+      },
+      "asof": "2026-12-17T21:19:44.520442+00:00",
+      "confidence": "confirmed",
+      "id": "f28"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2133673872298045720",
+  "posted_at": "2026-12-17T21:21:07.782517+00:00"
+}
