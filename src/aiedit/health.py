@@ -142,6 +142,16 @@ def announced_not_posted(actions: list[str]) -> list[dict]:
         # 「投稿済み」と記録された速報（別の話題として既に出したものを含む）は出し直さない。出し直すのは未投稿のままのものだけ
         if any(facts[k].get("status") in ("posted", "skipped", "deleted") for k in news_keys):  # 見送りにした話題も出し直さない
             continue
+        # 起動した時点で、最初に見つけてから3時間を過ぎていた話題は、投稿側が正しく見送っている（速報ではない）。
+        # 見送りとして記録し、🔴にしない（12/17 Initia の件。見張り側は news_watch で同じ判定を入れた）
+        seen = [t for t in (_iso(st.get("at")), *(_iso(facts[k].get("first_reported_at")) for k in news_keys)) if t]
+        if seen and datetime.fromisoformat(st["last_post_at"]) - min(seen) > timedelta(hours=3):
+            for k in news_keys:
+                facts[k]["status"] = "skipped"
+                facts[k]["skip_reason"] = "起動した時点で初報から3時間を過ぎていた（速報ではない）"
+            store.write_json("news_facts.json", list(facts.values()))
+            actions.append(f"速報 {key} は初報から3時間を過ぎて起動されていたため見送りとして記録")
+            continue
         from .pipeline import news_gap_minutes, recent_news_post
         if recent_news_post(minutes=news_gap_minutes()):
             continue  # 速報の間隔をあけているだけ（出し直しは間隔が過ぎてから）
@@ -165,6 +175,14 @@ def announced_not_posted(actions: list[str]) -> list[dict]:
             if _dispatch_news():
                 actions.append(f"速報 {key} が投稿されていなかったため出し直し")
     return out
+
+
+def _iso(v) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(v or "").replace("Z", "+00:00"))
+        return t if t.tzinfo else None
+    except ValueError:
+        return None
 
 
 def _dispatch_news() -> bool:

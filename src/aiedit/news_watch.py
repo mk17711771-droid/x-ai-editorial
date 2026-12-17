@@ -791,6 +791,13 @@ def run(payload: dict | None = None) -> dict:
         # 速報＝ネット上でいち早くキャッチした情報。ネットに最初に出てから3時間を過ぎていたら、もう速報ではない（管理者の定義）
         if _hours_since(s.get("first_reported_at")) > STORY_FRESH_HOURS:
             continue
+        # 前の見張りで最初に見た時刻からも3時間で判定する（12/17 08:27 Initia の流出は 01:16 に The Block の1社で見つけ、
+        # 7時間後に2社目の報道で裏取りがそろって速報を起動 → 投稿側は「初報から3時間を過ぎた」で見送り、見張りが🔴「告知したのに未投稿」。
+        # 記事の時刻（first_reported_at）は新しく出た2社目の記事のものだった）
+        seen = handled.get(s.get("story_key") or "", {})
+        if (not s.get("_event") and seen.get("at") and not seen.get("posts") and not seen.get("posted_or_queued")
+                and _hours_since(seen["at"]) > STORY_FRESH_HOURS):
+            continue
         # 機械の確認: 同じ出来事の報道が3時間より前にすでにあれば、もう速報ではない（11/1 9月発表のKrakenの件を速報扱いした）
         # 予定された発表の結果は、発表の時刻で新しさを決めた（毎月のCPIなどは前月の報道があっても古い話ではない）
         if not s.get("_event") and _reported_earlier(s):

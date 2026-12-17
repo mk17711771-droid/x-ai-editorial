@@ -917,6 +917,16 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
     return None
 
 
+def skip_syms(recent_syms: set, tried_syms: set, second_round: bool) -> set:
+    """書く前に飛ばす主役の銘柄。直近に出した銘柄（recent_syms）と、2巡目は1巡目で失敗した銘柄も避ける。
+    ただし前に出したときから大きく動き直した主役（checks.MOVED_AGAIN_SYMS）は飛ばさない
+    （12/17 07:30 SOXL が+8.93%（前夜23:36）→ +20.76% と動き直し、自動で足した候補が先頭だったのに
+      「主役の銘柄を直近に投稿済み」で飛ばされ、QQQ が主役になった。例外がチェック（check_text）にしかなかった）。
+    1巡目で失敗した銘柄は、動き直していても2巡目では避ける（同じ失敗を繰り返さない）。"""
+    keep = {s for s in recent_syms if s.upper() not in checks.MOVED_AGAIN_SYMS}
+    return keep | (set(tried_syms) if second_round else set())
+
+
 def _write_drafts(slot: dict, cands: list[dict], key: str, seq: int, facts_by_id: dict, recent_topics: set,
                   recent_syms: set, tried_syms: set, cfg: dict) -> list[dict]:
     """候補を順に書かせ、チェックを通った下書きを返す。"""
@@ -1097,7 +1107,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
             again = run_editor(slot, facts, exclude=recent_topics,
                                must=f"次の銘柄は主役にしない: {'・'.join(avoid)}。主役の違う候補を3件以上出す")
             cands = [c for c in again if c["total"] >= cfg["scoring"]["auto_post_min"]]
-        skip = recent_syms | (set(tried_syms) if _round else set())  # 2巡目は1巡目で失敗した銘柄も避ける
+        skip = skip_syms(recent_syms, tried_syms, bool(_round))
         drafts = _write_drafts(slot, cands, key, seq, facts_by_id, recent_topics, skip, tried_syms, cfg)
     if not drafts and cands and slot_format(slot) == "long":
         # 長文が全案破棄されたら、同じ候補で短文を書いて枠を落とさない

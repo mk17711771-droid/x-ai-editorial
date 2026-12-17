@@ -1010,6 +1010,39 @@ def test_breaking_means_first_on_the_net(isolated, monkeypatch):
     assert any("速報" in e for e in checks.check_text("【速報】バイナンスでハッキング、出金を一時停止している。中央の取引所の弱さが出た形。", "hl:BNB:oi"))
 
 
+def test_story_first_seen_hours_ago_is_not_breaking_when_verified_late(isolated, monkeypatch):
+    """12/17 08:27: Initia の流出を 01:16 に The Block の1社で見つけ（裏取り待ち）、7時間後に別の2社の新しい記事で裏取りがそろって
+    速報を起動 → 投稿側は「初報から3時間を過ぎた」で見送り、見回りが🔴「告知したのに未投稿」。記事の時刻は2社目の新しい記事のもの。"""
+    from datetime import timedelta
+    from aiedit import health, news_watch
+    from aiedit.common import now_utc
+    seen = (now_utc() - timedelta(hours=7)).isoformat()
+    store.write_json("news/stories.json", {"initia-exploit": {"at": seen, "notified": True, "headline": "Initiaが350万ドルの被害"}})
+    monkeypatch.setattr(news_watch, "triage", lambda *a, **k: [{"story_key": "initia-exploit", "headline": "Initiaでハッキング、350万USDC流出",
+                                                                 "importance": 5, "buzz_fit": 4, "buzz_reasons": ["速さ", "ラベル", "大きな名前", "数字1つ"],
+                                                                 "in_scope": True, "fresh": True,
+                                                                 "first_reported_at": (now_utc() - timedelta(minutes=14)).isoformat(),
+                                                                 "sources": ["CryptoTicker.io", "TokenPost"]}])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch.line, "notify", lambda m: None)
+    started = []
+    monkeypatch.setattr(news_watch, "_dispatch_news_slot", lambda *a, **k: started.append(1) or True)
+    items = [{"title": "Initia hacked, 3.5M USDC drained", "source": "CryptoTicker.io"},
+             {"title": "Initia halts chain after 3.5M USDC exploit", "source": "TokenPost"}]
+    assert news_watch.run({"items": items})["stories"] == [] and started == []
+    # すでに起動してしまった話題は、見回りが見送りとして記録し、🔴にしない
+    last = (now_utc() - timedelta(minutes=40)).isoformat()
+    store.write_json("news/stories.json", {"initia-exploit": {"at": seen, "notified": True, "posted_or_queued": True,
+                                                              "posts": 1, "last_post_at": last}})
+    store.write_json("news_facts.json", [{"key": "news:initia-exploit", "status": "pending", "first_reported_at": last,
+                                          "expires_at": (now_utc() + timedelta(hours=10)).isoformat(), "fields": {}, "summary": ""}])
+    monkeypatch.setattr(health, "_dispatch_news", lambda: started.append(2) or True)
+    actions = []
+    assert health.announced_not_posted(actions) == [] and started == [] and actions
+    assert store.read_json("news_facts.json")[0]["status"] == "skipped"
+
+
 def test_note_check_ignores_title_numbers_and_captions():
     # 10/31 タイトルの数字・画像の説明文で、正しく貼られた記事に誤った指摘を送った
     from datetime import datetime
@@ -2643,6 +2676,28 @@ def test_lead_that_moved_again_is_not_blocked_by_cooldown(isolated):
     checks.MOVED_AGAIN_SYMS.add("SOXL")
     try:
         assert not any("主役の銘柄" in e for e in checks.check_text("$SOXLが+17.46%", topic_key="hl:xyz:SOXL:hip3_top"))
+    finally:
+        checks.MOVED_AGAIN_SYMS.clear()
+
+
+def test_moved_again_lead_is_not_skipped_before_writing(isolated, monkeypatch):
+    """12/17 07:30: SOXL を前夜23:36に+8.93%で出し、朝に+20.76%まで動き直した。チェックは通すのに、
+    書く前の飛ばし（_write_drafts の recent_syms）に例外がなく、自動で足した SOXL の候補が飛ばされて QQQ が主役になった。"""
+    from aiedit import pipeline
+    checks.MOVED_AGAIN_SYMS.clear()
+    try:
+        assert "SOXL" in pipeline.skip_syms({"SOXL", "MU"}, set(), False)
+        checks.MOVED_AGAIN_SYMS.add("SOXL")
+        assert pipeline.skip_syms({"SOXL", "MU"}, set(), False) == {"MU"}
+        # 1巡目で失敗した銘柄は、動き直していても2巡目では避ける
+        assert pipeline.skip_syms({"SOXL", "MU"}, {"SOXL"}, True) == {"MU", "SOXL"}
+        facts = {"f1": {"id": "f1", "key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "+20.76%"}}}
+        calls = []
+        monkeypatch.setattr(pipeline, "run_writer", lambda slot, cand, fb: calls.append(cand["topic_key"]) or None)
+        cfg = {"limits": {"max_candidates_per_slot": 2}}
+        cands = [{"topic_key": "hl:xyz:SOXL:hip3_top", "fact_ids": ["f1"], "total": 80}]
+        pipeline._write_drafts({"id": "1000"}, cands, "k", 1, facts, set(), pipeline.skip_syms({"SOXL"}, set(), False), set(), cfg)
+        assert calls == ["hl:xyz:SOXL:hip3_top"]
     finally:
         checks.MOVED_AGAIN_SYMS.clear()
 
