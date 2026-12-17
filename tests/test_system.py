@@ -2539,6 +2539,31 @@ def test_measures_are_judged_automatically_and_failed_ones_rest(monkeypatch):
     assert "前回効かなかった" in txt and "top_lead" not in remedies.measures(start + timedelta(days=4))
 
 
+def test_effective_measure_is_fixed_into_instructions(monkeypatch):
+    """12/16 topic_mention が「効いた（+24%）」と判定されたのに、期間が終わると指示から消えた（固定する仕組みがなかった）。
+    効いた対策は fixed_measures.json に入り、期間が終わっても編集長・執筆AIへの指示に残る。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies, store
+    from aiedit.common import JST
+    start = datetime(2026, 12, 9, 16, 0, tzinfo=JST)
+    remedies._activate("topic_mention", start, "topic")  # 1日
+    posts, metrics = [], {}
+    for day, imp in (("2026-12-02", 300), ("2026-12-03", 300), ("2026-12-04", 300), ("2026-12-05", 300), ("2026-12-06", 300),
+                     ("2026-12-07", 300), ("2026-12-08", 300), ("2026-12-09", 600), ("2026-12-10", 600)):
+        tid = f"t{day}"
+        posts.append({"tweet_id": tid, "posted_at_jst": f"{day} 10:00", "posted_at": f"{day}T01:00:00+00:00", "slot_key": "x", "text": "a"})
+        metrics[tid] = {"24h": {"impressions": imp, "profile_clicks": 1}}
+    for p in posts:
+        store.append_jsonl("posts.jsonl", p)
+    store.write_json("metrics.json", metrics)
+    later = start + timedelta(days=2, hours=4)
+    out = remedies.judge_measures(later)
+    assert len(out) == 1 and "効いた" in out[0] and "指示に固定した" in out[0]
+    assert "topic_mention" in remedies.fixed_measures()
+    assert "topic_mention" not in remedies.measures(later)  # 期間は終わっている
+    assert remedies.MEASURES["topic_mention"][2] in remedies.measure_notes(later + timedelta(days=10))
+
+
 def test_headline_must_close_the_sentence():
     """12/9 20:36「① {{headline}}直後の先物価格…の反応」: 予定の見出しのあとに「直後の」とつなぎ、日本語が崩れた。
     見出しは「。」か改行で閉じる（または「」で囲む）。"""

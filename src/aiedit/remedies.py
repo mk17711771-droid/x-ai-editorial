@@ -158,10 +158,20 @@ def measures(now: datetime | None = None) -> dict[str, dict]:
     return out
 
 
+FIXED_FILE = "departments/fixed_measures.json"
+
+
+def fixed_measures() -> dict[str, dict]:
+    """自動判定で「効いた」対策。期間が終わっても指示に残す（効いた型を固定する。12/18〜）。"""
+    return store.read_json(FIXED_FILE, {}) or {}
+
+
 def measure_notes(now: datetime | None = None) -> str:
-    """編集長・執筆AIへの指示（実行中の数字の対策）。"""
+    """編集長・執筆AIへの指示（実行中の数字の対策＋効いて固定した対策）。
+    12/16 に topic_mention が「効いた（+24%）」と判定されたのに、期間が終わると指示から消え、固定する仕組みがなかった。"""
     act = measures(now)
-    return "\n".join(f"- {MEASURES[k][2]}" for k in act if k in MEASURES)
+    keys = list(act) + [k for k in fixed_measures() if k not in act]
+    return "\n".join(f"- {MEASURES[k][2]}" for k in keys if k in MEASURES)
 
 
 # ---------- 実験部: 数字の対策の自動判定（期間が終わって24時間後の数字が出そろったら判定する） ----------
@@ -222,7 +232,11 @@ def judge_measures(now: datetime | None = None) -> list[str]:
         line = (f"- 【{now.astimezone(JST):%-m/%-d} 自動判定・判定済み】{label}（{since:%m/%d %H時}〜{until:%m/%d %H時}）: "
                 f"1日の表示 平均{a['avg']}（前の7日 {b['avg']}{ratio_txt}）{rate}{fol} → {verdict}"
                 + ("。7日間は使わず、定期点検で別の対策に替える" if verdict == "効かなかった" else
-                   "。効いた型として定期点検で指示・チェックに固定する" if verdict == "効いた" else ""))
+                   "。効いた型として指示に固定した（departments/fixed_measures.json）" if verdict == "効いた" else ""))
+        if verdict == "効いた":
+            fx = fixed_measures()
+            fx.setdefault(r["key"], {"since": now.isoformat(), "label": label, "why": line.lstrip("- ")})
+            store.write_json(FIXED_FILE, fx)
         if verdict == "効かなかった":
             # 判定を待つ間に同じ対策をもう一度始めていたら（期間が切れても見張りの指摘が続くと、判定の前に同じ対策が入る）、
             # その回もここで止める（12/16: follow_question の 12/12〜15 の回の判定前に、12/15〜18 の回が始まっていた）
