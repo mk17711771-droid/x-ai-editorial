@@ -61,6 +61,10 @@ def model_order(models: list[str], fast: bool = False, light: bool = False, qual
     return list(models)
 
 
+FAILS: dict[str, int] = {}  # この実行の中で、モデルが続けて失敗した回数（成功で0に戻す）
+FAIL_DEMOTE = 2
+
+
 def generate_json(system: str, user: str, fast: bool = False, light: bool = False, quality: bool = False) -> dict:
     """fast=True: 待ち時間の短い呼び出し（10分おきに走る速報の見張り用。失敗しても次の回で拾い直す）。
     11/16 GitHub Actionsの無料枠を使い切った。待ち時間も課金されるため、速報の見張りは長く待たない。"""
@@ -78,6 +82,10 @@ def generate_json(system: str, user: str, fast: bool = False, light: bool = Fals
     # 回数の多い・軽い呼び出し（速報の見張り10分おき・note校正・トレンドのまとめ）は軽量モデルから使う。
     # 主モデルの1日の無料枠を投稿の原稿に残す（11/23〜25 夜には主モデルが429で使えず、深夜の枠が3晩続けて落ちた）
     models = model_order(models, fast=fast, light=light, quality=quality)
+    if not quality:
+        # 同じ実行の中で続けて失敗したモデルは後回しにする（12/17 21時の枠: 主モデルが45秒のタイムアウト・503を10回ほど繰り返し、
+        # 毎回待ってから予備のモデルで書いたため、原稿に17分かかった）。note記事（quality）は質を優先して順番を変えない
+        models = sorted(models, key=lambda m: FAILS.get(m, 0) >= FAIL_DEMOTE)
     missing: set[str] = set()
     last_err: Exception | None = None
     waits = (0, 20) if fast else (0, 30, 60, 120, 240)  # 11/5 混雑が4分以上続き夜の長文が落ちたので、待つ回数とモデルを増やした
@@ -103,12 +111,14 @@ def generate_json(system: str, user: str, fast: bool = False, light: bool = Fals
                 if isinstance(out, list) and len(out) == 1 and isinstance(out[0], dict):
                     out = out[0]  # 軽量モデルが {…} を [ {…} ] で包んで返すことがある（12/4 4:26 の枠が AttributeError で落ちた）
                 global LAST_MODEL
+                FAILS[model] = 0
                 LAST_MODEL = model  # どのモデルが書いたかを下書きに残し、モデルごとの質（削除・破棄の多さ）を比べる（11/26 削除が続いた）
                 if model != models[0]:
                     log.info("Gemini: 予備のモデル %s で応答を得ました", model)
                 return out
             except (requests.RequestException, KeyError, IndexError, json.JSONDecodeError) as e:
                 last_err = e
+                FAILS[model] = FAILS.get(model, 0) + 1
                 log.warning("Gemini（%s）呼び出し失敗: %s", model, str(e)[:200])
                 if isinstance(e, json.JSONDecodeError):
                     log.warning("壊れたJSONの先頭: %s", e.doc[:200].replace("\n", " "))

@@ -294,3 +294,44 @@ def test_model_order_quality_puts_full_models_before_lite():
     assert f[0] == "gemini-flash-lite-latest" and f[-1].startswith("gemma")
     assert llm.model_order(models) == models
     assert sorted(q) == sorted(models) == sorted(f)
+
+
+def test_model_failing_twice_in_a_run_is_tried_later(monkeypatch):
+    """12/17 21時の枠: 主モデルが45秒のタイムアウト・503を10回ほど繰り返し、原稿に17分かかった。
+    同じ実行の中で2回続けて失敗したモデルは後回しにする。成功したら元に戻す。note記事（quality）は順番を変えない。"""
+    import requests
+    from aiedit import llm
+    monkeypatch.setattr(llm, "settings", lambda: {"llm": {"model": "a", "fallback_models": ["b"]}})
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    monkeypatch.setattr(llm, "FAILS", {})
+    tried = []
+    down = {"a"}
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]}
+
+    def post(url, **k):
+        m = url.split("/models/")[1].split(":")[0]
+        tried.append(m)
+        if m in down:
+            raise requests.Timeout("read timed out")
+        return R()
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    for _ in range(2):
+        assert llm.generate_json("s", "u") == {"ok": True}
+    assert tried == ["a", "b", "a", "b"]
+    tried.clear()
+    llm.generate_json("s", "u")
+    assert tried == ["b"]  # 2回続けて失敗した a は後回し
+    tried.clear()
+    llm.generate_json("s", "u", quality=True)
+    assert tried == ["a", "b"]  # note記事は順番を変えない
+    down.clear()
+    tried.clear()
+    llm.generate_json("s", "u", quality=True)  # a が成功したら元の順番に戻る
+    llm.generate_json("s", "u")
+    assert tried == ["a", "a"]
