@@ -1,0 +1,138 @@
+{
+  "id": "20261218-0730-3",
+  "slot_key": "20261218-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "superseded",
+  "created_at": "2026-12-17T23:06:22.845475+00:00",
+  "text": "$MUは米国12/17終値に前日比+7.24%と急伸した。\nこれを受けてSKハイニックス（SKHX）の先物は資金調達率が年率-369.3%と極端な偏りを見せている。\n\n【いま起きてること】\nマイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録。市場予想を上回る過去最高の売上高を記録したことで、メモリセクター全体のセンチメントが改善している。しかし、HyperliquidのHIP-3市場では、現物の勢いとは別次元でデリバティブ特有の歪みが浮き彫りになっている。\n\n【数字で見る】08:01時点\n・SKハイニックス（SKHX）先物価格：$932.17\n・SKハイニックス資金調達率：年率-369.3%\n・SKハイニックス建玉：約1.9億ドル\n・SKハイニックス24時間出来高：約2.3億ドル\n\n【なぜ「歪み」なのか】\nSKハイニックスの先物市場における資金調達率の年率-369.3%は、通常の需給バランスから大きく逸脱している。好材料が出た直後にこれほどのマイナスの手数料が発生するのは、上昇を冷や冷やしながら見守る売り方の焦りや、過度な下落への賭けが集中している証拠とも読める。現物市場の買いの強さと、先物市場の売りの過熱が真っ向からぶつかり合っている状態だ。この歪みが解消される過程で、ショートカバーを伴う大きな価格変動が起きる可能性を個人的には注視している。\n\n【次に見るポイント】\n① 年率-369.3%の資金調達率が示すショート側のコスト負担の限界点\n②08:01時点で約1.9億ドルとなっている建玉の解消プロセス",
+  "template": "${{f11.symbol}}は{{f11.asof}}に前日比{{f11.change_pct}}と急伸した。\nこれを受けてSKハイニックス（${{f44.symbol}}）の先物は資金調達率が年率{{f44.funding_annual}}と極端な偏りを見せている。\n\n【いま起きてること】\n{{f1.headline}}。市場予想を上回る過去最高の売上高を記録したことで、メモリセクター全体のセンチメントが改善している。しかし、HyperliquidのHIP-3市場では、現物の勢いとは別次元でデリバティブ特有の歪みが浮き彫りになっている。\n\n【数字で見る】{{f44.asof_short}}\n・SKハイニックス（${{f44.symbol}}）先物価格：{{f44.price}}\n・SKハイニックス資金調達率：年率{{f44.funding_annual}}\n・SKハイニックス建玉：{{f44.oi}}\n・SKハイニックス24時間出来高：{{f44.volume}}\n\n【なぜ「歪み」なのか】\nSKハイニックスの先物市場における資金調達率の年率{{f44.funding_annual}}は、通常の需給バランスから大きく逸脱している。好材料が出た直後にこれほどのマイナスの手数料が発生するのは、上昇を冷や冷やしながら見守る売り方の焦りや、過度な下落への賭けが集中している証拠とも読める。現物市場の買いの強さと、先物市場の売りの過熱が真っ向からぶつかり合っている状態だ。この歪みが解消される過程で、ショートカバーを伴う大きな価格変動が起きる可能性を個人的には注視している。\n\n【次に見るポイント】\n① 年率{{f44.funding_annual}}の資金調達率が示すショート側のコスト負担の限界点\n② {{f44.asof_short}}時点で{{f44.oi}}となっている建玉の解消プロセス",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:MU:big_move",
+  "angle": "動き直し銘柄であるマイクロン現物の+7.24%上昇と好決算発表に対し、関連するSKハイニックス等のメモリ先物で極端なFRマイナス（年率-369.3%）が生じている歪みを追う切り口。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 92,
+  "fact_ids": [
+    "f11",
+    "f1",
+    "f44"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格859.81, 前日比+7.24%, 前日終値801.79, 高値877, 安値811.67",
+      "fields": {
+        "symbol": "MU",
+        "price": "$859.81",
+        "change_pct": "+7.24%",
+        "prev_close": "$801.79",
+        "high": "$877.00",
+        "low": "$811.67",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 859.81,
+        "change_pct": 7.236,
+        "prev_close": 801.79
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-17T23:01:33.597553+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "news:earnings-mu-2026-12-17",
+      "kind": "hl",
+      "asof": "2026-12-17T21:17:04.048401+00:00",
+      "expires_at": "2026-12-19T09:17:04.048411+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-17T21:05:00+00:00",
+      "summary": "マイクロン・テクノロジーが発表した第1四半期（FQ1 2027）決算は、売上高が前年同期比で4倍超となる過去最高の636億1000万ドルとなり、市場予想を上回りました。AI需要が牽引して好業績となったものの、時間外取引では株価が下落する動きとなっています。",
+      "fields": {
+        "headline": "マイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録",
+        "what": "マイクロン・テクノロジーが第1四半期の売上高636億1000万ドルの好決算を発表した。",
+        "status": "確定",
+        "who": "マイクロン・テクノロジー（Micron Technology）"
+      },
+      "raw": {},
+      "source": {
+        "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:SKHX:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SKHX（HIP-3株式等先物） 24時間騰落率+2.14%, 価格932.17, 建玉187229721USD, 24時間出来高234234304USD, 資金調達率(年率)-369.3%",
+      "fields": {
+        "coin": "SKHX",
+        "symbol": "SKHX",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$932.17",
+        "change_pct": "+2.14%",
+        "oi": "約1.9億ドル",
+        "volume": "約2.3億ドル",
+        "funding_annual": "-369.3%",
+        "asof": "日本時間12/18(金) 08:01時点",
+        "asof_short": "08:01時点"
+      },
+      "raw": {
+        "mark": 932.17,
+        "change_pct": 2.141,
+        "oi_usd": 187229721,
+        "vol_usd": 234234304,
+        "funding_annual_pct": -369.28
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SKHX",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+      },
+      "asof": "2026-12-17T23:01:39.636574+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SKHX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
