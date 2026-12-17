@@ -2728,6 +2728,15 @@ def test_three_times_leveraged_etf_description_is_not_a_stray_number():
     assert any("データ以外の数字" in e for e in checks.check_template("最大10倍のレバレッジで{{f48.price}}", facts))
 
 
+def test_before_open_wording_rejected_during_us_session(isolated, monkeypatch):
+    """12/17 23:44「今夜の米国株の開場を前に、なぜ$SOXLの先物は…」: 冬の米国市場は日本時間23:30に開く（14分後に「開場を前に」）。"""
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-17T14:44:00+00:00")
+    for t in ("今夜の米国株の開場を前に、SOXLの先物が+20.88%。", "米国市場のオープンを控え、SOXLが+20.88%。", "寄り付き直前のSOXLは+20.88%。"):
+        assert any("オープン前" in e for e in checks.check_text(t, "hl:xyz:SOXL:x")), t
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-17T13:44:00+00:00")  # 22:44（開場前）なら通す
+    assert not any("オープン前" in e for e in checks.check_text("今夜の米国株の開場を前に、SOXLの先物が+20.88%。", "hl:xyz:SOXL:x"))
+
+
 def test_old_story_with_different_actor_is_a_new_event(isolated, monkeypatch):
     """12/10: 「CoinbaseやRippleなど83社、ポスト量子の共通ロードマップ公表」を、6日前の
     「Hyperliquid、耐量子暗号への移行を優先事項として発表」の続報にまとめ、速報にしなかった（共通の語は「量子」だけ）。"""

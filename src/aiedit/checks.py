@@ -1125,7 +1125,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
             errors.append(f"参考アカウント（@{r['author']}）の投稿と文章が似すぎている。型だけ参考にして、自分の言葉で書き直す")
             break
     # 米国市場の取引時間中に「オープン前・寄り付き前」と書かない（11/19 23:33「米国市場オープン前」は開場の3分後）
-    if re.search(r"(オープン|寄り付き|寄付き|開場|取引開始)(を控えた|前)", text):
+    # 12/17 23:44「今夜の米国株の開場を前に」（開場の14分後）は「を前に」の形で通っていた
+    if re.search(r"(オープン|寄り付き|寄付き|開場|取引開始)(を控え|を前に|を待つ|待ち|直前|前)", text):
         from zoneinfo import ZoneInfo
         from .common import now_utc as _now
         ny = _now().astimezone(ZoneInfo("America/New_York"))
