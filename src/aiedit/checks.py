@@ -811,6 +811,13 @@ BIG_MOVE_SYMS: set[str] = set()
 MOVED_AGAIN_SYMS: set[str] = set()
 
 
+def moved_again_topic(topic_key: str) -> bool:
+    """topic_key（hl:xyz:SOXL:big_move など）の銘柄が、前に出したときから大きく動き直した主役（MOVED_AGAIN_SYMS）か。
+    12/17 10:30 SOXL が+8.93%（前夜23:36・hl:xyz:SOXL:big_move）→ +23.17% と動き直したのに、同じ切り口の候補が
+    「直近に投稿済みの話題」で飛ばされ、MU が主役になった（銘柄の例外はあったが、話題の間隔に例外がなかった）。"""
+    return bool({seg.upper() for seg in str(topic_key or "").split(":")} & MOVED_AGAIN_SYMS)
+
+
 # レバレッジ型ETFと元の指数（3倍・逆3倍などは値動きの差が当然。差を「歪み」と言わない）
 LEVERAGED = {"SOXL": "SOXX", "SOXS": "SOXX", "TQQQ": "QQQ", "SQQQ": "QQQ", "UPRO": "SPY", "SPXL": "SPY", "SPXU": "SPY",
              "NVDL": "NVDA", "TSLL": "TSLA", "FNGU": "QQQ"}
@@ -1148,7 +1155,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         errors.append(f"過去の投稿と類似（類似度{sim:.2f}）: {similar_to[:40]}")
     hours = topic_cooldown_hours(topic_key)
     for p in store.recent_posts(hours):
-        if p.get("topic_key") == topic_key or str(p.get("topic_key", "")).startswith(topic_key + ":"):
+        if (p.get("topic_key") == topic_key or str(p.get("topic_key", "")).startswith(topic_key + ":")) \
+                and not (moved_again_topic(topic_key) and not str(topic_key).endswith(":week_change")):
             errors.append(f"同じ話題を{hours}時間以内に投稿済み")
             break
         # 1週間の振り返り（week_change）は、銘柄が違っても週1回（11/22 10:24 前日の振り返りとほぼ同じ長文が出た）

@@ -2698,6 +2698,20 @@ def test_moved_again_lead_is_not_skipped_before_writing(isolated, monkeypatch):
         cands = [{"topic_key": "hl:xyz:SOXL:hip3_top", "fact_ids": ["f1"], "total": 80}]
         pipeline._write_drafts({"id": "1000"}, cands, "k", 1, facts, set(), pipeline.skip_syms({"SOXL"}, set(), False), set(), cfg)
         assert calls == ["hl:xyz:SOXL:hip3_top"]
+        # 12/17 10:30: 前夜と同じ切り口（hl:xyz:SOXL:big_move）でも、動き直していれば話題の間隔で飛ばさない
+        calls.clear()
+        cands = [{"topic_key": "hl:xyz:SOXL:big_move", "fact_ids": ["f1"], "total": 95}]
+        pipeline._write_drafts({"id": "1000"}, cands, "k", 1, facts, {"hl:xyz:SOXL:big_move"}, set(), set(), cfg)
+        assert calls == ["hl:xyz:SOXL:big_move"]
+        from aiedit.common import now_utc
+        store.record_post({"draft_id": "d1", "posted_at": now_utc().isoformat(), "topic_key": "hl:xyz:SOXL:big_move",
+                           "text": "$SOXLが24時間で+8.93%"})
+        assert not any("同じ話題" in e for e in checks.check_text("SOXLが24時間で+23.17%。", "hl:xyz:SOXL:big_move"))
+        checks.MOVED_AGAIN_SYMS.clear()
+        assert any("同じ話題" in e for e in checks.check_text("SOXLが24時間で+23.17%。", "hl:xyz:SOXL:big_move"))
+        calls.clear()
+        pipeline._write_drafts({"id": "1000"}, cands, "k", 1, facts, {"hl:xyz:SOXL:big_move"}, set(), set(), cfg)
+        assert calls == []
     finally:
         checks.MOVED_AGAIN_SYMS.clear()
 

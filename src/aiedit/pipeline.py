@@ -936,7 +936,7 @@ def _write_drafts(slot: dict, cands: list[dict], key: str, seq: int, facts_by_id
             break
         if any(d["topic_key"] == cand.get("topic_key") for d in drafts):
             continue
-        if cand.get("topic_key") in recent_topics:
+        if cand.get("topic_key") in recent_topics and not checks.moved_again_topic(cand.get("topic_key")):
             log.info("候補 %s は直近に投稿済みの話題なので飛ばします", cand.get("topic_key"))
             continue
         sym = _cand_symbol(cand, facts_by_id)
