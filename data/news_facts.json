@@ -1662,7 +1662,7 @@
     "kind": "hl",
     "asof": "2026-12-16T23:27:11.273695+00:00",
     "expires_at": "2026-12-18T11:27:11.273706+00:00",
-    "status": "pending",
+    "status": "skipped",
     "first_reported_at": "2026-12-16T23:13:20Z",
     "summary": "ブロックチェーンのInitiaでMoveVMの脆弱性を突く不正アクセスが発生し、350万USDCが流出した。これを受けてプロジェクト側は直ちにブロックチェーンの稼働を停止した。セキュリティインシデントへの対応が進められている。",
     "fields": {
@@ -1675,6 +1675,7 @@
     "source": {
       "name": "CryptoTicker.io・www.tokenpost.com",
       "url": ""
-    }
+    },
+    "skip_reason": "裏取りがそろった時点で初報（The Block 12/16 01:16）から7時間（速報ではない）"
   }
 ]
