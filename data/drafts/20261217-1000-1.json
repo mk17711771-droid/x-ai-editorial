@@ -1,0 +1,124 @@
+{
+  "id": "20261217-1000-1",
+  "slot_key": "20261217-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-17T01:28:19.411534+00:00",
+  "text": "なぜマイクロン（$MU）は+9.19%急伸して、建玉が-29.4%も減ってるのか？\n\n10:27時点の先物市場で起きてるのは、決算を控えた強烈なショートカバーっぽい。上げに伴ってポジションが解消される「歪み」が出てるな。次は決算後の建玉約9,597万ドルの戻りに注目。",
+  "template": "なぜマイクロン（$MU）は {{f22.change_pct}} 急伸して、建玉が {{f22.oi_change_pct}} も減ってるのか？\n\n{{f22.asof_short}} の先物市場で起きてるのは、決算を控えた強烈なショートカバーっぽい。上げに伴ってポジションが解消される「歪み」が出てるな。次は決算後の建玉 {{f22.oi}} の戻りに注目。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:MU:oi_change",
+  "angle": "マイクロン株先物が+9.19%急伸する裏で、建玉が24時間で-29.4%激減しており、決算を控えたショートカバー・手仕舞いが主導している構図を解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f22",
+    "f27"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MU:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-29.4%: MU（HIP-3株式等先物） 24時間騰落率+9.19%, 価格808.24, 建玉95970466USD, 24時間出来高218973117USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "MU",
+        "symbol": "MU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$808.24",
+        "change_pct": "+9.19%",
+        "oi": "約9,597万ドル",
+        "volume": "約2.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/17(木) 10:27時点",
+        "asof_short": "10:27時点",
+        "oi_change_pct": "-29.4%"
+      },
+      "raw": {
+        "mark": 808.24,
+        "change_pct": 9.192,
+        "oi_usd": 95970466,
+        "vol_usd": 218973117,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": 7.875,
+        "oi_change_pct": -29.42
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+      },
+      "asof": "2026-12-17T01:27:14.451229+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:xyz:MU:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: MU（HIP-3株式等先物） 24時間騰落率+9.19%, 価格808.24, 建玉95970466USD, 24時間出来高218973117USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "MU",
+        "symbol": "MU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$808.24",
+        "change_pct": "+9.19%",
+        "oi": "約9,597万ドル",
+        "volume": "約2.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/17(木) 10:27時点",
+        "asof_short": "10:27時点",
+        "oi_change_pct": "-29.4%"
+      },
+      "raw": {
+        "mark": 808.24,
+        "change_pct": 9.192,
+        "oi_usd": 95970466,
+        "vol_usd": 218973117,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": 7.875,
+        "oi_change_pct": -29.42
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+      },
+      "asof": "2026-12-17T01:27:14.451320+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2133374193924272268",
+  "posted_at": "2026-12-17T01:30:18.935850+00:00"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "20261217-1000-2",
+  "slot_key": "20261217-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-17T01:28:45.613132+00:00",
+  "text": "エヌビディア（$NVDA）の先物建玉が24時間で+32.0%増加。\n\n10:27時点の価格が+5.72%高の$124.66となる中で、建玉は約4.6億ドルへ拡大。\n資金調達率は年率+14.4%と高めで、先物市場に強い買い意欲が流れ込んでいる。",
+  "template": "エヌビディア（${{f21.symbol}}）の先物建玉が24時間で{{f21.oi_change_pct}}増加。\n\n{{f21.asof_short}}の価格が{{f21.change_pct}}高の{{f21.price}}となる中で、建玉は{{f21.oi}}へ拡大。\n資金調達率は年率{{f21.funding_annual}}と高めで、先物市場に強い買い意欲が流れ込んでいる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:NVDA:oi_change",
+  "angle": "先物価格が+5.72%反発する中で建玉が24時間で+32.0%（約4.63億ドル）と大幅に膨らみ、新規ロングの資金流入が加速している変化を伝える。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f21",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NVDA:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+32.0%: NVDA（HIP-3株式等先物） 24時間騰落率+5.72%, 価格124.66, 建玉463340553USD, 24時間出来高274854350USD, 資金調達率(年率)+14.4%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$124.66",
+        "change_pct": "+5.72%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.7億ドル",
+        "funding_annual": "+14.4%",
+        "asof": "日本時間12/17(木) 10:27時点",
+        "asof_short": "10:27時点",
+        "oi_change_pct": "+32.0%"
+      },
+      "raw": {
+        "mark": 124.66,
+        "change_pct": 5.725,
+        "oi_usd": 463340553,
+        "vol_usd": 274854350,
+        "funding_annual_pct": 14.45,
+        "oi_change_pct": 31.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-17T01:27:14.451211+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+5.72%, 価格124.66, 建玉463340553USD, 24時間出来高274854350USD, 資金調達率(年率)+14.4%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$124.66",
+        "change_pct": "+5.72%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.7億ドル",
+        "funding_annual": "+14.4%",
+        "asof": "日本時間12/17(木) 10:27時点",
+        "asof_short": "10:27時点",
+        "oi_change_pct": "+32.0%"
+      },
+      "raw": {
+        "mark": 124.66,
+        "change_pct": 5.725,
+        "oi_usd": 463340553,
+        "vol_usd": 274854350,
+        "funding_annual_pct": 14.45,
+        "oi_change_pct": 31.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-17T01:27:14.451304+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "20261217-1000-3",
+  "slot_key": "20261217-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-17T01:30:16.401799+00:00",
+  "text": "ストラテジー（$MSTR）先物の建玉が24時間で+39.2%も跳ね上がってるの気づいてる？\n\n10:27時点のHyperliquid市場で、価格は-1.06%の$55.13と横ばい圏。\nそれなのに建玉だけ約3,071万ドルまで一気に増えている。\n資金調達率は年率+5.5%で偏りはないが、大きな動意の前兆かもしれない。",
+  "template": "${{f19.symbol}}先物の建玉が24時間で{{f19.oi_change_pct}}も跳ね上がってるの気づいてる？\n\n{{f19.asof_short}}のHyperliquid市場で、価格は{{f19.change_pct}}の{{f19.price}}と横ばい圏。\nそれなのに建玉だけ{{f19.oi}}まで一気に増えている。\n資金調達率は年率{{f19.funding_annual}}で偏りはないが、大きな動意の前兆かもしれない。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:MSTR:oi_change",
+  "angle": "仮想通貨の乱高下の中で価格は-1.06%の小動きにとどまる一方、建玉が24時間で+39.2%急増している先回りの偏りを突く。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 83,
+  "fact_ids": [
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MSTR:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+39.2%: MSTR（HIP-3株式等先物） 24時間騰落率-1.06%, 価格55.126, 建玉30706725USD, 24時間出来高24965889USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "MSTR",
+        "symbol": "MSTR",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$55.13",
+        "change_pct": "-1.06%",
+        "oi": "約3,071万ドル",
+        "volume": "約2,497万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/17(木) 10:27時点",
+        "asof_short": "10:27時点",
+        "oi_change_pct": "+39.2%"
+      },
+      "raw": {
+        "mark": 55.126,
+        "change_pct": -1.062,
+        "oi_usd": 30706725,
+        "vol_usd": 24965889,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 39.23
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MSTR",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+      },
+      "asof": "2026-12-17T01:27:14.451176+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash"
+}
