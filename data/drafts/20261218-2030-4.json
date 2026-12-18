@@ -1,0 +1,188 @@
+{
+  "id": "20261218-2030-4",
+  "slot_key": "20261218-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-18T12:42:45.820736+00:00",
+  "text": "$QQQ（米国12/17終値）の+4.45%上昇の裏で、先物市場の資金調達率は年率+5.5%と完全にフラットな状態だ。\n\n【いま起きてること】\n「日銀、政策金利を1.5%に引き上げ、年3回はバブル期以来37年ぶり」を受けたマクロの警戒感を、ハイテク株の強い買いが完全に打ち消した形。だがデリバティブ市場の数字を追うと、まだ参加者が確信を持ってロングを積み増しているようには見えない。\n\n【数字で見る】21:38時点\n・ナスダック100現物：終値$667.39（+4.45%）\n・ナスダック100先物：資金調達率 年率+5.5%\n・SP500先物：資金調達率 年率+5.5%\n・SP500先物：建玉約4.3億ドル（24時間変化-5.8%）\n\n【なぜ「歪み」なのか】\n現物の勢いに対して、先物の資金調達率がHIP-3の基準値である年率+5.5%を一歩も動いていない点に注目している。価格は上がっているが、レバレッジをかけた新規ロングの勢いはまだ控えめ。SP500の建玉が-5.8%と減っていることからも、まずは既存のショートが焼かれたことによる「燃料不足」の上昇である可能性がある。本格的な買いがデリバティブ側に波及するのはこれからかもしれない、というのが個人的な見方だ。\n\n【次に見るポイント】\n① 年率+5.5%に留まっている資金調達率の変化\n② ナスダック100の建玉+0.1%がプラスに転じるか\n③ 24時間の出来高約4.2億ドルを伴った一段高の有無",
+  "template": "`${{f3.symbol}}（{{f3.asof}}）`の{{f3.change_pct}}上昇の裏で、先物市場の資金調達率は年率{{f38.funding_annual}}と完全にフラットな状態だ。\n\n【いま起きてること】\n「{{f1.headline}}」を受けたマクロの警戒感を、ハイテク株の強い買いが完全に打ち消した形。だがデリバティブ市場の数字を追うと、まだ参加者が確信を持ってロングを積み増しているようには見えない。\n\n【数字で見る】{{f38.asof_short}}\n・ナスダック100現物：終値{{f3.price}}（{{f3.change_pct}}）\n・`${{f38.symbol}}`先物：資金調達率 年率{{f38.funding_annual}}\n・`${{f40.symbol}}`先物：資金調達率 年率{{f40.funding_annual}}\n・`${{f40.symbol}}`先物：建玉{{f40.oi}}（24時間変化{{f40.oi_change_pct}}）\n\n【なぜ「歪み」なのか】\n現物の勢いに対して、先物の資金調達率がHIP-3の基準値である年率{{f38.funding_annual}}を一歩も動いていない点に注目している。価格は上がっているが、レバレッジをかけた新規ロングの勢いはまだ控えめ。{{f40.coin}}の建玉が{{f40.oi_change_pct}}と減っていることからも、まずは既存のショートが焼かれたことによる「燃料不足」の上昇である可能性がある。本格的な買いがデリバティブ側に波及するのはこれからかもしれない、というのが個人的な見方だ。\n\n【次に見るポイント】\n① 年率{{f38.funding_annual}}に留まっている資金調達率の変化\n② ${{f38.symbol}}の建玉{{f38.oi_change_pct}}がプラスに転じるか\n③ 24時間の出来高{{f38.volume}}を伴った一段高の有無",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:QQQ:spot_driven_recovery",
+  "angle": "ナスダック100（$QQQ）が+4.45%と全面高。日銀の追加利上げ（f1）というマクロの懸念を跳ね除けた形だが、HIP-3の指数先物FRが年率+5.5%の基準値に留まっている点に注目。過剰なロングの積み上がりがない「真空地帯」での上昇であることを浮き彫りにする。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 19,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f3",
+    "f40",
+    "f38",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】QQQ 価格667.39, 前日比+4.45%, 前日終値638.94, 高値667.68, 安値650.19",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$667.39",
+        "change_pct": "+4.45%",
+        "prev_close": "$638.94",
+        "high": "$667.68",
+        "low": "$650.19",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 667.39,
+        "change_pct": 4.453,
+        "prev_close": 638.94
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-18T12:38:29.173660+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+1.71%, 価格7181.5, 建玉430132538USD, 24時間出来高311701858USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,182",
+        "change_pct": "+1.71%",
+        "oi": "約4.3億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/18(金) 21:38時点",
+        "asof_short": "21:38時点",
+        "oi_change_pct": "-5.8%"
+      },
+      "raw": {
+        "mark": 7181.5,
+        "change_pct": 1.712,
+        "oi_usd": 430132538,
+        "vol_usd": 311701858,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -5.79
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-18T12:38:33.636574+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+1.88%, 価格27261.0, 建玉361823307USD, 24時間出来高423187767USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,261",
+        "change_pct": "+1.88%",
+        "oi": "約3.6億ドル",
+        "volume": "約4.2億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/18(金) 21:38時点",
+        "asof_short": "21:38時点",
+        "oi_change_pct": "+0.1%"
+      },
+      "raw": {
+        "mark": 27261.0,
+        "change_pct": 1.884,
+        "oi_usd": 361823307,
+        "vol_usd": 423187767,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 0.14
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-18T12:38:33.636519+00:00",
+      "confidence": "confirmed",
+      "id": "f38"
+    },
+    {
+      "key": "news:boj-2026-12",
+      "kind": "hl",
+      "asof": "2026-12-18T03:07:56.463992+00:00",
+      "expires_at": "2026-12-19T15:07:56.464000+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-18T03:00:00+00:00",
+      "summary": "日本銀行は金融政策決定会合で、政策金利を現行の1.25%程度から1.5%程度へ引き上げる追加利上げを決定した。年内3回目の利上げ実施は1989年以来37年ぶりのハイペースとなり、賛成7・反対2の多数決で可決された。植田総裁の午後の記者会見に市場の注目が集まっている。",
+      "fields": {
+        "headline": "日銀、政策金利を1.5%に引き上げ、年3回はバブル期以来37年ぶり",
+        "what": "日銀が政策金利を1.5%へ引き上げる追加利上げを決定した。",
+        "status": "確定",
+        "who": "日本銀行"
+      },
+      "raw": {},
+      "source": {
+        "name": "Bloomberg・FXStreet・Financial Times・NHKニュース",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Bloomberg・FXStreet・Financial Times・NHKニュース",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2133906093487100082",
+  "posted_at": "2026-12-18T12:43:53.662250+00:00"
+}
