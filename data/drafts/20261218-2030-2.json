@@ -1,0 +1,172 @@
+{
+  "id": "20261218-2030-2",
+  "slot_key": "20261218-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "superseded",
+  "created_at": "2026-12-18T12:03:22.982314+00:00",
+  "text": "なぜインテル（$INTC）は前日比+9.21%と急伸したのか？\n\n【いま起きてること】\nマイクロン決算の発表を受けて半導体セクター全体に買い戻しが広がり、出遅れていた銘柄へと資金が還流する動きを見せている。主要な半導体ETFであるSOXXの価格も大きく押し上げられた。\n\n【数字で見る】米国12/17終値時点\n・INTC 価格：$58.59（前日比+9.21%）\n・INTC 前日終値：$53.65、高値：$58.83、安値：$54.87\n・SOXX 価格：$148.78（前日比+8.73%・米国12/17終値）\n・SOXX 前日終値：$136.84、高値：$149.05、安値：$141.65\n・エヌビディア（NVDA）先物価格：$136.45（日本時間12/18(金) 20:53時点）\n・NVDA先物24時間騰落率：+5.66%\n\n【なぜ「歪み」なのか】\nINTCが前日比+9.21%、SOXXが前日比+8.73%と強い上昇を見せている一方で、HIP-3のNVDA先物の資金調達率は年率+8.7%にとどまっている。また、NVDA先物の建玉は24時間変化が-11.2%となっており、価格が上昇する裏でポジションの縮小が進んでいる。セクター全体で強い値動きが出ている中でも、デリバティブ側では過熱感が抑えられた状態で推移していると見ている。\n\n【次に見るポイント】\n① INTC（現在$58.59）およびSOXX（現在$148.78）の現物価格の持続性\n② NVDA先物の建玉（現在約4.3億ドル）の増減の切り替わり\n③ 資金調達率（現在年率+8.7%）の推移",
+  "template": "なぜインテル（$INTC）は前日比{{f12.change_pct}}と急伸したのか？\n\n【いま起きてること】\nマイクロン決算の発表を受けて半導体セクター全体に買い戻しが広がり、出遅れていた銘柄へと資金が還流する動きを見せている。主要な半導体ETFである$SOXXの価格も大きく押し上げられた。\n\n【数字で見る】{{f12.asof}}時点\n・INTC 価格：{{f12.price}}（前日比{{f12.change_pct}}）\n・INTC 前日終値：{{f12.prev_close}}、高値：{{f12.high}}、安値：{{f12.low}}\n・SOXX 価格：{{f4.price}}（前日比{{f4.change_pct}}・{{f4.asof}}）\n・SOXX 前日終値：{{f4.prev_close}}、高値：{{f4.high}}、安値：{{f4.low}}\n・NVDA先物価格：{{f41.price}}（{{f41.asof}}）\n・NVDA先物24時間騰落率：{{f41.change_pct}}\n\n【なぜ「歪み」なのか】\nINTCが前日比{{f12.change_pct}}、SOXXが前日比{{f4.change_pct}}と強い上昇を見せている一方で、HIP-3のNVDA先物の資金調達率は{{f41.funding_annual}}にとどまっている。また、NVDA先物の建玉は24時間変化が{{f41.oi_change_pct}}となっており、価格が上昇する裏でポジションの縮小が進んでいる。セクター全体で強い値動きが出ている中でも、デリバティブ側では過熱感が抑えられた状態で推移していると見ている。\n\n【次に見るポイント】\n① INTC（現在{{f12.price}}）およびSOXX（現在{{f4.price}}）の現物価格の持続性\n② NVDA先物の建玉（現在{{f41.oi}}）の増減の切り替わり\n③ 資金調達率（現在{{f41.funding_annual}}）の推移",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:INTC:big_move",
+  "angle": "「$INTCはなぜ前日比+9.21%と、半導体セクターの反撃を象徴する動きとなったのか？」という切り口で、マイクロン決算後の出遅れ銘柄への資金還流を追います。半導体ETF（$SOXX f4）が+8.73%と急伸する中で、HIP-3のNVDA先物（f41）のFRが+8.7%と比較的冷静な水準にあることと比較し、今夜の米国市場における「持続可能な上昇」の条件を考察します。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 83,
+  "fact_ids": [
+    "f12",
+    "f4",
+    "f41",
+    "f34"
+  ],
+  "facts": [
+    {
+      "key": "stock:INTC:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】INTC 価格58.59, 前日比+9.21%, 前日終値53.65, 高値58.83, 安値54.87",
+      "fields": {
+        "symbol": "INTC",
+        "price": "$58.59",
+        "change_pct": "+9.21%",
+        "prev_close": "$53.65",
+        "high": "$58.83",
+        "low": "$54.87",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 58.59,
+        "change_pct": 9.208,
+        "prev_close": 53.65
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "INTC"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2026-12-18T11:53:42.902153+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格148.78, 前日比+8.73%, 前日終値136.84, 高値149.05, 安値141.65",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$148.78",
+        "change_pct": "+8.73%",
+        "prev_close": "$136.84",
+        "high": "$149.05",
+        "low": "$141.65",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 148.78,
+        "change_pct": 8.726,
+        "prev_close": 136.84
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-18T11:53:42.037629+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+5.66%, 価格136.45, 建玉428578579USD, 24時間出来高320050142USD, 資金調達率(年率)+8.7%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$136.45",
+        "change_pct": "+5.66%",
+        "oi": "約4.3億ドル",
+        "volume": "約3.2億ドル",
+        "funding_annual": "+8.7%",
+        "asof": "日本時間12/18(金) 20:53時点",
+        "asof_short": "20:53時点",
+        "oi_change_pct": "-11.2%"
+      },
+      "raw": {
+        "mark": 136.45,
+        "change_pct": 5.661,
+        "oi_usd": 428578579,
+        "vol_usd": 320050142,
+        "funding_annual_pct": 8.68,
+        "oi_change_pct": -11.16
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-18T11:53:48.057294+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    },
+    {
+      "key": "news:8913186",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・CNBC・12/18 06:12）: Micron beats on earnings as revenue more than quadruples",
+      "fields": {
+        "source": "CNBC",
+        "time": "12/18(金) 06:12"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html"
+      },
+      "asof": "2026-12-17T21:12:27+00:00",
+      "confidence": "headline",
+      "id": "f34"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
