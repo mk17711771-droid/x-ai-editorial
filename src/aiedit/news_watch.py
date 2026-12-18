@@ -552,6 +552,12 @@ PRICE_COINS = {"BTC": r"ビットコイン|BTC|Bitcoin", "ETH": r"イーサリ�
                "HYPE": r"HYPE|ハイプ"}
 PRICE_DOWN = re.compile(r"割れ|割り込|下回|を切|下抜け|below|falls? under|drops? under|slips? under", re.I)
 PRICE_UP = re.compile(r"突破|超え|上回|回復|台に乗|above|tops|surpass|breaks? \$", re.I)
+# 価格の節目のほかに別の出来事（時価総額の順位・上場・承認など）を含む見出しは、価格では確かめられない
+# （12/18 17:31「イーサリアムがテザーを抜き時価総額2位に返り咲き ビットコインは4万5000ドル割れ」を BTC の価格だけで
+#  確認済みにして【速報】で出した。テザーの話は BigGo・CryptoTicker の2つだけで裏取りの基準に届かず、BTC の4万5000ドル割れは
+#  12/15 に出した節目（12/17 には4万4000ドルも割っていた）→ 削除）
+PRICE_OTHER_CLAIM = re.compile(r"時価総額|抜き|抜いて|抜く|逆転|返り咲|順位|[0-9０-９一二三]位|首位|上場|承認|ETF|買収|提携|流出|ハッキング|"
+                               r"破綻|規制|訴訟|決算|flip|overtak|market cap", re.I)
 
 
 def _price_level(text: str) -> float | None:
@@ -571,11 +577,14 @@ def _price_level_confirmed(story: dict, mids: dict | None = None) -> bool:
     12/15 13:43 に出たBTCの4万5000ドル割れを、報道が2社そろうのを待って15:28に投稿した（106分の遅れ）。"""
     head = str(story.get("headline", ""))
     up, down = bool(PRICE_UP.search(head)), bool(PRICE_DOWN.search(head))
-    if up == down:
+    if up == down or PRICE_OTHER_CLAIM.search(head):
         return False
     coin = next((c for c, pat in PRICE_COINS.items() if re.search(pat, head)), None)
     level = _price_level(head)
     if not coin or not level:
+        return False
+    if _level_already_posted(coin, level, down):
+        log.info("価格の節目は直近7日の速報で出した節目と同じか手前のため、価格では確かめません: %s", head)
         return False
     if mids is None:
         try:
@@ -591,6 +600,23 @@ def _price_level_confirmed(story: dict, mids: dict | None = None) -> bool:
     if not 0.85 * level <= px <= 1.15 * level:  # 節目から遠い（読み取りの誤り・別の通貨）ときは使わない
         return False
     return px < level if down else px > level
+
+
+def _level_already_posted(coin: str, level: float, down: bool, days: int = 7) -> bool:
+    """直近の速報で、同じ通貨の同じ節目か、それより先の節目（下げなら低い値・上げなら高い値）を既に出したか。
+    12/15 に4万5000ドル割れ・12/17 に4万4000ドル割れを出した後、12/18 に「4万5000ドル割れ」を新しい出来事として出した。"""
+    pat = PRICE_COINS.get(coin, coin)
+    for p in store.recent_posts(24 * days):
+        first = str(p.get("text", "")).split("\n")[0]
+        if not str(p.get("topic_key", "")).startswith("news:") or not re.search(pat, first):
+            continue
+        pd, pu = bool(PRICE_DOWN.search(first)), bool(PRICE_UP.search(first))
+        lv = _price_level(first)
+        if not lv or pd == pu or pd != down:
+            continue
+        if (down and lv <= level) or (not down and lv >= level):
+            return True
+    return False
 
 
 def _notify(story: dict, action: str) -> None:

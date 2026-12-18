@@ -3869,3 +3869,26 @@ def test_volume_only_angle_ranked_after_big_names():
     order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
     assert order[:2] == ["SOXL", "NVDA"]
     assert order.index("XYZ100") > order.index("NVDA")
+
+
+def test_price_check_does_not_confirm_other_claims_or_old_levels(monkeypatch):
+    """12/18 17:31: 「イーサリアムがテザーを抜き時価総額2位に返り咲き ビットコインは4万5000ドル割れ」を、BTC の価格だけで
+    確認済みにして【速報】で出した（テザーの話は BigGo・CryptoTicker だけ。4万5000ドル割れは12/15に、4万4000ドル割れは12/17に出していた）。"""
+    from datetime import timedelta
+    from aiedit import news_watch, store
+    from aiedit.common import now_utc
+    mids = {"BTC": "44096.0", "ETH": "1430.0"}
+    posts = []
+    monkeypatch.setattr(store, "recent_posts", lambda h: posts)
+    head = "【速報】イーサリアムがテザーを抜き時価総額2位に返り咲き、ビットコインは4万5000ドル割れ"
+    assert not news_watch._price_level_confirmed({"headline": head}, mids)
+    assert news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドル台を割り込む"}, mids)
+    # 直近の速報で4万4000ドル割れ（より先の節目）を出していたら、4万5000ドル割れは新しい出来事ではない
+    posts.append({"topic_key": "news:bitcoin-crash-below-44k", "posted_at": (now_utc() - timedelta(days=1)).isoformat(),
+                  "text": "【速報】ビットコイン、4万4000ドルを割り込む\n\n..."})
+    assert not news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドル台を割り込む"}, mids)
+    # 上げの節目・別の通貨は別
+    assert news_watch._price_level_confirmed({"headline": "イーサリアムが1,400ドルを突破"}, mids)
+    # 通常の投稿（速報でない）は数えない
+    posts[0]["topic_key"] = "hl:BTC:big_move"
+    assert news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドル台を割り込む"}, mids)
