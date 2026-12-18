@@ -1,0 +1,119 @@
+{
+  "id": "20261219-0730w-2",
+  "slot_key": "20261219-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-12-18T22:41:29.154503+00:00",
+  "text": "S&P500先物（$SP500）の資金調達率が年率-19.2%まで傾いている。\n\n現物が動かない週末に、先物市場でショート側がコストを支払い続ける逆張りの状態だな。\n\n価格は$7,297（+1.73%）で、建玉は約4.6億ドル（24時間変化+1.8%）。",
+  "template": "S&P500先物（${{f7.coin}}）の資金調達率が年率{{f7.funding_annual}}まで傾いている。\n\n現物が動かない週末に、先物市場でショート側がコストを支払い続ける逆張りの状態だな。\n\n価格は{{f7.price}}（{{f7.change_pct}}）で、建玉は{{f7.oi}}（24時間変化{{f7.oi_change_pct}}）。\n\nこの不自然なショートの偏りがどう解消されるか、週明けの動きまで見ておきたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:funding_extreme",
+  "angle": "S&P500先物（SP500）の資金調達率が年率-19.2%とショート優勢に傾斜。現物が動かない週末に、先物市場でショートがコストを支払う逆張りの歪みを指摘する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f7",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+1.73%, 価格7297.0, 建玉463401064USD, 24時間出来高313216495USD, 資金調達率(年率)-19.2%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,297",
+        "change_pct": "+1.73%",
+        "oi": "約4.6億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "-19.2%",
+        "asof": "日本時間12/19(土) 07:37時点",
+        "asof_short": "07:37時点",
+        "oi_change_pct": "+1.8%"
+      },
+      "raw": {
+        "mark": 7297.0,
+        "change_pct": 1.73,
+        "oi_usd": 463401064,
+        "vol_usd": 313216495,
+        "funding_annual_pct": -19.23,
+        "oi_change_pct": 1.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-18T22:37:53.236931+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+1.73%, 価格7297.0, 建玉463401064USD, 24時間出来高313216495USD, 資金調達率(年率)-19.2%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,297",
+        "change_pct": "+1.73%",
+        "oi": "約4.6億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "-19.2%",
+        "asof": "日本時間12/19(土) 07:37時点",
+        "asof_short": "07:37時点",
+        "oi_change_pct": "+1.8%"
+      },
+      "raw": {
+        "mark": 7297.0,
+        "change_pct": 1.73,
+        "oi_usd": 463401064,
+        "vol_usd": 313216495,
+        "funding_annual_pct": -19.23,
+        "oi_change_pct": 1.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-18T22:37:53.237366+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

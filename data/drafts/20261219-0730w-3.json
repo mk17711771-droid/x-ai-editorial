@@ -1,0 +1,121 @@
+{
+  "id": "20261219-0730w-3",
+  "slot_key": "20261219-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-12-18T22:41:35.542581+00:00",
+  "text": "アンソロピック（$ANT）の先物が24時間で+13.02%急騰、資金調達率は年率-116.2%まで沈み込んでいる。\n\n価格は$154.68で、建玉は24時間で+40.6%急増して約8.1億ドルに到達。\n\n出来高は約8.3億ドルを記録し、踏み上げを伴うショートの過熱が際立っている。",
+  "template": "アンソロピック（$ANT）の先物が24時間で{{f14.change_pct}}急騰、資金調達率は年率{{f14.funding_annual}}まで沈み込んでいる。\n\n価格は{{f14.price}}で、建玉は24時間で{{f14.oi_change_pct}}急増して{{f14.oi}}に到達。\n\n出来高は{{f14.volume}}を記録し、踏み上げを伴うショートの過熱が際立っている。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:ANT:funding_extreme",
+  "angle": "Googleトレンドでも急浮上しているアンソロピック（$ANT）の先物が24時間で+13.02%急騰する一方、資金調達率は年率-116.2%まで沈み、建玉も+40.6%急増。踏み上げを伴うショートの過熱を数字で暴く。",
+  "scores": {
+    "novelty": 18,
+    "interest": 17,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f14",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ANT:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: ANT（HIP-3株式等先物） 24時間騰落率+13.02%, 価格154.68, 建玉810472889USD, 24時間出来高829067790USD, 資金調達率(年率)-116.2%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$154.68",
+        "change_pct": "+13.02%",
+        "oi": "約8.1億ドル",
+        "volume": "約8.3億ドル",
+        "funding_annual": "-116.2%",
+        "asof": "日本時間12/19(土) 07:37時点",
+        "asof_short": "07:37時点",
+        "oi_change_pct": "+40.6%"
+      },
+      "raw": {
+        "mark": 154.68,
+        "change_pct": 13.021,
+        "oi_usd": 810472889,
+        "vol_usd": 829067790,
+        "funding_annual_pct": -116.18,
+        "us_change_pct": 12.778,
+        "oi_change_pct": 40.56
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-18T22:37:53.237123+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:ANT:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+40.6%: ANT（HIP-3株式等先物） 24時間騰落率+13.02%, 価格154.68, 建玉810472889USD, 24時間出来高829067790USD, 資金調達率(年率)-116.2%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$154.68",
+        "change_pct": "+13.02%",
+        "oi": "約8.1億ドル",
+        "volume": "約8.3億ドル",
+        "funding_annual": "-116.2%",
+        "asof": "日本時間12/19(土) 07:37時点",
+        "asof_short": "07:37時点",
+        "oi_change_pct": "+40.6%"
+      },
+      "raw": {
+        "mark": 154.68,
+        "change_pct": 13.021,
+        "oi_usd": 810472889,
+        "vol_usd": 829067790,
+        "funding_annual_pct": -116.18,
+        "us_change_pct": 12.778,
+        "oi_change_pct": 40.56
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-18T22:37:53.237256+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
