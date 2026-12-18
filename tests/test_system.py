@@ -3962,3 +3962,23 @@ def test_already_positive_value_is_not_said_to_turn_positive():
     assert any("転じるか" in e for e in checks.check_template(bad, facts))
     ok = "【次に見るポイント】\n① SP500の建玉{{f40.oi_change_pct}}がプラスに転じるか"
     assert not any("転じるか" in e for e in checks.check_template(ok, facts))
+
+
+def test_writer_gets_timeline_of_close_news_and_earnings(monkeypatch):
+    """12/18 夜の長文で、終値の後に出た決算・日銀を、その終値の理由にした（3本削除）。書く前に時系列を渡す。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import pipeline, store
+    jst = timezone(timedelta(hours=9))
+    ev = [{"key": "earnings-mu-2026-12-17", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00", "who": "マイクロン（MU）"}]
+    real = store.read_json
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: ev if name == "events.json" else real(name, default))
+    used = [{"id": "f3", "kind": "stock", "fields": {"symbol": "QQQ", "asof": "米国12/17終値"}},
+            {"id": "f1", "kind": "hl", "category": "breaking_news", "first_reported_at": "2026-12-18T03:00:00+00:00",
+             "fields": {"headline": "日銀、政策金利を1.5%に引き上げ"}},
+            {"id": "f38", "kind": "hl", "fields": {"coin": "XYZ100", "asof": "日本時間12/18(金) 21:38時点"}}]
+    tl = pipeline.timeline_text(used, datetime(2026, 12, 18, 21, 38, tzinfo=jst)).split("\n")
+    labels = [r.split(" ", 2)[2] for r in tl]
+    assert [l[:4] for l in labels] == ["米国12", "マイクロ", "速報「日", "いま（H"], labels
+    assert tl[0].startswith("・12/18 06:00")
+    # 終値の材料がなければ出さない
+    assert pipeline.timeline_text(used[1:], datetime(2026, 12, 18, 21, 38, tzinfo=jst)) == ""

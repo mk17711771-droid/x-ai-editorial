@@ -764,6 +764,43 @@ def focus_note(now: datetime | None = None) -> str:
     return str(f["note"]).strip() + ("\n" + ev if ev else "")
 
 
+def timeline_text(used: list[dict], now: datetime | None = None) -> str:
+    """材料の時刻を古い順に並べた1行ずつの時系列（米国株の終値・速報・直近の決算・Hyperliquid の今の数字）。
+    12/18 夜の長文で、終値の後に出たマイクロンの決算・日銀の利上げを、その終値の値動きの理由にした（3本削除）。
+    チェックで破棄するだけでなく、書く前に順序を渡す。"""
+    now = (now or now_jst()).astimezone(JST)
+    rows: list[tuple[datetime, str]] = []
+    for f in used:
+        flds = f.get("fields") or {}
+        m = re.search(r"米国(\d{1,2})/(\d{1,2})(?:\([月火水木金土日]\))?終値", str(flds.get("asof", "")))
+        if f.get("kind") == "stock" and m and f.get("category") != "week_change":
+            try:
+                d = now.replace(month=int(m.group(1)), day=int(m.group(2)), hour=6, minute=0, second=0, microsecond=0)
+            except ValueError:
+                continue
+            if d - timedelta(days=1) > now:
+                d = d.replace(year=d.year - 1)
+            rows.append((d + timedelta(days=1), f"{m.group(0)}（{flds.get('symbol', '')}の終値が決まった）"))
+        elif f.get("category") == "breaking_news":
+            try:
+                at = datetime.fromisoformat(str(f.get("first_reported_at") or f.get("asof"))).astimezone(JST)
+            except ValueError:
+                continue
+            rows.append((at, f"速報「{str(flds.get('headline', ''))[:30]}」"))
+    try:
+        from . import events
+        for e in events.all_events():
+            at = datetime.fromisoformat(str(e["at"])).astimezone(JST)
+            if str(e.get("key", "")).startswith("earnings-") and now - timedelta(hours=40) <= at <= now:
+                rows.append((at, str(e.get("name") or e.get("who") or "決算")))
+    except Exception:  # noqa: BLE001  予定が読めなくても原稿は書く
+        pass
+    if not any("終値" in r[1] for r in rows) or len(rows) < 2:
+        return ""
+    rows.append((now, "いま（Hyperliquid の数字はこの時点）"))
+    return "\n".join(f"・{t:%-m/%-d %H:%M} {label}" for t, label in sorted(rows, key=lambda r: r[0]))
+
+
 def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | None:
     """原稿を3案作らせ、チェックを通過した中で最良の1案を返す。"""
     fmt = slot_format(slot)
@@ -789,6 +826,10 @@ def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | N
         user += ("\n\n# 注意（米国株の時点）\n" + "・".join(sorted(stale)) + " の数字は2日以上前（前営業日）の終値。"
                  "必ず {{fN.asof}} で時点（例: 米国11/6(金)終値）を書き、「今日」「今」の動きとして書かない。"
                  "Hyperliquidの24時間騰落率とは並べて対比しない（資金調達率・建玉の偏りとの比較はよい）。")
+    tl = timeline_text(used)
+    if tl:
+        user += ("\n\n# 時系列（日本時間。前に起きたことだけが、後の値動きの理由になれる）\n" + tl +
+                 "\n米国株の終値の動きを、その終値より後に起きた出来事（決算・速報）の「反応」「〜を受け」「打ち消した」で書かない。")
     topic_key = cand.get("topic_key") or used[0]["key"]
     feedback: list[str] = []
     for attempt in range(2):
