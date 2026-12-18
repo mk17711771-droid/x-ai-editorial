@@ -1,0 +1,77 @@
+{
+  "id": "20261218-2300-1",
+  "slot_key": "20261218-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-18T14:15:52.911029+00:00",
+  "text": "今夜の米国株の開場を前に、$SOXLの先物は+7.17%と上昇が一服している。\n\n23:13時点の価格は$42.46で、24時間の出来高は約2.1億ドルに到達。\n\n一方で建玉は24時間で-24.3%も減って約3,930万ドルとなり、資金調達率は年率+5.5%と基準値で落ち着いている。",
+  "template": "今夜の米国株の開場を前に、$SOXLの先物は{{f25.change_pct}}と上昇が一服している。\n\n{{f25.asof_short}}の価格は{{f25.price}}で、24時間の出来高は{{f25.volume}}に到達。\n\n一方で建玉は24時間で{{f25.oi_change_pct}}も減って{{f25.oi}}となり、資金調達率は年率{{f25.funding_annual}}と基準値で落ち着いている。前日の急騰からポジションが整理され、冷静さを取り戻した状態で次の方向感を待つ形だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXL:big_move",
+  "angle": "前日の+20%超から+7.17%へ落ち着いた$SOXL。開場直前の出来高が2.1億ドルを超え、依然として半導体セクターへの資金集中が続いている「再始動」の兆候を追う。",
+  "scores": {
+    "novelty": 19,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 95,
+  "fact_ids": [
+    "f25"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物） 24時間騰落率+7.17%, 価格42.458, 建玉39302638USD, 24時間出来高213958219USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$42.46",
+        "change_pct": "+7.17%",
+        "oi": "約3,930万ドル",
+        "volume": "約2.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/18(金) 23:13時点",
+        "asof_short": "23:13時点",
+        "oi_change_pct": "-24.3%"
+      },
+      "raw": {
+        "mark": 42.458,
+        "change_pct": 7.166,
+        "oi_usd": 39302638,
+        "vol_usd": 213958219,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -24.31
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-18T14:13:51.080052+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2133929356615376900",
+  "posted_at": "2026-12-18T14:16:20.044823+00:00"
+}
