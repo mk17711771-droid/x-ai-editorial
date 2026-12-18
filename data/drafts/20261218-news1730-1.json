@@ -1,0 +1,106 @@
+{
+  "id": "20261218-news1730-1",
+  "slot_key": "20261218-news1730",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-18T08:31:01.548832+00:00",
+  "text": "【速報】イーサリアム、テザーを抜き暗号資産時価総額2位に返り咲き ビットコインは4万5,000ドル割れ。\n\n順位が入れ替わる裏で、$ETH先物の24時間出来高は約13.2億ドルに。\n建玉は-8.8%と解消傾向で、資金調達率も年率+10.8%と落ち着いてるな。",
+  "template": "【速報】{{f1.headline}}。\n\n順位が入れ替わる裏で、${{f3.symbol}}先物の24時間出来高は{{f3.volume}}に。\n建玉は{{f3.oi_change_pct}}と解消傾向で、資金調達率も{{f3.funding_annual}}と落ち着いてるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:ethereum-surpasses-tether-market-cap-btc-45k-drop",
+  "angle": "イーサリアムがテザーの時価総額を抜いて順位を上げた速報と、HyperliquidでETH先物の出来高が約13.1億ドル・建玉10.7億ドルに達している実データを伝える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f1",
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "news:ethereum-surpasses-tether-market-cap-btc-45k-drop",
+      "kind": "hl",
+      "asof": "2026-12-18T08:27:19.137970+00:00",
+      "expires_at": "2026-12-19T20:27:19.137985+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-18T08:05:00Z",
+      "summary": "暗号資産市場でイーサリアムがテザーを抜いて時価総額2位に返り咲きを果たした。一方、ビットコインは4万5,000ドルを割り込む水準まで下落している。市場全体でボラティリティが高まる中、主要アセットの間で大きな順位変動が起きている。",
+      "fields": {
+        "headline": "イーサリアム、テザーを抜き暗号資産時価総額2位に返り咲き ビットコインは4万5,000ドル割れ",
+        "what": "イーサリアムが時価総額でテザーを抜き2位に浮上し、ビットコインが4万5000ドルを割り込んだ。",
+        "status": "確定",
+        "who": "イーサリアム、テザー、ビットコイン"
+      },
+      "raw": {},
+      "source": {
+        "name": "BigGo ファイナンス・CryptoTicker.io・Hyperliquidの価格（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:ETH:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ETH（無期限先物） 24時間騰落率+1.69%, 価格1430.1, 建玉1070803475USD, 24時間出来高1315972104USD, 資金調達率(年率)+10.8%",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,430",
+        "change_pct": "+1.69%",
+        "oi": "約10.7億ドル",
+        "volume": "約13.2億ドル",
+        "funding_annual": "+10.8%",
+        "asof": "日本時間12/18(金) 17:30時点",
+        "asof_short": "17:30時点",
+        "oi_change_pct": "-8.8%"
+      },
+      "raw": {
+        "mark": 1430.1,
+        "change_pct": 1.685,
+        "oi_usd": 1070803475,
+        "vol_usd": 1315972104,
+        "funding_annual_pct": 10.77,
+        "oi_change_pct": -8.85
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-18T08:30:14.045936+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BigGo ファイナンス・CryptoTicker.io・Hyperliquidの価格（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2133842468642672766",
+  "posted_at": "2026-12-18T08:31:04.314632+00:00"
+}
