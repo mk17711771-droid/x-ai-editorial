@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-18T12:36:44.662139+00:00",
-  "at_jst": "12/18 21:36",
+  "at": "2026-12-18T12:46:02.356792+00:00",
+  "at_jst": "12/18 21:46",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 11回・ニュース 134件を収集・一番通じる名前の動き（安全チェック済み・24時間）: QQQ +4.45%・SPY +3.30%・XYZ100 +2.07%",
+      "report": "市場の観測 11回・ニュース 134件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +7.83%・QQQ +4.45%・SPY +3.30%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -26,11 +26,20 @@
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
-      "status": "green",
-      "report": "今日の投稿 5件（主役: SPY・XYZ100・NVDA）・一番通じる主役 2件・チェックで破棄した案 49件",
-      "findings": [],
+      "status": "yellow",
+      "report": "今日の投稿 6件（主役: SPY・XYZ100・NVDA・QQQ）・一番通じる主役 3件・チェックで破棄した案 62件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "SOXLが+7.83%（24時間）と大きく動いているのに、今日まだ主役にしていない",
+          "fix": "top_lead",
+          "auto": "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（0時台）で別の対策に替える"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（0時台）で別の対策に替える"
+      ]
     },
     {
       "id": "review",
@@ -47,7 +56,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 5/5件",
+      "report": "図つきの投稿 6/6件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -166,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡1部署・自動の対処 1件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
