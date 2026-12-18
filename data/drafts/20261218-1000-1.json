@@ -1,0 +1,122 @@
+{
+  "id": "20261218-1000-1",
+  "slot_key": "20261218-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-18T01:33:34.659343+00:00",
+  "text": "ハイテク指数先物（$XYZ100）の24時間出来高が約5.4億ドルに到達。\n\n10:32時点の価格は+3.12%と上昇してる。\n一方で建玉は-16.4%と減少。過熱した買いというより、玉の整理を伴うショートカバー主導の反発っぽいな。\n次は建玉の戻りに注目。",
+  "template": "ハイテク指数先物（${{f5.symbol}}）の24時間出来高が{{f5.volume}}に到達。\n\n{{f5.asof_short}}の価格は{{f5.change_pct}}と上昇してる。\n一方で建玉は{{f5.oi_change_pct}}と減少。過熱した買いというより、玉の整理を伴うショートカバー主導の反発っぽいな。\n次は建玉の戻りに注目。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:volume_top",
+  "angle": "ナスダック100先物（XYZ100）が+3.12%上昇し、HIP-3首位となる約5.36億ドルの出来高を記録するハイテク市場への資金回帰を一言で伝える。",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 86,
+  "fact_ids": [
+    "f5",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+3.12%, 価格27118.0, 建玉349915052USD, 24時間出来高536541994USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,118",
+        "change_pct": "+3.12%",
+        "oi": "約3.5億ドル",
+        "volume": "約5.4億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-16.4%"
+      },
+      "raw": {
+        "mark": 27118.0,
+        "change_pct": 3.122,
+        "oi_usd": 349915052,
+        "vol_usd": 536541994,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -16.4
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-18T01:32:32.255102+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+3.12%, 価格27118.0, 建玉349915052USD, 24時間出来高536541994USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,118",
+        "change_pct": "+3.12%",
+        "oi": "約3.5億ドル",
+        "volume": "約5.4億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-16.4%"
+      },
+      "raw": {
+        "mark": 27118.0,
+        "change_pct": 3.122,
+        "oi_usd": 349915052,
+        "vol_usd": 536541994,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -16.4
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-18T01:32:32.255704+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2133737690050994469",
+  "posted_at": "2026-12-18T01:34:43.107868+00:00"
+}

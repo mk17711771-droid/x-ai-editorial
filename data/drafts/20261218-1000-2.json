@@ -1,0 +1,74 @@
+{
+  "id": "20261218-1000-2",
+  "slot_key": "20261218-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-18T01:33:58.300644+00:00",
+  "text": "なぜエヌビディア（$NVDA）は+7.71%上昇して、建玉は-9.2%なのか？\n\n10:32時点の出来高は約3.7億ドルと商いが集まってるけど、建玉は約4.2億ドル。\n価格が$134.35まで伸びる中で玉の整理が進んでる歪みだな。",
+  "template": "なぜエヌビディア（${{f25.symbol}}）は{{f25.change_pct}}上昇して、建玉は{{f25.oi_change_pct}}なのか？\n\n{{f25.asof_short}}の出来高は{{f25.volume}}と商いが集まってるけど、建玉は{{f25.oi}}。\n価格が{{f25.price}}まで伸びる中で玉の整理が進んでる歪みだな。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:NVDA:hip3_top",
+  "angle": "半導体株全面高を牽引するエヌビディア（$NVDA）のHIP-3先物が+7.71%急伸し、出来高約3.72億ドル、建玉約4.2億ドルに膨らむ資金流入の勢いを提示する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 20,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f25"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+7.71%, 価格134.35, 建玉420939440USD, 24時間出来高372527827USD, 資金調達率(年率)+10.2%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$134.35",
+        "change_pct": "+7.71%",
+        "oi": "約4.2億ドル",
+        "volume": "約3.7億ドル",
+        "funding_annual": "+10.2%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-9.2%"
+      },
+      "raw": {
+        "mark": 134.35,
+        "change_pct": 7.713,
+        "oi_usd": 420939440,
+        "vol_usd": 372527827,
+        "funding_annual_pct": 10.25,
+        "oi_change_pct": -9.15
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-18T01:32:32.255760+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}

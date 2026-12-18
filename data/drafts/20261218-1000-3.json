@@ -1,0 +1,167 @@
+{
+  "id": "20261218-1000-3",
+  "slot_key": "20261218-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-18T01:34:40.368107+00:00",
+  "text": "なぜ$SOXS先物が-18.61%と沈み、建玉も-38.8%減ってるのに、資金調達率は年率+499.5%と異常な水準なのか？\n\n10:32時点のHyperliquidで、下落局面のベア型先物に買い手が取り残されて手数料を払い続けてる歪みっぽい。",
+  "template": "なぜ${{f11.symbol}}先物が{{f11.change_pct}}と沈み、建玉も{{f19.oi_change_pct}}減ってるのに、資金調達率は年率{{f14.funding_annual}}と異常な水準なのか？\n\n{{f11.asof_short}}のHyperliquidで、下落局面のベア型先物に買い手が取り残されて手数料を払い続けてる歪みっぽい。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXS:funding_extreme",
+  "angle": "半導体急反発の裏で、半導体ベアETF先物（$SOXS）が-18.61%下落し建玉が-38.8%急減する中、資金調達率は年率+499.5%まで跳ね上がる極端なロング過熱の歪みを突く。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 93,
+  "fact_ids": [
+    "f11",
+    "f14",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXS:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: SOXS（HIP-3株式等先物） 24時間騰落率-18.61%, 価格35.196, 建玉2988204USD, 24時間出来高24141506USD, 資金調達率(年率)+499.5%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.20",
+        "change_pct": "-18.61%",
+        "oi": "約299万ドル",
+        "volume": "約2,414万ドル",
+        "funding_annual": "+499.5%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-38.8%"
+      },
+      "raw": {
+        "mark": 35.196,
+        "change_pct": -18.609,
+        "oi_usd": 2988204,
+        "vol_usd": 24141506,
+        "funding_annual_pct": 499.55,
+        "us_change_pct": -26.53,
+        "oi_change_pct": -38.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-18T01:32:32.255301+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SOXS:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SOXS（HIP-3株式等先物） 24時間騰落率-18.61%, 価格35.196, 建玉2988204USD, 24時間出来高24141506USD, 資金調達率(年率)+499.5%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.20",
+        "change_pct": "-18.61%",
+        "oi": "約299万ドル",
+        "volume": "約2,414万ドル",
+        "funding_annual": "+499.5%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-38.8%"
+      },
+      "raw": {
+        "mark": 35.196,
+        "change_pct": -18.609,
+        "oi_usd": 2988204,
+        "vol_usd": 24141506,
+        "funding_annual_pct": 499.55,
+        "us_change_pct": -26.53,
+        "oi_change_pct": -38.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-18T01:32:32.255399+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:SOXS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-38.8%: SOXS（HIP-3株式等先物） 24時間騰落率-18.61%, 価格35.196, 建玉2988204USD, 24時間出来高24141506USD, 資金調達率(年率)+499.5%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.20",
+        "change_pct": "-18.61%",
+        "oi": "約299万ドル",
+        "volume": "約2,414万ドル",
+        "funding_annual": "+499.5%",
+        "asof": "日本時間12/18(金) 10:32時点",
+        "asof_short": "10:32時点",
+        "oi_change_pct": "-38.8%"
+      },
+      "raw": {
+        "mark": 35.196,
+        "change_pct": -18.609,
+        "oi_usd": 2988204,
+        "vol_usd": 24141506,
+        "funding_annual_pct": 499.55,
+        "us_change_pct": -26.53,
+        "oi_change_pct": -38.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-18T01:32:32.255584+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
