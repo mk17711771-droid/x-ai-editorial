@@ -3931,3 +3931,34 @@ def test_earnings_after_close_is_not_the_cause_of_that_close(monkeypatch):
     assert not checks.earnings_after_close_cause(ok, facts)
     # 決算に触れない文は対象外
     assert not checks.earnings_after_close_cause("SOXXは前日比{{f4.change_pct}}の急反発。", facts)
+
+
+def test_news_after_close_is_not_used_as_the_reason_of_that_close(monkeypatch):
+    """12/18 21:43 夜の長文「『日銀、政策金利を1.5%に引き上げ…』を受けたマクロの警戒感を、ハイテク株の強い買いが完全に打ち消した形」:
+    QQQ +4.45% は米国12/17の終値（日本時間12/18 06:00）、日銀の決定は日本時間12/18 12時で順序が逆。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import checks, common
+    jst = timezone(timedelta(hours=9))
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 18, 21, 38, tzinfo=jst))
+    facts = {"f3": {"kind": "stock", "fields": {"symbol": "QQQ", "change_pct": "+4.45%", "asof": "米国12/17終値"}},
+             "f1": {"kind": "hl", "category": "breaking_news", "key": "news:boj-2026-12",
+                    "first_reported_at": "2026-12-18T03:00:00+00:00", "fields": {"headline": "日銀、政策金利を1.5%に引き上げ"}}}
+    bad = "$QQQは{{f3.change_pct}}。\n「{{f1.headline}}」を受けたマクロの警戒感を、ハイテク株の強い買いが打ち消した形。"
+    assert checks.earnings_after_close_cause(bad, facts)
+    # 終値より前の出来事なら対象外
+    facts["f1"]["first_reported_at"] = "2026-12-17T10:00:00+00:00"
+    assert not checks.earnings_after_close_cause(bad, facts)
+    # 「を受け」で結ばずに並べるだけなら対象外
+    facts["f1"]["first_reported_at"] = "2026-12-18T03:00:00+00:00"
+    assert not checks.earnings_after_close_cause("「{{f1.headline}}」。$QQQは{{f3.change_pct}}（米国12/17終値）。", facts)
+
+
+def test_already_positive_value_is_not_said_to_turn_positive():
+    """12/18 21:43「ナスダック100の建玉+0.1%がプラスに転じるか」（すでにプラス）。"""
+    from aiedit import checks
+    facts = {"f38": {"kind": "hl", "fields": {"coin": "XYZ100", "symbol": "XYZ100", "oi_change_pct": "+0.1%", "asof": "日本時間12/18(金) 21:38時点"}},
+             "f40": {"kind": "hl", "fields": {"coin": "SP500", "symbol": "SP500", "oi_change_pct": "-5.8%", "asof": "日本時間12/18(金) 21:38時点"}}}
+    bad = "【次に見るポイント】\n① $XYZ100の建玉{{f38.oi_change_pct}}がプラスに転じるか"
+    assert any("転じるか" in e for e in checks.check_template(bad, facts))
+    ok = "【次に見るポイント】\n① SP500の建玉{{f40.oi_change_pct}}がプラスに転じるか"
+    assert not any("転じるか" in e for e in checks.check_template(ok, facts))

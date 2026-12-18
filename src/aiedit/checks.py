@@ -455,6 +455,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
     errors += close_vs_24h_contrast(template, facts)
     errors += earnings_after_close_cause(template, facts)
+    # すでにプラスの値を「プラスに転じるか」、マイナスの値を「マイナスに転じるか」と書かない
+    # （12/18 21:43「ナスダック100の建玉+0.1%がプラスに転じるか」）
+    for m in re.finditer(r"\{\{\s*(f\d+)\.(\w+)\s*\}\}[^。\n{]{0,6}?(プラス|増加|上昇|マイナス|減少|下落)に転じ", template):
+        v = str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), "")).strip()
+        if (v.startswith("+") and m.group(3) in ("プラス", "増加", "上昇")) or (v.startswith("-") and m.group(3) in ("マイナス", "減少", "下落")):
+            errors.append(f"{v} はすでに{m.group(3)}なのに「{m.group(3)}に転じるか」と書いている")
+            break
     errors += forecast_news_contrast(template, facts)
     errors += not_live_news_as_live(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
@@ -998,6 +1005,30 @@ def earnings_after_close_cause(template: str, facts: dict[str, dict]) -> list[st
         return []
     errors = []
     today = now_jst()
+    # 速報の材料（日銀の利上げなど）を「〜を受け」で使い、その出来事より前の終値の動きと結んでいないか
+    # （12/18 21:43 夜の長文「『日銀、政策金利を1.5%に引き上げ』を受けたマクロの警戒感を、ハイテク株の強い買いが完全に打ち消した形」:
+    #  QQQ +4.45% は米国12/17の終値、日銀の決定は日本時間12/18の昼で順序が逆）
+    closes = []
+    for fid, fld in PLACEHOLDER.findall(template):
+        f = facts.get(fid) or {}
+        m = re.search(r"米国(\d{1,2})/(\d{1,2})", str((f.get("fields") or {}).get("asof", "")))
+        if fld == "change_pct" and f.get("kind") == "stock" and m and f.get("category") != "week_change":
+            try:
+                d = today.replace(month=int(m.group(1)), day=int(m.group(2)), hour=0, minute=0, second=0, microsecond=0)
+            except ValueError:
+                continue
+            closes.append((d.replace(year=d.year - 1) if d > today else d) + timedelta(days=1, hours=5))
+    for m in re.finditer(r"\{\{\s*(f\d+)\.(?:headline|what)\s*\}\}」?(?:を受け|を背景|をきっかけ|に反応|が追い風|を好感|を嫌気)", template):
+        f = facts.get(m.group(1)) or {}
+        if not (f.get("category") == "breaking_news" or str(f.get("key", "")).startswith("news:")):
+            continue
+        try:
+            at = datetime.fromisoformat(str(f.get("first_reported_at") or f.get("asof")))
+        except ValueError:
+            continue
+        if closes and at.tzinfo and any(c < at for c in closes):
+            return ["速報の出来事（" + str((f.get("fields") or {}).get("headline", ""))[:20] + "）は、使っている米国株の終値より後に起きた。"
+                    "終値の値動きをその出来事の反応・打ち消しとして書かない（順序が逆）"]
     for sentence in re.split(r"[。\n！？!?]", template):
         plain = PLACEHOLDER.sub("", sentence)
         if not EARNINGS_CAUSE.search(plain):
