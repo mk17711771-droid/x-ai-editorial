@@ -1,0 +1,70 @@
+[
+  {
+    "fact_ids": [
+      "f1",
+      "f5"
+    ],
+    "topic_key": "news:boj-2026-12",
+    "angle": "日銀の追加利上げ決定というマクロの急変に対し、リスク資産の代表であるS&P500先物が+2.05%と堅調を維持している「歪み」を突く。",
+    "scores": {
+      "novelty": 20,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 19
+    },
+    "total": 97,
+    "reason": "最優先の確定速報（日銀利上げ）と、一番通じる主役（S&P500）を組み合わせた、今この瞬間に最も関心が高い切り口のため。"
+  },
+  {
+    "fact_ids": [
+      "f7",
+      "f12",
+      "f17"
+    ],
+    "topic_key": "hl:INIT:funding_extreme",
+    "angle": "24時間で+31.35%という極端な値動きに加え、資金調達率-136.2%という異常なショート過熱（踏み上げ）の構図を数字で示す。",
+    "scores": {
+      "novelty": 19,
+      "interest": 16,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 90,
+    "reason": "銘柄の知名度は低いが、騰落率・資金調達率・建玉変化のすべてが本日の材料中で最も極端な「異変」を示しているため。"
+  },
+  {
+    "fact_ids": [
+      "f6",
+      "f24"
+    ],
+    "topic_key": "hl:xyz:NVDA:volume_top",
+    "angle": "エヌビディア（$NVDA）の+6.15%急騰の裏で、HIP-3市場の出来高が約3.57億ドルまで膨らんでいる過熱感を可視化する。",
+    "scores": {
+      "novelty": 15,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 16
+    },
+    "total": 88,
+    "reason": "いま話題の名前（NVDA）かつ大きな値動きを伴っており、読者の関心が極めて高い主役のため。"
+  },
+  {
+    "fact_ids": [
+      "f13"
+    ],
+    "topic_key": "hl:xyz:CXMT:funding_extreme",
+    "angle": "半導体関連のCXMTにおいて、価格変動は+3.27%に留まる一方で、資金調達率が年率-89.3%と極端に売りへ偏っている「歪み」を指摘する。",
+    "scores": {
+      "novelty": 18,
+      "interest": 17,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 16
+    },
+    "total": 87,
+    "reason": "半導体セクターに関心の高い読者に対し、価格とデリバティブ需要の乖離という独自の視点を提供できるため。"
+  }
+]
