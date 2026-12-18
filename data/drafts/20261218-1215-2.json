@@ -1,0 +1,95 @@
+{
+  "id": "20261218-1215-2",
+  "slot_key": "20261218-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-18T03:50:58.699667+00:00",
+  "text": "$MUが米国12/17終値で+7.24%。\n\nマイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録。\n決算前にこれだけ買い進まれるのはAIへの期待が相当高い証拠。\nただ、過去最高売上でも時間外で売られるあたり、市場のハードルはかなり上がってるっぽい。\nこのねじれ、週明けにどう響くか。",
+  "template": "${{f11.symbol}}が{{f11.asof}}で{{f11.change_pct}}。\n\n{{f1.headline}}。\n決算前にこれだけ買い進まれるのはAIへの期待が相当高い証拠。\nただ、過去最高売上でも時間外で売られるあたり、市場のハードルはかなり上がってるっぽい。\nこのねじれ、週明けにどう響くか。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:MU:big_move",
+  "angle": "動き直し銘柄であるマイクロン（$MU）はなぜ決算前に前日比+7.24%まで買い進まれたのか。売上高過去最高を記録した決算内容と市場の反応を数字で整理する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f11",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格859.81, 前日比+7.24%, 前日終値801.79, 高値877, 安値811.67",
+      "fields": {
+        "symbol": "MU",
+        "price": "$859.81",
+        "change_pct": "+7.24%",
+        "prev_close": "$801.79",
+        "high": "$877.00",
+        "low": "$811.67",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 859.81,
+        "change_pct": 7.236,
+        "prev_close": 801.79
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-18T03:48:16.377222+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "news:earnings-mu-2026-12-17",
+      "kind": "hl",
+      "asof": "2026-12-17T21:17:04.048401+00:00",
+      "expires_at": "2026-12-19T09:17:04.048411+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-17T21:05:00+00:00",
+      "summary": "マイクロン・テクノロジーが発表した第1四半期（FQ1 2027）決算は、売上高が前年同期比で4倍超となる過去最高の636億1000万ドルとなり、市場予想を上回りました。AI需要が牽引して好業績となったものの、時間外取引では株価が下落する動きとなっています。",
+      "fields": {
+        "headline": "マイクロン決算、第1四半期売上高が過去最高の636億1000万ドルを記録",
+        "what": "マイクロン・テクノロジーが第1四半期の売上高636億1000万ドルの好決算を発表した。",
+        "status": "確定",
+        "who": "マイクロン・テクノロジー（Micron Technology）"
+      },
+      "raw": {},
+      "source": {
+        "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "AskTraders.com・Bloomberg.com・Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース・Investing.com Australia",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}

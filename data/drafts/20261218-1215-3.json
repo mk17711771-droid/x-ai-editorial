@@ -1,0 +1,140 @@
+{
+  "id": "20261218-1215-3",
+  "slot_key": "20261218-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-18T03:51:12.728110+00:00",
+  "text": "$SOXXが前日比+8.73%の急伸。\n\n要因はエヌビディア（NVDA）の+11.75%やAMDの+11.60%だな。\n主要銘柄が同時に米国12/17終値でこれだけ動くのは、個別の材料というより半導体への資金の戻り方が強烈すぎる。",
+  "template": "${{f5.symbol}}が前日比{{f5.change_pct}}の急伸。\n\n要因は{{f6.symbol}}の{{f6.change_pct}}や{{f7.symbol}}の{{f7.change_pct}}だな。\n主要銘柄が同時に{{f5.asof}}でこれだけ動くのは、個別の材料というより半導体への資金の戻り方が強烈すぎる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:SOXX:big_move",
+  "angle": "半導体ETFの$SOXXはなぜ前日比+8.73%と跳ね上がったのか。NVDA（+11.75%）やAMD（+11.60%）など主要構成銘柄の同時急反発からセクター全体の歪みを紐解く。",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f5",
+    "f6",
+    "f7"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格148.78, 前日比+8.73%, 前日終値136.84, 高値149.05, 安値141.65",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$148.78",
+        "change_pct": "+8.73%",
+        "prev_close": "$136.84",
+        "high": "$149.05",
+        "low": "$141.65",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 148.78,
+        "change_pct": 8.726,
+        "prev_close": 136.84
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-18T03:48:16.079716+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格137.77, 前日比+11.75%, 前日終値123.28, 高値138.46, 安値130.35",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$137.77",
+        "change_pct": "+11.75%",
+        "prev_close": "$123.28",
+        "high": "$138.46",
+        "low": "$130.35",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 137.77,
+        "change_pct": 11.754,
+        "prev_close": 123.28
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-18T03:48:16.115591+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格507.18, 前日比+11.60%, 前日終値454.45, 高値509.38, 安値471.92",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$507.18",
+        "change_pct": "+11.60%",
+        "prev_close": "$454.45",
+        "high": "$509.38",
+        "low": "$471.92",
+        "asof": "米国12/17終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 507.18,
+        "change_pct": 11.603,
+        "prev_close": 454.45
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-18T03:48:16.156151+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
