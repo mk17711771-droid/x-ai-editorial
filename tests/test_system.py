@@ -3892,3 +3892,20 @@ def test_price_check_does_not_confirm_other_claims_or_old_levels(monkeypatch):
     # 通常の投稿（速報でない）は数えない
     posts[0]["topic_key"] = "hl:BTC:big_move"
     assert news_watch._price_level_confirmed({"headline": "ビットコインが4万5000ドル台を割り込む"}, mids)
+
+
+def test_same_close_date_not_doubled_and_stock_change_not_called_24h():
+    """12/18 21:03 夜の長文: 「コインベース（$COIN）が前日比+7.28%（米国12/17終値・米国12/17終値）」と時点が2回並び、
+    「ロビンフッド（$HOOD）はなぜ24時間で+12.12%」は米国12/17の終値の前日比だった（投稿は終値の15時間後）。"""
+    from aiedit import checks
+    facts = {"f21": {"kind": "stock", "fields": {"symbol": "COIN", "change_pct": "+7.28%", "asof": "米国12/17終値"}},
+             "f22": {"kind": "stock", "fields": {"symbol": "HOOD", "change_pct": "+12.12%", "asof": "米国12/17終値"}},
+             "f39": {"kind": "hl", "fields": {"coin": "ANT", "change_pct": "+3.84%", "asof": "日本時間12/18(金) 20:53時点"}}}
+    t = "$COINが前日比{{f21.change_pct}}（{{f22.asof}}）と堅調。ANTは{{f39.change_pct}}。"
+    out = checks.add_close_asof(t, facts)
+    assert out.count(".asof}}") == 1
+    assert "（米国12/17終値）" in checks.render("+7.28%（{{f22.asof}}・{{f21.asof}}）", facts)
+    t2 = "$HOODはなぜ24時間で{{f22.change_pct}}も上げたのか？\nANTの先物は24時間で{{f39.change_pct}}。"
+    got = checks.fix_stock_24h(t2, facts)
+    assert got.startswith("$HOODはなぜ前日比で{{f22.change_pct}}")
+    assert "ANTの先物は24時間で{{f39.change_pct}}" in got  # 先物の24時間の数字はそのまま

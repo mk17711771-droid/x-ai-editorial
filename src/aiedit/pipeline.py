@@ -863,7 +863,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         for fid, _ in checks.PLACEHOLDER.findall(v.get("template", "")):
             if fid in facts_by_id:
                 usable[fid] = facts_by_id[fid]
-        tmpl = checks.add_close_asof(checks.quote_embedded_news(checks.relink(checks.fix_names(v.get("template", "")), usable)), usable)
+        tmpl = checks.fix_stock_24h(checks.add_close_asof(checks.quote_embedded_news(checks.relink(checks.fix_names(v.get("template", "")), usable)), usable), usable)
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
         # 全自動では、未検証の報道の見出し（confidence: headline）を本文に使った案は出せない（人の承認が要る）。

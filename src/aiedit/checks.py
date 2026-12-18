@@ -184,6 +184,8 @@ def render(template: str, facts: dict[str, dict]) -> str:
     text = tidy_parens(text)
     # 時点の重複（「米国11/20終値が-14.01%（米国11/20終値）」）を1つにする（11/21 note記事）
     text = re.sub(r"(米国\d{1,2}/\d{1,2}(?:\([月火水木金土日]\))?終値)([^。\n]{0,30}?)（\1）", r"\1\2", text)
+    # 括弧の中の同じ語の繰り返し「（米国12/17終値・米国12/17終値）」を1つにする（12/18 21:03 夜の長文）
+    text = re.sub(r"（([^（）\n・、]{2,30})[・、]\1）", r"（\1）", text)
     # Markdownの記号（`コード`・**太字**）はXではそのまま表示されてしまうので外す
     text = text.replace("`", "").replace("**", "")
     return re.sub(r"\n{3,}", "\n\n", text).strip()
@@ -952,10 +954,31 @@ def add_close_asof(template: str, facts: dict[str, dict]) -> str:
         if template[pos:pos + 1] == "（":
             j = template.find("）", pos)
             if j != -1 and "\n" not in template[pos:j]:
-                template = template[:j] + "・" + tag + template[j:]
+                # 括弧の中に同じ時点（同じ「米国12/17終値」）の差し込みがあれば足さない
+                # （12/18 21:03「コインベースが前日比+7.28%（米国12/17終値・米国12/17終値）」: AIが別の銘柄の asof を書いていた）
+                same = {str(((facts.get(g) or {}).get("fields") or {}).get("asof", ""))
+                        for g, fld in PLACEHOLDER.findall(template[pos:j]) if fld == "asof"}
+                if str((facts[fid].get("fields") or {}).get("asof", "")) not in same:
+                    template = template[:j] + "・" + tag + template[j:]
                 continue
         template = template[:pos] + "（" + tag + "）" + template[pos:]
     return template
+
+
+def fix_stock_24h(template: str, facts: dict[str, dict]) -> str:
+    """米国株の前日終値比（{{fN.change_pct}}、kind=stock）を「24時間で」と書いた文は「前日比で」に直す（先物の24時間の数字がない文だけ）。
+    12/18 21:03 夜の長文「ロビンフッド（$HOOD）はなぜ24時間で+12.12%もの…」: +12.12% は米国12/17の終値の前日比で、
+    投稿は終値の15時間後。いま24時間で動いているように読める。"""
+    out = []
+    for sentence in re.split(r"(?<=[。\n！？!?])", template):
+        fields = PLACEHOLDER.findall(sentence)
+        stock = any(fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "stock"
+                    and (facts.get(fid) or {}).get("category") != "week_change" for fid, fld in fields)
+        hl = any((facts.get(fid) or {}).get("kind") == "hl" for fid, _ in fields)
+        if stock and not hl:
+            sentence = re.sub(r"24時間(?:で|の間に|のうちに)", "前日比で", sentence).replace("24時間騰落率", "前日比")
+        out.append(sentence)
+    return "".join(out)
 
 
 # 現物の「前日終値比」と、Hyperliquidの「24時間騰落率」を同じ文で比べる言葉（期間が違うので強弱を言えない）
