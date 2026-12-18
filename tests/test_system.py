@@ -3837,3 +3837,20 @@ def test_news_watch_remembers_announced_levels(isolated, monkeypatch):
                     "levels": [{"coin": "BTC", "dir": "down", "level": 45000}]})
     lv = store.read_json("levels.json", {})
     assert lv["BTC"]["down"]["level"] == 45000 and lv["BTC"]["down"]["at"]
+
+
+def test_short_post_distortion_word_once_a_day(monkeypatch):
+    """12/18: 直近30投稿の1/3が「歪み」。短文の「歪み」は中央値54（16件・クリック1）、なしは75（51件・クリック7）。
+    短文では24時間に1回まで。長文・速報はこれまでどおり。"""
+    from datetime import datetime, timedelta
+    from aiedit import checks, store
+    from aiedit.common import now_utc
+    posts = [{"text": "S&P500は買い戻されたのに、建玉は減る「歪み」。", "topic_key": "stock:SPY:big_move",
+              "posted_at": (now_utc() - timedelta(hours=5)).isoformat()}]
+    monkeypatch.setattr(store, "recent_posts", lambda h: [p for p in posts if now_utc() - datetime.fromisoformat(p["posted_at"]) < timedelta(hours=h)])
+    text = "エヌビディアが+11.75%も上げたのに、先物の建玉は-12.9%。\n\n急騰の裏でポジション解消が進む「歪み」がある。"
+    assert any("「歪み」" in e for e in checks.check_text(text, "stock:NVDA:big_move"))
+    assert not any("「歪み」" in e for e in checks.check_text(text, "stock:NVDA:big_move", fmt="long"))
+    assert not any("「歪み」" in e for e in checks.check_text(text, "news:x"))
+    posts[0]["posted_at"] = (now_utc() - timedelta(hours=25)).isoformat()
+    assert not any("「歪み」" in e for e in checks.check_text(text, "stock:NVDA:big_move"))
