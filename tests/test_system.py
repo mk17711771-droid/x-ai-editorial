@@ -3854,3 +3854,18 @@ def test_short_post_distortion_word_once_a_day(monkeypatch):
     assert not any("「歪み」" in e for e in checks.check_text(text, "news:x"))
     posts[0]["posted_at"] = (now_utc() - timedelta(hours=25)).isoformat()
     assert not any("「歪み」" in e for e in checks.check_text(text, "stock:NVDA:big_move"))
+
+
+def test_volume_only_angle_ranked_after_big_names():
+    """12/18 10:34: $XYZ100（一番通じる主役）の「出来高が約5.4億ドル」が、+11.75% の $NVDA より先に書かれた。
+    出来高の量だけの切り口は 11/24〜 9件・中央値70・プロフィールクリック0 → 大きな名前より後ろ。"""
+    from aiedit import pipeline
+    facts = {"x": {"kind": "hl", "fields": {"coin": "xyz:XYZ100"}}, "n": {"kind": "hl", "fields": {"coin": "xyz:NVDA"}},
+             "s": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}}, "i": {"kind": "hl", "fields": {"coin": "xyz:INIT"}}}
+    cands = [{"fact_ids": ["x"], "total": 86, "topic_key": "hl:xyz:XYZ100:volume_top"},
+             {"fact_ids": ["n"], "total": 89, "topic_key": "hl:xyz:NVDA:big_move"},
+             {"fact_ids": ["i"], "total": 87, "topic_key": "hl:xyz:INIT:big_move"},
+             {"fact_ids": ["s"], "total": 80, "topic_key": "hl:xyz:SOXL:hip3_top"}]
+    order = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
+    assert order[:2] == ["SOXL", "NVDA"]
+    assert order.index("XYZ100") > order.index("NVDA")

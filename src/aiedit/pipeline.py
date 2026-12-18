@@ -579,6 +579,11 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
             tier = 2.5
         if sym in linked:
             tier = 2.5
+        # 出来高の量だけの切り口（volume_top）は、一番通じる主役でも伸びない（12/18 14時 効果測定 11/24〜: 9件・中央値70・
+        # プロフィールクリック0。$XYZ100 の出来高 89・81・26、$SP500 39）。12/18 10:34 は $XYZ100(86) の出来高が
+        # +11.75% の $NVDA(89) より先に書かれた → 大きな名前より後ろにする
+        if str(c.get("topic_key", "")).endswith(":volume_top"):
+            tier -= 1.5
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 
