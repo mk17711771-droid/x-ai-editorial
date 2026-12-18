@@ -86,7 +86,7 @@ def fallback_needs_watch(payload: dict, found: list[dict]) -> bool:
     if any(_id(i["title"]) not in seen for i in found):
         return True
     hype = payload.get("hype_1h")
-    return bool(payload.get("items") or payload.get("records") or payload.get("universe") or payload.get("flush")
+    return bool(payload.get("items") or payload.get("records") or payload.get("levels") or payload.get("universe") or payload.get("flush")
                 or (hype is not None and abs(hype) >= 5))
 
 
@@ -704,6 +704,13 @@ def run(payload: dict | None = None) -> dict:
     for r in payload.get("records") or []:
         from . import records
         records.update(r["coin"], float(r["price"]))  # 基準を引き上げて、同じ記録で何度も速報しない
+    if payload.get("levels"):
+        # 節目（30日の安値・高値＋切りのいい値段。12/18〜）: 知らせた節目を残し、Worker が同じ節目で何度も起動しないようにする
+        lv = store.read_json("levels.json", {}) or {}
+        for b in payload["levels"]:
+            if b.get("coin") and b.get("dir") in ("down", "up"):
+                lv.setdefault(b["coin"], {})[b["dir"]] = {"level": b.get("level"), "at": now_utc().isoformat()}
+        store.write_json("levels.json", lv)
     items = list(payload.get("items") or []) + official_posts()
     new = [i for i in items if _id(i["title"]) not in seen]
     for i in new:

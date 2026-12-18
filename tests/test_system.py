@@ -3787,3 +3787,53 @@ def test_target_average_counts_only_days_with_all_24h_numbers(monkeypatch):
     assert departments.targets_progress(datetime(2026, 12, 16, 12, 0, tzinfo=JST))["avg_impressions"] == 385
     store.write_json("metrics.json", {"0": {"24h": {"impressions": 238}}})
     assert departments.targets_progress(datetime(2026, 12, 17, 9, 0, tzinfo=JST))["avg_impressions"] == 238  # 2日たったらそろった分で数える
+
+
+def test_worker_detects_btc_eth_round_level_breaks():
+    """12/18: BTC・ETHの価格の速報は通常の投稿の約3倍の表示（中央値258・プロフィールのクリック率0.30%）。
+    報道より先に、直近30日の安値・高値を更新して切りのいい値段を割った・超えた瞬間を Worker がオンチェーン価格で拾う。"""
+    import json as _json
+    import shutil
+    import subprocess
+    from pathlib import Path
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node がない環境")
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    start = src.index("const LEVEL_STEPS")
+    end = src.index("async function priceLevels")
+    js = src[start:end] + """
+const lows = Array(30).fill(45200), highs = Array(30).fill(51800);
+const day = 86400000, now = Date.parse("2026-12-18T00:00:00Z");
+const r = {
+  down: levelBreak("BTC", 44900, lows, highs, 1000),       // 30日の安値45,200の下の節目45,000を割った
+  near: levelBreak("BTC", 45100, lows, highs, 1000),       // 安値は更新したが節目（45,000）はまだ
+  inside: levelBreak("BTC", 48000, lows, highs, 1000),
+  up: levelBreak("ETH", 3310, Array(30).fill(2800), Array(30).fill(3240), 100),
+  title: levelTitle({ coin: "BTC", dir: "down", level: 45000 }),
+  sent_same: levelAlreadySent({ coin: "BTC", dir: "down", level: 45000 }, { BTC: { down: { level: 45000, at: "2026-12-17T00:00:00Z" } } }, now),
+  sent_lower: levelAlreadySent({ coin: "BTC", dir: "down", level: 44000 }, { BTC: { down: { level: 45000, at: "2026-12-17T00:00:00Z" } } }, now),
+  sent_old: levelAlreadySent({ coin: "BTC", dir: "down", level: 45000 }, { BTC: { down: { level: 45000, at: "2026-11-01T00:00:00Z" } } }, now),
+};
+console.log(JSON.stringify(r));
+"""
+    out = _json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert out["down"]["dir"] == "down" and out["down"]["level"] == 45000
+    assert out["near"] is None and out["inside"] is None
+    assert out["up"]["dir"] == "up" and out["up"]["level"] == 3300
+    assert out["title"] == "【節目】BTCが$45,000を下回り、直近30日間の安値を更新（Hyperliquidのオンチェーン価格で確認）"
+    assert out["sent_same"] is True and out["sent_lower"] is False and out["sent_old"] is False
+    # 見張りの本体に組み込まれ、知らせた節目を news_watch に渡している
+    assert 'timed("levels", () => priceLevels(env), [])' in src and "levels: levels.map(" in src
+    assert 'step("levels"' in src
+
+
+def test_news_watch_remembers_announced_levels(isolated, monkeypatch):
+    from aiedit import news_watch
+    monkeypatch.setattr(news_watch, "triage", lambda *a, **k: [])
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    news_watch.run({"items": [{"title": "【節目】BTCが$45,000を下回り、直近30日間の安値を更新（Hyperliquidのオンチェーン価格で確認）",
+                               "source": "Hyperliquid（オンチェーン）", "official": True}],
+                    "levels": [{"coin": "BTC", "dir": "down", "level": 45000}]})
+    lv = store.read_json("levels.json", {})
+    assert lv["BTC"]["down"]["level"] == 45000 and lv["BTC"]["down"]["at"]

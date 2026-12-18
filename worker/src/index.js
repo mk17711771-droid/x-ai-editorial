@@ -337,6 +337,58 @@ async function newRecords(env) {
   return out;
 }
 
+// 節目（BTC・ETH）: 直近30日の安値・高値を更新して、切りのいい値段（BTC 1000ドル・ETH 100ドル刻み）を割った・超えた瞬間を、
+// 報道より先に Hyperliquid のオンチェーン価格で拾う。BTC・ETHの価格の速報は表示が通常の約3倍
+// （12/18 集計 11/24〜: 中央値258・プロフィールのクリック率0.30%／通常の投稿 85・0.15%／Hyperliquidの速報 47・0%）。
+// 見出しは「銘柄・向き・節目」で固定（同じ節目を10分おきに何度も扱わない。既読は news_watch が見出しで覚える）
+const LEVEL_STEPS = { BTC: 1000, ETH: 100 };
+const LEVEL_DAYS = 30;
+
+function levelBreak(coin, price, lows, highs, step) {
+  // lows・highs は今日を除く直近30日の日足の安値・高値
+  if (!(price > 0) || !lows.length || !highs.length) return null;
+  const minLow = Math.min(...lows), maxHigh = Math.max(...highs);
+  const down = Math.floor(minLow / step) * step;
+  if (price < down) return { coin, dir: "down", level: down, price, prev: minLow };
+  const up = Math.ceil(maxHigh / step) * step;
+  if (price > up) return { coin, dir: "up", level: up, price, prev: maxHigh };
+  return null;
+}
+
+function levelTitle(b) {
+  const lv = b.level.toLocaleString("en-US");
+  return b.dir === "down"
+    ? `【節目】${b.coin}が$${lv}を下回り、直近${LEVEL_DAYS}日間の安値を更新（Hyperliquidのオンチェーン価格で確認）`
+    : `【節目】${b.coin}が$${lv}を上回り、直近${LEVEL_DAYS}日間の高値を更新（Hyperliquidのオンチェーン価格で確認）`;
+}
+
+function levelAlreadySent(b, sent, now) {
+  // 30日以内に同じ向きで同じか先の節目を知らせていたら、もう起動しない（価格が節目の下にいるあいだ10分おきに起動しないように）
+  const x = ((sent || {})[b.coin] || {})[b.dir];
+  if (!x || !x.at || now - Date.parse(x.at) > LEVEL_DAYS * 86400000) return false;
+  return b.dir === "down" ? Number(x.level) <= b.level : Number(x.level) >= b.level;
+}
+
+async function priceLevels(env) {
+  const end = Date.now();
+  const out = [];
+  let sent = {};
+  try { const r = env ? await ghRaw(env, "data/levels.json") : null; if (r) sent = await r.json(); } catch (e) { /* なければ空 */ }
+  for (const [coin, step] of Object.entries(LEVEL_STEPS)) {
+    const r = await fetch("https://api.hyperliquid.xyz/info", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "candleSnapshot", req: { coin, interval: "1d", startTime: end - (LEVEL_DAYS + 1) * 86400000, endTime: end } }),
+    });
+    if (!r.ok) continue;
+    const cs = await r.json();
+    if (!Array.isArray(cs) || cs.length < LEVEL_DAYS / 2) continue;
+    const past = cs.slice(0, -1).slice(-LEVEL_DAYS);  // 最後の1本は今日の途中の足（今の価格は終値 c）
+    const b = levelBreak(coin, Number(cs[cs.length - 1].c), past.map((c) => Number(c.l)), past.map((c) => Number(c.h)), step);
+    if (b && !levelAlreadySent(b, sent, end)) out.push(b);
+  }
+  return out;
+}
+
 // 予定の結果（FOMC・CPI・雇用統計・日銀・大型決算）: 予定表 data/events.json の発表時刻から90分は、結果を探しにいく
 // （12/10 FOMCの利上げを、見張りの検索語に金利の言葉がなく拾えず、2時間17分遅れて手動で出した反省）
 const FED_RSS = "https://www.federalreserve.gov/feeds/press_monetary.xml";
@@ -437,6 +489,7 @@ async function watchDebug(env, only = null) {
   await step("universe", () => hlUniverse());
   await step("listings", async () => JSON.stringify(await newListings(env)).slice(0, 120));
   await step("records", () => newRecords(env));
+  await step("levels", async () => JSON.stringify(await priceLevels(env)).slice(0, 160));
   await step("feeds", () => fetchFeeds(t));  // 主要な報道機関のRSS（どれも取れないときだけ失敗）
   await step("fed_rss", async () => {
     const s = (await fetch(FED_RSS, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } })).status;
@@ -484,6 +537,7 @@ async function newsWatch(env, t, dry = false) {
   const official = await timed("official", () => officialPosts(env, t), []);
   const listing = await timed("listing", () => newListings(env), null);
   const recs = await timed("records", () => newRecords(env), []);
+  const levels = await timed("levels", () => priceLevels(env), []);
   // 予定の結果は先頭に置く（20件の上限で切られないように）
   const items = [...results, ...official, ...feeds, ...fresh].slice(0, 20);
   const hourJst = new Date(t.getTime() + 9 * 3600000).toISOString().slice(5, 13).replace("-", "/").replace("T", " ");
@@ -502,6 +556,11 @@ async function newsWatch(env, t, dry = false) {
     items.unshift({ title: `【過去最高値】${r.coin}が$${r.price}で過去最高値を更新（これまでの最高は$${r.prev}）。Hyperliquidのオンチェーン価格で確認`,
                     source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
   }
+  for (const b of levels) {
+    items.unshift({ title: levelTitle(b),
+                    detail: `いまの価格 $${b.price}・これまでの${LEVEL_DAYS}日間の${b.dir === "down" ? "安値" : "高値"} $${b.prev}（日足・Hyperliquid）`,
+                    source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
+  }
   if (listing && listing.added) {
     for (const n of listing.added.slice(0, 5)) {
       items.unshift({ title: `Hyperliquid上で新しい市場「${n}」が取引できるようになった（オンチェーンで確認）`,
@@ -514,7 +573,8 @@ async function newsWatch(env, t, dry = false) {
              fallback: fallback.length, tm, errs };
   }
   if (items.length || spike || (listing && listing.init) || fallback.length) {
-    const payload = { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })), universe: listing && (listing.universe || listing.init),
+    const payload = { items, hype_1h: move, records: recs.map((r) => ({ coin: r.coin, price: r.price })),
+                      levels: levels.map((b) => ({ coin: b.coin, dir: b.dir, level: b.level })), universe: listing && (listing.universe || listing.init),
                       universe_init: Boolean(listing && listing.init), at: t.toISOString() };
     if (fallback.length) payload.google_fallback = fallback;
     await dispatch(env, "news_watch", payload);
