@@ -1,0 +1,104 @@
+{
+  "id": "20261219-news0509-1",
+  "slot_key": "20261219-news0509",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-18T20:11:30.638083+00:00",
+  "text": "【速報】GALAでブリッジ攻撃の疑い、14億トークンが不正発行。\n\n当事者市場のHyperliquidの$GALA（無期限先物）は、05:09時点で価格が$0.001049、24時間騰落率は-7.33%。\n\n24時間の出来高は約268万ドル、建玉は約36万ドル。",
+  "template": "【速報】{{f1.headline}}。\n\n当事者市場のHyperliquidの${{f28.coin}}（無期限先物）は、{{f28.asof_short}}時点で価格が{{f28.price}}、24時間騰落率は{{f28.change_pct}}。\n\n24時間の出来高は{{f28.volume}}、建玉は{{f28.oi}}。\n\nセキュリティ上の懸念が広がる中で、先物市場がどう動いているか見守りたい。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "news:gala-exploit-1-4b-tokens",
+  "angle": "GALAでの脆弱性攻撃という速報に対し、Hyperliquidの先物市場が-7.33%の急落でどう反応しているか、オンチェーンの事実を伝える。",
+  "scores": {
+    "novelty": 20,
+    "interest": 15,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f1",
+    "f28"
+  ],
+  "facts": [
+    {
+      "key": "news:gala-exploit-1-4b-tokens",
+      "kind": "hl",
+      "asof": "2026-12-18T20:06:14.465413+00:00",
+      "expires_at": "2026-12-20T08:06:14.465426+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-18T19:45:50Z",
+      "summary": "GALAでブリッジの脆弱性を突いた疑いのある攻撃が発生し、14億GALAトークンが新たに発行されました。この影響でGALA価格は22%急落しています。現在、セキュリティ上の懸念が高まっています。",
+      "fields": {
+        "headline": "GALAでブリッジ攻撃の疑い、14億トークンが不正発行",
+        "what": "ブリッジの脆弱性を悪用した疑いで14億GALAが不正にミントされた。",
+        "status": "確認中",
+        "who": "Gala Games"
+      },
+      "raw": {},
+      "source": {
+        "name": "Crypto News・Coin Edition",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:GALA:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: GALA（無期限先物） 24時間騰落率-7.33%（発表前の値動きも含む）, 価格0.001049, 建玉357506USD, 24時間出来高2680399USD",
+      "fields": {
+        "coin": "GALA",
+        "symbol": "GALA",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.001049",
+        "change_pct": "-7.33%",
+        "oi": "約36万ドル",
+        "volume": "約268万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/19(土) 05:09時点",
+        "asof_short": "05:09時点"
+      },
+      "raw": {
+        "mark": 0.001049,
+        "change_pct": -7.332,
+        "oi_usd": 357506,
+        "vol_usd": 2680399,
+        "funding_annual_pct": 10.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "GALA",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/GALA"
+      },
+      "asof": "2026-12-18T20:09:29.122655+00:00",
+      "confidence": "confirmed",
+      "id": "f28"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Crypto News・Coin Edition",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/GALA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite",
+  "has_image": true,
+  "tweet_id": "2134018748088734138",
+  "posted_at": "2026-12-18T20:11:32.593790+00:00"
+}
