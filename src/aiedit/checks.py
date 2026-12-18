@@ -454,6 +454,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if miss:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
     errors += close_vs_24h_contrast(template, facts)
+    errors += earnings_after_close_cause(template, facts)
     errors += forecast_news_contrast(template, facts)
     errors += not_live_news_as_live(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
@@ -979,6 +980,49 @@ def fix_stock_24h(template: str, facts: dict[str, dict]) -> str:
             sentence = re.sub(r"24時間(?:で|の間に|のうちに)", "前日比で", sentence).replace("24時間騰落率", "前日比")
         out.append(sentence)
     return "".join(out)
+
+
+EARNINGS_CAUSE = re.compile(r"決算(?:を受け|を好感|をきっかけ|が追い風|に反応|を材料|を背景|で買われ|で売られ|の発表で|後に)|好決算|決算の好調|決算サプライズ")
+
+
+def earnings_after_close_cause(template: str, facts: dict[str, dict]) -> list[str]:
+    """終値の後に出た決算を、その終値の値動きの理由にしていないか。
+    12/18 21:23 夜の長文「マイクロン（MU）の好決算を受け、半導体株全体に買いが広がりSOXXは前日比+8.73%の急反発」:
+    SOXX +8.73% は米国12/17の終値。マイクロンの決算は米国12/17の取引終了後（日本時間12/18 06:05）で、順序が逆。"""
+    from datetime import datetime, timedelta
+    from .common import now_jst
+    try:
+        from .events import all_events
+        evs = [e for e in all_events() if str(e.get("key", "")).startswith("earnings-")]
+    except Exception:  # noqa: BLE001
+        return []
+    errors = []
+    today = now_jst()
+    for sentence in re.split(r"[。\n！？!?]", template):
+        plain = PLACEHOLDER.sub("", sentence)
+        if not EARNINGS_CAUSE.search(plain):
+            continue
+        for fid, fld in PLACEHOLDER.findall(sentence):
+            f = facts.get(fid) or {}
+            m = re.search(r"米国(\d{1,2})/(\d{1,2})", str((f.get("fields") or {}).get("asof", "")))
+            if fld != "change_pct" or f.get("kind") != "stock" or not m:
+                continue
+            try:
+                d = today.replace(month=int(m.group(1)), day=int(m.group(2)), hour=0, minute=0, second=0, microsecond=0)
+            except ValueError:
+                continue
+            if d > today:
+                d = d.replace(year=d.year - 1)
+            close = d + timedelta(days=1, hours=5)  # 米国の取引終了（日本時間の翌朝5〜6時）
+            for e in evs:
+                who = str(e.get("who") or e.get("name") or "")
+                names = [n for n in re.split(r"[（）()・\s]", who) if len(n) >= 2]
+                at = datetime.fromisoformat(str(e["at"]))
+                if close <= at <= close + timedelta(hours=36) and any(n in plain or f"${n}" in sentence for n in names):
+                    errors.append(f"{who}の決算は{e.get('when') or '終値の後'}の発表。{(f.get('fields') or {}).get('asof')}の値動きの理由にしない"
+                                  "（順序が逆）")
+                    return errors
+    return errors
 
 
 # 現物の「前日終値比」と、Hyperliquidの「24時間騰落率」を同じ文で比べる言葉（期間が違うので強弱を言えない）

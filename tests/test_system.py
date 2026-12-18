@@ -3909,3 +3909,25 @@ def test_same_close_date_not_doubled_and_stock_change_not_called_24h():
     got = checks.fix_stock_24h(t2, facts)
     assert got.startswith("$HOODはなぜ前日比で{{f22.change_pct}}")
     assert "ANTの先物は24時間で{{f39.change_pct}}" in got  # 先物の24時間の数字はそのまま
+
+
+def test_earnings_after_close_is_not_the_cause_of_that_close(monkeypatch):
+    """12/18 21:23 夜の長文「マイクロン（MU）の好決算を受け、半導体株全体に買いが広がりSOXXは前日比+8.73%の急反発」:
+    SOXX は米国12/17の終値。マイクロンの決算は米国12/17の取引終了後（日本時間12/18 06:05）で順序が逆。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import checks, store, common
+    jst = timezone(timedelta(hours=9))
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 18, 21, 16, tzinfo=jst))
+    ev = [{"key": "earnings-mu-2026-12-17", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00",
+           "when": "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）", "who": "マイクロン（MU）"}]
+    real = store.read_json
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: ev if name == "events.json" else real(name, default))
+    facts = {"f4": {"kind": "stock", "fields": {"symbol": "SOXX", "change_pct": "+8.73%", "asof": "米国12/17終値"}},
+             "f9": {"kind": "stock", "fields": {"symbol": "MU", "change_pct": "+3.10%", "asof": "米国12/18終値"}}}
+    bad = "マイクロン（$MU）の好決算を受け、半導体株全体に買いが広がりSOXXは前日比{{f4.change_pct}}の急反発を見せた。"
+    assert checks.earnings_after_close_cause(bad, facts)
+    # 決算の後の終値（米国12/18）の動きなら理由にしてよい
+    ok = "マイクロンの決算を受け、MUは{{f9.change_pct}}。"
+    assert not checks.earnings_after_close_cause(ok, facts)
+    # 決算に触れない文は対象外
+    assert not checks.earnings_after_close_cause("SOXXは前日比{{f4.change_pct}}の急反発。", facts)
