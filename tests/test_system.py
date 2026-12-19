@@ -3994,3 +3994,13 @@ def test_midday_slot_prefers_live_hip3_over_yesterdays_close():
     noon = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "1215", "kind": "stock"})]
     morning = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "0730", "kind": "stock"})]
     assert noon[0] == "AMD" and morning[0] == "NVDA"
+
+
+def test_defiant_feed_watched_and_close_close_fixed():
+    """12/19 11:21: trade[XYZ] の Anthropic 先物の上限引き上げの速報が初報から158分後（The Defiant を見ていなかった）。
+    12/19 10:20: 1週間の振り返りに「（12/11(金)〜12/18(金)の終値の終値）」。"""
+    from pathlib import Path
+    from aiedit import checks
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text()
+    assert "https://thedefiant.io/api/feed" in src
+    assert checks.fix_names("週間+24.40%（12/11(金)〜12/18(金)の終値の終値）") == "週間+24.40%（12/11(金)〜12/18(金)の終値）"

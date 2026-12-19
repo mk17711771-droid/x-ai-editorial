@@ -215,12 +215,15 @@ const NEWS_QUERIES = [
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
 // 見出しの検索語は NEWS_QUERIES と同じ範囲（Hyperliquid・株式Perp・株式のトークン化・取引所の事件）
+// 12/19: The Defiant を追加（trade[XYZ] の Anthropic 先物の上限引き上げを最初に報じた1社。Google ニュースの検索には
+// 2時間以上出てこず、速報が初報から158分後になった）
 const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://cointelegraph.com/rss", "Cointelegraph"],
-               ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"]];
+               ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"],
+               ["https://thedefiant.io/api/feed", "The Defiant"]];
 const FEED_KEY = /hyperliquid|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
 
 async function fetchFeeds(t) {
-  // 4社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて
+  // 5社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて
   // 「Workerに届かない」と誤って🔴になった。1社が遅くても他の社の見出しは拾う）。失敗は、4社すべてが取れないときだけ
   const res = await Promise.allSettled(FEEDS.map(async ([url, name]) => {
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" }, signal: AbortSignal.timeout(8000) });
