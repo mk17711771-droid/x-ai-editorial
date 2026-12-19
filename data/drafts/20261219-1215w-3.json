@@ -1,0 +1,74 @@
+{
+  "id": "20261219-1215w-3",
+  "slot_key": "20261219-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "superseded",
+  "created_at": "2026-12-19T03:23:13.013679+00:00",
+  "text": "ビットコイン（$BTC）の無期限先物はなぜ24時間で+5.18%？\n\n日本時間12/19(土) 12:21時点で価格は$46,782まで上昇し、建玉は約22.0億ドルに到達している。\n資金調達率は年率+11.0%と基準値付近で推移しており、建玉の24時間変化は+3.6%の微増に留まる。",
+  "template": "ビットコイン（${{f4.coin}}）の無期限先物はなぜ24時間で{{f4.change_pct}}？\n\n{{f4.asof}}時点で価格は{{f4.price}}まで上昇し、建玉は{{f4.oi}}に到達している。\n資金調達率は年率{{f4.funding_annual}}と基準値付近で推移しており、建玉の24時間変化は{{f4.oi_change_pct}}の微増に留まる。\n価格の上昇に対して過熱感はなく、淡々と玉がこなされている印象だな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:BTC:volume_top",
+  "angle": "ビットコイン（$BTC）の無期限先物はなぜ24時間で+5.18%？約21.9億ドルの建玉が示す市場の動き。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f4"
+  ],
+  "facts": [
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+5.18%, 価格46782.0, 建玉2199638573USD, 24時間出来高3505165477USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$46,782",
+        "change_pct": "+5.18%",
+        "oi": "約22.0億ドル",
+        "volume": "約35.1億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/19(土) 12:21時点",
+        "asof_short": "12:21時点",
+        "oi_change_pct": "+3.6%"
+      },
+      "raw": {
+        "mark": 46782.0,
+        "change_pct": 5.175,
+        "oi_usd": 2199638573,
+        "vol_usd": 3505165477,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 3.65
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-19T03:21:52.702568+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

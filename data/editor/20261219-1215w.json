@@ -1,51 +1,66 @@
 [
   {
     "fact_ids": [
-      "f17"
-    ],
-    "topic_key": "hl:xyz:COIN:funding_extreme",
-    "angle": "コインベース（$COIN）の価格が+7.18%と上昇する中で、資金調達率が年率-77.0%まで沈んでいる「歪み」を突く。ショートが担がれている状況を浮き彫りにする。",
-    "scores": {
-      "novelty": 18,
-      "interest": 19,
-      "evidence": 20,
-      "utility": 18,
-      "insight": 19
-    },
-    "total": 94,
-    "reason": "大きな名前であるCOINの価格上昇と、極端なマイナスの資金調達率という明確な需給の歪みを捉えている。"
-  },
-  {
-    "fact_ids": [
-      "f20",
-      "f25"
-    ],
-    "topic_key": "hl:xyz:XYZ100:oi_change",
-    "angle": "一番通じる主役であるナスダック100（$XYZ100）の建玉が、週末に24時間で+43.9%も急増している異変を主役にする。週明けに向けたポジション構築の動きを示唆する。",
-    "scores": {
-      "novelty": 17,
-      "interest": 20,
-      "evidence": 20,
-      "utility": 19,
-      "insight": 17
-    },
-    "total": 93,
-    "reason": "最優先銘柄である指数の建玉急増は、週末の市場参加者が最も注目する「資金の流れ」の証拠である。"
-  },
-  {
-    "fact_ids": [
       "f28"
     ],
     "topic_key": "hl:xyz:NVDA:hip3_top",
-    "angle": "いま話題の主役エヌビディア（$NVDA）が、週末のHIP-3先物市場で+5.33%と堅調な一方、資金調達率が-12.2%とマイナス圏にある点に注目する。",
+    "angle": "エヌビディア（$NVDA）の先物はなぜ24時間で+5.37%？HIP-3市場での価格と建玉の動向を追う。",
     "scores": {
       "novelty": 16,
       "interest": 20,
       "evidence": 20,
       "utility": 18,
-      "insight": 17
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "一番通じる主役NVDAの先物価格と建玉の具体的な数字を用いており、読者の関心に直接応える構成になっているため。"
+  },
+  {
+    "fact_ids": [
+      "f25"
+    ],
+    "topic_key": "hl:xyz:XYZ100:hip3_top",
+    "angle": "ナスダック100連動のXYZ100先物はなぜ24時間で+2.79%？建玉と出来高の規模を検証する。",
+    "scores": {
+      "novelty": 16,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
     },
     "total": 91,
-    "reason": "最も関心の高いNVDAの週末の動きを、デリバティブ特有の資金調達率の数字から解説し、実用性を高めている。"
+    "reason": "主要な指数先物であるXYZ100の具体的な建玉と出来高の数字を提示し、週末の市場環境を正確に伝えているため。"
+  },
+  {
+    "fact_ids": [
+      "f4"
+    ],
+    "topic_key": "hl:BTC:volume_top",
+    "angle": "ビットコイン（$BTC）の無期限先物はなぜ24時間で+5.18%？約21.9億ドルの建玉が示す市場の動き。",
+    "scores": {
+      "novelty": 15,
+      "interest": 20,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 18
+    },
+    "total": 90,
+    "reason": "話題の名前であるBTCの先物データを主役に据え、検証済みの建玉と出来高の数字で実用的な市場データを提供しているため。"
+  },
+  {
+    "fact_ids": [
+      "f27"
+    ],
+    "topic_key": "hl:xyz:MU:hip3_top",
+    "angle": "マイクロン（$MU）のHIP-3先物はなぜ24時間で+0.24%？決算直後の先物市場における建玉と出来高の歪みを見る。",
+    "scores": {
+      "novelty": 16,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 89,
+    "reason": "注目の半導体銘柄であるマイクロンを取り上げ、先物市場での具体的な数字の動きを明確に示しているため。"
   }
 ]
