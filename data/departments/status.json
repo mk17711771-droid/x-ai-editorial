@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-19T01:07:24.892891+00:00",
-  "at_jst": "12/19 10:07",
+  "at": "2026-12-19T01:27:27.478279+00:00",
+  "at_jst": "12/19 10:27",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 5回・ニュース 71件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +6.49%・XYZ100 +2.20%・SP500 +1.73%",
+      "report": "市場の観測 5回・ニュース 71件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL +9.75%・XYZ100 +2.71%・SP500 +2.11%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -26,11 +26,20 @@
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
-      "status": "green",
-      "report": "今日の投稿 3件（主役: XYZ100）・一番通じる主役 1件・チェックで破棄した案 81件",
-      "findings": [],
+      "status": "yellow",
+      "report": "今日の投稿 4件（主役: XYZ100・ARM）・一番通じる主役 1件・チェックで破棄した案 87件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "SOXLが+9.75%（24時間）と大きく動いているのに、今日まだ主役にしていない",
+          "fix": "top_lead",
+          "auto": "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（12時台）で別の対策に替える"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "主役を一番通じる名前（SOXL・ナスダック100・S&P500・QQQ）に寄せるは前回効かなかった → Claudeの定期点検（12時台）で別の対策に替える"
+      ]
     },
     {
       "id": "review",
@@ -47,7 +56,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 3/3件",
+      "report": "図つきの投稿 4/4件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -145,7 +154,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（32）・BTC（30）・HYPE（25）・今日扱えた 1件",
+      "report": "いま話題: NVDA（32）・BTC（30）・HYPE（25）・今日扱えた 2件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -175,7 +184,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
+      "report": "見張り 15人が点検・🔴0部署・🟡3部署・自動の対処 3件",
       "findings": [],
       "red_since": null,
       "auto": []
