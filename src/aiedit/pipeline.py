@@ -584,6 +584,11 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # +11.75% の $NVDA(89) より先に書かれた → 大きな名前より後ろにする
         if str(c.get("topic_key", "")).endswith(":volume_top"):
             tier -= 1.5
+        # 昼の枠では、前日の米国株の終値（半日前の数字）から入る候補を、同じ段の Hyperliquid の今の数字より後ろにする
+        # （12/19 9時 効果測定 11/24〜 昼の枠: 米国株の終値が主役 5件・中央値40、Hyperliquid の今の数字 17件・中央値68。
+        #  12/18 12:51 $NVDA +11.75%（米国12/17終値）は9時間で44。朝7:30の枠は終値が新しいので逆: 米国株 83.5・HL 60.5）
+        if slot.get("id") == "1215" and first.get("kind") == "stock":
+            tier -= 0.75
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 

@@ -3982,3 +3982,15 @@ def test_writer_gets_timeline_of_close_news_and_earnings(monkeypatch):
     assert tl[0].startswith("・12/18 06:00")
     # 終値の材料がなければ出さない
     assert pipeline.timeline_text(used[1:], datetime(2026, 12, 18, 21, 38, tzinfo=jst)) == ""
+
+
+def test_midday_slot_prefers_live_hip3_over_yesterdays_close():
+    """12/19 9時: 昼の枠で前日の米国株の終値が主役の投稿は 中央値40（5件）、Hyperliquid の今の数字は68（17件）。
+    12/18 12:51 $NVDA +11.75%（米国12/17終値）は9時間で44。朝の枠（終値が新しい）は今までどおり。"""
+    from aiedit import pipeline
+    facts = {"n": {"kind": "stock", "fields": {"symbol": "NVDA"}}, "h": {"kind": "hl", "fields": {"coin": "xyz:AMD"}}}
+    cands = [{"fact_ids": ["n"], "total": 93, "topic_key": "stock:NVDA:big_move"},
+             {"fact_ids": ["h"], "total": 85, "topic_key": "hl:xyz:AMD:funding_extreme"}]
+    noon = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "1215", "kind": "stock"})]
+    morning = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "0730", "kind": "stock"})]
+    assert noon[0] == "AMD" and morning[0] == "NVDA"
