@@ -4145,3 +4145,22 @@ def test_note_promo_text_goes_through_name_fixes():
     assert checks.fix_names("「米ETFから7億7800万ドルが流出。」。") == "「米ETFから7億7800万ドルが流出」。"
     src = Path(__file__).resolve().parents[1].joinpath("src/aiedit/note_check.py").read_text(encoding="utf-8")
     assert "checks.fix_names(promote_text(meta, url))" in src
+
+
+def test_other_company_earnings_before_window_not_linked_to_24h_numbers(monkeypatch):
+    """12/19 23:29「$SOXLの建玉がなぜ24時間で+156.9%も急増？…マイクロン決算後の需給のねじれが可視化されてるっぽい」:
+    マイクロンの決算は 12/18 06:05 で、SOXL の24時間の数字の期間（12/18 23:27〜）より前。主役でない会社の決算も同じ扱い。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import checks, store, common
+    jst = timezone(timedelta(hours=9))
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 19, 23, 27, tzinfo=jst))
+    ev = [{"key": "earnings-mu-2026-12-17", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00",
+           "when": "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）", "who": "マイクロン（MU）"}]
+    real = store.read_json
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: ev if name == "events.json" else real(name, default))
+    facts = {"f13": {"kind": "hl", "fields": {"coin": "SOXL", "venue": "Hyperliquid", "oi_change_pct": "+156.9%", "change_pct": "+5.55%"}}}
+    bad = "${{f13.symbol}}の建玉がなぜ24時間で{{f13.oi_change_pct}}も急増？\nマイクロン決算後の需給のねじれが可視化されてるっぽい。"
+    assert checks.earnings_before_24h_window(bad, facts)
+    # 決算に触れなければ対象外・名前の一部（MUX など）では当たらない
+    assert not checks.earnings_before_24h_window("${{f13.symbol}}の建玉が24時間で{{f13.oi_change_pct}}。", facts)
+    assert not checks.earnings_before_24h_window("MUXの決算の話。${{f13.symbol}}は{{f13.change_pct}}。", facts)

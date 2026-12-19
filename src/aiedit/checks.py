@@ -1036,6 +1036,7 @@ def earnings_before_24h_window(template: str, facts: dict[str, dict]) -> list[st
     except Exception:  # noqa: BLE001
         return []
     now = now_jst()
+    plain = PLACEHOLDER.sub("", template)
     for fid, fld in PLACEHOLDER.findall(template):
         f = facts.get(fid) or {}
         fl = f.get("fields") or {}
@@ -1048,7 +1049,10 @@ def earnings_before_24h_window(template: str, facts: dict[str, dict]) -> list[st
                 at = datetime.fromisoformat(str(e["at"]))
             except (KeyError, ValueError):
                 continue
-            if sym in names and now - timedelta(hours=96) <= at < now - timedelta(hours=24):
+            # 主役の銘柄の決算のほか、本文で名前を出した会社の決算も（12/19 23:29「$SOXLの建玉が24時間で+156.9%…
+            # マイクロン決算後の需給のねじれ」: 決算は 12/18 06:05 で、24時間の期間（12/18 23:27〜）より前）
+            named = any(re.search(rf"(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", plain) for n in names)
+            if (sym in names or named) and now - timedelta(hours=96) <= at < now - timedelta(hours=24):
                 return [f"{e.get('who') or sym}の決算（{e.get('when') or at.strftime('%m/%d %H:%M')}）は、Hyperliquidの24時間の数字の期間より前。"
                         "24時間の騰落率・建玉・出来高で決算への反応（静か・動かない・織り込み）を語らない（反応は期間の外で起きている）"]
     return []
