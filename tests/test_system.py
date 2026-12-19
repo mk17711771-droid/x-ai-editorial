@@ -4022,3 +4022,26 @@ def test_hip3_stock_perp_numbers_are_labelled_as_futures():
     # 資金調達率・建玉だけなら価格と紛れないので問わない
     only_funding = "コインベース（$COIN）の資金調達率は{{f17.funding_annual}}、建玉は{{f17.oi}}。"
     assert not any("先物・Hyperliquidと書いていない" in e for e in checks.check_template(only_funding, facts))
+
+
+def test_hl_24h_numbers_are_not_the_reaction_to_earnings_before_the_window(monkeypatch):
+    """12/19 12:15「マイクロン（$MU）のHIP-3先物はなぜ24時間で+0.24%しか動いていないのか…決算直後なのにまったく動いていない」:
+    決算は日本時間12/18 06:05。24時間の期間（12/18 12:21〜）の前で、反応（米国12/18終値 -6.2%）は期間の外。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import checks, store, common
+    jst = timezone(timedelta(hours=9))
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 19, 12, 21, tzinfo=jst))
+    ev = [{"key": "earnings-mu-2026-12-17", "name": "マイクロン（MU）の決算発表", "at": "2026-12-18T06:05:00+09:00",
+           "when": "米国12/17(木)の取引終了後（日本時間12/18(金)の早朝）", "who": "マイクロン（MU）"}]
+    real = store.read_json
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: ev if name == "events.json" else real(name, default))
+    facts = {"f27": {"kind": "hl", "fields": {"coin": "MU", "venue": "Hyperliquid", "market": "株式先物（HIP-3）",
+                                             "change_pct": "+0.24%", "oi_change_pct": "+0.0%", "price": "$805.45"}}}
+    bad = "マイクロン（$MU）のHIP-3先物はなぜ24時間で{{f27.change_pct}}しか動いていないのか。建玉の24時間変化は{{f27.oi_change_pct}}と、決算直後なのにまったく動いていない。"
+    assert checks.earnings_before_24h_window(bad, facts)
+    assert any("24時間の数字の期間より前" in e for e in checks.check_template(bad, facts))
+    # 決算に触れなければ対象外
+    assert not checks.earnings_before_24h_window("マイクロン（$MU）のHIP-3先物は24時間で{{f27.change_pct}}。", facts)
+    # 決算が24時間の期間の中なら、24時間の数字で反応を語ってよい
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 18, 12, 0, tzinfo=jst))
+    assert not checks.earnings_before_24h_window(bad, facts)

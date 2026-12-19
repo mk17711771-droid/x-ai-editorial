@@ -455,6 +455,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             errors.append(f"{'・'.join(miss)}は米国の終値。Hyperliquidの今の数字と並べるので、終値の時点（{{{{fN.asof}}}}）を書く")
     errors += close_vs_24h_contrast(template, facts)
     errors += earnings_after_close_cause(template, facts)
+    errors += earnings_before_24h_window(template, facts)
     # すでにプラスの値を「プラスに転じるか」、マイナスの値を「マイナスに転じるか」と書かない
     # （12/18 21:43「ナスダック100の建玉+0.1%がプラスに転じるか」）
     for m in re.finditer(r"\{\{\s*(f\d+)\.(\w+)\s*\}\}[^。\n{]{0,6}?(プラス|増加|上昇|マイナス|減少|下落)に転じ", template):
@@ -1003,6 +1004,38 @@ def fix_stock_24h(template: str, facts: dict[str, dict]) -> str:
 
 
 EARNINGS_CAUSE = re.compile(r"決算(?:を受け|を好感|をきっかけ|が追い風|に反応|を材料|を背景|で買われ|で売られ|の発表で|後に)|好決算|決算の好調|決算サプライズ")
+
+
+def earnings_before_24h_window(template: str, facts: dict[str, dict]) -> list[str]:
+    """Hyperliquidの24時間の数字で、24時間より前に出た決算への反応を語らない。
+    12/19 12:15「マイクロン（$MU）のHIP-3先物はなぜ24時間で+0.24%しか動いていないのか…決算直後なのにまったく動いていない」:
+    決算は日本時間12/18 06:05 で、24時間の期間（12/18 12:21〜）より前。反応（米国12/18終値で-6.2%）は期間の外だった。"""
+    if "決算" not in PLACEHOLDER.sub("", template):
+        return []
+    from datetime import datetime, timedelta
+    from .common import now_jst
+    try:
+        from .events import all_events
+        evs = [e for e in all_events() if str(e.get("key", "")).startswith("earnings-")]
+    except Exception:  # noqa: BLE001
+        return []
+    now = now_jst()
+    for fid, fld in PLACEHOLDER.findall(template):
+        f = facts.get(fid) or {}
+        fl = f.get("fields") or {}
+        if fld not in ("change_pct", "oi_change_pct", "volume") or not (f.get("kind") == "hl" or fl.get("venue") == "Hyperliquid"):
+            continue
+        sym = str(fl.get("coin") or fl.get("symbol") or "")
+        for e in evs:
+            names = [n for n in re.split(r"[（）()・\s]", str(e.get("who") or e.get("name") or "")) if len(n) >= 2]
+            try:
+                at = datetime.fromisoformat(str(e["at"]))
+            except (KeyError, ValueError):
+                continue
+            if sym in names and now - timedelta(hours=96) <= at < now - timedelta(hours=24):
+                return [f"{e.get('who') or sym}の決算（{e.get('when') or at.strftime('%m/%d %H:%M')}）は、Hyperliquidの24時間の数字の期間より前。"
+                        "24時間の騰落率・建玉・出来高で決算への反応（静か・動かない・織り込み）を語らない（反応は期間の外で起きている）"]
+    return []
 
 
 def earnings_after_close_cause(template: str, facts: dict[str, dict]) -> list[str]:
