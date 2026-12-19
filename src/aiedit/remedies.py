@@ -269,7 +269,9 @@ def _cooling(key: str, now: datetime) -> bool:
 # 12/14 18時: 話題に乗る対策（ride_topic）は12/12に「効かなかった」と判定され、次の手がなく「Claudeの点検で替える」のまま残った。
 # 話題の名前を主役にして伸びなかったときは、表示が実証済みの一番通じる名前を主役にする（中央値146、ほか64〜76）
 ALTERNATES = {"follow_push": ["follow_question", "top_lead", "event_night"], "follow_question": ["follow_push", "top_lead", "event_night"],
-              "event_night": ["follow_question", "follow_push", "top_lead"], "ride_topic": ["top_lead", "topic_mention"]}
+              "event_night": ["follow_question", "follow_push", "top_lead"], "ride_topic": ["top_lead", "topic_mention"],
+              # 12/19: 主役寄せ（top_lead）に替えがなく、効かなかった後は見張りが毎回「Claudeの点検で替える」で止まっていた
+              "top_lead": ["topic_mention", "ride_topic"]}
 
 
 def _activate(key: str, now: datetime, by: str) -> str:

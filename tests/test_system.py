@@ -4045,3 +4045,19 @@ def test_hl_24h_numbers_are_not_the_reaction_to_earnings_before_the_window(monke
     # 決算が24時間の期間の中なら、24時間の数字で反応を語ってよい
     monkeypatch.setattr(common, "now_jst", lambda: datetime(2026, 12, 18, 12, 0, tzinfo=jst))
     assert not checks.earnings_before_24h_window(bad, facts)
+
+
+def test_top_lead_has_an_automatic_alternate_when_cooling(monkeypatch, tmp_path):
+    """12/19: 主役寄せ（top_lead）が効かなかった後、替えの対策がなく、見張りの🟡が「Claudeの定期点検で別の対策に替える」のまま残った。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import remedies, store
+    monkeypatch.setattr(store, "DATA", tmp_path, raising=False)
+    saved = {}
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: saved.get(name, default))
+    monkeypatch.setattr(store, "write_json", lambda name, obj: saved.__setitem__(name, obj))
+    monkeypatch.setattr(store, "append_jsonl", lambda name, obj: None)
+    monkeypatch.setattr(remedies, "_cooling", lambda key, now: key == "top_lead")
+    now = datetime(2026, 12, 19, 12, 30, tzinfo=timezone(timedelta(hours=9)))
+    msg = remedies._activate("top_lead", now, "posting")
+    assert "別の対策に替えた" in msg and "Claudeの定期点検" not in msg
+    assert "topic_mention" in saved["departments/measures.json"]
