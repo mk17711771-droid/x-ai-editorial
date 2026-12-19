@@ -4004,3 +4004,21 @@ def test_defiant_feed_watched_and_close_close_fixed():
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text()
     assert "https://thedefiant.io/api/feed" in src
     assert checks.fix_names("週間+24.40%（12/11(金)〜12/18(金)の終値の終値）") == "週間+24.40%（12/11(金)〜12/18(金)の終値）"
+
+
+def test_hip3_stock_perp_numbers_are_labelled_as_futures():
+    """12/19 12:15「コインベース（$COIN）の価格が+7.18%で$96.05まで上昇」: Hyperliquidの株式先物の24時間の動きを、
+    先物と書かずに出し、株価（金曜の終値+0.78%・$93.60）と読まれる形になった。"""
+    from aiedit import checks
+    facts = {"f17": {"key": "hl:xyz:COIN:funding_extreme", "kind": "hl", "category": "funding_extreme",
+                     "fields": {"coin": "COIN", "venue": "Hyperliquid", "market": "株式先物（HIP-3）", "price": "$96.05",
+                                "change_pct": "+7.18%", "funding_annual": "-77.0%", "oi": "約855万ドル"}}}
+    bad = "コインベース（$COIN）の価格が{{f17.change_pct}}で{{f17.price}}まで上昇する中、資金調達率は{{f17.funding_annual}}を記録。"
+    assert any("先物・Hyperliquidと書いていない" in e for e in checks.check_template(bad, facts))
+    good = "Hyperliquidのコインベース（$COIN）の先物が24時間で{{f17.change_pct}}、{{f17.price}}まで上昇。資金調達率は{{f17.funding_annual}}。"
+    assert not any("先物・Hyperliquidと書いていない" in e for e in checks.check_template(good, facts))
+    via_field = "{{f17.market}}のコインベース（$COIN）が{{f17.change_pct}}。"
+    assert not any("先物・Hyperliquidと書いていない" in e for e in checks.check_template(via_field, facts))
+    # 資金調達率・建玉だけなら価格と紛れないので問わない
+    only_funding = "コインベース（$COIN）の資金調達率は{{f17.funding_annual}}、建玉は{{f17.oi}}。"
+    assert not any("先物・Hyperliquidと書いていない" in e for e in checks.check_template(only_funding, facts))

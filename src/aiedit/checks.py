@@ -487,6 +487,19 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         f = facts.get(fid, {})
         if f.get("kind") == "hl" or f.get("fields", {}).get("venue") == "Hyperliquid":
             errors.append(f"Hyperliquidの先物の騰落率（{fid}）を「現物・株価」の値動きとして書いている")
+    # Hyperliquidの株式先物（HIP-3）の価格・騰落率を使うなら、投稿のどこかに先物と分かる言葉を書く
+    # （12/19 12:15「コインベース（$COIN）の価格が+7.18%で$96.05まで上昇」: Hyperliquidの先物の24時間の動きで、
+    #   株価（金曜の終値は+0.78%・$93.60）と読まれる。土日は株式市場が閉まっているので特に紛れる）
+    filled = PLACEHOLDER.sub(lambda m: str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), "")), template)
+    if not re.search(r"先物|Hyperliquid|ハイパーリキッド|HIP-3|trade\[XYZ\]|無期限|Perp|パーペチュアル", filled, re.I):
+        for fid, fld in PLACEHOLDER.findall(template):
+            f = facts.get(fid) or {}
+            fl = f.get("fields") or {}
+            if fld in ("price", "change_pct", "week_change_pct") and (f.get("kind") == "hl" or fl.get("venue") == "Hyperliquid") \
+                    and "株式" in str(fl.get("market", "")):
+                errors.append(f"Hyperliquidの株式先物（{fl.get('coin') or fid}）の価格・騰落率なのに、先物・Hyperliquidと書いていない"
+                              "（株価の動きと読まれる）。「Hyperliquidの{銘柄}の先物」のように書く")
+                break
     # 絞り込みで数人だけ残った上位トレーダー（strict_n など）の売買・ポジションを追わない（個人の特定につながる。集計だけ扱う）
     # （11/27 21:15「絞り込まれた2人のポジション移動」）
     for sent in re.split(r"(?<=[。\n])", template):
