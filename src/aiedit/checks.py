@@ -429,8 +429,11 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 「滅多に見られない・過去にない・前例のない」も過去との比較（12/12 21:19「過去の急落局面でも滅多に見られない歪み」）
     if re.search(r"記録的|歴史的|過去最高|史上最高|史上最大|過去最大|滅多に(見られ|ない)|めったに(見られ|ない)|過去にない|前例のない|前代未聞|かつてない|異例の", PLACEHOLDER.sub("", template)):
         used = [facts[f] for f, _ in PLACEHOLDER.findall(template) if f in facts]
-        if not any(f.get("category") in ("record", "ath", "breaking_news") or "記録" in str(f.get("summary", ""))
-                   or "最高" in str(f.get("summary", "")) for f in used):
+        # 速報の材料は、その出来事自体が記録のとき（見出し・説明に記録・最高・最大・〜ぶり）だけ。速報を1つ添えただけで
+        # ほかの銘柄の数字を「記録的」と書けてしまっていた（12/19 20:46 Anthropic 先物の上限の速報を添えて「TAOの建玉が記録的に増えている」）
+        rec = lambda f: re.search(r"記録|最高|最大|史上|ぶり|最安|最低", " ".join(  # noqa: E731
+            str(x) for x in (f.get("summary", ""), (f.get("fields") or {}).get("headline", ""), (f.get("fields") or {}).get("what", ""))))
+        if not any(f.get("category") in ("record", "ath") or rec(f) for f in used):
             errors.append("「記録的・歴史的・過去最高」と書いているが、記録を示す材料がない")
     # 2日以上前の米国の終値（週明けの朝の金曜終値など）を、時点を書かずに「今日の動き」として使わない。
     # Hyperliquidの24時間の動きと対比するのも不可（11/9 08:10「現物が大きく買われる日に」がAMDの金曜+11.04%だった）
@@ -488,6 +491,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         f = facts.get(fid, {})
         if f.get("kind") == "hl" or f.get("fields", {}).get("venue") == "Hyperliquid":
             errors.append(f"Hyperliquidの先物の騰落率（{fid}）を「現物・株価」の値動きとして書いている")
+    # 数字の欄（「・」の行）に速報の見出しだけを置かない（12/19 20:46 TAO の長文で【数字で見る】の1行目が
+    # 「・trade[XYZ]、Anthropic無期限先物の契約上限を12.5億ドルに引き上げ」だった。TAO とは関係のない出来事で、数字でもない）
+    if re.search(r"^・\s*「?\{\{\s*f\d+\.(?:headline|what)\s*\}\}」?\s*$", template, re.M):
+        errors.append("数字の欄（・の行）に速報の見出しだけを置いている。見出しは文で書き、その出来事と数字の関係を書く（関係がなければ使わない）")
     # Hyperliquidの株式先物（HIP-3）の価格・騰落率を使うなら、投稿のどこかに先物と分かる言葉を書く
     # （12/19 12:15「コインベース（$COIN）の価格が+7.18%で$96.05まで上昇」: Hyperliquidの先物の24時間の動きで、
     #   株価（金曜の終値は+0.78%・$93.60）と読まれる。土日は株式市場が閉まっているので特に紛れる）
@@ -836,13 +843,22 @@ MOVED_AGAIN_SYMS: set[str] = set()
 
 
 LEVER3_SYMS = {"SOXL", "TQQQ", "SOXS", "SQQQ", "SPXL", "UPRO"}
-LEVER3 = re.compile(r"(?:ブル|ベア)3倍(?:レバレッジ|レバ)?(?:型|ETF)?|3倍(?:レバレッジ|レバ)(?:型|ETF)?|3倍(?:型|ETF|ブル|ベア)")
+LEVER3 = re.compile(r"(?:ブル|ベア)3倍(?:レバレッジ|レバ)?(?:型|ETF|先物)?|3倍(?:レバレッジ|レバ)(?:型|ETF|先物)?|3倍(?:型|ETF|先物|ブル|ベア)")
+# 「半導体3倍（先物）」は SOXL・SOXS のことなので、投稿のどこかで3倍の商品を扱っていれば、その文に銘柄名がなくても外す
+# （12/19 20:47 週末の長文: SOXL が書く順番の先頭だったのに「半導体3倍先物」の「3」で案が2つとも破棄され、TAO が主役になった）
+SEMI3 = re.compile(r"半導体(?:ブル|ベア)?3倍(?:レバレッジ|レバ)?(?:型|ETF|先物)?")
 
 
 def lever3_stripped(template: str, facts: dict) -> str:
     """「3倍レバレッジ型の$SOXL」「半導体ブル3倍」は商品の説明（決まった事実）なので、データ以外の数字として数えない。
     3倍の商品（LEVER3_SYMS）を言っている文の中だけ外す（12/17 07:30 の長文で「3倍レバレッジ型の$SOXL」の案が破棄された）。"""
     out = []
+    whole = set(re.findall(r"[A-Z]{3,5}", PLACEHOLDER.sub("", template)))
+    for fid, fld in PLACEHOLDER.findall(template):
+        f = (facts.get(fid) or {}).get("fields") or {}
+        whole.add(str(f.get("symbol") or f.get("coin") or "").split(":")[-1].upper())
+    if whole & {"SOXL", "SOXS"}:
+        template = SEMI3.sub("", template)
     for sen in re.split(r"(?<=[。\n！？])", template):
         names = set(re.findall(r"[A-Z]{3,5}", PLACEHOLDER.sub("", sen)))
         for fid, fld in PLACEHOLDER.findall(sen):

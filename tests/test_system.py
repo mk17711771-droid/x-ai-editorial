@@ -4094,3 +4094,54 @@ def test_weekend_slot_puts_soxl_first_among_top_names():
     weekend = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "0730w", "kind": "hl", "days": "weekend"})]
     weekday = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "1000", "kind": "hl"})]
     assert weekend[0] == "SOXL" and weekday[0] == "XYZ100"
+
+
+def test_semiconductor_3x_futures_wording_is_not_a_stray_number():
+    """12/19 20:47 週末の長文: SOXL が書く順番の先頭だったのに、「半導体3倍先物（$SOXL）」「HIP-3市場では半導体3倍先物の取引が続いている」
+    の「3」が「データ以外の数字」になり、SOXL の案が2つとも破棄されて TAO が主役になった。"""
+    from aiedit import checks
+    facts = {"f22": {"fields": {"coin": "xyz:SOXL", "symbol": "SOXL", "change_pct": "+5.35%"}},
+             "f5": {"fields": {"coin": "TAO", "symbol": "TAO", "change_pct": "+14.80%"}}}
+    a = "半導体3倍先物（${{f22.symbol}}）が{{f22.change_pct}}と堅調な値動きを見せる。"
+    b = "週末の$SOXLはなぜ24時間で{{f22.change_pct}}と動いているのか。\n\n週末でもHIP-3市場では半導体3倍先物の取引が続いている。"
+    for t in (a, b):
+        assert not any("データ以外の数字" in e for e in checks.check_template(t, facts)), t
+    # SOXL を扱っていない投稿では通さない
+    assert any("データ以外の数字" in e for e in checks.check_template("半導体3倍先物の取引が続く中、$TAOは{{f5.change_pct}}。", facts))
+
+
+def test_record_word_needs_a_record_not_just_any_breaking_news():
+    """12/19 20:46 週末の長文: 関係のない速報（trade[XYZ] の Anthropic 先物の上限引き上げ）を添えたことで、
+    「TAOの建玉が+69.6%と記録的に増えている」が記録の材料ありとして通った。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "breaking_news", "key": "news:tradexyz-raises-anthropic-perp-cap",
+                    "summary": "trade[XYZ]、Anthropic無期限先物の契約上限を12.5億ドルに引き上げ",
+                    "fields": {"headline": "trade[XYZ]、Anthropic無期限先物の契約上限を12.5億ドルに引き上げ"}},
+             "f2": {"kind": "hl", "category": "oi_change", "summary": "TAO 建玉24時間変化+69.6%",
+                    "fields": {"coin": "TAO", "oi_change_pct": "+69.6%"}},
+             "f3": {"kind": "hl", "category": "breaking_news", "summary": "ビットコインが過去最高値を更新",
+                    "fields": {"headline": "ビットコインが過去最高値を更新"}}}
+    bad = "{{f1.headline}}。TAOの建玉が{{f2.oi_change_pct}}と記録的に増えている。"
+    assert any("記録を示す材料がない" in e for e in checks.check_template(bad, facts))
+    ok = "{{f3.headline}}。記録的な上げの中で、TAOの建玉は{{f2.oi_change_pct}}。"
+    assert not any("記録を示す材料がない" in e for e in checks.check_template(ok, facts))
+
+
+def test_headline_is_not_put_in_the_numbers_list():
+    """12/19 20:46 TAO の長文: 【数字で見る】の1行目に関係のない速報の見出し（Anthropic 先物の上限引き上げ）だけを置いた。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "category": "breaking_news", "fields": {"headline": "trade[XYZ]、Anthropic無期限先物の契約上限を12.5億ドルに引き上げ"}},
+             "f14": {"kind": "hl", "fields": {"coin": "TAO", "price": "$180.62", "venue": "Hyperliquid"}}}
+    bad = "【数字で見る】\n・{{f1.headline}}\n・TAOの価格：{{f14.price}}"
+    assert any("数字の欄" in e for e in checks.check_template(bad, facts))
+    ok = "「{{f1.headline}}」と報じられた。\n\n【数字で見る】\n・TAOの価格：{{f14.price}}"
+    assert not any("数字の欄" in e for e in checks.check_template(ok, facts))
+
+
+def test_note_promo_text_goes_through_name_fixes():
+    """12/19 19:36 noteの紹介「「ビットコインが…7億7800万ドルが流出。」。」: 句点が重なった（紹介文は表記の統一を通っていなかった）。"""
+    from pathlib import Path
+    from aiedit import checks
+    assert checks.fix_names("「米ETFから7億7800万ドルが流出。」。") == "「米ETFから7億7800万ドルが流出」。"
+    src = Path(__file__).resolve().parents[1].joinpath("src/aiedit/note_check.py").read_text(encoding="utf-8")
+    assert "checks.fix_names(promote_text(meta, url))" in src

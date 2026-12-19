@@ -280,7 +280,8 @@ def promote(meta: dict, url: str) -> None:
     from . import xapi
     if meta.get("promoted"):
         return
-    text = promote_text(meta, url)
+    from . import checks
+    text = checks.fix_names(promote_text(meta, url))  # 表記の統一（12/19 19:36「…流出。」。」の句点の重なり）
     media = None
     img = store.DATA_DIR / f"note_articles/{meta['id']}/image1.png"
     if img.exists():
