@@ -1,0 +1,119 @@
+{
+  "id": "20261220-0730w-3",
+  "slot_key": "20261220-0730w",
+  "slot_theme": "07:42 週末の朝: 米国市場が閉まっている間に動いたHIP-3株式先物・HYPE・BTCの数字1つ（大きな名前＋極端な数字を1行目で言い切る）",
+  "status": "superseded",
+  "created_at": "2026-12-19T23:01:07.153486+00:00",
+  "text": "$TAOの建玉が24時間で+63.3%と急増し、価格も+9.41%跳ね上がっている。\n\nHyperliquidの無期限先物市場で、日本時間12/20(日) 07:59時点の価格は$179.63。\n24時間の出来高は約1,268万ドルに達し、資金調達率は年率+11.0%の基準値で推移している。\n週末の朝からこれだけの量が動くのは珍しいな。",
+  "template": "${{f8.symbol}}の建玉が24時間で{{f8.oi_change_pct}}と急増し、価格も{{f8.change_pct}}跳ね上がっている。\n\nHyperliquidの無期限先物市場で、{{f8.asof}}の価格は{{f8.price}}。\n24時間の出来高は{{f8.volume}}に達し、資金調達率は年率{{f8.funding_annual}}の基準値で推移している。\n週末の朝からこれだけの量が動くのは珍しいな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:TAO:oi_change",
+  "angle": "建玉が24時間で+63.3%と急増し、価格も+9.41%跳ね上がったTAOの「量の異変」を冒頭の数字で言い切る。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 16,
+    "insight": 17
+  },
+  "total": 85,
+  "fact_ids": [
+    "f8",
+    "f10"
+  ],
+  "facts": [
+    {
+      "key": "hl:TAO:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: TAO（無期限先物） 24時間騰落率+9.41%, 価格179.63, 建玉25356309USD, 24時間出来高12681456USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "TAO",
+        "symbol": "TAO",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$179.63",
+        "change_pct": "+9.41%",
+        "oi": "約2,536万ドル",
+        "volume": "約1,268万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/20(日) 07:59時点",
+        "asof_short": "07:59時点",
+        "oi_change_pct": "+63.3%"
+      },
+      "raw": {
+        "mark": 179.63,
+        "change_pct": 9.41,
+        "oi_usd": 25356309,
+        "vol_usd": 12681456,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 63.27
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "TAO",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/TAO"
+      },
+      "asof": "2026-12-19T22:59:14.679622+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:TAO:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+63.3%: TAO（無期限先物） 24時間騰落率+9.41%, 価格179.63, 建玉25356309USD, 24時間出来高12681456USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "TAO",
+        "symbol": "TAO",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$179.63",
+        "change_pct": "+9.41%",
+        "oi": "約2,536万ドル",
+        "volume": "約1,268万ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/20(日) 07:59時点",
+        "asof_short": "07:59時点",
+        "oi_change_pct": "+63.3%"
+      },
+      "raw": {
+        "mark": 179.63,
+        "change_pct": 9.41,
+        "oi_usd": 25356309,
+        "vol_usd": 12681456,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 63.27
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "TAO",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/TAO"
+      },
+      "asof": "2026-12-19T22:59:14.679715+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/TAO"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/TAO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
