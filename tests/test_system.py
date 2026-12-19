@@ -4061,3 +4061,36 @@ def test_top_lead_has_an_automatic_alternate_when_cooling(monkeypatch, tmp_path)
     msg = remedies._activate("top_lead", now, "posting")
     assert "別の対策に替えた" in msg and "Claudeの定期点検" not in msg
     assert "topic_mention" in saved["departments/measures.json"]
+
+
+def test_posting_watch_counts_last_nights_lead_for_big_move(monkeypatch):
+    """12/19 12時: SOXL +8.30% を「今日まだ主役にしていない」と🟡にしたが、SOXL は 12/18 23:16 に主役にしていた
+    （一番通じる主役は20時間あける決まりで、朝・昼は使えない）。昨夜の主役は数える。"""
+    from datetime import datetime
+    from aiedit import departments, store
+    from aiedit.common import JST
+    now = datetime(2026, 12, 19, 12, 5, tzinfo=JST)
+    rows = [{"tweet_id": "1", "slot_key": "20261218-2300", "posted_at": "2026-12-18T14:16:00+00:00",
+             "posted_at_jst": "2026-12-18 23:16", "text": "今夜の米国株の開場を前に、$SOXLの先物は+7.17%と上昇が一服している。"},
+            {"tweet_id": "2", "slot_key": "20261219-0730w", "posted_at": "2026-12-18T22:41:00+00:00",
+             "posted_at_jst": "2026-12-19 07:41", "text": "ナスダック100先物（$XYZ100）の建玉、+49.1%増は流石に目立つ。"}]
+    monkeypatch.setattr(store, "posts", lambda include_deleted=False: rows)
+    monkeypatch.setattr(departments, "_verified_top_moves", lambda now: [("SOXL", 8.30)])
+    out = departments.watch_posting(now)
+    assert not any("SOXLが" in f[1] for f in out["findings"])
+    # 20時間より前の主役なら、今日まだ主役にしていないと知らせる
+    rows[0]["posted_at"] = "2026-12-18T02:00:00+00:00"
+    out = departments.watch_posting(now)
+    assert any("SOXLが+8.30%" in f[1] for f in out["findings"])
+
+
+def test_weekend_slot_puts_soxl_first_among_top_names():
+    """12/19 14時 効果測定 11/14〜 週末: SOXL が主役 9件・中央値216、ナスダック100 5件・89、S&P500 5件・41。
+    週末の枠では一番通じる名前の中でも SOXL を先に書く。平日は今までどおり点数の順。"""
+    from aiedit import pipeline
+    facts = {"s": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}}, "x": {"kind": "hl", "fields": {"coin": "xyz:XYZ100"}}}
+    cands = [{"fact_ids": ["x"], "total": 90, "topic_key": "hl:xyz:XYZ100:oi_change"},
+             {"fact_ids": ["s"], "total": 80, "topic_key": "hl:xyz:SOXL:funding_extreme"}]
+    weekend = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "0730w", "kind": "hl", "days": "weekend"})]
+    weekday = [pipeline._cand_symbol(c, facts) for c in pipeline.rank_candidates(cands, facts, {"id": "1000", "kind": "hl"})]
+    assert weekend[0] == "SOXL" and weekday[0] == "XYZ100"

@@ -589,6 +589,10 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         #  12/18 12:51 $NVDA +11.75%（米国12/17終値）は9時間で44。朝7:30の枠は終値が新しいので逆: 米国株 83.5・HL 60.5）
         if slot.get("id") == "1215" and first.get("kind") == "stock":
             tier -= 0.75
+        # 週末の枠では、一番通じる名前の中でも SOXL を先にする（12/19 14時 効果測定 11/14〜 週末: SOXL が主役 9件・中央値216、
+        # ナスダック100 5件・89、S&P500 5件・41。12/19(土) 07:41 $XYZ100 の建玉は6時間で26）
+        if slot.get("days") == "weekend" and sym == "SOXL":
+            tier += 0.5
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
 

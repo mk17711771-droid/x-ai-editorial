@@ -198,7 +198,13 @@ def watch_posting(now: datetime) -> dict:
     if len(regular) >= 3 and n_top == 0:
         f.append(("yellow", "今日はまだ一番通じる主役（SOXL・指数）の投稿がない（中央値117、ほかは64〜75）", "top_lead"))
     # 一番通じる名前が大きく動いているのに、今日まだ主役にしていない（12/9 SOXL -12.1% を扱わず MSFT・META を主役にした）
-    missed = [(sym, chg) for sym, chg in _verified_top_moves(now) if abs(chg) >= 7 and sym not in {x.upper() for x in leads}]
+    # 一番通じる主役は、主役にしてから20時間は使わない決まり（pipeline の top_symbol_cooldown_hours）。昨夜に主役にした銘柄は
+    # 「今日まだ主役にしていない」と数えない（12/19 12時: SOXL は 12/18 23:16 に主役。朝・昼は間隔で使えず、🟡は誤りだった）
+    since = now - timedelta(hours=20)
+    led = {x.upper() for x in leads} | {_lead_symbol(p.get("text", "")).upper() for p in store.posts()
+                                         if "news" not in str(p.get("slot_key", "")) and p.get("posted_at")
+                                         and since <= _jst(p["posted_at"]) <= now}
+    missed = [(sym, chg) for sym, chg in _verified_top_moves(now) if abs(chg) >= 7 and sym not in led]
     for sym, chg in missed[:2]:
         f.append(("yellow", f"{sym}が{chg:+.2f}%（24時間）と大きく動いているのに、今日まだ主役にしていない", "top_lead"))
     if now.hour >= 23 and len(posts) < 5:
