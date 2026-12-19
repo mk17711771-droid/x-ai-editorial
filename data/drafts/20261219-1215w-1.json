@@ -1,0 +1,77 @@
+{
+  "id": "20261219-1215w-1",
+  "slot_key": "20261219-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "posted",
+  "created_at": "2026-12-19T03:15:32.996445+00:00",
+  "text": "コインベース（$COIN）の価格が+7.18%で$96.05まで上昇する中、資金調達率は年率-77.0%を記録。\n\n日本時間12/19(土) 12:14時点で建玉は約855万ドル（24時間変化+9.3%）。上昇に対してショートが圧倒的に不利な位置にいるのが分かる。",
+  "template": "コインベース（$COIN）の価格が{{f17.change_pct}}で{{f17.price}}まで上昇する中、資金調達率は{{f17.funding_annual}}を記録。\n\n{{f17.asof}}時点で建玉は{{f17.oi}}（24時間変化{{f17.oi_change_pct}}）。上昇に対してショートが圧倒的に不利な位置にいるのが分かる。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:COIN:funding_extreme",
+  "angle": "コインベース（$COIN）の価格が+7.18%と上昇する中で、資金調達率が年率-77.0%まで沈んでいる「歪み」を突く。ショートが担がれている状況を浮き彫りにする。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 94,
+  "fact_ids": [
+    "f17"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:COIN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: COIN（HIP-3株式等先物） 24時間騰落率+7.18%, 価格96.053, 建玉8552226USD, 24時間出来高6716350USD, 資金調達率(年率)-77.0%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$96.05",
+        "change_pct": "+7.18%",
+        "oi": "約855万ドル",
+        "volume": "約672万ドル",
+        "funding_annual": "-77.0%",
+        "asof": "日本時間12/19(土) 12:14時点",
+        "asof_short": "12:14時点",
+        "oi_change_pct": "+9.3%"
+      },
+      "raw": {
+        "mark": 96.053,
+        "change_pct": 7.184,
+        "oi_usd": 8552226,
+        "vol_usd": 6716350,
+        "funding_annual_pct": -77.0,
+        "oi_change_pct": 9.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-19T03:14:29.037542+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2134125462209356279",
+  "posted_at": "2026-12-19T03:15:35.215943+00:00"
+}
