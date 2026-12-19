@@ -1,0 +1,157 @@
+{
+  "id": "20261219-2030w-2",
+  "slot_key": "20261219-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント。材料に category: week_ahead（来週の大きな予定。公式の予定表で確認済み）があれば、【次に見るポイント】でその予定を差し込み（{{fN.event1}} など）で並べ、いまの先物の数字（建玉・資金調達率）と結びつける。予定の結果は予想しない",
+  "status": "posted",
+  "created_at": "2026-12-19T12:25:12.610820+00:00",
+  "text": "$ETHはなぜ+8.58%の上昇で出来高約16.4億ドルもの商いを集めたのか。\n\n【いま起きてること】\nイーサリアム（ETH）が主導する形で市場全体に資金が流入している。無期限先物だけでなく、HIP-3の株式先物市場でも建玉が増えており、オンチェーン特有の流動性が強まっている。\n\n【数字で見る】日本時間12/19(土) 21:17時点\n・イーサリアム（ETH）価格：$1,564（+8.58%）\n・ETHの建玉：約12.2億ドル（24時間変化：+15.7%）\n・ETHの24時間出来高：約16.4億ドル\n・Hyperliquid全体の建玉合計：約106.8億ドル\n・S&P500先物の資金調達率：年率-16.6%\n\n【なぜ「歪み」なのか】\nETHの価格上昇に伴って建玉が+15.7%と急激な伸びを見せており、新規のロングポジションが流入している様子がわかる。\n一方で、同じプラットフォーム上のS&P500先物では資金調達率が年率-16.6%とマイナス圏に沈んでいる。\n仮想通貨には強気の資金が乗る一方で、株式指数側にはショートの偏りが出るという、デリバティブ市場ならではの「需給のねじれ」が起きていると見ている。\n全体の建玉合計も約106.8億ドルに達しており、週末の相場としては非常に活発だ。\n\n【次に見るポイント】\n① ETHの建玉が約12.2億ドルの水準を維持したまま価格がさらに伸びるか\n② S&P500の資金調達率がマイナスから反転するかどうか\n③ HIP-3市場の出来高シェア32.4%の推移",
+  "template": "$ETHはなぜ{{f2.change_pct}}の上昇で出来高{{f2.volume}}もの商いを集めたのか。\n\n【いま起きてること】\nイーサリアム（$ETH）が主導する形で市場全体に資金が流入している。無期限先物だけでなく、HIP-3の株式先物市場でも建玉が増えており、オンチェーン特有の流動性が強まっている。\n\n【数字で見る】{{f23.asof}}\n・イーサリアム（$ETH）価格：{{f2.price}}（{{f2.change_pct}}）\n・$ETHの建玉：{{f2.oi}}（24時間変化：{{f2.oi_change_pct}}）\n・$ETHの24時間出来高：{{f2.volume}}\n・Hyperliquid全体の建玉合計：{{f23.total_oi}}\n・S&P500先物の資金調達率：年率{{f20.funding_annual}}\n\n【なぜ「歪み」なのか】\n$ETHの価格上昇に伴って建玉が{{f2.oi_change_pct}}と急激な伸びを見せており、新規のロングポジションが流入している様子がわかる。\n一方で、同じプラットフォーム上のS&P500先物では資金調達率が年率{{f20.funding_annual}}とマイナス圏に沈んでいる。\n仮想通貨には強気の資金が乗る一方で、株式指数側にはショートの偏りが出るという、デリバティブ市場ならではの「需給のねじれ」が起きていると見ている。\n全体の建玉合計も{{f23.total_oi}}に達しており、週末の相場としては非常に活発だ。\n\n【次に見るポイント】\n① $ETHの建玉が{{f2.oi}}の水準を維持したまま価格がさらに伸びるか\n② S&P500の資金調達率がマイナスから反転するかどうか\n③ HIP-3市場の出来高シェア{{f23.hip3_volume_share}}の推移",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:ETH:volume_top",
+  "angle": "イーサリアム（$ETH）が24時間で+8.58%上昇し出来高が16.4億ドルを突破した背景を、デリバティブ全体の資金流入状況と絡めて深掘りする切り口。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f2",
+    "f23",
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "hl:ETH:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ETH（無期限先物） 24時間騰落率+8.58%, 価格1564.01, 建玉1224999023USD, 24時間出来高1640072068USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,564",
+        "change_pct": "+8.58%",
+        "oi": "約12.2億ドル",
+        "volume": "約16.4億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/19(土) 21:17時点",
+        "asof_short": "21:17時点",
+        "oi_change_pct": "+15.7%"
+      },
+      "raw": {
+        "mark": 1564.01,
+        "change_pct": 8.582,
+        "oi_usd": 1224999023,
+        "vol_usd": 1640072068,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 15.67
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-19T12:17:46.538404+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10682002605USD, 24時間出来高合計9171798605USD, うちHIP-3市場2974501107USD, 上場銘柄数366",
+      "fields": {
+        "total_oi": "約106.8億ドル",
+        "total_volume": "約91.7億ドル",
+        "hip3_volume": "約29.7億ドル",
+        "hip3_volume_share": "32.4%",
+        "hip3_oi": "約45.5億ドル",
+        "hip3_oi_change_pct": "+9.2%",
+        "asof": "日本時間12/19(土) 21:17時点"
+      },
+      "raw": {
+        "total_oi": 10682002605,
+        "total_vol": 9171798605,
+        "hip3_vol": 2974501107,
+        "hip3_oi": 4550949923,
+        "hip3_oi_change_pct": 9.21
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2026-12-19T12:17:46.539115+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+1.81%, 価格7312.4, 建玉460361692USD, 24時間出来高253811109USD, 資金調達率(年率)-16.6%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,312",
+        "change_pct": "+1.81%",
+        "oi": "約4.6億ドル",
+        "volume": "約2.5億ドル",
+        "funding_annual": "-16.6%",
+        "asof": "日本時間12/19(土) 21:17時点",
+        "asof_short": "21:17時点",
+        "oi_change_pct": "+7.0%"
+      },
+      "raw": {
+        "mark": 7312.4,
+        "change_pct": 1.814,
+        "oi_usd": 460361692,
+        "vol_usd": 253811109,
+        "funding_annual_pct": -16.55,
+        "oi_change_pct": 6.96
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-19T12:17:46.538798+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2134263949881479253",
+  "posted_at": "2026-12-19T12:25:53.236832+00:00"
+}
