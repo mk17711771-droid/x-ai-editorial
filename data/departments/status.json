@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-20T14:06:16.993661+00:00",
-  "at_jst": "12/20 23:06",
+  "at": "2026-12-20T14:27:31.005000+00:00",
+  "at_jst": "12/20 23:27",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 11回・ニュース 117件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -2.37%・XYZ100 -0.26%・SP500 -0.06%",
+      "report": "市場の観測 11回・ニュース 117件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -1.91%・XYZ100 -0.34%・SP500 -0.19%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -26,20 +26,11 @@
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
-      "status": "red",
-      "report": "今日の投稿 4件（主役: SOXL・XYZ100・MSTR・ETH）・一番通じる主役 2件・チェックで破棄した案 30件",
-      "findings": [
-        {
-          "level": "red",
-          "text": "今日の投稿が4件（目標5件以上）",
-          "fix": "generate",
-          "auto": "投稿をもう一度起動（まだ間に合う枠）（23:06）"
-        }
-      ],
-      "red_since": "2026-12-20T23:06:16.370033+09:00",
-      "auto": [
-        "投稿をもう一度起動（まだ間に合う枠）（23:06）"
-      ]
+      "status": "green",
+      "report": "今日の投稿 5件（主役: SOXL・XYZ100・MSTR・ETH・MU）・一番通じる主役 2件・チェックで破棄した案 45件",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "review",
@@ -56,7 +47,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 4/4件",
+      "report": "図つきの投稿 5/5件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -154,7 +145,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: NVDA（32）・MU（29）・BTC（27）・今日扱えた 1件",
+      "report": "いま話題: NVDA（32）・MU（29）・BTC（27）・今日扱えた 2件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -184,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
