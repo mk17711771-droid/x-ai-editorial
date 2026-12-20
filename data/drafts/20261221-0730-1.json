@@ -1,0 +1,167 @@
+{
+  "id": "20261221-0730-1",
+  "slot_key": "20261221-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする",
+  "status": "posted",
+  "created_at": "2026-12-20T22:41:31.372366+00:00",
+  "text": "$ONDOはなぜ24時間で-15.88%も急落しているのか？\n\n【いま起きてること】\nHyperliquidの無期限先物市場で、ONDOの建玉が急増している。価格の下落に伴って新規のポジションが積み上がっており、ショート側への偏りが極めて強い状態だ。\n\n【数字で見る】07:33時点\n・ONDO価格：$0.1876(-15.88%)\n・建玉の24時間変化：+104.9%\n・資金調達率：年率-176.8%\n・24時間の出来高：約2,236万ドル\n・現在の建玉：約1,745万ドル\n\n【なぜ「歪み」なのか】\n価格が-15.88%と沈む中で、建玉が+104.9%も膨らんでいる。通常の下落局面ならロングの投げ売りで建玉は減るはずだが、逆に増えているのは価格の下落を追いかける形で新規のショートが大量に入り込んでいる証拠だ。\n資金調達率が年率-176.8%と大幅なマイナス圏にあるのも異常だ。ショート側がポジションを維持するためにロング側へ高い手数料を払っており、売り需要が過熱しすぎて「売ること自体のコスト」が跳ね上がっている。価格の下落と建玉の急増、そして極端な手数料の支払いが重なる、デリバティブ特有の需給のねじれが起きていると見ている。\n\n【次に見るポイント】\n①約1,745万ドル規模の建玉が維持されるか、あるいは決済で剥落するか\n② 資金調達率年率-176.8%がマイナスから反転する兆候\n③ 下落の勢いが止まった際のショートカバーによる反発の可能性",
+  "template": "$ONDOはなぜ24時間で{{f8.change_pct}}も急落しているのか？\n\n【いま起きてること】\nHyperliquidの無期限先物市場で、$ONDOの建玉が急増している。価格の下落に伴って新規のポジションが積み上がっており、ショート側への偏りが極めて強い状態だ。\n\n【数字で見る】{{f16.asof_short}}\n・$ONDO価格：{{f16.price}}({{f16.change_pct}})\n・建玉の24時間変化：{{f16.oi_change_pct}}\n・資金調達率：年率{{f16.funding_annual}}\n・24時間の出来高：{{f16.volume}}\n・現在の建玉：{{f16.oi}}\n\n【なぜ「歪み」なのか】\n価格が{{f16.change_pct}}と沈む中で、建玉が{{f16.oi_change_pct}}も膨らんでいる。通常の下落局面ならロングの投げ売りで建玉は減るはずだが、逆に増えているのは価格の下落を追いかける形で新規のショートが大量に入り込んでいる証拠だ。\n資金調達率が年率{{f16.funding_annual}}と大幅なマイナス圏にあるのも異常だ。ショート側がポジションを維持するためにロング側へ高い手数料を払っており、売り需要が過熱しすぎて「売ること自体のコスト」が跳ね上がっている。価格の下落と建玉の急増、そして極端な手数料の支払いが重なる、デリバティブ特有の需給のねじれが起きていると見ている。\n\n【次に見るポイント】\n① {{f16.oi}}規模の建玉が維持されるか、あるいは決済で剥落するか\n② 資金調達率{{f16.funding_annual}}がマイナスから反転する兆候\n③ 下落の勢いが止まった際のショートカバーによる反発の可能性",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:ONDO:oi_change",
+  "angle": "$ONDOの建玉が24時間で+104.9%も急増した「歪み」を主役に。価格が-15.88%と急落する中でショート過熱（年率-176.8%）が起きている背景を、デリバティブ市場特有の需給のねじれとして解説する。",
+  "scores": {
+    "novelty": 20,
+    "interest": 16,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f16",
+    "f8",
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:ONDO:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+104.9%: ONDO（無期限先物） 24時間騰落率-15.88%, 価格0.18761, 建玉17449366USD, 24時間出来高22363685USD, 資金調達率(年率)-176.8%",
+      "fields": {
+        "coin": "ONDO",
+        "symbol": "ONDO",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.1876",
+        "change_pct": "-15.88%",
+        "oi": "約1,745万ドル",
+        "volume": "約2,236万ドル",
+        "funding_annual": "-176.8%",
+        "asof": "日本時間12/21(月) 07:33時点",
+        "asof_short": "07:33時点",
+        "oi_change_pct": "+104.9%"
+      },
+      "raw": {
+        "mark": 0.18761,
+        "change_pct": -15.881,
+        "oi_usd": 17449366,
+        "vol_usd": 22363685,
+        "funding_annual_pct": -176.81,
+        "oi_change_pct": 104.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ONDO",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ONDO"
+      },
+      "asof": "2026-12-20T22:33:32.042921+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "hl:ONDO:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: ONDO（無期限先物） 24時間騰落率-15.88%, 価格0.18761, 建玉17449366USD, 24時間出来高22363685USD, 資金調達率(年率)-176.8%",
+      "fields": {
+        "coin": "ONDO",
+        "symbol": "ONDO",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.1876",
+        "change_pct": "-15.88%",
+        "oi": "約1,745万ドル",
+        "volume": "約2,236万ドル",
+        "funding_annual": "-176.8%",
+        "asof": "日本時間12/21(月) 07:33時点",
+        "asof_short": "07:33時点",
+        "oi_change_pct": "+104.9%"
+      },
+      "raw": {
+        "mark": 0.18761,
+        "change_pct": -15.881,
+        "oi_usd": 17449366,
+        "vol_usd": 22363685,
+        "funding_annual_pct": -176.81,
+        "oi_change_pct": 104.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ONDO",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ONDO"
+      },
+      "asof": "2026-12-20T22:33:32.042596+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:ONDO:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: ONDO（無期限先物） 24時間騰落率-15.88%, 価格0.18761, 建玉17449366USD, 24時間出来高22363685USD, 資金調達率(年率)-176.8%",
+      "fields": {
+        "coin": "ONDO",
+        "symbol": "ONDO",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$0.1876",
+        "change_pct": "-15.88%",
+        "oi": "約1,745万ドル",
+        "volume": "約2,236万ドル",
+        "funding_annual": "-176.8%",
+        "asof": "日本時間12/21(月) 07:33時点",
+        "asof_short": "07:33時点",
+        "oi_change_pct": "+104.9%"
+      },
+      "raw": {
+        "mark": 0.18761,
+        "change_pct": -15.881,
+        "oi_usd": 17449366,
+        "vol_usd": 22363685,
+        "funding_annual_pct": -176.81,
+        "oi_change_pct": 104.89
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ONDO",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ONDO"
+      },
+      "asof": "2026-12-20T22:33:32.042763+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ONDO"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ONDO"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ONDO"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2134781385428578597",
+  "posted_at": "2026-12-20T22:41:59.533632+00:00"
+}
