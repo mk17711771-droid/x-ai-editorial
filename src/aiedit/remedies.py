@@ -278,6 +278,13 @@ def _activate(key: str, now: datetime, by: str) -> str:
     days, label, _ = MEASURES[key]
     cur = store.read_json("departments/measures.json", {}) or {}
     act = measures(now)
+    # 同じ部署の指摘に対して、替えの対策（ALTERNATES）がいま実行中なら重ねて始めない（重ねるとどちらが効いたか判定できない）
+    # （12/20 18:27 follow_push が、まだ実行中の follow_question（12/21 16:27まで）に重ねて始まった）
+    busy = next((a for a in ALTERNATES.get(key, []) if a in act and a != key and act[a].get("by") == by), None) if key not in act else None
+    if busy:
+        until = datetime.fromisoformat(act[busy]["until"]).astimezone(JST)
+        return (f"{MEASURES[busy][1]}（実行中・{until:%m/%d %H時}まで。結果は数字・改善部が判定。"
+                f"同じ指摘の別の対策（{label}）は重ねず、終わってから必要なら始める）")
     if key not in act and _cooling(key, now):
         alt = next((a for a in ALTERNATES.get(key, []) if a in MEASURES and (a in act or not _cooling(a, now))), None)
         if alt:

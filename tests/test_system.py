@@ -4224,3 +4224,23 @@ def test_current_value_is_not_the_level_to_recover():
     assert not any(msg in e for e in checks.check_template("$QQQは{{f6.price}}まで値を戻した（{{f6.change_pct}}）。", facts))
     # 減少が止まるかを見る書き方はよい
     assert not any(msg in e for e in checks.check_template("① ETHの建玉（{{f2.oi_change_pct}}）の減少が止まるか", facts))
+
+
+def test_same_department_measures_do_not_overlap(isolated):
+    """12/20 18:27: follow_push（cooldown 明け）が、同じ指摘の follow_question（12/18 16:27〜12/21 16:27）の実行中に重ねて始まった。
+    重ねるとどちらが効いたか判定できないので、同じ部署の替えの対策が実行中なら始めない。別の部署の対策（top_lead）は妨げない。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies
+    from aiedit.common import JST
+    since = datetime(2026, 12, 18, 16, 27, tzinfo=JST)
+    remedies._activate("follow_question", since, "growth")
+    now = datetime(2026, 12, 20, 18, 27, tzinfo=JST)
+    msg = remedies._activate("follow_push", now, "growth")
+    assert "follow_push" not in remedies.measures(now) and "重ねず" in msg and "12/21" in msg
+    # 別の部署の対策は始まる
+    remedies._activate("top_lead", now, "posting")
+    assert "top_lead" in remedies.measures(now)
+    # 実行中の対策が終われば始められる
+    later = datetime(2026, 12, 21, 16, 30, tzinfo=JST)
+    remedies._activate("follow_push", later, "growth")
+    assert "follow_push" in remedies.measures(later)
