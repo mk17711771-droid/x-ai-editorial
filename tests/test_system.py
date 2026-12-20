@@ -3951,6 +3951,9 @@ def test_news_after_close_is_not_used_as_the_reason_of_that_close(monkeypatch):
     # 「を受け」で結ばずに並べるだけなら対象外
     facts["f1"]["first_reported_at"] = "2026-12-18T03:00:00+00:00"
     assert not checks.earnings_after_close_cause("「{{f1.headline}}」。$QQQは{{f3.change_pct}}（米国12/17終値）。", facts)
+    # 12/20 週次会議: 「〜の裏で」「〜と同時に」でも同じ（終値の後の出来事と同じ時間に起きたように読める）
+    for joint in ("の裏で", "と同時に", "で買われ"):
+        assert checks.earnings_after_close_cause("$QQQは{{f3.change_pct}}。「{{f1.headline}}」" + joint + "ハイテク株が上げた。", facts), joint
 
 
 def test_already_positive_value_is_not_said_to_turn_positive():

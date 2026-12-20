@@ -1084,7 +1084,7 @@ def earnings_after_close_cause(template: str, facts: dict[str, dict]) -> list[st
             except ValueError:
                 continue
             closes.append((d.replace(year=d.year - 1) if d > today else d) + timedelta(days=1, hours=5))
-    for m in re.finditer(r"\{\{\s*(f\d+)\.(?:headline|what)\s*\}\}」?(?:を受け|を背景|をきっかけ|に反応|が追い風|を好感|を嫌気)", template):
+    for m in re.finditer(r"\{\{\s*(f\d+)\.(?:headline|what)\s*\}\}」?(?:を受け|を背景|をきっかけ|に反応|が追い風|を好感|を嫌気|の裏で|と同時に|で買われ|で売られ)", template):
         f = facts.get(m.group(1)) or {}
         if not (f.get("category") == "breaking_news" or str(f.get("key", "")).startswith("news:")):
             continue
