@@ -4164,3 +4164,20 @@ def test_other_company_earnings_before_window_not_linked_to_24h_numbers(monkeypa
     # 決算に触れなければ対象外・名前の一部（MUX など）では当たらない
     assert not checks.earnings_before_24h_window("${{f13.symbol}}の建玉が24時間で{{f13.oi_change_pct}}。", facts)
     assert not checks.earnings_before_24h_window("MUXの決算の話。${{f13.symbol}}は{{f13.change_pct}}。", facts)
+
+
+def test_weekday_2300_slot_starts_with_tonights_us_open():
+    """12/20 9時 効果測定 11/24〜 平日23時台: 1行目が「今夜の米国株の開場を前に」の投稿 5件・中央値176、そうでない投稿 64。
+    平日23時の枠だけ、1行目を今夜の取引開始につなげて始める（週末・米国の休場日・速報は対象外）。"""
+    from datetime import datetime, timedelta, timezone
+    from aiedit import pipeline
+    jst = timezone(timedelta(hours=9))
+    mon = datetime(2026, 12, 21, 23, 13, tzinfo=jst)
+    bad = "$SOXLが24時間で+8.93%と大きく動いてるな。\n\n建玉は約4,035万ドル。"
+    ok = "今夜の米国株の開場を前に、$SOXLの先物は24時間で+8.93%。\n\n建玉は約4,035万ドル。"
+    assert pipeline.us_open_lead_errors({"id": "2300"}, "hl:xyz:SOXL:big_move", bad, mon)
+    assert not pipeline.us_open_lead_errors({"id": "2300"}, "hl:xyz:SOXL:big_move", ok, mon)
+    assert not pipeline.us_open_lead_errors({"id": "2300w"}, "hl:xyz:SOXL:big_move", bad, mon)  # 週末の枠
+    assert not pipeline.us_open_lead_errors({"id": "2300"}, "news:abc", bad, mon)  # 速報
+    xmas = datetime(2026, 12, 25, 23, 13, tzinfo=jst)
+    assert not pipeline.us_open_lead_errors({"id": "2300"}, "hl:xyz:SOXL:big_move", bad, xmas)  # 米国の休場日

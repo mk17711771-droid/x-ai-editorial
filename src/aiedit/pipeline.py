@@ -958,7 +958,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = errors or checks.check_text(text, topic_key, fmt)
+        errors = errors or us_open_lead_errors(slot, topic_key, text) or checks.check_text(text, topic_key, fmt)
         if errors:
             log.info("案%d（%s）を破棄: %s", idx, v.get("style"), errors)
             # 破棄理由を残し、プロンプト改善に使う
@@ -970,6 +970,24 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         return {"template": tmpl, "text": text, "style": v.get("style", ""), "topic_key": topic_key,
                 "facts": list(usable.values()), "format": fmt}
     return None
+
+
+US_OPEN_LEAD = re.compile(r"今夜|開場|オープン|取引開始|寄り付き|開く前")
+
+
+def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | None = None) -> list[str]:
+    """平日23時の枠は、1行目を今夜の米国株の取引開始につなげて始める。
+    12/20 9時 効果測定 11/24〜 平日23時台: 1行目が「今夜の米国株の開場を前に」「開場前」の投稿 5件・中央値176（252・206・176・144・111）、
+    そうでない投稿は中央値64（12/16 23:36「$SOXLが24時間で+8.93%と大きく動いてるな」69）。米国の休場日は対象外。"""
+    if slot.get("id") != "2300" or str(topic_key).startswith("news:"):
+        return []
+    now = now or now_utc()
+    if now.astimezone(JST).strftime("%m-%d") in checks.US_HOLIDAYS:
+        return []
+    if US_OPEN_LEAD.search(text.split("\n")[0]):
+        return []
+    return ["平日23時の枠は、1行目を「今夜の米国株の開場を前に、」のように今夜の取引開始につなげて始める"
+            "（この入り方の1行目は中央値176、そうでないと64）"]
 
 
 def skip_syms(recent_syms: set, tried_syms: set, second_round: bool) -> set:
