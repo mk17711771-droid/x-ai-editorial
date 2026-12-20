@@ -1,0 +1,81 @@
+[
+  {
+    "fact_ids": [
+      "f11",
+      "f12",
+      "f13",
+      "f15",
+      "f16"
+    ],
+    "topic_key": "hl:xyz:SP500:hip3_top",
+    "angle": "S&P500とナスダック100のHIP-3先物建玉がそれぞれ約4.60億ドル、約5.15億ドルに達する中、指数全体の金利ポジションと個別銘柄（NVDA・SOXL）の強弱差を分析。週末の現物休場期における資金動向を考察。",
+    "scores": {
+      "novelty": 18,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 19
+    },
+    "total": 94,
+    "reason": "一番通じる主役（S&P500・ナスダック100）を中心に主要米国株HIP-3先物の建玉・資金調達率を網羅しており、週末考察として極めて需要が高い切り口であるため。"
+  },
+  {
+    "fact_ids": [
+      "f13",
+      "f15",
+      "f14",
+      "f11",
+      "f12"
+    ],
+    "topic_key": "hl:xyz:NVDA:hip3_top",
+    "angle": "エヌビディア（$NVDA）のHIP-3先物で資金調達率が年率-4.7%とショート偏りが見られる一方、SOXLやGOOGL、SP500先物は年率+5.5%で安定推移。ハイテク主軸株の需給ねじれを解説。",
+    "scores": {
+      "novelty": 17,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 18
+    },
+    "total": 92,
+    "reason": "大本命銘柄であるNVDAを主軸に、他のメガキャップや指数先物との資金調達率の温度差を明確に示すデータ構成になっているため。"
+  },
+  {
+    "fact_ids": [
+      "f2",
+      "f1",
+      "f3",
+      "f16"
+    ],
+    "topic_key": "hl:ETH:volume_top",
+    "angle": "動き直しが確認されたETH（先物出来高約4.42億ドル）とBTC・HYPEを軸に、Hyperliquid全体の建玉106.16億ドル規模の中で暗号資産主力がどうポジション消化しているかを考察。",
+    "scores": {
+      "novelty": 16,
+      "interest": 16,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 17
+    },
+    "total": 85,
+    "reason": "動向の変化があるETHと全体市場データを組み合わせているが、株指数に比べると読者層の引きがやや限定的になるため。"
+  },
+  {
+    "fact_ids": [
+      "f6",
+      "f8",
+      "f7",
+      "f9",
+      "f16"
+    ],
+    "topic_key": "hl:EIGEN:big_move",
+    "angle": "建玉が24時間で+82.9%急増したEIGENと、資金調達率が年率-194.9%までショート過熱したINITの極端な歪みを、全体相場流動性の文脈で解剖。",
+    "scores": {
+      "novelty": 18,
+      "interest": 12,
+      "evidence": 20,
+      "utility": 13,
+      "insight": 15
+    },
+    "total": 78,
+    "reason": "数字の振れ幅は大きいものの、銘柄の認知度が低く多くの投資家の関心軸から外れるため点数を低めに評価。"
+  }
+]
