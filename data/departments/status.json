@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-20T11:47:31.446119+00:00",
-  "at_jst": "12/20 20:47",
+  "at": "2026-12-20T12:07:58.667361+00:00",
+  "at_jst": "12/20 21:07",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 10回・ニュース 111件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -0.99%・XYZ100 -0.12%・SP500 -0.09%",
+      "report": "市場の観測 10回・ニュース 111件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -2.37%・XYZ100 -0.26%・SP500 -0.06%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -27,7 +27,7 @@
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 3件（主役: SOXL・XYZ100・MSTR）・一番通じる主役 2件・チェックで破棄した案 41件",
+      "report": "今日の投稿 4件（主役: SOXL・XYZ100・MSTR・ETH）・一番通じる主役 2件・チェックで破棄した案 49件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -47,7 +47,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 3/3件",
+      "report": "図つきの投稿 4/4件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -154,11 +154,20 @@
       "id": "experiments",
       "name": "実験部",
       "watcher": "判定の見張り",
-      "status": "green",
-      "report": "試している最中 16件・判定待ちを過ぎたもの 0件",
-      "findings": [],
+      "status": "yellow",
+      "report": "試している最中 16件・判定待ちを過ぎたもの 1件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "判定日を過ぎた試み: 【12/13 9時〜・試み】",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（0時台）で原因を直して仕組みにする"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "Claudeの定期点検（0時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "note_growth",
@@ -175,7 +184,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
+      "report": "見張り 15人が点検・🔴0部署・🟡3部署・自動の対処 3件",
       "findings": [],
       "red_since": null,
       "auto": []
