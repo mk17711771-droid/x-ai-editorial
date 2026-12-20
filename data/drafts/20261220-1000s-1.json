@@ -1,0 +1,122 @@
+{
+  "id": "20261220-1000s-1",
+  "slot_key": "20261220-1000s",
+  "slot_theme": "10:17 日曜の朝: 週末のHIP-3で一番通じる名前（SOXL・ナスダック100・S&P500）の極端な数字1つ（資金調達率の偏り・建玉の24時間変化）を1行目で言い切る。米国株の終値・1週間の騰落率は使わない（前日の週の振り返りで使った）。週末の投稿は 一番通じる名前×極端な数字 141.5・ほか 81〜114",
+  "status": "posted",
+  "created_at": "2026-12-20T01:39:13.691776+00:00",
+  "text": "ナスダック100先物（$XYZ100）の資金調達率、年率+5.5%の平常値のまま微動だにしてないな。\n\n日本時間12/20(日) 10:36時点の価格は$27,865（24時間で-0.16%）。\n建玉は約5.1億ドルで、24時間変化も-0.2%と完全に落ち着いてる。\n週末のHIP-3市場はかなり静かな構えだな。",
+  "template": "ナスダック100先物（${{f13.coin}}）の資金調達率、年率{{f13.funding_annual}}の平常値のまま微動だにしてないな。\n\n{{f13.asof}}の価格は{{f13.price}}（24時間で{{f13.change_pct}}）。\n建玉は{{f13.oi}}で、24時間変化も{{f13.oi_change_pct}}と完全に落ち着いてる。\n週末のHIP-3市場はかなり静かな構えだな。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:hip3_top",
+  "angle": "ナスダック100（$XYZ100）の先物建玉が約5.0億ドルを維持する中で、資金調達率が年率+5.5%の平常値に留まっている「静かな構え」を主役にする。",
+  "scores": {
+    "novelty": 15,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 84,
+  "fact_ids": [
+    "f13",
+    "f12"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.16%, 価格27865.0, 建玉507260066USD, 24時間出来高43923303USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,865",
+        "change_pct": "-0.16%",
+        "oi": "約5.1億ドル",
+        "volume": "約4,392万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/20(日) 10:36時点",
+        "asof_short": "10:36時点",
+        "oi_change_pct": "-0.2%"
+      },
+      "raw": {
+        "mark": 27865.0,
+        "change_pct": -0.165,
+        "oi_usd": 507260066,
+        "vol_usd": 43923303,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -0.25
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-20T01:36:43.769074+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.09%, 価格7312.5, 建玉461696610USD, 24時間出来高53294490USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,312",
+        "change_pct": "-0.09%",
+        "oi": "約4.6億ドル",
+        "volume": "約5,329万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/20(日) 10:36時点",
+        "asof_short": "10:36時点",
+        "oi_change_pct": "-0.5%"
+      },
+      "raw": {
+        "mark": 7312.5,
+        "change_pct": -0.089,
+        "oi_usd": 461696610,
+        "vol_usd": 53294490,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -0.51
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-20T01:36:43.769057+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2134463633124135408",
+  "posted_at": "2026-12-20T01:39:21.430240+00:00"
+}
