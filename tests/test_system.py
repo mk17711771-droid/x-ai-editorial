@@ -4184,3 +4184,26 @@ def test_weekday_2300_slot_starts_with_tonights_us_open():
     assert not pipeline.us_open_lead_errors({"id": "2300"}, "news:abc", bad, mon)  # 速報
     xmas = datetime(2026, 12, 25, 23, 13, tzinfo=jst)
     assert not pipeline.us_open_lead_errors({"id": "2300"}, "hl:xyz:SOXL:big_move", bad, xmas)  # 米国の休場日
+
+
+def test_weekly_meeting_gets_verified_effective_patterns(monkeypatch, tmp_path):
+    """12/20 週次会議が、12/19に「効いた」と自動判定済みの「1行目を読み手の疑問に」を、数字なしで「言い切り型」に替えた
+    （11/24以降 言い切りだけの1行目は中央値57、疑問の1行目は101）。会議に効いた型を渡し、反対のことを決めない指示を入れる。"""
+    from pathlib import Path
+    from aiedit import improve, remedies, store
+    monkeypatch.setattr(remedies, "fixed_measures", lambda: {"follow_question": {
+        "label": "フォロワーの対策: 1行目を読み手の疑問（なぜ〜？／〜とは？）にして、答えを数字1つで返す",
+        "why": "【12/19 自動判定・判定済み】… → 効いた"}})
+    real = store.read_text
+    monkeypatch.setattr(store, "read_text", lambda name, default="": (
+        "- 【12/17 9時〜・仕組み・判定済み 12/20 → 効いた・続ける】動き直した主役は通す\n- 【12/18〜・試み】まだ判定していない\n"
+        "- 【12/19 自動判定・判定済み】フォロワーの対策 → 効いた") if name == "experiments.md" else real(name, default))
+    got = improve._verified_effective()
+    assert any("1行目を読み手の疑問" in g for g in got)
+    assert any("動き直した主役" in g for g in got)
+    assert not any("まだ判定していない" in g for g in got)
+    assert sum("自動判定" in g and "フォロワーの対策" in g and g.startswith("【") for g in got) == 0  # 固定した対策と重複させない
+    root = Path(__file__).resolve().parents[1]
+    for name in ("improve_weekly.md", "improve_monthly.md"):
+        assert "verified_effective" in (root / "prompts" / name).read_text(encoding="utf-8")
+    assert "verified_effective" in Path(improve.__file__).read_text(encoding="utf-8").split("def materials")[1].split("def _verified")[0]

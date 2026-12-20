@@ -96,6 +96,8 @@ def materials(monthly: bool) -> dict:
         "departments": _departments_summary(days),
         # アカウントの範囲は管理者が決めたもの。会議で狭めない
         "account_scope_set_by_admin": _scope_text(),
+        # 数字で「効いた」と判定済みの型（12/20 週次会議が、効いた判定済みの「1行目を読み手の疑問に」を数字なしで「言い切り型」に替えた）
+        "verified_effective": _verified_effective(),
         "current_strategy": store.read_text("strategy.md", ""),
         "current_note_strategy": store.read_text("note_strategy.md", ""),
         "image_prefs": image_prefs(),
@@ -114,6 +116,22 @@ def materials(monthly: bool) -> dict:
         ]
         mat["all_improvements"] = _evaluate(ledger[-30:], rows)
     return mat
+
+
+def _verified_effective() -> list[str]:
+    """数字で効いたと判定済みの型（fixed_measures と experiments.md の「判定済み … 効いた」）。会議で数字なしに覆さない。"""
+    out = []
+    try:
+        from .remedies import MEASURES, fixed_measures
+        for k, v in fixed_measures().items():
+            v = v or {}
+            out.append(f"{v.get('label') or MEASURES.get(k, (0, k))[1]}: {str(v.get('why', ''))[:200]}")
+    except Exception:  # noqa: BLE001
+        pass
+    for line in store.read_text("experiments.md", "").splitlines():
+        if "判定済み" in line and "効いた" in line and not (out and "自動判定" in line):
+            out.append(line.lstrip("- ").strip()[:300])
+    return out[:20]
 
 
 def _scope_text() -> str:
