@@ -1,0 +1,77 @@
+{
+  "id": "20261220-2300w-1",
+  "slot_key": "20261220-2300w",
+  "slot_theme": "23:13 週末の夜: 週明けの米国市場の前に、HIP-3株式先物が示している方向（金曜終値との差・資金調達率の偏り）",
+  "status": "posted",
+  "created_at": "2026-12-20T14:11:04.542319+00:00",
+  "text": "マイクロン（$MU）の先物、23:08時点で建玉変化が-1.0%と膠着してるのはなぜ？\n\n価格は-1.47%と小幅な動きだけど、資金調達率は年率-122.4%とショート過熱。\n売り手が一方的にコストを払わされる歪んだ状態が続いてる。\n週明けの米国株オープンを前に、売り方の執念みたいなものを感じるな。",
+  "template": "マイクロン（$MU）の先物、{{f12.asof_short}}で建玉変化が{{f12.oi_change_pct}}と膠着してるのはなぜ？\n\n価格は{{f12.change_pct}}と小幅な動きだけど、資金調達率は年率{{f12.funding_annual}}とショート過熱。\n売り手が一方的にコストを払わされる歪んだ状態が続いてる。\n週明けの米国株オープンを前に、売り方の執念みたいなものを感じるな。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:MU:funding_extreme",
+  "angle": "マイクロン（$MU）はなぜ年率-122.4%の資金調達率に沈んでいるのか？ という切り口で、決算後の売り圧力が週末のHyperliquid先物市場でも収まっていない「歪み」を指摘。エヌビディア（$NVDA）など半導体セクター全体の週末の構えを数字で提示する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 16
+  },
+  "total": 89,
+  "fact_ids": [
+    "f12"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: MU（HIP-3株式等先物） 24時間騰落率-1.47%, 価格796.3, 建玉101155623USD, 24時間出来高9088054USD, 資金調達率(年率)-122.4%",
+      "fields": {
+        "coin": "MU",
+        "symbol": "MU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$796.30",
+        "change_pct": "-1.47%",
+        "oi": "約1.0億ドル",
+        "volume": "約909万ドル",
+        "funding_annual": "-122.4%",
+        "asof": "日本時間12/20(日) 23:08時点",
+        "asof_short": "23:08時点",
+        "oi_change_pct": "-1.0%"
+      },
+      "raw": {
+        "mark": 796.3,
+        "change_pct": -1.465,
+        "oi_usd": 101155623,
+        "vol_usd": 9088054,
+        "funding_annual_pct": -122.41,
+        "oi_change_pct": -1.05
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+      },
+      "asof": "2026-12-20T14:08:45.217800+00:00",
+      "confidence": "confirmed",
+      "id": "f12"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2134652999184126284",
+  "posted_at": "2026-12-20T14:11:49.858499+00:00"
+}
