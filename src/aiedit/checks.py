@@ -466,6 +466,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if (v.startswith("+") and m.group(3) in ("プラス", "増加", "上昇")) or (v.startswith("-") and m.group(3) in ("マイナス", "減少", "下落")):
             errors.append(f"{v} はすでに{m.group(3)}なのに「{m.group(3)}に転じるか」と書いている")
             break
+    # 今の値そのものを「回復するか・取り戻すか」の目安にしない（今の値はもう届いている）
+    # （12/20 21:03 夜の長文「① ETHの建玉減少が止まり約11.7億ドルの水準を再び回復するか」: 約11.7億ドルは今の建玉。
+    #  12/18 12:12「次は{{oi}}の回復を見ればいい」も同じ）
+    if re.search(r"\{\{\s*f\d+\.(oi|price|total_oi|volume|hip3_oi|close)\s*\}\}[^。\n{]{0,10}(回復|取り戻|奪還|戻)[^。\n]{0,8}"
+                 r"(か[。\s？?]|か$|かどうか|を見(?!せ)|に注目|が焦点|が鍵|がカギ)", template):
+        errors.append("今の値（建玉・価格）を「回復するか・取り戻すか」の目安にしている（今の値にはもう届いている）。"
+                      "目安は材料にある前の値・節目にするか、「減少が止まるか（24時間の変化がプラスに戻るか）」と書く")
     errors += forecast_news_contrast(template, facts)
     errors += not_live_news_as_live(template, facts)
     # 速報の内部の項目（status: 確定/確認中）を本文に出さない。説明文（what）を名詞のように「〜の{{what}}が」で埋め込まない
@@ -661,7 +668,8 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         errors.append("「市場最大・最大規模」と書いているが、順位の材料がない（並べた材料の中だけで比べたなら「並べた中で」と書く）")
     # 「資金が向かう・流れ込む・集まる」は、使った銘柄の建玉の24時間変化がプラスのときだけ（全体の数字ではなく銘柄の数字で）
     # （12/12 20:42「周辺のレバレッジ商品へ資金が向かう構造」: SOXLの建玉は24時間で-5.6%、NVDAも-2.4%）
-    if re.search(r"資金が[^。\n]{0,6}(向か|流れ込|流入|集ま|集中|シフト|移っ)|へ資金|に資金が", plain0):
+    # 12/20 21:03「主要な暗号資産から抜けたリスクマネーが、エコシステム内の独自資産へ還流」も同じ（還流・循環・乗り換え）
+    if re.search(r"資金が[^。\n]{0,6}(向か|流れ込|流入|集ま|集中|シフト|移っ)|へ資金|に資金が|(マネー|資金)[^。\n]{0,25}(還流|循環|乗り換え|移動し)", plain0):
         used_ids = {fid for fid, _ in PLACEHOLDER.findall(template)}
         chs = []
         for fid in used_ids:

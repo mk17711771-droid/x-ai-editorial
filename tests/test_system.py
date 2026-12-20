@@ -4207,3 +4207,20 @@ def test_weekly_meeting_gets_verified_effective_patterns(monkeypatch, tmp_path):
     for name in ("improve_weekly.md", "improve_monthly.md"):
         assert "verified_effective" in (root / "prompts" / name).read_text(encoding="utf-8")
     assert "verified_effective" in Path(improve.__file__).read_text(encoding="utf-8").split("def materials")[1].split("def _verified")[0]
+
+
+def test_current_value_is_not_the_level_to_recover():
+    """12/20 21:03 夜の長文「① ETHの建玉減少が止まり約11.7億ドルの水準を再び回復するか」: 約11.7億ドルは今の建玉（もう届いている）。"""
+    from aiedit import checks
+    facts = {"f2": {"kind": "hl", "fields": {"coin": "ETH", "symbol": "ETH", "oi": "約11.7億ドル", "oi_change_pct": "-4.5%",
+                                              "asof": "日本時間12/20(日) 20:59時点"}},
+             "f6": {"kind": "stock", "fields": {"symbol": "QQQ", "price": "$510", "change_pct": "+1.2%", "asof": "米国11/7終値"}}}
+    msg = "回復するか"
+    bad = "【次に見るポイント】\n① ETHの建玉減少が止まり{{f2.oi}}の水準を再び回復するか\n② 次も見る"
+    assert any(msg in e for e in checks.check_template(bad, facts))
+    assert any(msg in e for e in checks.check_template("次は{{f2.oi}}の回復を見ればいい。", facts))
+    # 過去の値動きの説明（戻りを見せた・まで値を戻した）は対象外
+    assert not any(msg in e for e in checks.check_template("$QQQは{{f6.change_pct}}（{{f6.price}}）と力強い戻りを見せた。", facts))
+    assert not any(msg in e for e in checks.check_template("$QQQは{{f6.price}}まで値を戻した（{{f6.change_pct}}）。", facts))
+    # 減少が止まるかを見る書き方はよい
+    assert not any(msg in e for e in checks.check_template("① ETHの建玉（{{f2.oi_change_pct}}）の減少が止まるか", facts))
