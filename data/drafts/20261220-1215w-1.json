@@ -1,0 +1,75 @@
+{
+  "id": "20261220-1215w-1",
+  "slot_key": "20261220-1215w",
+  "slot_theme": "12:26 週末の昼: Hyperliquidの24時間の異変（建玉・資金調達率・急変動）。大きな名前の銘柄を優先",
+  "status": "posted",
+  "created_at": "2026-12-20T03:35:56.801995+00:00",
+  "text": "ストラテジー（$MSTR）の先物出来高が約521万ドルまで集まる中で、需給が完全にねじれてる。\n\n資金調達率が年率-296.2%と、ショート側が莫大なコストを払ってる状態。\n12:32時点の価格は-1.21%。\nBTCの調整に合わせてヘッジ売りが殺到してるのか、ショートの過熱が際立ってる。",
+  "template": "${{f8.symbol}}の先物出来高が{{f8.volume}}まで集まる中で、需給が完全にねじれてる。\n\n資金調達率が年率{{f8.funding_annual}}と、ショート側が莫大なコストを払ってる状態。\n{{f8.asof_short}}の価格は{{f8.change_pct}}。\nBTCの調整に合わせてヘッジ売りが殺到してるのか、ショートの過熱が際立ってる。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:MSTR:funding_extreme",
+  "angle": "1行目を「$MSTRの先物市場でなぜ年率-296.2%もの資金調達率（マイナス）が発生しているのか？」という疑問にし、ビットコイン調整局面でのショート過熱という歪みを浮き彫りにする。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f8"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MSTR:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: MSTR（HIP-3株式等先物） 24時間騰落率-1.21%, 価格61.099, 建玉33727958USD, 24時間出来高5212828USD, 資金調達率(年率)-296.2%",
+      "fields": {
+        "coin": "MSTR",
+        "symbol": "MSTR",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$61.10",
+        "change_pct": "-1.21%",
+        "oi": "約3,373万ドル",
+        "volume": "約521万ドル",
+        "funding_annual": "-296.2%",
+        "asof": "日本時間12/20(日) 12:32時点",
+        "asof_short": "12:32時点"
+      },
+      "raw": {
+        "mark": 61.099,
+        "change_pct": -1.208,
+        "oi_usd": 33727958,
+        "vol_usd": 5212828,
+        "funding_annual_pct": -296.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MSTR",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+      },
+      "asof": "2026-12-20T03:32:32.451793+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2134493040618119658",
+  "posted_at": "2026-12-20T03:36:12.785432+00:00"
+}
