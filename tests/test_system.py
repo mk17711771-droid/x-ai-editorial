@@ -4264,3 +4264,11 @@ def test_calm_only_first_line_is_rejected():
     assert not pipeline.calm_lead_errors("news:x", bad[0])
     import inspect
     assert "calm_lead_errors(topic_key, text)" in inspect.getsource(pipeline)
+
+
+def test_weekend_morning_slot_is_long():
+    """12/21 14時: 長文の枠は中央値84〜182、短文の枠は51〜86（週末朝0730w 57）。週末の朝も長文にする（長文が全部破棄されたら短文で書き直す）。"""
+    from aiedit import pipeline
+    slots = {s["id"]: s for s in pipeline.settings()["slots"]}
+    assert slots["0730w"].get("format") == "long" and slots["0730w"]["days"] == "weekend"
+    assert slots["0730"].get("format") == "long"
