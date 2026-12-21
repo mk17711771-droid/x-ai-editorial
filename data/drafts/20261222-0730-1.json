@@ -1,0 +1,196 @@
+{
+  "id": "20261222-0730-1",
+  "slot_key": "20261222-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-21T22:59:43.750032+00:00",
+  "text": "ナスダック100先物（$XYZ100）の資金調達率はなぜ年率-14.9%まで沈んでいるのか？\n\n【いま起きてること】\n米国市場ではコインベース（COIN）などが+3.37%と上昇した。しかしHyperliquidの先物市場では、指数に対してショート側の圧力が残っている。現物と先物の需給がねじれている状態だ。\n\n【数字で見る】日本時間12/22(火) 07:58時点\n・COIN（現物）：+3.37%（米国12/21終値）\n・ロビンフッド（HOOD）（現物）：+2.61%（米国12/21終値）\n・ナスダック100（先物）：資金調達率年率-14.9%\n・ナスダック100（先物）：建玉変化+24.9%\n・NVDA（先物）：価格+1.39%\n\n【なぜ「歪み」なのか】\nコインベース（COIN）の+3.37%という上昇は、暗号資産市場への資金還流を示唆している。一方で、Hyperliquid上の指数先物（ナスダック100）では資金調達率が年率-14.9%と低く、売り手が手数料を負担し続けている。これは現物の買い戻しを「一時的」と見た新規のショートが積み上がっている証拠だ。\n建玉が24時間で+24.9%と急増していることから、この「歪み」は現物の強さが継続した場合にショート側が損切りを迫られる、踏み上げの燃料になる可能性を秘めているな。\n\n【次に見るポイント】\n① ナスダック100の建玉約6.5億ドルが減少に転じるタイミング\n② 資金調達率年率-14.9%が年率+5.5%前後の平常値に戻るか\n③ エヌビディア（NVDA）先物の建玉変化-5.4%の推移",
+  "template": "ナスダック100先物（${{f38.symbol}}）の資金調達率はなぜ{{f38.funding_annual}}まで沈んでいるのか？\n\n【いま起きてること】\n米国市場ではコインベース（{{f20.symbol}}）などが{{f20.change_pct}}と上昇した。しかしHyperliquidの先物市場では、指数に対してショート側の圧力が残っている。現物と先物の需給がねじれている状態だ。\n\n【数字で見る】{{f38.asof}}\n・{{f20.symbol}}（現物）：{{f20.change_pct}}（{{f20.asof}}）\n・{{f21.symbol}}（現物）：{{f21.change_pct}}（{{f21.asof}}）\n・{{f38.symbol}}（先物）：資金調達率{{f38.funding_annual}}\n・{{f38.symbol}}（先物）：建玉変化{{f38.oi_change_pct}}\n・{{f40.symbol}}（先物）：価格{{f40.change_pct}}\n\n【なぜ「歪み」なのか】\nコインベース（{{f20.symbol}}）の{{f20.change_pct}}という上昇は、暗号資産市場への資金還流を示唆している。一方で、Hyperliquid上の指数先物（{{f38.symbol}}）では資金調達率が{{f38.funding_annual}}と低く、売り手が手数料を負担し続けている。これは現物の買い戻しを「一時的」と見た新規のショートが積み上がっている証拠だ。\n建玉が24時間で{{f38.oi_change_pct}}と急増していることから、この「歪み」は現物の強さが継続した場合にショート側が損切りを迫られる、踏み上げの燃料になる可能性を秘めているな。\n\n【次に見るポイント】\n① {{f38.symbol}}の建玉{{f38.oi}}が減少に転じるタイミング\n② 資金調達率{{f38.funding_annual}}が年率{{f40.funding_annual}}前後の平常値に戻るか\n③ エヌビディア（{{f40.symbol}}）先物の建玉変化{{f40.oi_change_pct}}の推移",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:COIN:big_move",
+  "angle": "コインベース（$COIN）の+3.37%上昇から見る暗号資産関連株の買い戻しを分析。指数先物（$XYZ100）の資金調達率がマイナス圏にある点に触れ、市場の警戒感と現物の強さのギャップを浮き彫りにします。",
+  "scores": {
+    "novelty": 15,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f20",
+    "f21",
+    "f38",
+    "f40"
+  ],
+  "facts": [
+    {
+      "key": "stock:COIN:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】COIN 価格96.83, 前日比+3.37%, 前日終値93.67, 高値98.499, 安値92.4301",
+      "fields": {
+        "symbol": "COIN",
+        "price": "$96.83",
+        "change_pct": "+3.37%",
+        "prev_close": "$93.67",
+        "high": "$98.50",
+        "low": "$92.43",
+        "asof": "米国12/21終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 96.83,
+        "change_pct": 3.373,
+        "prev_close": 93.67
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "COIN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2026-12-21T22:58:46.752077+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "stock:HOOD:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "HOOD 価格75.05, 前日比+2.61%, 前日終値73.14, 高値75.835, 安値72.75",
+      "fields": {
+        "symbol": "HOOD",
+        "price": "$75.05",
+        "change_pct": "+2.61%",
+        "prev_close": "$73.14",
+        "high": "$75.83",
+        "low": "$72.75",
+        "asof": "米国12/21終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 75.05,
+        "change_pct": 2.611,
+        "prev_close": 73.14
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "HOOD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/HOOD"
+      },
+      "asof": "2026-12-21T22:58:46.807927+00:00",
+      "confidence": "confirmed",
+      "id": "f21"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.24%, 価格27838.0, 建玉654027993USD, 24時間出来高583053536USD, 資金調達率(年率)-14.9%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,838",
+        "change_pct": "+0.24%",
+        "oi": "約6.5億ドル",
+        "volume": "約5.8億ドル",
+        "funding_annual": "-14.9%",
+        "asof": "日本時間12/22(火) 07:58時点",
+        "asof_short": "07:58時点",
+        "oi_change_pct": "+24.9%"
+      },
+      "raw": {
+        "mark": 27838.0,
+        "change_pct": 0.241,
+        "oi_usd": 654027993,
+        "vol_usd": 583053536,
+        "funding_annual_pct": -14.93,
+        "oi_change_pct": 24.94
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-21T22:58:50.471909+00:00",
+      "confidence": "confirmed",
+      "id": "f38"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+1.39%, 価格141.28, 建玉383557261USD, 24時間出来高171999091USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$141.28",
+        "change_pct": "+1.39%",
+        "oi": "約3.8億ドル",
+        "volume": "約1.7億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/22(火) 07:58時点",
+        "asof_short": "07:58時点",
+        "oi_change_pct": "-5.4%"
+      },
+      "raw": {
+        "mark": 141.28,
+        "change_pct": 1.385,
+        "oi_usd": 383557261,
+        "vol_usd": 171999091,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -5.36
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-21T22:58:50.471947+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2135148325594706218",
+  "posted_at": "2026-12-21T23:00:04.876886+00:00"
+}

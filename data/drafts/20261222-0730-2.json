@@ -1,0 +1,196 @@
+{
+  "id": "20261222-0730-2",
+  "slot_key": "20261222-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "superseded",
+  "created_at": "2026-12-21T22:59:50.157272+00:00",
+  "text": "アルファベット（$GOOGL）はなぜ米国12/21終値で前日比+2.72%の上昇となったのか。\n\n【いま起きてること】\nAmazonによる外部AIエージェントの導入やAnthropicのモデル発表など、AIセクターの材料が相次ぐ中で大手テック株が買われている。一方で、Hyperliquid上のANT先物市場では極端なショートの偏りと巨額の建玉が発生しており、デリバティブ側で大きな歪みが生じている。\n\n【数字で見る】日本時間12/22(火) 07:58時点\n・アルファベット（GOOGL）価格：$290.16（前日比+2.72%）\n・アマゾン（AMZN）価格：$269.62（前日比+1.98%・米国12/21終値）\n・ANT先物価格：$147.26（24時間で-2.11%）\n・ANT先物の建玉：約6.9億ドル（24時間変化：-13.0%）\n・ANT先物の資金調達率：年率-28.8%\n・ANT先物の24時間出来高：約7.0億ドル\n\n【なぜ「歪み」なのか】\nAIセクターの話題が相次ぎ、アルファベット（GOOGL）やアマゾン（AMZN）が堅調な終値を記録する一方で、HyperliquidのANT先物では約6.9億ドルという巨大な建玉が組まれている。価格が-2.11%と下落する中で建玉が24時間で-13.0%減少しており、資金調達率も年率-28.8%とマイナス圏で推移している。\nこれは現物の強い動きに対して、先物側では下落を見込んだショート勢が大量にポジションを保有し、売り手側が手数料を支払い続けている状態だと見ている。巨大な建玉を抱えたままショートが過熱しているこのねじれは、市場環境の変化次第で踏み上げのエネルギーに変わりやすい。\n\n【次に見るポイント】\n①約6.9億ドル規模の建玉がさらに減少するか、あるいは維持されるか\n② 資金調達率の年率-28.8%というマイナス幅が縮小に向かうか\n③ AIセクター全体の動向と先物市場の需給の乖離",
+  "template": "アルファベット（$GOOGL）はなぜ{{f14.asof}}で前日比{{f14.change_pct}}の上昇となったのか。\n\n【いま起きてること】\nAmazonによる外部AIエージェントの導入やAnthropicのモデル発表など、AIセクターの材料が相次ぐ中で大手テック株が買われている。一方で、Hyperliquid上の$ANT先物市場では極端なショートの偏りと巨額の建玉が発生しており、デリバティブ側で大きな歪みが生じている。\n\n【数字で見る】{{f37.asof}}\n・アルファベット（GOOGL）価格：{{f14.price}}（前日比{{f14.change_pct}}）\n・アマゾン（AMZN）価格：{{f16.price}}（前日比{{f16.change_pct}}・{{f16.asof}}）\n・ANT先物価格：{{f37.price}}（24時間で{{f37.change_pct}}）\n・ANT先物の建玉：{{f37.oi}}（24時間変化：{{f37.oi_change_pct}}）\n・ANT先物の資金調達率：年率{{f37.funding_annual}}\n・ANT先物の24時間出来高：{{f37.volume}}\n\n【なぜ「歪み」なのか】\nAIセクターの話題が相次ぎ、アルファベット（GOOGL）やアマゾン（AMZN）が堅調な終値を記録する一方で、HyperliquidのANT先物では{{f37.oi}}という巨大な建玉が組まれている。価格が{{f37.change_pct}}と下落する中で建玉が24時間で{{f37.oi_change_pct}}減少しており、資金調達率も年率{{f37.funding_annual}}とマイナス圏で推移している。\nこれは現物の強い動きに対して、先物側では下落を見込んだショート勢が大量にポジションを保有し、売り手側が手数料を支払い続けている状態だと見ている。巨大な建玉を抱えたままショートが過熱しているこのねじれは、市場環境の変化次第で踏み上げのエネルギーに変わりやすい。\n\n【次に見るポイント】\n① {{f37.oi}}規模の建玉がさらに減少するか、あるいは維持されるか\n② 資金調達率の年率{{f37.funding_annual}}というマイナス幅が縮小に向かうか\n③ AIセクター全体の動向と先物市場の需給の乖離",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:GOOGL:quote",
+  "angle": "アルファベット（$GOOGL）の+2.72%上昇を主役に、AmazonのAIエージェント導入やAnthropicの最新モデル発表というAIセクターの好材料を整理。Hyperliquid上の$ANT先物における6.8億ドルの巨大な建玉とショート偏重の「歪み」を解説します。",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 20
+  },
+  "total": 95,
+  "fact_ids": [
+    "f14",
+    "f16",
+    "f27",
+    "f29",
+    "f37"
+  ],
+  "facts": [
+    {
+      "key": "stock:GOOGL:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "GOOGL 価格290.16, 前日比+2.72%, 前日終値282.49, 高値296.69, 安値288.48",
+      "fields": {
+        "symbol": "GOOGL",
+        "price": "$290.16",
+        "change_pct": "+2.72%",
+        "prev_close": "$282.49",
+        "high": "$296.69",
+        "low": "$288.48",
+        "asof": "米国12/21終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 290.16,
+        "change_pct": 2.715,
+        "prev_close": 282.49
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "GOOGL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2026-12-21T22:58:46.196071+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "stock:AMZN:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AMZN 価格269.62, 前日比+1.98%, 前日終値264.38, 高値270.2, 安値267.0301",
+      "fields": {
+        "symbol": "AMZN",
+        "price": "$269.62",
+        "change_pct": "+1.98%",
+        "prev_close": "$264.38",
+        "high": "$270.20",
+        "low": "$267.03",
+        "asof": "米国12/21終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 269.62,
+        "change_pct": 1.982,
+        "prev_close": 264.38
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMZN"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMZN"
+      },
+      "asof": "2026-12-21T22:58:46.499740+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "news:8930962",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・CNBC・12/22 05:03）: The market looks to make it four in a row — plus, Amazon lets an outside AI agent in",
+      "fields": {
+        "source": "CNBC",
+        "time": "12/22(火) 05:03"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html"
+      },
+      "asof": "2026-12-21T20:03:45+00:00",
+      "confidence": "headline",
+      "id": "f27"
+    },
+    {
+      "key": "news:8931068",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/22 04:39）: Anthropic launches Claude 5.6 models with tighter safeguards - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/22(火) 04:39"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa1JwZjcybVR4enMxUXpNS0xrbExRbTdkUmpfOUotVWc2aXVFUFQ1U1RYUTMyREVBOTZORTFZSUZjbFRxOEVaYjM5aEwyZTF1NENQdHZ6MEo5LVhfYWw4TERId2dZc2JFM1VobGVHc0R3SVRpY05UdEhMeWRWYm5XYmF4ZDFyR3NoMzhfR3J5RUsyRS16QnBoOUF0bF9RTEFkd29LUWhYZmhWZw?oc=5"
+      },
+      "asof": "2026-12-21T19:39:43+00:00",
+      "confidence": "headline",
+      "id": "f29"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率-2.11%, 価格147.26, 建玉686416511USD, 24時間出来高699572833USD, 資金調達率(年率)-28.8%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$147.26",
+        "change_pct": "-2.11%",
+        "oi": "約6.9億ドル",
+        "volume": "約7.0億ドル",
+        "funding_annual": "-28.8%",
+        "asof": "日本時間12/22(火) 07:58時点",
+        "asof_short": "07:58時点",
+        "oi_change_pct": "-13.0%"
+      },
+      "raw": {
+        "mark": 147.26,
+        "change_pct": -2.114,
+        "oi_usd": 686416511,
+        "vol_usd": 699572833,
+        "funding_annual_pct": -28.78,
+        "oi_change_pct": -13.05
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-21T22:58:50.471888+00:00",
+      "confidence": "confirmed",
+      "id": "f37"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMZN"
+    },
+    {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa1JwZjcybVR4enMxUXpNS0xrbExRbTdkUmpfOUotVWc2aXVFUFQ1U1RYUTMyREVBOTZORTFZSUZjbFRxOEVaYjM5aEwyZTF1NENQdHZ6MEo5LVhfYWw4TERId2dZc2JFM1VobGVHc0R3SVRpY05UdEhMeWRWYm5XYmF4ZDFyR3NoMzhfR3J5RUsyRS16QnBoOUF0bF9RTEFkd29LUWhYZmhWZw?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
