@@ -4301,3 +4301,18 @@ def test_failed_measure_is_not_restarted_when_its_alternate_is_fixed(isolated):
     # 一度も効かなかったことがない対策は今までどおり始まる
     remedies._activate("event_night", now, "events")
     assert "event_night" in remedies.measures(now)
+
+
+def test_market_mood_claim_needs_news_material():
+    """12/21 21:18 夜の長文「メモリセクターへの強気な見方が広がる中で」: 見方の材料はなく、数字は SKHX の先物だけ。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "fields": {"coin": "SKHX", "symbol": "SKHX", "change_pct": "+1.52%", "funding_annual": "-124.3%",
+                                              "asof": "日本時間12/21(月) 21:13時点"}},
+             "f9": {"kind": "hl", "category": "breaking_news", "key": "news:x", "fields": {"headline": "日銀、政策金利を引き上げ"}}}
+    msg = "見方を示す材料"
+    bad = "SKハイニックスの先物は{{f1.change_pct}}。メモリセクターへの強気な見方が広がる中で、資金調達率は年率{{f1.funding_annual}}。"
+    assert any(msg in e for e in checks.check_template(bad, facts))
+    assert any(msg in e for e in checks.check_template("SKHXは{{f1.change_pct}}。市場全体の警戒感が高まっている。", facts))
+    # 報道の材料があるときはよい
+    ok = "「{{f9.headline}}」。市場全体の警戒感が高まっている。SKHXは{{f1.change_pct}}。"
+    assert not any(msg in e for e in checks.check_template(ok, facts))
