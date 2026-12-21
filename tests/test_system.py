@@ -4316,3 +4316,20 @@ def test_market_mood_claim_needs_news_material():
     # 報道の材料があるときはよい
     ok = "「{{f9.headline}}」。市場全体の警戒感が高まっている。SKHXは{{f1.change_pct}}。"
     assert not any(msg in e for e in checks.check_template(ok, facts))
+
+
+def test_new_listing_party_market_has_no_24h_numbers(monkeypatch):
+    """12/21 22:35 速報「新市場NUはなぜ24時間で-5.55%？…出来高は約93ドル、建玉は約21ドル」: 上場は約40分前で「24時間で」は誤り。
+    取引がほとんどない（24時間出来高1万ドル未満）当事者の市場は、騰落率・出来高・建玉を材料に入れない（価格だけ）。"""
+    from aiedit import checks, collect_hyperliquid as ch
+    monkeypatch.setattr(checks, "news_parties", lambda facts: ({"NU", "ORCL"}, set()))
+    mk = lambda coin, vol: {"coin": f"xyz:{coin}", "dex": "xyz", "mark": 12.89, "change_pct": -5.55, "oi_usd": 21.0, "vol_usd": vol,
+                            "funding_annual_pct": 5.5, "name": coin}
+    monkeypatch.setattr(ch, "fetch_markets", lambda: [mk("NU", 93.0), mk("ORCL", 5_000_000.0)])
+    monkeypatch.setattr(ch, "display_name", lambda m: m["name"])
+    monkeypatch.setattr(ch, "_market_label", lambda m: "株式先物（HIP-3）")
+    monkeypatch.setattr(ch, "_trade_url", lambda m: "https://app.hyperliquid.xyz/trade")
+    out = {f["fields"]["symbol"]: f for f in ch.party_facts([{"headline": "Hyperliquid、新市場「xyz:NU」の無期限先物を上場"}], set())}
+    assert "change_pct" not in out["NU"]["fields"] and "volume" not in out["NU"]["fields"] and "oi" not in out["NU"]["fields"]
+    assert out["NU"]["fields"]["price"] and "24時間の変化ではない" in out["NU"]["summary"] and out["NU"]["refresh"] is None
+    assert out["ORCL"]["fields"]["change_pct"] == "-5.55%"

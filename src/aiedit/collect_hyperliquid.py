@@ -309,11 +309,30 @@ def party_facts(news: list[dict], have: set[str]) -> list[dict]:
             best[name] = m
     out = []
     for name, m in sorted(best.items()):
+        if m["vol_usd"] < NEW_MARKET_VOL_USD:
+            # 上場したばかり・取引がほとんどない市場は、騰落率・出来高・建玉を数字として渡さない（価格だけ）
+            # （12/21 22:35 速報「新市場NUはなぜ24時間で-5.55%？…出来高は約93ドル、建玉は約21ドル」: 上場は約40分前で
+            #  「24時間で」は誤り。出来高93ドルの市場の騰落率に意味はない → 削除）
+            f = _fact(m, "news_party",
+                      f"速報の当事者の市場: {display_name(m)}（{'HIP-3株式等先物' if m['dex'] else '無期限先物'}） "
+                      f"上場したばかりで取引がまだほとんどない（24時間出来高{round(m['vol_usd'])}USD）。"
+                      f"騰落率・出来高・建玉は数字として使わない（24時間の変化ではない）。価格{m['mark']}")
+            for k in ("change_pct", "volume", "oi", "funding_annual"):
+                f["fields"].pop(k, None)
+            for k in ("change_pct", "vol_usd", "oi_usd", "funding_annual_pct"):
+                f["raw"].pop(k, None)
+            f["refresh"] = None
+            out.append(f)
+            continue
         out.append(_fact(m, "news_party",
                          f"速報の当事者の市場: {display_name(m)}（{'HIP-3株式等先物' if m['dex'] else '無期限先物'}） "
                          f"24時間騰落率{m['change_pct']:+.2f}%（発表前の値動きも含む）, 価格{m['mark']}, 建玉{round(m['oi_usd'])}USD, "
                          f"24時間出来高{round(m['vol_usd'])}USD"))
     return out
+
+
+# 24時間の出来高がこれ未満の市場は「上場したばかり・取引がほとんどない」として数字を渡さない
+NEW_MARKET_VOL_USD = 10_000
 
 
 def candles(coin: str, start: datetime, end: datetime, interval: str = "1h") -> list[dict]:
