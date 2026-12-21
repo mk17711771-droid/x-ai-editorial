@@ -958,7 +958,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = errors or us_open_lead_errors(slot, topic_key, text) or checks.check_text(text, topic_key, fmt)
+        errors = errors or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text) or checks.check_text(text, topic_key, fmt)
         if errors:
             log.info("案%d（%s）を破棄: %s", idx, v.get("style"), errors)
             # 破棄理由を残し、プロンプト改善に使う
@@ -988,6 +988,27 @@ def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | N
         return []
     return ["平日23時の枠は、1行目を「今夜の米国株の開場を前に、」のように今夜の取引開始につなげて始める"
             "（この入り方の1行目は中央値176、そうでないと64）"]
+
+
+CALM_LEAD = re.compile(r"微動だに|動いていな|動いてな|落ち着いて|落ち着き|膠着|横ばい|静か|凪|無風|平常値|基準値|変わらな|ほぼ動")
+CALM_LEAD_MOVE = re.compile(r"急|大きく|先行|跳ね|沈|膨ら|殺到|過熱|偏り|ねじれ|歪|逆行|乖離")
+
+
+def calm_lead_errors(topic_key: str, text: str) -> list[str]:
+    """1行目を「落ち着いている・動いていない」だけで始めない（動いていないことは読み手の疑問にならない）。
+    12/21 9時 効果測定（24時間表示）: 1行目が落ち着き・膠着だけの投稿 12/10 12:30 $SP500 51・12/13 07:39 $NVDA 57・
+    12/13 12:36 $SOXL 70・12/20 10:39 $XYZ100 21時で59（ほかの投稿の中央値87）。12/20 23:11 $MU「建玉変化が-1.0%と膠着してるのはなぜ？」は
+    本文の資金調達率 年率-122.4% のほうが強い数字だった。大きく動いた数字・極端な数字と並べる対比は対象外。"""
+    if str(topic_key).startswith("news:"):
+        return []
+    first = text.strip().split("\n")[0]
+    if not CALM_LEAD.search(first) or CALM_LEAD_MOVE.search(first):
+        return []
+    for m in re.finditer(r"(?<![\d.])[+-]?(\d+(?:\.\d+)?)%", first):
+        if "年率" not in first[max(0, m.start() - 3):m.start()] and float(m.group(1)) >= 5:
+            return []
+    return ["1行目が「落ち着いている・膠着・動いていない」だけで始まっている（この入り方は中央値58）。"
+            "材料の中でいちばん動いた数字・極端な数字（資金調達率の偏り・建玉の大きな変化など）で1行目を始める"]
 
 
 def skip_syms(recent_syms: set, tried_syms: set, second_round: bool) -> set:

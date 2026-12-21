@@ -4244,3 +4244,23 @@ def test_same_department_measures_do_not_overlap(isolated):
     later = datetime(2026, 12, 21, 16, 30, tzinfo=JST)
     remedies._activate("follow_push", later, "growth")
     assert "follow_push" in remedies.measures(later)
+
+
+def test_calm_only_first_line_is_rejected():
+    """12/21 9時: 1行目が「落ち着いている・膠着」だけの投稿は中央値58（12/10 $SP500 51・12/13 $NVDA 57・$SOXL 70・12/20 $XYZ100 59）。
+    動いた数字・極端な数字との対比や、5%以上の動きを並べた1行目は対象外。速報も対象外。"""
+    from aiedit import pipeline
+    bad = ["ナスダック100先物（$XYZ100）の資金調達率、年率+5.5%の平常値のまま微動だにしてないな。\n次",
+           "マイクロン（$MU）の先物、23:08時点で建玉変化が-1.0%と膠着してるのはなぜ？\n価格は-1.47%",
+           "$SOXLの先物騰落率が+1.07%と、週末の動きはかなり落ち着いてきたな。"]
+    for t in bad:
+        assert pipeline.calm_lead_errors("hl:xyz:SOXL:funding_extreme", t), t
+    ok = ["$MUの先物、資金調達率が年率-122.4%までショートに偏ってるのはなぜ？\n建玉変化は-1.0%と膠着",
+          "S&P500現物が横ばいで持ちこたえる裏で、なぜHIP-3の先物市場には先回りしたヘッジ売りが先行しているのか。",
+          "$SOXLは+8.93%なのに建玉は横ばい。",
+          "$SOXLはなぜ24時間で+7.95%？"]
+    for t in ok:
+        assert not pipeline.calm_lead_errors("hl:xyz:SOXL:big_move", t), t
+    assert not pipeline.calm_lead_errors("news:x", bad[0])
+    import inspect
+    assert "calm_lead_errors(topic_key, text)" in inspect.getsource(pipeline)
