@@ -255,6 +255,12 @@ def judge_measures(now: datetime | None = None) -> list[str]:
     return out
 
 
+def _failed_ever(key: str) -> bool:
+    """これまでに一度でも「効かなかった」と判定した対策か。"""
+    return any(v.get("key") == key and v.get("verdict") == "効かなかった"
+               for v in (store.read_json("departments/measure_judgments.json", {}) or {}).values())
+
+
 def _cooling(key: str, now: datetime) -> bool:
     """直近7日に「効かなかった」と判定した対策は、続けて使わない。"""
     for v in (store.read_json("departments/measure_judgments.json", {}) or {}).values():
@@ -285,6 +291,17 @@ def _activate(key: str, now: datetime, by: str) -> str:
         until = datetime.fromisoformat(act[busy]["until"]).astimezone(JST)
         return (f"{MEASURES[busy][1]}（実行中・{until:%m/%d %H時}まで。結果は数字・改善部が判定。"
                 f"同じ指摘の別の対策（{label}）は重ねず、終わってから必要なら始める）")
+    # 前に「効かなかった」対策は、同じ指摘の替えに「効いた」と固定した型があれば再開しない（休みが明けても）
+    # （12/21 18:06 ride_topic「話題の名前を主役に」（12/12 効かなかった）が、固定した topic_mention「主役は一番通じる名前のまま」
+    #  と同時に指示に入り、食い違った。16:47 には2回効かなかった follow_push も再開していた）
+    fixed = fixed_measures()
+    if key not in act and key not in fixed and _failed_ever(key) and any(a in fixed for a in ALTERNATES.get(key, [])):
+        alt = next((a for a in ALTERNATES.get(key, []) if a in MEASURES and a not in fixed and not _failed_ever(a)
+                    and (a in act or not _cooling(a, now))), None)
+        kept = "・".join(MEASURES[a][1] for a in ALTERNATES.get(key, []) if a in fixed and a in MEASURES)
+        if alt:
+            return f"{label}は前に効かなかった（効いた型「{kept}」は指示に固定済み）→ まだ試していない対策にした: " + _activate(alt, now, by)
+        return f"{label}は前に効かなかったので使わない。効いた型「{kept}」を指示に固定して続けている（結果は数字・改善部が見る）"
     if key not in act and _cooling(key, now):
         alt = next((a for a in ALTERNATES.get(key, []) if a in MEASURES and (a in act or not _cooling(a, now))), None)
         if alt:

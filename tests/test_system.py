@@ -4272,3 +4272,32 @@ def test_weekend_morning_slot_is_long():
     slots = {s["id"]: s for s in pipeline.settings()["slots"]}
     assert slots["0730w"].get("format") == "long" and slots["0730w"]["days"] == "weekend"
     assert slots["0730"].get("format") == "long"
+
+
+def test_failed_measure_is_not_restarted_when_its_alternate_is_fixed(isolated):
+    """12/21 18:06: ride_topic（12/12 効かなかった）が休み明けに再開し、効いたと固定した topic_mention
+    （主役は一番通じる名前のまま）と指示が食い違った。16:47 には2回効かなかった follow_push も再開。
+    効いた型が固定されている指摘では、前に効かなかった対策は使わず、まだ試していない替え（event_night）があればそれにする。"""
+    from datetime import datetime, timedelta
+    from aiedit import remedies
+    from aiedit.common import JST
+    now = datetime(2026, 12, 21, 18, 6, tzinfo=JST)
+    old = (now - timedelta(days=9)).isoformat()
+    store.write_json("departments/measure_judgments.json", {
+        "ride_topic@a": {"at": old, "verdict": "効かなかった", "key": "ride_topic"},
+        "top_lead@a": {"at": old, "verdict": "効かなかった", "key": "top_lead"},
+        "follow_push@a": {"at": old, "verdict": "効かなかった", "key": "follow_push"},
+        "topic_mention@a": {"at": old, "verdict": "効いた", "key": "topic_mention"},
+        "follow_question@a": {"at": old, "verdict": "効いた", "key": "follow_question"}})
+    store.write_json("departments/fixed_measures.json", {
+        "topic_mention": {"label": remedies.MEASURES["topic_mention"][1]},
+        "follow_question": {"label": remedies.MEASURES["follow_question"][1]}})
+    msg = remedies._activate("ride_topic", now, "topic")
+    act = remedies.measures(now)
+    assert "ride_topic" not in act and "top_lead" not in act and "固定" in msg
+    msg = remedies._activate("follow_push", now, "growth")
+    act = remedies.measures(now)
+    assert "follow_push" not in act and "event_night" in act and "まだ試していない" in msg
+    # 一度も効かなかったことがない対策は今までどおり始まる
+    remedies._activate("event_night", now, "events")
+    assert "event_night" in remedies.measures(now)
