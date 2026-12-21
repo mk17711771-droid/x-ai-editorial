@@ -1,0 +1,74 @@
+{
+  "id": "20261221-1000-3",
+  "slot_key": "20261221-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-21T01:04:25.728256+00:00",
+  "text": "キオクシア（$KIOXIA）のHIP-3株式先物で、建玉の24時間変化が+48.7%（約1,022万ドル）へと急増してるな。\n\n日本時間12/21(月) 10:02時点の価格は$58.81（24時間で-2.31%）。\n資金調達率が年率+61.8%とかなり高いプラス圏にあるのも気になる。",
+  "template": "キオクシア（$KIOXIA）のHIP-3株式先物で、建玉の24時間変化が{{f17.oi_change_pct}}（{{f17.oi}}）へと急増してるな。\n\n{{f17.asof}}時点の価格は{{f17.price}}（24時間で{{f17.change_pct}}）。\n資金調達率が{{f17.funding_annual}}とかなり高いプラス圏にあるのも気になる。\n週末の間にどんなポジションが積まれているのか、週明けの動きも含めて追っておきたい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:KIOXIA:oi_change",
+  "angle": "半導体銘柄のキオクシア（$KIOXIA）HIP-3先物で、24時間の建玉が+48.7%（約1022万ドル）へ拡大した急増現象に着目する。",
+  "scores": {
+    "novelty": 17,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 14
+  },
+  "total": 80,
+  "fact_ids": [
+    "f17"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:KIOXIA:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+48.7%: KIOXIA（HIP-3株式等先物） 24時間騰落率-2.31%, 価格58.807, 建玉10223252USD, 24時間出来高6120016USD, 資金調達率(年率)+61.8%",
+      "fields": {
+        "coin": "KIOXIA",
+        "symbol": "KIOXIA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$58.81",
+        "change_pct": "-2.31%",
+        "oi": "約1,022万ドル",
+        "volume": "約612万ドル",
+        "funding_annual": "+61.8%",
+        "asof": "日本時間12/21(月) 10:02時点",
+        "asof_short": "10:02時点",
+        "oi_change_pct": "+48.7%"
+      },
+      "raw": {
+        "mark": 58.807,
+        "change_pct": -2.307,
+        "oi_usd": 10223252,
+        "vol_usd": 6120016,
+        "funding_annual_pct": 61.81,
+        "oi_change_pct": 48.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KIOXIA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KIOXIA"
+      },
+      "asof": "2026-12-21T01:02:56.718192+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KIOXIA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
