@@ -1,0 +1,91 @@
+{
+  "id": "20261222-news1608-1",
+  "slot_key": "20261222-news1608",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-22T07:08:58.811228+00:00",
+  "text": "Hyperliquid、新市場AMECの無期限先物を上場。\n\n日本時間12/22(火) 16:08時点でのHyperliquidにおけるAMECの先物価格は$39.06。\n\n新市場の初期の取引がどう動くか注目だな。",
+  "template": "{{f1.headline}}。\n\n{{f20.asof}}時点での{{f20.venue}}における{{f20.symbol}}の先物価格は{{f20.price}}。\n\n新市場の初期の取引がどう動くか注目だな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-amec-perp",
+  "angle": "Hyperliquidに新たに上場したAMECの先物市場の動向と初期の取引状況を伝える。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f1",
+    "f20"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-amec-perp",
+      "kind": "hl",
+      "asof": "2026-12-22T06:27:13.229179+00:00",
+      "expires_at": "2026-12-23T18:27:13.229194+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-22T06:25:14Z",
+      "summary": "Hyperliquid上で新しい市場「xyz:AMEC」の無期限先物が取引できるようになったことがオンチェーンで確認された。新たな銘柄の追加により、プラットフォーム全体の取扱市場がさらに拡大している。詳細な取引要件などは公式の市場情報より確認可能。",
+      "fields": {
+        "headline": "Hyperliquid、新市場「xyz:AMEC」の無期限先物を上場",
+        "what": "Hyperliquidで新規市場「xyz:AMEC」の無期限先物取引が開始された",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:AMEC:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: AMEC（HIP-3株式等先物） 上場したばかりで取引がまだほとんどない（24時間出来高8400USD）。騰落率・出来高・建玉は数字として使わない（24時間の変化ではない）。価格39.056",
+      "fields": {
+        "coin": "AMEC",
+        "symbol": "AMEC",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$39.06",
+        "asof": "日本時間12/22(火) 16:08時点",
+        "asof_short": "16:08時点"
+      },
+      "raw": {
+        "mark": 39.056
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:AMEC"
+      },
+      "asof": "2026-12-22T07:08:35.265717+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AMEC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "tweet_id": "2135271366454833378",
+  "posted_at": "2026-12-22T07:08:59.969163+00:00"
+}
