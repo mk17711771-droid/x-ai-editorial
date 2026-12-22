@@ -1,0 +1,91 @@
+{
+  "id": "20261222-news1423-1",
+  "slot_key": "20261222-news1423",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-22T05:25:38.817201+00:00",
+  "text": "【速報】イビデン（$IBIDEN）の先物価格は$35.96。\n\nHyperliquid、新市場IBIDENの無期限先物を上場。\n日本時間12/22(火) 14:24時点にメインネットでの稼働が確認された。\n株式先物（HIP-3）に日本株が混ざり始めてるの、市場の広がりを感じる。\n出来高がついてきた時の歪みを狙っていきたい。",
+  "template": "【速報】イビデン（$IBIDEN）の先物価格は{{f26.price}}。\n\n{{f1.headline}}。\n{{f26.asof}}にメインネットでの稼働が確認された。\n{{f26.market}}に日本株が混ざり始めてるの、市場の広がりを感じる。\n出来高がついてきた時の歪みを狙っていきたい。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-ibiden-perp",
+  "angle": "【速報】として日本株のイビデン（$IBIDEN）がHyperliquidに上場した事実を伝え、プラットフォームの拡大と日本市場への浸透を数字（価格）と共に示す。",
+  "scores": {
+    "novelty": 20,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 15,
+    "insight": 15
+  },
+  "total": 86,
+  "fact_ids": [
+    "f1",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-ibiden-perp",
+      "kind": "hl",
+      "asof": "2026-12-22T04:55:55.821720+00:00",
+      "expires_at": "2026-12-23T16:55:55.821734+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-22T04:55:14Z",
+      "summary": "Hyperliquid上で新しい市場「xyz:IBIDEN」の無期限先物が取引できるようになったことがオンチェーンで確認された。日本株のイビデン（IBIDEN）の株式Perpの新たな銘柄追加となる。テストネットではなくメインネットでの稼働が確認されている。",
+      "fields": {
+        "headline": "Hyperliquid、新市場「xyz:IBIDEN」の無期限先物を上場",
+        "what": "Hyperliquid上で「xyz:IBIDEN」の無期限先物の取引が開始された",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:IBIDEN:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: IBIDEN（HIP-3株式等先物） 上場したばかりで取引がまだほとんどない（24時間出来高0USD）。騰落率・出来高・建玉は数字として使わない（24時間の変化ではない）。価格35.963",
+      "fields": {
+        "coin": "IBIDEN",
+        "symbol": "IBIDEN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.96",
+        "asof": "日本時間12/22(火) 14:24時点",
+        "asof_short": "14:24時点"
+      },
+      "raw": {
+        "mark": 35.963
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:IBIDEN"
+      },
+      "asof": "2026-12-22T05:24:00.898354+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:IBIDEN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "tweet_id": "2135245370523586752",
+  "posted_at": "2026-12-22T05:25:42.065948+00:00"
+}
