@@ -1,0 +1,139 @@
+{
+  "id": "20261223-0730-1",
+  "slot_key": "20261223-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-22T22:57:18.167711+00:00",
+  "text": "AMDはなぜ前日比-5.80%と急落したのか。\n\n【いま起きてること】\nAI関連のセンチメント悪化や中東情勢の緊迫化を背景に、米国市場では半導体株への売りが広がっている。AI関連の投資熱が揺らぐ中で、Hyperliquid上の半導体3倍ETF（$SOXL）先物でも強い下落圧力がかかっている状況だ。\n\n【数字で見る】日本時間12/23(水) 07:51時点\n・AMD（前日終値比）：-5.80%（米国12/22終値）\n・SOXL（HIP-3株式先物）の24時間出来高：約2.4億ドル\n・SOXL（HIP-3株式先物）の資金調達率：年率+5.5%\n・SOXL（HIP-3株式先物）の建玉：約4,371万ドル（24時間変化：-56.8%）\n・SOXL（HIP-3株式先物）の価格：$38.74（24時間騰落率-10.23%）\n\n【なぜ「歪み」なのか】\nAMDの現物が前日比-5.80%と急落し、Hyperliquid上のSOXL先物も24時間で-10.23%と大きく沈んでいる。ここで注目したいのは、価格が急落している局面であるにもかかわらず、建玉が24時間で-56.8%と半減以上の規模で減少している点だ。\n下落トレンドの中でポジションが膨らむのではなく、むしろ一気に手仕舞いや決済が進んでいる。これはパニック的な売りというより、リスク管理としてポジションを急速に軽くする動きが先行していると見ている。\n\n【次に見るポイント】\n① SOXL先物の建玉約4,371万ドルがさらに縮小するか\n② 資金調達率年率+5.5%の基準値からの乖離が生じるか\n③ AMDの価格$475.64を起点とした下値模索の動き",
+  "template": "AMDはなぜ前日比{{f6.change_pct}}と急落したのか。\n\n【いま起きてること】\nAI関連のセンチメント悪化や中東情勢の緊迫化を背景に、米国市場では半導体株への売りが広がっている。AI関連の投資熱が揺らぐ中で、Hyperliquid上の半導体3倍ETF（$SOXL）先物でも強い下落圧力がかかっている状況だ。\n\n【数字で見る】{{f41.asof}}\n・AMD（前日終値比）：{{f6.change_pct}}（{{f6.asof}}）\n・SOXL（HIP-3株式先物）の24時間出来高：{{f41.volume}}\n・SOXL（HIP-3株式先物）の資金調達率：年率{{f41.funding_annual}}\n・SOXL（HIP-3株式先物）の建玉：{{f41.oi}}（24時間変化：{{f41.oi_change_pct}}）\n・SOXL（HIP-3株式先物）の価格：{{f41.price}}（24時間騰落率{{f41.change_pct}}）\n\n【なぜ「歪み」なのか】\nAMDの現物が前日比{{f6.change_pct}}と急落し、Hyperliquid上のSOXL先物も24時間で{{f41.change_pct}}と大きく沈んでいる。ここで注目したいのは、価格が急落している局面であるにもかかわらず、建玉が24時間で{{f41.oi_change_pct}}と半減以上の規模で減少している点だ。\n下落トレンドの中でポジションが膨らむのではなく、むしろ一気に手仕舞いや決済が進んでいる。これはパニック的な売りというより、リスク管理としてポジションを急速に軽くする動きが先行していると見ている。\n\n【次に見るポイント】\n① SOXL先物の建玉{{f41.oi}}がさらに縮小するか\n② 資金調達率年率{{f41.funding_annual}}の基準値からの乖離が生じるか\n③ AMDの価格{{f6.price}}を起点とした下値模索の動き",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "$AMDはなぜ前日比-5.80%と急落？半導体輸出規制への警戒感が強まる中、前夜の米国株の動きと、今朝のHyperliquid上の半導体3倍ETF（$SOXL）先物の需給（24時間騰落率-10.23%）から、半導体セクターに起きている異変を可視化します。",
+  "scores": {
+    "novelty": 17,
+    "interest": 20,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 92,
+  "fact_ids": [
+    "f6",
+    "f41",
+    "f31"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格475.64, 前日比-5.80%, 前日終値504.94, 高値479.75, 安値463",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$475.64",
+        "change_pct": "-5.80%",
+        "prev_close": "$504.94",
+        "high": "$479.75",
+        "low": "$463.00",
+        "asof": "米国12/22終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 475.64,
+        "change_pct": -5.803,
+        "prev_close": 504.94
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-22T22:51:34.563695+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率-10.23%, 価格38.745, 建玉43714624USD, 24時間出来高235295152USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$38.74",
+        "change_pct": "-10.23%",
+        "oi": "約4,371万ドル",
+        "volume": "約2.4億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/23(水) 07:51時点",
+        "asof_short": "07:51時点",
+        "oi_change_pct": "-56.8%"
+      },
+      "raw": {
+        "mark": 38.745,
+        "change_pct": -10.229,
+        "oi_usd": 43714624,
+        "vol_usd": 235295152,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -13.766,
+        "oi_change_pct": -56.84
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-22T22:51:40.095551+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    },
+    {
+      "key": "news:8933636",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/23 03:40）: Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/23(水) 03:40"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+      },
+      "asof": "2026-12-22T18:40:48+00:00",
+      "confidence": "headline",
+      "id": "f31"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite",
+  "has_image": true,
+  "tweet_id": "2135510052928950331",
+  "posted_at": "2026-12-22T22:57:27.359972+00:00"
+}

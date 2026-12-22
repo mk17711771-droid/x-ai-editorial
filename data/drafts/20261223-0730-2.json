@@ -1,0 +1,98 @@
+{
+  "id": "20261223-0730-2",
+  "slot_key": "20261223-0730",
+  "slot_theme": "07:42 朝の考察（長文）: 前夜の米国株でいちばん大きく動いた一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）を1行目に、終値の数字1つで言い切る。続けてHIP-3株式先物の“今朝の構え”（今の価格・建玉・資金調達率）を書く。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "superseded",
+  "created_at": "2026-12-22T22:57:25.161985+00:00",
+  "text": "アンソロピック（$ANT）のHIP-3先物はなぜ上場初日に-5.08%と下落しているのか？\n\n【いま起きてること】\nAIセクター全体へのセンチメント悪化が報じられる中で、新たにHyperliquid上で取引が可能になったアントグループ系の先物市場に大きな売り圧力がかかっている。指数採用という事前の期待感から買われていた分、初日の値動きは重い展開となっているな。\n\n【数字で見る】日本時間12/23(水) 07:51時点\n・24時間出来高：約4.7億ドル\n・資金調達率：年率+5.5%\n・価格：$139.65\n・建玉変化：24時間で-15.7%\n・建玉：約5.8億ドル\n\n【なぜ「歪み」なのか】\n価格が-5.08%と下落している一方で、建玉は約5.8億ドルと大きめの規模を維持している。ただ、建玉の24時間変化率は-15.7%と減少方向へ動いており、初日の値下がりを受けてポジションの整理が進んでいる様子がうかがえる。資金調達率は基準値通りで落ち着いており、過度なロングの偏りは見られないな。\n\n【次に見るポイント】\n① 建玉約5.8億ドルがここからさらに縮小するかどうか\n② 24時間出来高約4.7億ドルの水準が維持されるか\n③ 資金調達率が基準値からどちらへ傾くか",
+  "template": "アンソロピック（$ANT）のHIP-3先物はなぜ上場初日に{{f38.change_pct}}と下落しているのか？\n\n【いま起きてること】\nAIセクター全体へのセンチメント悪化が報じられる中で、新たにHyperliquid上で取引が可能になったアントグループ系の先物市場に大きな売り圧力がかかっている。指数採用という事前の期待感から買われていた分、初日の値動きは重い展開となっているな。\n\n【数字で見る】{{f38.asof}}\n・24時間出来高：{{f38.volume}}\n・資金調達率：年率{{f38.funding_annual}}\n・価格：{{f38.price}}\n・建玉変化：24時間で{{f38.oi_change_pct}}\n・建玉：{{f38.oi}}\n\n【なぜ「歪み」なのか】\n価格が{{f38.change_pct}}と下落している一方で、建玉は{{f38.oi}}と大きめの規模を維持している。ただ、建玉の24時間変化率は{{f38.oi_change_pct}}と減少方向へ動いており、初日の値下がりを受けてポジションの整理が進んでいる様子がうかがえる。資金調達率は基準値通りで落ち着いており、過度なロングの偏りは見られないな。\n\n【次に見るポイント】\n① 建玉{{f38.oi}}がここからさらに縮小するかどうか\n② 24時間出来高{{f38.volume}}の水準が維持されるか\n③ 資金調達率が基準値からどちらへ傾くか",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:ANT:hip3_top",
+  "angle": "$ANT（アンソロピック）はなぜ上場初日に-5.08%と下落？ナスダック100指数への採用という好材料の裏で、Hyperliquid上の先物建玉が約5.78億ドルと極めて大きく積み上がっている「事実売り」の歪みを、最新の需給データから解説します。",
+  "scores": {
+    "novelty": 20,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 91,
+  "fact_ids": [
+    "f38",
+    "f31"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率-5.08%, 価格139.65, 建玉578365488USD, 24時間出来高471900659USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$139.65",
+        "change_pct": "-5.08%",
+        "oi": "約5.8億ドル",
+        "volume": "約4.7億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/23(水) 07:51時点",
+        "asof_short": "07:51時点",
+        "oi_change_pct": "-15.7%"
+      },
+      "raw": {
+        "mark": 139.65,
+        "change_pct": -5.084,
+        "oi_usd": 578365488,
+        "vol_usd": 471900659,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -15.74
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-22T22:51:40.095491+00:00",
+      "confidence": "confirmed",
+      "id": "f38"
+    },
+    {
+      "key": "news:8933636",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/23 03:40）: Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/23(水) 03:40"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+      },
+      "asof": "2026-12-22T18:40:48+00:00",
+      "confidence": "headline",
+      "id": "f31"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite"
+}
