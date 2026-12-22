@@ -211,6 +211,10 @@ const NEWS_QUERIES = [
   ["(バイナンス OR コインベース OR 取引所) (ハッキング OR 出金停止 OR 不正流出 OR 出金再開 OR 出金を再開)", "ja"],
   ["(crypto OR DeFi OR exchange) (hack OR exploit OR \"withdrawals paused\" OR \"drained\")", "en"],
   ["(暗号資産 OR 仮想通貨 OR ビットコイン) (急落 OR 急騰 OR ハッキング)", "ja"],
+  // 株式Perp・株式のトークン化を扱うほかのサービス（Hyperliquidの競合）。12/22 CircleのVariationalへの3億ドルの提携
+  // （22:00 公式発表・23:07 The Block）を、名前が検索語になく00:27まで拾えず、初報から157分後の速報になった
+  ["(Variational OR Ostium OR edgeX OR \"Aster DEX\" OR \"Lighter DEX\" OR xStocks) (perp OR perpetual OR derivatives OR stocks OR raises OR backs)", "en"],
+  ["\"perp DEX\" OR \"perpetual DEX\" OR \"perps exchange\" OR \"onchain derivatives\"", "en"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
@@ -220,7 +224,7 @@ const NEWS_QUERIES = [
 const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://cointelegraph.com/rss", "Cointelegraph"],
                ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"],
                ["https://thedefiant.io/api/feed", "The Defiant"]];
-const FEED_KEY = /hyperliquid|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
+const FEED_KEY = /hyperliquid|variational|ostium|edgex|aster ?dex|lighter dex|perps? dex|perpetual dex|perps exchange|onchain derivatives|xstocks|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
 
 async function fetchFeeds(t) {
   // 5社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて

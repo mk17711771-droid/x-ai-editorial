@@ -1369,7 +1369,9 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
             break
     # 米国市場の取引時間中に「オープン前・寄り付き前」と書かない（11/19 23:33「米国市場オープン前」は開場の3分後）
     # 12/17 23:44「今夜の米国株の開場を前に」（開場の14分後）は「を前に」の形で通っていた
-    if re.search(r"(オープン|寄り付き|寄付き|開場|取引開始)(を控え|を前に|を待つ|待ち|直前|前)", text):
+    # 12/23 00:20「今夜の米国株の取引を前に、$SOXSの先物は…」（開場の50分後）は「取引を前に」の形で通っていた
+    if re.search(r"(オープン|寄り付き|寄付き|開場|取引開始)(を控え|を前に|を待つ|待ち|直前|前)", text) or \
+            re.search(r"米国(株|市場)[^。\n]{0,8}(取引|市場|夜)?(を控え|を前に|を待つ|の直前|が始まる前|が開く前)", text):
         from zoneinfo import ZoneInfo
         from .common import now_utc as _now
         ny = _now().astimezone(ZoneInfo("America/New_York"))

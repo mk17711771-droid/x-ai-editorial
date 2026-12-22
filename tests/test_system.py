@@ -4517,3 +4517,21 @@ def test_overview_compares_hip3_oi_with_btc_and_eth(monkeypatch):
     ov = next(f for f in ch.collect() if f["key"] == "hl:market:overview")
     assert ov["fields"]["hip3_vs_btc_eth"] == "上回っている" and ov["fields"]["btc_eth_oi"] == "約45.0億ドル"
     assert ov["fields"]["hip3_oi_share"] == "47.6%" and "上回っている" in ov["summary"]
+
+
+def test_late_2300_rerun_does_not_say_before_us_open(monkeypatch):
+    """12/23 00:20 23時の枠の出し直しで「今夜の米国株の取引を前に、$SOXSの先物は…」と書いた（開場は23:30）。
+    「取引を前に」は「開場を前に」の形ではないのでチェックを通り、23時の枠は1行目を開場前の言い方で始めるよう求めていた。"""
+    from datetime import datetime, timezone
+    from aiedit import checks, pipeline, common
+    after_open = datetime(2026, 12, 22, 15, 20, tzinfo=timezone.utc)   # 日本時間 12/23 00:20（ニューヨーク 10:20）
+    before_open = datetime(2026, 12, 22, 14, 5, tzinfo=timezone.utc)   # 日本時間 23:05（ニューヨーク 9:05）
+    monkeypatch.setattr(common, "now_utc", lambda: after_open)
+    text = "今夜の米国株の取引を前に、$SOXSの先物はなぜ24時間で+13.10%まで急騰しているのか？"
+    assert any("オープン前" in e for e in checks.check_text(text, "hl:xyz:SOXS:big_move", "short"))
+    slot = {"id": "2300"}
+    plain = "$SOXSの先物はなぜ24時間で+13.10%まで急騰しているのか？"
+    assert pipeline.us_open_lead_errors(slot, "hl:xyz:SOXS:big_move", plain, now=after_open) == []
+    assert pipeline.us_open_lead_errors(slot, "hl:xyz:SOXS:big_move", plain, now=before_open)
+    monkeypatch.setattr(common, "now_utc", lambda: before_open)
+    assert not any("オープン前" in e for e in checks.check_text(text, "hl:xyz:SOXS:big_move", "short"))

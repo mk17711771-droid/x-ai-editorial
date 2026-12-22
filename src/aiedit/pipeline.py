@@ -1009,6 +1009,12 @@ def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | N
         return []
     if US_OPEN_LEAD.search(text.split("\n")[0]):
         return []
+    # 出し直しなどで米国株の取引が始まった後（ニューヨーク9:30以降）は求めない。「開場を前に」が誤りになる
+    # （12/23 00:20 23時の枠の出し直しで「今夜の米国株の取引を前に」と書いた。開場は23:30）
+    from zoneinfo import ZoneInfo
+    ny = now.astimezone(ZoneInfo("America/New_York"))
+    if (ny.hour, ny.minute) >= (9, 30) or ny.hour < 4:
+        return []
     return ["平日23時の枠は、1行目を「今夜の米国株の開場を前に、」のように今夜の取引開始につなげて始める"
             "（この入り方の1行目は中央値176、そうでないと64）"]
 
