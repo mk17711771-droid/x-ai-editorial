@@ -1,0 +1,153 @@
+{
+  "id": "20261222-2300-1",
+  "slot_key": "20261222-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-22T14:00:46.897206+00:00",
+  "text": "今夜の米国株、TSMC（$TSM）の建玉が24時間で+30.8%も急増してる。\n\n価格が-5.02%と沈む中で建玉が約1,611万ドルまで膨らむのは、明らかに売りが先行してる証拠だな。\n米国の11月の個人消費支出（PCE）物価指数の発表は日本時間12/23(水)午後10時30分。",
+  "template": "今夜の米国株、TSMC（${{f19.symbol}}）の建玉が24時間で{{f19.oi_change_pct}}も急増してる。\n\n価格が{{f19.change_pct}}と沈む中で建玉が{{f19.oi}}まで膨らむのは、明らかに売りが先行してる証拠だな。\n{{f5.headline}}。\n発表を前に、先物市場ではかなり強気なポジション構築が進んでるっぽい。\n${{f27.symbol}}も{{f27.change_pct}}と軟調だし、半導体全体の需給のねじれを注視したい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:TSM:oi_change",
+  "angle": "価格が-5.02%と大きく動き直したTSMC（$TSM）を主役に、建玉の急増（+30.8%）から開場前の需給の激変を伝える切り口。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 19,
+    "insight": 19
+  },
+  "total": 97,
+  "fact_ids": [
+    "f19",
+    "f27",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:TSM:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+30.8%: TSM（HIP-3株式等先物） 24時間騰落率-5.02%, 価格342.31, 建玉16114156USD, 24時間出来高6696273USD, 資金調達率(年率)+20.2%",
+      "fields": {
+        "coin": "TSM",
+        "symbol": "TSM",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$342.31",
+        "change_pct": "-5.02%",
+        "oi": "約1,611万ドル",
+        "volume": "約670万ドル",
+        "funding_annual": "+20.2%",
+        "asof": "日本時間12/22(火) 22:58時点",
+        "asof_short": "22:58時点",
+        "oi_change_pct": "+30.8%"
+      },
+      "raw": {
+        "mark": 342.31,
+        "change_pct": -5.022,
+        "oi_usd": 16114156,
+        "vol_usd": 6696273,
+        "funding_annual_pct": 20.17,
+        "oi_change_pct": 30.8
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:TSM",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:TSM"
+      },
+      "asof": "2026-12-22T13:58:30.419251+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-6.36%, 価格134.22, 建玉348492500USD, 24時間出来高195755287USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$134.22",
+        "change_pct": "-6.36%",
+        "oi": "約3.5億ドル",
+        "volume": "約2.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/22(火) 22:58時点",
+        "asof_short": "22:58時点",
+        "oi_change_pct": "-12.5%"
+      },
+      "raw": {
+        "mark": 134.22,
+        "change_pct": -6.362,
+        "oi_usd": 348492500,
+        "vol_usd": 195755287,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -12.48
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-22T13:58:30.419490+00:00",
+      "confidence": "confirmed",
+      "id": "f27"
+    },
+    {
+      "key": "event:us-pce-2026-11",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-22T13:58:30.419782+00:00",
+      "expires_at": "2026-12-23T22:30:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "米国の11月の個人消費支出（PCE）物価指数の発表が日本時間12/23(水)午後10時30分に予定されている（FRBが一番重視する物価の統計。7〜9月期のGDP確報も同じ時刻に出る）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米国の11月の個人消費支出（PCE）物価指数の発表は日本時間12/23(水)午後10時30分",
+        "what": "米国の11月の個人消費支出（PCE）物価指数の発表が日本時間12/23(水)午後10時30分に予定されている（FRBが一番重視する物価の統計。7〜9月期のGDP確報も同じ時刻に出る）",
+        "event": "米国の11月の個人消費支出（PCE）物価指数の発表",
+        "when": "日本時間12/23(水)午後10時30分",
+        "status": "予定（結果は未発表）",
+        "who": "米商務省経済分析局（BEA）"
+      },
+      "raw": {},
+      "source": {
+        "name": "BEA（公式の発表予定）",
+        "url": "https://www.bea.gov/news/schedule/full"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:TSM"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "BEA（公式の発表予定）",
+      "url": "https://www.bea.gov/news/schedule/full"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2135375227274273203",
+  "posted_at": "2026-12-22T14:01:42.399578+00:00"
+}
