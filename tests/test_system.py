@@ -4464,3 +4464,23 @@ def test_mrbeast_principles_are_built_in(monkeypatch):
     assert "予想を外す数字" in read("prompts/note_article.md") and "一番大きな差を見せて終える" in read("prompts/note_article.md")
     assert "見たことのない切り口" in read("prompts/editor.md") and "outlier" in read("prompts/trends.md")
     assert "outliers_30d" in read("prompts/learn.md") and "紫の牛" in read("config/buzz_patterns.md")
+
+
+def test_watch_points_and_long_post_listing_material_are_not_rejected():
+    """12/22 20:30 の長文が2回の起動で全案破棄され、枠が出なかった。誤検知だった2つ:
+    ①【次に見るポイント】の「② 建玉が急減するタイミング」「減少に転じるか」を、起きた変化（建玉が減った・急減）と判定した。
+    「建玉は減っていない」（プラスと合っている）も「減った」と判定した。
+    ②長文の材料に最近の上場の速報が入っているだけで、1行目（長文の主役）を「上場の速報の1行目に別の銘柄」と判定した。"""
+    from aiedit import checks
+    facts = {"f47": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "SP500", "oi": "約3億ドル", "oi_change_pct": "+4.1%",
+                                                                       "change_pct": "-0.40%"}},
+             "f40": {"kind": "news", "category": "breaking_news",
+                     "fields": {"headline": "Hyperliquid、新市場AMECの無期限先物を上場", "source": "x", "time": "16:08"}}}
+    long_ = ("S&P500の先物はなぜ建玉が{{f47.oi}}まで積み上がっているのか？\n建玉は24時間で{{f47.oi_change_pct}}。\n"
+             "価格は{{f47.change_pct}}なのに、建玉は減っていない。\n【次に見るポイント】\n① 「{{f40.headline}}」の後の出来高\n"
+             "② 建玉{{f47.oi}}が急減するタイミング\n③ 建玉が減少に転じるかどうか")
+    errs = checks.check_template(long_, facts)
+    assert not any("減った" in e or "急増・急減" in e or "上場の速報の1行目" in e for e in errs), errs
+    # 起きた変化として書けば、今までどおり止める
+    assert any("減った" in e for e in checks.check_template("建玉は24時間で{{f47.oi_change_pct}}と減った。", facts))
+    assert any("急増・急減" in e for e in checks.check_template("建玉が{{f47.oi_change_pct}}と急減した。", facts))

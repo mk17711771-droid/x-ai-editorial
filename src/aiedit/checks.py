@@ -637,11 +637,16 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             except ValueError:
                 pass
     if oi_vals:
-        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(拡大|増加|膨らん|膨れ|急増|積み上が|膨張|伸び)", plain) and max(oi_vals) <= 0:
+        # これから見る点（「建玉が減少に転じるタイミング」「急減するか」「〜の有無」）は、起きた変化の主張ではないので除く
+        # （12/22 20:30 の長文: 【次に見るポイント】の「② 建玉{{oi}}が急減するタイミング」で、15案がこの判定で破棄され枠が出なかった）
+        said = _past_change_text(plain)
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(拡大|増加|膨らん|膨れ|急増|積み上が|膨張|伸び)", said) and max(oi_vals) <= 0:
             errors.append("建玉が「増えた」と書いているが、建玉の24時間変化はマイナス")
-        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(減少|縮小|急減|減っ|しぼ|萎)", plain) and min(oi_vals) >= 0:
+        # 「減っていない」は増えた（プラス）と合っている
+        said_dec = re.sub(r"(減っ|減少し|縮小し|しぼん|萎ん)てい?な[いく]|(減少|縮小)(せず|しな)", "", said)
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(減少|縮小|急減|減っ|しぼ|萎)", said_dec) and min(oi_vals) >= 0:
             errors.append("建玉が「減った」と書いているが、建玉の24時間変化はプラス")
-        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(急増|急拡大|膨れ上が|爆増|急減)", plain) and max(abs(v) for v in oi_vals) < 10:
+        if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(急増|急拡大|膨れ上が|爆増|急減)", said) and max(abs(v) for v in oi_vals) < 10:
             errors.append("建玉の24時間変化が10%未満なのに「急増・急減」と書いている")
     # 1銘柄の資金調達率を「HIP-3の基準値・平常の水準」として書かない（12/12 20:42「HIP-3の基準値（年率{{SOXLの資金調達率}}前後）」）
     # ただし、その値が本当に基準値の近く（HIP-3 +5.5%・通常 +11.0% の±1.0）なら事実なので通す（指示書にも基準値の説明がある。12/12 21:23 の出し直しで4案が破棄された）
@@ -719,7 +724,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         parties = {str((g.get("fields") or {}).get("coin", "")).upper().split(":")[-1] for g in facts.values()
                    if g.get("category") == "news_party"}
         first_line = template.strip().split("\n")[0]
-        for gid, gfld in PLACEHOLDER.findall(first_line):
+        # 上場のニュースが投稿の主役（材料の1つ目＝速報枠）のときだけ。長文の材料に最近の上場の速報が入っているだけなら、
+        # 1行目は長文の主役でよい（12/22 20:30 の長文で、SP500・SOXLの1行目がこのチェックで破棄され、枠が出なかった）
+        main_is_news = next(iter(facts), None) == fid
+        for gid, gfld in (PLACEHOLDER.findall(first_line) if main_is_news else []):
             g = facts.get(gid) or {}
             gsym = str((g.get("fields") or {}).get("coin") or (g.get("fields") or {}).get("symbol") or "").upper().split(":")[-1]
             if gfld in ("change_pct", "oi", "volume", "funding_annual", "oi_change_pct", "price") and g.get("kind") in ("hl", "stock") \
@@ -1470,6 +1478,20 @@ def max_similarity(text: str) -> tuple[float, str]:
         if s > best:
             best, best_text = s, prev
     return best, best_text
+
+
+FUTURE_WATCH = re.compile(r"転じ|タイミング|局面|かどうか|の有無|すれば|したら|しないか|するか|していくか|による|次第|"
+                          r"(減少|縮小|急減|増加|拡大|急増)(する|し始め|が始ま|が起き|が続くか|に向か)|(減る|増える)(か|と|の|前|まで)")
+
+
+def _past_change_text(plain: str) -> str:
+    """起きた変化を言っている文だけを残す。これから見る点（「①」〜の行・「〜するタイミング」「〜するか」）を除く。"""
+    keep = []
+    for line in plain.split("\n"):
+        if re.match(r"\s*[①②③④⑤]", line):
+            continue
+        keep.append("。".join(sen for sen in line.split("。") if not FUTURE_WATCH.search(sen)))
+    return "\n".join(keep)
 
 
 def _norm_headline(s: str) -> str:
