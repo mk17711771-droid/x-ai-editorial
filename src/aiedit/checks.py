@@ -713,6 +713,19 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if f_.get("category") != "breaking_news" or not re.search(listing_verbs, head) or \
                 not (literal or f"{{{{{fid}.headline}}}}" in template.replace(" ", "")):
             continue
+        # 1行目に、上場した銘柄でも見出しにある銘柄でもない銘柄の数字を置かない（ニュースが3行目に埋もれる）。
+        # 12/22 16:50「エヌビディア（$NVDA）が16:49時点で-6.20%。…その裏で「Hyperliquid、アドバンテスト…を上場」」、
+        # 11/19 14:10「パロアルト…が上場した裏で、NVDAのHIP-3先物は-3.50%」。上場の速報で別の銘柄の数字を並べた投稿は 中央値38、上場した銘柄だけ 94.5
+        parties = {str((g.get("fields") or {}).get("coin", "")).upper().split(":")[-1] for g in facts.values()
+                   if g.get("category") == "news_party"}
+        first_line = template.strip().split("\n")[0]
+        for gid, gfld in PLACEHOLDER.findall(first_line):
+            g = facts.get(gid) or {}
+            gsym = str((g.get("fields") or {}).get("coin") or (g.get("fields") or {}).get("symbol") or "").upper().split(":")[-1]
+            if gfld in ("change_pct", "oi", "volume", "funding_annual", "oi_change_pct", "price") and g.get("kind") in ("hl", "stock") \
+                    and g.get("category") not in ("news_party", "breaking_news") and gsym and gsym not in parties and gsym not in head.upper():
+                errors.append("上場の速報の1行目に、上場した銘柄ではない銘柄の数字を置いている（ニュースが埋もれる）。1行目は上場のニュースか、上場した銘柄の価格で書く")
+                break
         if re.search(r"(どんどん|続々|次々|着々)と?[^。\n]{0,15}(増え|広が|拡大|追加|上場)|(拡大|増加)(が|の)?(加速|目立|続)|"
                      r"ラインナップ(が|の)?(拡大|充実)|広がってきた|増えていく|(追加|上場)(の)?ペース", plain0):
             errors.append("上場の速報で「どんどん増えていく・拡大が加速」と書いているが、銘柄の数の材料はない。今回の1銘柄のことだけを書く")

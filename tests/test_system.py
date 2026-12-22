@@ -4409,3 +4409,22 @@ def test_own_trading_intent_is_banned():
     for t in ("出来高がついてきた時の歪みを狙っていきたい。", "ここはロングしたいところ。", "押し目で仕込みたい。"):
         assert any("禁止表現" in e for e in checks.check_text(t, "news:x"))
     assert not any("禁止表現" in e for e in checks.check_text("出来高がついてきたら、資金調達率の偏りがどう動くかを見たい。", "news:x"))
+
+
+def test_listing_news_first_line_is_not_another_symbols_move():
+    """12/22 16:50 アドバンテストの上場の速報「エヌビディア（$NVDA）が16:49時点で-6.20%。…その裏で「Hyperliquid、アドバンテスト…を上場」」:
+    1行目が別の銘柄の値動きで、ニュースが3行目に埋もれた（上場の速報で別の銘柄の数字を並べた投稿は中央値38、上場した銘柄だけは94.5）。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "news", "category": "breaking_news", "key": "news:hyperliquid-lists-advantest-perp",
+                    "fields": {"headline": "Hyperliquid、アドバンテスト（xyz:ADVANTEST）の無期限先物を上場"}},
+             "f2": {"kind": "hl", "category": "news_party", "fields": {"coin": "ADVANTEST", "price": "$71.20", "asof_short": "16:49時点"}},
+             "f18": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "NVDA", "symbol": "NVDA", "change_pct": "-6.20%",
+                                                                      "asof_short": "16:49時点"}}}
+    msg = "上場した銘柄ではない銘柄の数字"
+    bad = "${{f18.symbol}}が{{f18.asof_short}}で{{f18.change_pct}}。\nその裏で「{{f1.headline}}」が確認された。"
+    assert any(msg in e for e in checks.check_template(bad, facts))
+    ok = "{{f1.headline}}。\n{{f2.asof_short}}の価格は{{f2.price}}。同じ時間、エヌビディアの先物は{{f18.change_pct}}。"
+    assert not any(msg in e for e in checks.check_template(ok, facts))
+    # 見出しにある銘柄（レバレッジ型ETFの元の銘柄など）の数字はよい
+    facts["f1"]["fields"]["headline"] = "Hyperliquid、NVDA の2倍ETF（NVDL）の無期限先物を追加"
+    assert not any(msg in e for e in checks.check_template("${{f18.symbol}}は{{f18.change_pct}}。\n{{f1.headline}}。", facts))
