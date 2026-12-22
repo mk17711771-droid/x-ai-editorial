@@ -264,12 +264,17 @@ def collect() -> list[dict]:
     hip3_prev = sum(prev_oi.get(m["coin"], 0) for m in markets if m["dex"])
     covered = sum(m["oi_usd"] for m in markets if m["dex"] and m["coin"] in prev_oi)
     hip3_ch = (covered / hip3_prev - 1) * 100 if hip3_prev > 1e7 else None  # 24時間前にもあった市場だけで比べる
+    # 株式・商品（HIP-3）の建玉と、BTC・ETHの建玉の合計を比べる（12/22 23:26「株式・金・原油の建玉合計がBTCとETHの合算を超える」の報道。
+    # 報道の数字は使えないので、自分のデータで「上回っている・下回っている」を言えるようにする）
+    btc_eth_oi = sum(m["oi_usd"] for m in markets if not m["dex"] and m["coin"] in ("BTC", "ETH"))
     asof = now_utc()
     facts.append({
         "key": "hl:market:overview",
         "kind": "hl",
         "category": "overview",
-        "summary": f"Hyperliquid全体: 建玉合計{total_oi:.0f}USD, 24時間出来高合計{total_vol:.0f}USD, うちHIP-3市場{hip3_vol:.0f}USD, 上場銘柄数{len(markets)}",
+        "summary": (f"Hyperliquid全体: 建玉合計{total_oi:.0f}USD, 24時間出来高合計{total_vol:.0f}USD, うちHIP-3市場{hip3_vol:.0f}USD, 上場銘柄数{len(markets)}。"
+                    f"株式・商品（HIP-3）の建玉{hip3_oi:.0f}USDは、BTCとETHの建玉の合計{btc_eth_oi:.0f}USDを"
+                    f"{'上回っている' if hip3_oi > btc_eth_oi else '下回っている'}"),
         "fields": {
             "total_oi": fmt.usd_amount_ja(total_oi),
             "total_volume": fmt.usd_amount_ja(total_vol),
@@ -278,10 +283,14 @@ def collect() -> list[dict]:
             "hip3_volume_share": fmt.pct(hip3_vol / total_vol * 100, 1).lstrip("+") if total_vol else "0.0%",
             "hip3_oi": fmt.usd_amount_ja(hip3_oi),
             **({"hip3_oi_change_pct": fmt.pct(hip3_ch, 1)} if hip3_ch is not None else {}),
+            **({"btc_eth_oi": fmt.usd_amount_ja(btc_eth_oi),
+                "hip3_vs_btc_eth": "上回っている" if hip3_oi > btc_eth_oi else "下回っている",
+                "hip3_oi_share": fmt.pct(hip3_oi / total_oi * 100, 1).lstrip("+")} if btc_eth_oi and total_oi else {}),
             "asof": f"日本時間{fmt_jst(asof)}時点",
         },
         "raw": {"total_oi": round(total_oi), "total_vol": round(total_vol), "hip3_vol": round(hip3_vol),
-                "hip3_oi": round(hip3_oi), **({"hip3_oi_change_pct": round(hip3_ch, 2)} if hip3_ch is not None else {})},
+                "hip3_oi": round(hip3_oi), "btc_eth_oi": round(btc_eth_oi),
+                **({"hip3_oi_change_pct": round(hip3_ch, 2)} if hip3_ch is not None else {})},
         "refresh": None,
         "source": {"name": SOURCE_NAME, "url": "https://app.hyperliquid.xyz/trade"},
         "asof": asof.isoformat(),

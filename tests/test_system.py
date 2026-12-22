@@ -4504,3 +4504,16 @@ def test_same_non_price_angle_waits_even_if_price_moved_again_and_obvious_proof_
     assert any("明らかに" in e for e in checks.check_template(bad, facts))
     ok = "価格が{{f19.change_pct}}と沈む中で、建玉は24時間で{{f19.oi_change_pct}}増えて{{f19.oi}}。新しい売りが入ったとも読める。"
     assert not any("明らかに" in e for e in checks.check_template(ok, facts))
+
+
+def test_overview_compares_hip3_oi_with_btc_and_eth(monkeypatch):
+    """12/22 23:26「株式・金・原油の建玉合計がBTCとETHの合算を超える」の報道（1社だけで裏取りできず）。報道の数字は使えないので、
+    自分のデータで株式・商品（HIP-3）の建玉とBTC・ETHの建玉の合計を比べられるようにする。"""
+    from aiedit import collect_hyperliquid as ch
+    mk = lambda coin, dex, oi: {"coin": coin, "dex": dex, "mark": 1.0, "change_pct": 0.1, "oi_usd": oi, "vol_usd": 1e8,  # noqa: E731
+                                "funding_annual_pct": 5.0}
+    monkeypatch.setattr(ch, "fetch_markets", lambda: [mk("BTC", "", 3e9), mk("ETH", "", 1.5e9), mk("xyz:NVDA", "xyz", 3e9),
+                                                     mk("xyz:GOLD", "xyz", 2e9), mk("HYPE", "", 1e9)])
+    ov = next(f for f in ch.collect() if f["key"] == "hl:market:overview")
+    assert ov["fields"]["hip3_vs_btc_eth"] == "上回っている" and ov["fields"]["btc_eth_oi"] == "約45.0億ドル"
+    assert ov["fields"]["hip3_oi_share"] == "47.6%" and "上回っている" in ov["summary"]
