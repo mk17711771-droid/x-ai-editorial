@@ -4381,7 +4381,9 @@ def test_listing_news_does_not_repeat_headline_or_claim_trend():
     bad = ("{{f25.market}}にテンセント（${{f25.coin}}）が追加されたな。\n{{f1.headline}}。\n"
            "{{f25.asof_short}}の基準価格は{{f25.price}}。\nオンチェーンで扱える株式Perpがどんどん増えていく。")
     errs = checks.check_template(bad, facts)
-    assert any(rep in e for e in errs) and any(trend in e for e in errs)
+    # 見出しの繰り返しは破棄しない（熱い速報が出なくなる。12/22 イビデンは18案すべて破棄）。書き手への指示で防ぐ
+    assert not any(rep in e for e in errs) and any(trend in e for e in errs)
+    assert "見出し（{{fN.headline}}）を1回だけ書く" in open("prompts/writer.md", encoding="utf-8").read()
     ok = "{{f1.headline}}。\n中国のネット大手の株価に、24時間いつでも賭けられる先物。\n{{f25.asof_short}}の価格は{{f25.price}}。"
     errs = checks.check_template(ok, facts)
     assert not any(rep in e for e in errs) and not any(trend in e for e in errs)
@@ -4390,15 +4392,11 @@ def test_listing_news_does_not_repeat_headline_or_claim_trend():
     facts["f25"]["fields"]["coin"] = "IBIDEN"
     ok2 = "{{f1.headline}}\n\n日本株関連の{{f25.market}}として追加されたイビデン（${{f25.coin}}）の価格は{{f25.asof_short}}で{{f25.price}}となっている。"
     assert not any(rep in e for e in checks.check_template(ok2, facts))
-    bad2 = "【速報】{{f1.headline}}\n\n{{f25.market}}の${{f25.coin}}がメインネットに登場。\n価格は{{f25.price}}。"
-    assert any(rep in e for e in checks.check_template(bad2, facts))
     assert any(trend in e for e in checks.check_template("{{f1.headline}}\n個別株の無期限先物の追加ペースが早いな。", facts))
     # 12/22 14:13 見出しを差し込みでなく文字のまま書いた案は「使っている」。文字のままでも繰り返しは止める
     head = "【速報】Hyperliquid、新市場「xyz:IBIDEN」の無期限先物を上場。"
     lit_ok = head + "\n\n{{f25.market}}として追加されたイビデン（${{f25.coin}}）の価格は{{f25.price}}（{{f25.asof_short}}）。"
     assert not checks.news_fact_missing(lit_ok, facts) and not any(rep in e for e in checks.check_template(lit_ok, facts))
-    lit_bad = "${{f25.coin}}の無期限先物がHyperliquidで新しく取引できるようになった。\n\n" + head
-    assert any(rep in e for e in checks.check_template(lit_bad, facts))
     assert checks.news_fact_missing("イビデンの先物の価格は{{f25.price}}。", facts)
     # 上場でない見出し（ハッキングなど）は対象外
     facts["f1"]["fields"]["headline"] = "取引所Xで約50億円の流出"

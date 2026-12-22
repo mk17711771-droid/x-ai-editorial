@@ -701,10 +701,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 not any("oi" in fld or "flow" in fld or "inflow" in fld for _, fld in sen_facts):
             errors.append("株価の上げ下げを、資金の流れ（還流・流入）の根拠にしている。株価からは資金の行き先はわからない。値動きは値動きとして書く")
             break
-    # 上場の速報: 見出しと同じこと（◯◯が追加・上場）を別の行でもう一度書かない。読み手には同じ文が2回に見える。
-    # 数（何銘柄になったか）の材料はないので「どんどん増えていく・拡大が加速」のような傾向も書かない
-    # （12/22 11:50「株式先物（HIP-3）にテンセント（$TENCENT）が追加されたな。／Hyperliquid、テンセント（TENCENT）の無期限先物を上場。
-    #  …オンチェーンで扱える株式Perpがどんどん増えていく」。破棄された2案も同じ形。12/21 22:35 NU「銘柄拡大が加速」）
+    # 上場の速報: 銘柄の数（何銘柄になったか）の材料はないので「どんどん増えていく・拡大が加速」のような傾向は書かない
+    # （12/22 11:50 テンセント「オンチェーンで扱える株式Perpがどんどん増えていく」。12/21 22:35 NU「銘柄拡大が加速」）。
+    # 見出しと同じこと（◯◯が上場した）を別の行で言い直すのは文章の質の問題で、数字の誤りではないので破棄しない。
+    # 12/22 イビデンの上場の速報で、繰り返しを破棄にしたら3回の出し直しで18案すべて破棄され、速報が出なかった → 書き手への指示（writer.md）で防ぐ
     listing_verbs = r"上場|追加|取引開始|取引が始ま|取引可能|取引できる|登場|ローンチ"
     plain_n = _norm_headline(template)
     for fid, f_ in facts.items():
@@ -713,22 +713,6 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if f_.get("category") != "breaking_news" or not re.search(listing_verbs, head) or \
                 not (literal or f"{{{{{fid}.headline}}}}" in template.replace(" ", "")):
             continue
-        names = set(re.findall(r"[ァ-ヴー]{3,}", head)) | {w for w in re.findall(r"[A-Z][A-Z0-9]{2,}", head) if w not in ("HIP", "XYZ")}
-
-        def _render(line: str) -> str:
-            return PLACEHOLDER.sub(lambda m: str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), "")), line)
-        # 文の結び（述語）が「上場・追加・登場」の文だけを繰り返しとみる。「追加されたイビデン（$IBIDEN）の価格は$35.99」のように
-        # 価格などを伝える文の飾りに使うのはよい（12/22 13:58 イビデンの上場の速報で、この形まで止めて6案すべて破棄→速報が出なかった）
-        repeated = False
-        for line in template.split("\n"):
-            if f"{fid}.headline" in line.replace(" ", "") or (literal and _norm_headline(head) in _norm_headline(line)):
-                continue
-            for sen in re.split(r"(?<=[。！!？?])", _render(line)):
-                sen = sen.strip().rstrip("。！!？?")
-                if any(n in sen for n in names) and re.search(rf"({listing_verbs})[^、。\n]{{0,8}}$", sen):
-                    repeated = True
-        if repeated:
-            errors.append("速報の見出しと同じこと（◯◯が上場・追加）を別の行でもう一度書いている。見出しは1回だけにして、残りの行は数字や中身（何が取引できるか・価格）に使う")
         if re.search(r"(どんどん|続々|次々|着々)と?[^。\n]{0,15}(増え|広が|拡大|追加|上場)|(拡大|増加)(が|の)?(加速|目立|続)|"
                      r"ラインナップ(が|の)?(拡大|充実)|広がってきた|増えていく|(追加|上場)(の)?ペース", plain0):
             errors.append("上場の速報で「どんどん増えていく・拡大が加速」と書いているが、銘柄の数の材料はない。今回の1銘柄のことだけを書く")
