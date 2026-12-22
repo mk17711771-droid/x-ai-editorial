@@ -4428,3 +4428,39 @@ def test_listing_news_first_line_is_not_another_symbols_move():
     # 見出しにある銘柄（レバレッジ型ETFの元の銘柄など）の数字はよい
     facts["f1"]["fields"]["headline"] = "Hyperliquid、NVDA の2倍ETF（NVDL）の無期限先物を追加"
     assert not any(msg in e for e in checks.check_template("${{f18.symbol}}は{{f18.change_pct}}。\n{{f1.headline}}。", facts))
+
+
+def test_mrbeast_principles_are_built_in(monkeypatch):
+    """12/22 管理者が共有した MrBeast「すべてをバズらせる方法」から取り入れた仕組み（文章は真似しない）:
+    ①図の右上に1行目の主役の数字を一番大きく（最初の映像）②同ジャンルは「ふだんより伸びた外れ値」の順
+    ③自分の投稿の外れ値（30日の中央値の2倍以上）を分析に渡す ④直近の切り口を編集長に渡す（紫の牛）⑤指示書の構成。"""
+    from aiedit import charts, sources, learn, pipeline, store
+    fact = {"id": "f2", "fields": {"coin": "SOXL", "funding_annual": "-380.0%", "oi_change_pct": "+12.4%"}}
+    assert charts.chart_focus({"template": "${{f2.symbol}}の資金調達率が{{f2.funding_annual}}なのはなぜ？\n…"}, fact) == "funding_annual"
+    assert charts.chart_focus({"template": "${{f2.symbol}}の建玉が24時間で{{f2.oi_change_pct}}\n…"}, fact) == "oi_change_pct"
+    assert charts.chart_focus({"template": "${{f2.symbol}}が{{f2.change_pct}}\n資金調達率は{{f2.funding_annual}}"}, fact) is None
+    # 大きなアカウントの普通の投稿より、小さなアカウントのふだんより伸びた投稿を先に
+    big = {"author_followers": 500_000, "likes": 300, "reposts": 10, "bookmarks": 10}
+    small = {"author_followers": 3_000, "likes": 120, "reposts": 20, "bookmarks": 30}
+    assert sources.outlier_ratio(small) > sources.outlier_ratio(big)
+    assert sources.outlier_ratio({"author_followers": 10, "likes": 3}) == 0.0
+    # 自分の投稿の外れ値
+    from aiedit.common import JST, now_utc
+    today = now_utc().astimezone(JST).strftime("%Y-%m-%d")
+    rows = [{"text": f"投稿{i}\n本文", "impressions": v, "format": "short", "hour": 10, "posted_at_jst": f"{today} 10:00",
+             "topic_key": "hl:xyz:SOXL:oi_change", "profile_clicks": 0} for i, v in enumerate([80, 90, 100, 85, 95, 400])]
+    o = learn.outliers(rows)
+    assert [r["impressions"] for r in o["outliers"]] == [400] and o["outliers"][0]["first_line"] == "投稿5"
+    # 直近の切り口
+    posts = [{"posted_at_jst": "2026-12-22 08:00", "topic_key": "hl:xyz:XYZ100:funding_extreme", "text": "1行目A\n2"},
+             {"posted_at_jst": "2026-12-22 10:40", "topic_key": "news:x", "text": "1行目B"},
+             {"posted_at_jst": "2026-12-22 11:00", "topic_key": "hl:BTC:big_move", "text": "消した", "deleted": "2026-12-22"}]
+    monkeypatch.setattr(store, "posts", lambda *a, **k: posts)
+    lines = pipeline.recent_angle_lines()
+    assert lines.splitlines()[0].endswith("速報｜1行目B") and "funding_extreme｜1行目A" in lines and "消した" not in lines
+    # 指示書
+    read = lambda p: open(p, encoding="utf-8").read()
+    assert "2〜3行目までに必ず見せる" in read("prompts/writer_long.md") and "予想を外す数字" in read("prompts/writer_long.md")
+    assert "予想を外す数字" in read("prompts/note_article.md") and "一番大きな差を見せて終える" in read("prompts/note_article.md")
+    assert "見たことのない切り口" in read("prompts/editor.md") and "outlier" in read("prompts/trends.md")
+    assert "outliers_30d" in read("prompts/learn.md") and "紫の牛" in read("config/buzz_patterns.md")

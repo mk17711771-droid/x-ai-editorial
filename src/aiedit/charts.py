@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import io
+import re
 from datetime import datetime, timedelta, timezone
 
 import matplotlib
@@ -70,13 +71,31 @@ def _to_png(fig) -> bytes:
     return buf.getvalue()
 
 
-def hl_price_chart(fact: dict, candles: list[dict]) -> bytes:
-    """Hyperliquid銘柄の価格（7日・1時間足）と出来高、主要指標のカード。"""
+# 図の右上に大きく出す数字（投稿の1行目の主役の数字）。タイムラインで最初に目に入るのは図なので、
+# 1行目で約束した数字を図でも一番大きく見せる（12/22 管理者が共有した MrBeast の「最初の映像とタイトルを先に決め、
+# 期待したものをすぐ見せる」から。それまでは主役が資金調達率・建玉の変化でも、図で一番大きいのは価格だった）
+FOCUS_LABELS = {"funding_annual": "資金調達率（年率）", "oi_change_pct": "建玉の24時間変化"}
+
+
+def chart_focus(draft: dict, fact: dict) -> str | None:
+    """下書きの1行目が、図の銘柄の資金調達率・建玉の変化を主役にしていれば、その項目名を返す（値動きなら None）。"""
+    first = str(draft.get("template") or "").strip().split("\n")[0]
+    fid = fact.get("id")
+    for field in FOCUS_LABELS:
+        if fid and re.search(r"\{\{\s*" + re.escape(str(fid)) + r"\." + field + r"\s*\}\}", first) and fact.get("fields", {}).get(field):
+            return field
+    return None
+
+
+def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) -> bytes:
+    """Hyperliquid銘柄の価格（7日・1時間足）と出来高、主要指標のカード。
+    focus（funding_annual / oi_change_pct）があれば、その数字を右上に一番大きく出す。"""
     raw = fact["raw"]
     name = fact["fields"]["coin"]
     hip3 = fact["refresh"].get("dex")
     change = raw["change_pct"]
     color = UP if change >= 0 else DOWN
+    focus_value = str(fact["fields"].get(focus, "")) if focus else ""
 
     times = [datetime.fromtimestamp(c["t"] / 1000, tz=timezone.utc).astimezone(JST) for c in candles]
     closes = [float(c["c"]) for c in candles]
@@ -85,8 +104,15 @@ def hl_price_chart(fact: dict, candles: list[dict]) -> bytes:
     fig = plt.figure(figsize=(16, 9), facecolor=BG)
     fig.text(0.04, 0.9, f"Hyperliquid  ・  {name}", color=TEXT, fontsize=30, fontweight="bold")
     fig.text(0.04, 0.852, "HIP-3 株式先物（無期限）" if hip3 else "無期限先物", color=MUTED, fontsize=16)
-    fig.text(0.96, 0.9, _price(raw["mark"]), color=TEXT, fontsize=30, fontweight="bold", ha="right")
-    fig.text(0.96, 0.852, f"24時間  {change:+.2f}%", color=color, fontsize=18, fontweight="bold", ha="right")
+    if focus_value:
+        fcolor = DOWN if focus_value.lstrip("年率").startswith("-") else UP
+        fig.text(0.96, 0.9, focus_value if focus_value.startswith("年率") or focus != "funding_annual" else f"年率 {focus_value}",
+                 color=fcolor, fontsize=34, fontweight="bold", ha="right")
+        fig.text(0.96, 0.852, f"{FOCUS_LABELS[focus]}  ・  価格 {_price(raw['mark'])}（24時間 {change:+.2f}%）",
+                 color=MUTED, fontsize=16, fontweight="bold", ha="right")
+    else:
+        fig.text(0.96, 0.9, _price(raw["mark"]), color=TEXT, fontsize=30, fontweight="bold", ha="right")
+        fig.text(0.96, 0.852, f"24時間  {change:+.2f}%", color=color, fontsize=18, fontweight="bold", ha="right")
 
     ax = fig.add_axes([0.06, 0.34, 0.9, 0.47], facecolor=BG)
     ax.plot(times, closes, color=color, linewidth=2.4)
@@ -116,9 +142,10 @@ def hl_price_chart(fact: dict, candles: list[dict]) -> bytes:
     w = 0.9 / len(stats)
     for i, (label, value) in enumerate(stats):
         x = 0.06 + i * w
+        hot = (focus == "funding_annual" and label.startswith("資金調達率"))
         fig.patches.append(matplotlib.patches.FancyBboxPatch(
             (x, 0.1), w - 0.015, 0.1, boxstyle="round,pad=0.004,rounding_size=0.01",
-            transform=fig.transFigure, facecolor=PANEL, edgecolor=GRID))
+            transform=fig.transFigure, facecolor=PANEL, edgecolor=(DOWN if hot else GRID), linewidth=(2.5 if hot else 1)))
         fig.text(x + 0.015, 0.165, label, color=MUTED, fontsize=12)
         fig.text(x + 0.015, 0.118, value, color=TEXT, fontsize=20, fontweight="bold")
 
@@ -265,7 +292,7 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
         candles = collect_hyperliquid.candles(main["refresh"]["coin"], end - timedelta(days=7), end)
         if len(candles) < 24:
             return None
-        return hl_price_chart(main, candles)
+        return hl_price_chart(main, candles, focus=chart_focus(draft, main))
     if all_facts:
         names = {f["fields"]["symbol"] for f in draft["facts"] if f["kind"] == "stock" and "symbol" in f["fields"]}
         return stock_change_chart(all_facts, highlight=names)

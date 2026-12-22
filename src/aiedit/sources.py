@@ -238,9 +238,26 @@ def x_search() -> list[dict]:
                 "bookmarks": m.get("bookmark_count", 0), "impressions": m.get("impression_count", 0),
             })
     if out:
-        out.sort(key=lambda x: x["likes"] + 2 * x["reposts"] + 2 * x["bookmarks"], reverse=True)
+        for x in out:
+            x["outlier"] = outlier_ratio(x)
+        out.sort(key=lambda x: x["outlier"], reverse=True)
         store.write_json(f"sources/x/{now_utc().astimezone(JST):%Y%m%d}.json", out)
     return out
+
+
+def _reaction(x: dict) -> float:
+    return x.get("likes", 0) + 2 * x.get("reposts", 0) + 2 * x.get("bookmarks", 0)
+
+
+def outlier_ratio(x: dict) -> float:
+    """その投稿が、アカウントの大きさの割にどれだけ伸びたか（フォロワー1000人あたりの反応）。
+    いいねの数そのままで並べると、フォロワーの多いアカウントの普通の投稿ばかりが上に来る。
+    12/22 管理者が共有した MrBeast の方法（平均10万回のチャンネルで100万回伸びた動画を探し、ほかと何が違うかを比べる）から、
+    「ふだんより伸びた外れ値」を先に見る。小さなアカウントの偶然を拾いすぎないよう、フォロワーは1000人を下限にし、反応10未満は0にする。"""
+    r = _reaction(x)
+    if r < 10:
+        return 0.0
+    return round(r / max(int(x.get("author_followers") or 0), 1000) * 1000, 1)
 
 
 def reference_accounts() -> int:
@@ -311,7 +328,16 @@ def reference_posts(days: int = 14, n: int = 6) -> list[dict]:
             except ValueError:
                 continue
             rows.append({**r, "author": a})
-    rows.sort(key=lambda r: r.get("likes", 0) + 3 * r.get("reposts", 0) + 3 * r.get("bookmarks", 0), reverse=True)
+    # そのアカウントのふだん（直近の投稿の反応の中央値）の何倍伸びたかで並べる（MrBeast の外れ値の考え方。12/22）
+    score = lambda r: r.get("likes", 0) + 3 * r.get("reposts", 0) + 3 * r.get("bookmarks", 0)
+    by_author: dict[str, list[float]] = {}
+    for r in rows:
+        by_author.setdefault(r["author"], []).append(score(r))
+    for r in rows:
+        vals = sorted(by_author[r["author"]])
+        med = vals[len(vals) // 2] if vals else 0
+        r["vs_usual"] = round(score(r) / med, 1) if med else 0.0
+    rows.sort(key=lambda r: (r["vs_usual"], score(r)), reverse=True)
     return rows[:n]
 
 
@@ -320,7 +346,7 @@ def reference_digest() -> str:
     rows = reference_posts()
     if not rows:
         return ""
-    lines = [f"- @{r['author']}（いいね{r.get('likes', 0)}・保存{r.get('bookmarks', 0)}・図{'あり' if r.get('has_media') else 'なし'}）: "
+    lines = [f"- @{r['author']}（ふだんの{r.get('vs_usual', 0)}倍・いいね{r.get('likes', 0)}・保存{r.get('bookmarks', 0)}・図{'あり' if r.get('has_media') else 'なし'}）: "
              + r["text"].replace("\n", " / ")[:220] for r in rows]
     return "\n".join(lines)
 
@@ -343,11 +369,13 @@ def trend_digest() -> str:
 
     mine = store.read_json("metrics_now.json", {}).get("posts", [])
     material = {
-        "x_top_posts": [{k: x.get(k) for k in ("author_followers", "text", "has_media", "likes", "reposts", "bookmarks")}
-                        for x in latest("x", 7)[:25]],
+        # ふだんより伸びた外れ値の順（フォロワー1000人あたりの反応。outlier）。古いファイルには outlier がないのでここで計算する
+        "x_top_posts": [{**{k: x.get(k) for k in ("author_followers", "text", "has_media", "likes", "reposts", "bookmarks")},
+                         "outlier": outlier_ratio(x)}
+                        for x in sorted(latest("x", 7), key=outlier_ratio, reverse=True)[:25]],
         "news_headlines": [n["title"] for n in latest("news", 2)][:40],
         # 管理者が選んだ参考アカウント（@yozawape など）の伸びた投稿。型だけを抜き出す
-        "reference_account_top_posts": [{k: x.get(k) for k in ("author", "text", "has_media", "likes", "reposts", "bookmarks")}
+        "reference_account_top_posts": [{k: x.get(k) for k in ("author", "text", "has_media", "likes", "reposts", "bookmarks", "vs_usual")}
                                         for x in reference_posts()],
     }
     # 自分の投稿は入れない（11/27 Xの検索が予算で止まっている間、trends.md が自分の投稿の型（【なぜ「歪み」なのか】など）の

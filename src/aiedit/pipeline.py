@@ -465,6 +465,10 @@ def run_editor(slot: dict, facts: list[dict], exclude: set[str] | None = None, m
     if exclude:
         user += ("\n\n# 選んではいけない話題（24時間以内に投稿済み。別の材料を主役にした候補を出す）\n"
                  + json.dumps(sorted(t for t in exclude if t), ensure_ascii=False))
+    recent_angles = recent_angle_lines()
+    if recent_angles:
+        user += ("\n\n# 直近の投稿の切り口（新しい順）。同じ切り口が続いていたら、同じ主役でも別の切り口を選ぶ"
+                 "（見慣れた切り口は素通りされる。12/22 MrBeast の「紫の牛」）\n" + recent_angles)
     watch = research.watch_summary()
     if watch:
         user += f"\n\n# 直近24時間の定点観測（流れの把握用。投稿の数字には使わない）\n{watch}"
@@ -602,6 +606,18 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
             tier += 0.5
         return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
     return sorted(cands, key=priority)
+
+
+def recent_angle_lines(n: int = 8) -> str:
+    """直近 n 件の投稿の時刻・切り口（topic_key の最後）・1行目。編集長が同じ切り口を続けないための材料。"""
+    rows = [p for p in store.posts() if not p.get("deleted")][-n:]
+    lines = []
+    for p in reversed(rows):
+        tk = str(p.get("topic_key") or "")
+        angle = "速報" if tk.startswith("news:") else (tk.split(":")[-1] if tk else "")
+        first = str(p.get("text") or "").strip().split("\n")[0][:50]
+        lines.append(f"- {str(p.get('posted_at_jst', ''))[5:]} {angle}｜{first}")
+    return "\n".join(lines)
 
 
 def recent_used_fact_keys(hours: float = 12) -> set[str]:

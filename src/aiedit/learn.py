@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 from statistics import median
 
 from . import line, llm, store
@@ -33,8 +34,25 @@ def dataset() -> list[dict]:
             "hour": int(p["posted_at_jst"][11:13]), "length": p.get("length"),
             "impressions": m.get("impressions", 0), "engagement_rate": round(_engagement(m), 4),
             "bookmarks": m.get("bookmarks", 0), "profile_clicks": m.get("profile_clicks"),
+            "posted_at_jst": p.get("posted_at_jst", ""), "topic_key": p.get("topic_key", ""),
         })
     return rows
+
+
+def outliers(rows: list[dict], days: int = 30, factor: float = 2.0) -> dict:
+    """直近 days 日の自分の投稿のうち、中央値の factor 倍以上伸びた「外れ値」と、中央値くらいの「ふだんの投稿」。
+    12/22 管理者が共有した MrBeast の方法（平均の何倍も伸びたものを探し、ほかと何が違うかを比べる）を、自分の投稿にも使う。"""
+    since = (now_utc().astimezone(JST) - timedelta(days=days)).strftime("%Y-%m-%d")
+    recent = [r for r in rows if r.get("posted_at_jst", "") >= since and r.get("impressions")]
+    if len(recent) < MIN_POSTS:
+        return {"median": None, "outliers": [], "typical": []}
+    med = median(r["impressions"] for r in recent)
+    pick = lambda r: {"x_median": round(r["impressions"] / med, 1), "impressions": r["impressions"],
+                      "profile_clicks": r.get("profile_clicks"), "format": r["format"], "hour": r["hour"],
+                      "topic_key": r.get("topic_key"), "first_line": r["text"].strip().split("\n")[0][:80]}
+    out = sorted((r for r in recent if r["impressions"] >= factor * med), key=lambda r: r["impressions"], reverse=True)
+    typical = sorted(recent, key=lambda r: abs(r["impressions"] - med))[:6]
+    return {"median": med, "outliers": [pick(r) for r in out[:8]], "typical": [pick(r) for r in typical]}
 
 
 def group_stats(rows: list[dict], key: str) -> dict:
@@ -60,6 +78,8 @@ def run(send_weekly_report: bool = False) -> dict:
         "stats": stats,
         "top5": [{k: r[k] for k in ("text", "impressions", "engagement_rate", "style", "format", "hour")} for r in ranked[:5]],
         "bottom5": [{k: r[k] for k in ("text", "impressions", "engagement_rate", "style", "format", "hour")} for r in ranked[-5:]] if len(ranked) > 5 else [],
+        # 自分の投稿の外れ値（30日の中央値の2倍以上）と、ふだんの投稿（中央値くらい）。何が違うかを比べる材料
+        "outliers_30d": outliers(rows),
         "followers": followers,
         "rejected_by_admin": [{"action": d["action"], "text": d["text"][:200]} for d in deleted],
         "rejected_by_checks": [{"errors": r["errors"], "style": r["style"]} for r in rejected],
