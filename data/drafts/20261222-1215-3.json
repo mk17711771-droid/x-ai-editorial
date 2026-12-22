@@ -1,0 +1,66 @@
+{
+  "id": "20261222-1215-3",
+  "slot_key": "20261222-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-22T03:54:08.078085+00:00",
+  "text": "S&P500（$SPY）はなぜ+0.56%の小幅な動きに留まっているのか？\n\n米国12/21終値の価格は$731.48で、前日終値の$727.39から大きく動いていない。\n高値$733.45と安値$728.35の幅も狭く、方向感が定まっていないな。",
+  "template": "S&P500（$SPY）はなぜ{{f2.change_pct}}の小幅な動きに留まっているのか？\n\n{{f2.asof}}の価格は{{f2.price}}で、前日終値の{{f2.prev_close}}から大きく動いていない。\n高値{{f2.high}}と安値{{f2.low}}の幅も狭く、方向感が定まっていないな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:SPY:quote",
+  "angle": "SPYはなぜ前日比+0.56%で推移しているのか？",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格731.48, 前日比+0.56%, 前日終値727.39, 高値733.445, 安値728.35",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$731.48",
+        "change_pct": "+0.56%",
+        "prev_close": "$727.39",
+        "high": "$733.45",
+        "low": "$728.35",
+        "asof": "米国12/21終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 731.48,
+        "change_pct": 0.562,
+        "prev_close": 727.39
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-22T03:53:29.412535+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

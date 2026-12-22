@@ -1,0 +1,74 @@
+{
+  "id": "20261222-1215-2",
+  "slot_key": "20261222-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-22T03:53:52.989482+00:00",
+  "text": "S&P500（$SP500）のHyperliquid上の株式先物、24時間で+0.54%の小幅な動き。\n\n価格は日本時間12/22(火) 12:53時点で$7,350、24時間出来高は約2.3億ドル。\n資金調達率は年率-2.6%で、大きな偏りもなく落ち着いた推移を見せているな。",
+  "template": "S&P500（${{f41.coin}}）のHyperliquid上の株式先物、24時間で{{f41.change_pct}}の小幅な動き。\n\n価格は{{f41.asof}}で{{f41.price}}、24時間出来高は{{f41.volume}}。\n資金調達率は年率{{f41.funding_annual}}で、大きな偏りもなく落ち着いた推移を見せているな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "S&P500の先物はなぜ24時間で+0.54%？",
+  "scores": {
+    "novelty": 17,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.54%, 価格7349.6, 建玉445139049USD, 24時間出来高234731516USD, 資金調達率(年率)-2.6%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,350",
+        "change_pct": "+0.54%",
+        "oi": "約4.5億ドル",
+        "volume": "約2.3億ドル",
+        "funding_annual": "-2.6%",
+        "asof": "日本時間12/22(火) 12:53時点",
+        "asof_short": "12:53時点",
+        "oi_change_pct": "-2.2%"
+      },
+      "raw": {
+        "mark": 7349.6,
+        "change_pct": 0.543,
+        "oi_usd": 445139049,
+        "vol_usd": 234731516,
+        "funding_annual_pct": -2.63,
+        "oi_change_pct": -2.23
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-22T03:53:36.293365+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
