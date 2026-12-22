@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-22T05:16:41.385721+00:00",
-  "at_jst": "12/22 14:16",
+  "at": "2026-12-22T05:27:32.297346+00:00",
+  "at_jst": "12/22 14:27",
   "departments": [
     {
       "id": "scout",
       "name": "情報収集部",
       "watcher": "鮮度の見張り",
       "status": "green",
-      "report": "市場の観測 7回・ニュース 94件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -8.18%・XYZ100 -0.49%・SP500 +0.42%",
+      "report": "市場の観測 7回・ニュース 94件を収集・一番通じる名前の動き（安全チェック済み・24時間）: SOXL -8.98%・XYZ100 -0.70%・SP500 +0.26%",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -16,27 +16,18 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "red",
-      "report": "今日の速報 1件（ネットに出てから投稿まで 平均6分）",
-      "findings": [
-        {
-          "level": "red",
-          "text": "速報の仕組みの異常: announced_not_posted",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-        }
-      ],
-      "red_since": "2026-12-22T14:16:41.166914+09:00",
-      "auto": [
-        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-      ]
+      "status": "green",
+      "report": "今日の速報 2件（ネットに出てから投稿まで 平均18分）",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 4件（主役: XYZ100・TSM・SOXL）・一番通じる主役 2件・チェックで破棄した案 64件",
+      "report": "今日の投稿 5件（主役: XYZ100・TSM・SOXL）・一番通じる主役 2件・チェックで破棄した案 73件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -46,7 +37,7 @@
       "name": "校閲部",
       "watcher": "品質の見張り",
       "status": "green",
-      "report": "削除 9件（7日）・今日見つけたミスを仕組みにした件数 4件",
+      "report": "削除 9件（7日）・今日見つけたミスを仕組みにした件数 5件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -56,7 +47,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 3/4件",
+      "report": "図つきの投稿 3/5件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -184,7 +175,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "green",
-      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 3件",
+      "report": "見張り 15人が点検・🔴0部署・🟡2部署・自動の対処 2件",
       "findings": [],
       "red_since": null,
       "auto": []
