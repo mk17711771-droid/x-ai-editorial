@@ -215,6 +215,9 @@ const NEWS_QUERIES = [
   // （22:00 公式発表・23:07 The Block）を、名前が検索語になく00:27まで拾えず、初報から157分後の速報になった
   ["(Variational OR Ostium OR edgeX OR \"Aster DEX\" OR \"Lighter DEX\" OR xStocks) (perp OR perpetual OR derivatives OR stocks OR raises OR backs)", "en"],
   ["\"perp DEX\" OR \"perpetual DEX\" OR \"perps exchange\" OR \"onchain derivatives\"", "en"],
+  // 一番通じる名前（エヌビディア・半導体）を動かす政策・格付けの出来事。12/22 下院の半導体輸出規制法案の可決（04:15）と
+  // S&Pのエヌビディア格下げ（12/23 02:12）を拾えず、HL上のNVDA -6.20%（12/22 16:49）の理由を書けなかった
+  ["(Nvidia OR TSMC OR semiconductor OR chip) (\"export controls\" OR \"export ban\" OR downgrade OR \"credit rating\" OR sanctions OR \"passes bill\")", "en"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
