@@ -4367,3 +4367,24 @@ def test_funding_only_angle_ranked_after_oi_change_in_same_tier():
     assert order.index("hl:xyz:XYZ100:oi_change") < order.index("hl:xyz:SOXL:funding_extreme")
     # 一番通じる主役の資金調達率は、馴染みの薄い銘柄の建玉の変化より前のまま
     assert order.index("hl:xyz:SOXL:funding_extreme") < order.index("hl:xyz:SKHX:oi_change")
+
+
+def test_listing_news_does_not_repeat_headline_or_claim_trend():
+    """12/22 11:50 速報「株式先物（HIP-3）にテンセント（$TENCENT）が追加されたな。／Hyperliquid、テンセント（TENCENT）の無期限先物を上場。
+    ／…オンチェーンで扱える株式Perpがどんどん増えていく」: 見出しと同じことを2回書き、数の材料のない傾向で締めた。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "news", "category": "breaking_news", "key": "news:hyperliquid-lists-tencent-perp",
+                    "fields": {"headline": "Hyperliquid、テンセント（xyz:TENCENT）の無期限先物を上場", "status": "確定"}},
+             "f25": {"kind": "hl", "category": "news_party", "fields": {"coin": "TENCENT", "market": "株式先物（HIP-3）",
+                                                                       "price": "$44.90", "asof_short": "11:49時点"}}}
+    rep, trend = "見出しと同じこと", "銘柄の数の材料はない"
+    bad = ("{{f25.market}}にテンセント（${{f25.coin}}）が追加されたな。\n{{f1.headline}}。\n"
+           "{{f25.asof_short}}の基準価格は{{f25.price}}。\nオンチェーンで扱える株式Perpがどんどん増えていく。")
+    errs = checks.check_template(bad, facts)
+    assert any(rep in e for e in errs) and any(trend in e for e in errs)
+    ok = "{{f1.headline}}。\n中国のネット大手の株価に、24時間いつでも賭けられる先物。\n{{f25.asof_short}}の価格は{{f25.price}}。"
+    errs = checks.check_template(ok, facts)
+    assert not any(rep in e for e in errs) and not any(trend in e for e in errs)
+    # 上場でない見出し（ハッキングなど）は対象外
+    facts["f1"]["fields"]["headline"] = "取引所Xで約50億円の流出"
+    assert not any(rep in e or trend in e for e in checks.check_template("{{f1.headline}}。\n流出が続々と増えている。", facts))

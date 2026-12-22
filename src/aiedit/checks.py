@@ -701,6 +701,31 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 not any("oi" in fld or "flow" in fld or "inflow" in fld for _, fld in sen_facts):
             errors.append("株価の上げ下げを、資金の流れ（還流・流入）の根拠にしている。株価からは資金の行き先はわからない。値動きは値動きとして書く")
             break
+    # 上場の速報: 見出しと同じこと（◯◯が追加・上場）を別の行でもう一度書かない。読み手には同じ文が2回に見える。
+    # 数（何銘柄になったか）の材料はないので「どんどん増えていく・拡大が加速」のような傾向も書かない
+    # （12/22 11:50「株式先物（HIP-3）にテンセント（$TENCENT）が追加されたな。／Hyperliquid、テンセント（TENCENT）の無期限先物を上場。
+    #  …オンチェーンで扱える株式Perpがどんどん増えていく」。破棄された2案も同じ形。12/21 22:35 NU「銘柄拡大が加速」）
+    listing_verbs = r"上場|追加|取引開始|取引が始ま|取引可能|登場|ローンチ"
+    for fid, fld in set(PLACEHOLDER.findall(template)):
+        f_ = facts.get(fid) or {}
+        head = str((f_.get("fields") or {}).get("headline", ""))
+        if fld != "headline" or f_.get("category") != "breaking_news" or not re.search(listing_verbs, head):
+            continue
+        names = set(re.findall(r"[ァ-ヴー]{3,}", head)) | {w for w in re.findall(r"[A-Z][A-Z0-9]{2,}", head) if w not in ("HIP", "XYZ")}
+
+        def _render(line: str) -> str:
+            return PLACEHOLDER.sub(lambda m: str(((facts.get(m.group(1)) or {}).get("fields") or {}).get(m.group(2), "")), line)
+        for line in template.split("\n"):
+            if f"{fid}.headline" in line.replace(" ", ""):
+                continue
+            r_ = _render(line)
+            if re.search(listing_verbs, r_) and any(n in r_ for n in names):
+                errors.append("速報の見出しと同じこと（◯◯が上場・追加）を別の行でもう一度書いている。見出しは1回だけにして、残りの行は数字や中身（何が取引できるか・価格）に使う")
+                break
+        if re.search(r"(どんどん|続々|次々|着々)と?[^。\n]{0,15}(増え|広が|拡大|追加|上場)|(拡大|増加)(が|の)?(加速|目立|続)|"
+                     r"ラインナップ(が|の)?(拡大|充実)|広がってきた|増えていく", plain0):
+            errors.append("上場の速報で「どんどん増えていく・拡大が加速」と書いているが、銘柄の数の材料はない。今回の1銘柄のことだけを書く")
+        break
     # 参加者の考え（「〜と見た」「〜を見越した」）を、数字の「証拠・表れ」として断定しない。数字からは考えまではわからない
     # （12/22 08:00「現物の買い戻しを「一時的」と見た新規のショートが積み上がっている証拠だ」）
     if re.search(r"(と見た|と見て|と読んだ|と判断した|を見越した|を見込んだ|と考えた|と踏んだ|と予想した)[^。\n]{0,30}"
