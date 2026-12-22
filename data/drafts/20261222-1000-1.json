@@ -1,0 +1,77 @@
+{
+  "id": "20261222-1000-1",
+  "slot_key": "20261222-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-22T01:40:24.269166+00:00",
+  "text": "Hyperliquid上のTSMC（$TSM）先物は、なぜ建玉が24時間で+33.7%も増えてるのか？\n\n価格は$354.40で+0.49%と静かなのに、建玉は約1,586万ドルまで膨らんでる。\n資金調達率も年率+5.5%で基準値どおり。\n方向感がないままポジションだけが膨らんでるのが不気味だな。",
+  "template": "Hyperliquid上のTSMC（${{f13.symbol}}）先物は、なぜ建玉が24時間で{{f13.oi_change_pct}}も増えてるのか？\n\n価格は{{f13.price}}で{{f13.change_pct}}と静かなのに、建玉は{{f13.oi}}まで膨らんでる。\n資金調達率も年率{{f13.funding_annual}}で基準値どおり。\n方向感がないままポジションだけが膨らんでるのが不気味だな。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:TSM:oi_change",
+  "angle": "半導体株の$TSMはなぜ建玉が24時間で+33.7%も急増したのか？Hyperliquidの先物市場では価格354.4ドル、資金調達率が年率+5.5%で推移している。",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:TSM:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+33.7%: TSM（HIP-3株式等先物） 24時間騰落率+0.49%, 価格354.4, 建玉15863831USD, 24時間出来高6732081USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "TSM",
+        "symbol": "TSM",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$354.40",
+        "change_pct": "+0.49%",
+        "oi": "約1,586万ドル",
+        "volume": "約673万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/22(火) 10:39時点",
+        "asof_short": "10:39時点",
+        "oi_change_pct": "+33.7%"
+      },
+      "raw": {
+        "mark": 354.4,
+        "change_pct": 0.493,
+        "oi_usd": 15863831,
+        "vol_usd": 6732081,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 33.67
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:TSM",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:TSM"
+      },
+      "asof": "2026-12-22T01:39:45.715907+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:TSM"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2135188687482683506",
+  "posted_at": "2026-12-22T01:40:27.896611+00:00"
+}
