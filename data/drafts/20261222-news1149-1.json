@@ -1,0 +1,91 @@
+{
+  "id": "20261222-news1149-1",
+  "slot_key": "20261222-news1149",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-22T02:50:57.280801+00:00",
+  "text": "株式先物（HIP-3）にテンセント（$TENCENT）が追加されたな。\nHyperliquid、テンセント（TENCENT）の無期限先物を上場。\n11:49時点の基準価格は$44.90。\nオンチェーンで扱える株式Perpがどんどん増えていく。",
+  "template": "{{f25.market}}にテンセント（${{f25.coin}}）が追加されたな。\n{{f1.headline}}。\n{{f25.asof_short}}の基準価格は{{f25.price}}。\nオンチェーンで扱える株式Perpがどんどん増えていく。",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-lists-tencent-perp",
+  "angle": "Hyperliquidで中国テック大手テンセントの株式先物（xyz:TENCENT）が取引可能になった速報。上場時の基準価格とともに株式Perpの取扱拡大を伝える。",
+  "scores": {
+    "novelty": 19,
+    "interest": 17,
+    "evidence": 16,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 84,
+  "fact_ids": [
+    "f1",
+    "f25"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-lists-tencent-perp",
+      "kind": "hl",
+      "asof": "2026-12-22T02:47:42.678585+00:00",
+      "expires_at": "2026-12-23T14:47:42.678601+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-22T02:45:14Z",
+      "summary": "Hyperliquid上で新しい市場「xyz:TENCENT」の取引ができるようになった。オンチェーンで新たに確認されたもので、同プラットフォームにおける株式や伝統金融資産の取り扱いがさらに拡大している。",
+      "fields": {
+        "headline": "Hyperliquid、テンセント（xyz:TENCENT）の無期限先物を上場",
+        "what": "Hyperliquidで「xyz:TENCENT」の市場が新たに取引可能になった",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Hyperliquid（オンチェーン）",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:TENCENT:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: TENCENT（HIP-3株式等先物） 上場したばかりで取引がまだほとんどない（24時間出来高0USD）。騰落率・出来高・建玉は数字として使わない（24時間の変化ではない）。価格44.903",
+      "fields": {
+        "coin": "TENCENT",
+        "symbol": "TENCENT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$44.90",
+        "asof": "日本時間12/22(火) 11:49時点",
+        "asof_short": "11:49時点"
+      },
+      "raw": {
+        "mark": 44.903
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:TENCENT"
+      },
+      "asof": "2026-12-22T02:49:26.074382+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid（オンチェーン）",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:TENCENT"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "tweet_id": "2135206432903516596",
+  "posted_at": "2026-12-22T02:50:58.616935+00:00"
+}
