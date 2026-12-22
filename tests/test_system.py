@@ -4333,3 +4333,22 @@ def test_new_listing_party_market_has_no_24h_numbers(monkeypatch):
     assert "change_pct" not in out["NU"]["fields"] and "volume" not in out["NU"]["fields"] and "oi" not in out["NU"]["fields"]
     assert out["NU"]["fields"]["price"] and "24時間の変化ではない" in out["NU"]["summary"] and out["NU"]["refresh"] is None
     assert out["ORCL"]["fields"]["change_pct"] == "-5.55%"
+
+
+def test_stock_move_is_not_money_flow_and_motive_is_not_proof():
+    """12/22 08:00 朝の長文「コインベース（COIN）の+3.37%という上昇は、暗号資産市場への資金還流を示唆している」
+    「現物の買い戻しを「一時的」と見た新規のショートが積み上がっている証拠だ」: 株価は資金の行き先を示さず、数字は考えを示さない。"""
+    from aiedit import checks
+    facts = {"f20": {"kind": "stock", "fields": {"symbol": "COIN", "change_pct": "+3.37%", "asof": "米国12/21終値"}},
+             "f38": {"kind": "hl", "fields": {"coin": "XYZ100", "symbol": "XYZ100", "funding_annual": "年率-14.9%",
+                                               "oi_change_pct": "+24.9%", "asof": "日本時間12/22(火) 07:58時点"}}}
+    flow, motive = "資金の流れ（還流・流入）の根拠", "数字の「証拠」として断定"
+    bad = "コインベース（{{f20.symbol}}）の{{f20.change_pct}}という上昇は、暗号資産市場への資金還流を示唆している。"
+    assert any(flow in e for e in checks.check_template(bad, facts))
+    # 建玉の変化で書く資金の流れは、この確認の対象外
+    ok = "{{f38.symbol}}の建玉は24時間で{{f38.oi_change_pct}}と、資金が流れ込んでいる。{{f20.symbol}}は{{f20.change_pct}}。"
+    assert not any(flow in e for e in checks.check_template(ok, facts))
+    bad2 = "資金調達率は{{f38.funding_annual}}。これは現物の買い戻しを「一時的」と見た新規のショートが積み上がっている証拠だ。"
+    assert any(motive in e for e in checks.check_template(bad2, facts))
+    ok2 = "資金調達率は{{f38.funding_annual}}、建玉は24時間で{{f38.oi_change_pct}}。新しい売りが増えているのかもしれない。"
+    assert not any(motive in e for e in checks.check_template(ok2, facts))
