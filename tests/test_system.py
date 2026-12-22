@@ -4385,6 +4385,14 @@ def test_listing_news_does_not_repeat_headline_or_claim_trend():
     ok = "{{f1.headline}}。\n中国のネット大手の株価に、24時間いつでも賭けられる先物。\n{{f25.asof_short}}の価格は{{f25.price}}。"
     errs = checks.check_template(ok, facts)
     assert not any(rep in e for e in errs) and not any(trend in e for e in errs)
+    # 12/22 13:58 イビデン: 価格を伝える文の飾りに「追加された」を使うのはよい（述語が上場・追加の文だけを止める）
+    facts["f1"]["fields"]["headline"] = "Hyperliquid、新市場「xyz:IBIDEN」の無期限先物を上場"
+    facts["f25"]["fields"]["coin"] = "IBIDEN"
+    ok2 = "{{f1.headline}}\n\n日本株関連の{{f25.market}}として追加されたイビデン（${{f25.coin}}）の価格は{{f25.asof_short}}で{{f25.price}}となっている。"
+    assert not any(rep in e for e in checks.check_template(ok2, facts))
+    bad2 = "【速報】{{f1.headline}}\n\n{{f25.market}}の${{f25.coin}}がメインネットに登場。\n価格は{{f25.price}}。"
+    assert any(rep in e for e in checks.check_template(bad2, facts))
+    assert any(trend in e for e in checks.check_template("{{f1.headline}}\n個別株の無期限先物の追加ペースが早いな。", facts))
     # 上場でない見出し（ハッキングなど）は対象外
     facts["f1"]["fields"]["headline"] = "取引所Xで約50億円の流出"
     assert not any(rep in e or trend in e for e in checks.check_template("{{f1.headline}}。\n流出が続々と増えている。", facts))
