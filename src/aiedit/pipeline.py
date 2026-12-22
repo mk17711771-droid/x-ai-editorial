@@ -584,6 +584,13 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # +11.75% の $NVDA(89) より先に書かれた → 大きな名前より後ろにする
         if str(c.get("topic_key", "")).endswith(":volume_top"):
             tier -= 1.5
+        # 資金調達率の極端さだけの切り口（funding_extreme）は、表示はほかと同じでもフォローにつながらない
+        # （12/22 9時 効果測定 11/22〜: 27件・表示の中央値86・プロフィールクリック1回＝0.03%。建玉の変化 oi_change は8件・0.38%、
+        #  HIP-3の上位 hip3_top は33件・0.19%。12/20〜21 は MSTR・MU・SKHX と「ショートがコストを払う歪み」が続き、フォロワーは1241→1239）
+        #  → 同じ段の中で、建玉の変化・値動きの切り口より後ろにする（段はまたがない）。
+        #  週末の SOXL は除く（週末の SOXL の資金調達率は 333・151・236・117 と表示が強く、下の週末の SOXL を先にする決まりを優先）
+        if str(c.get("topic_key", "")).endswith(":funding_extreme") and not (slot.get("days") == "weekend" and sym == "SOXL"):
+            tier -= 0.5
         # 昼の枠では、前日の米国株の終値（半日前の数字）から入る候補を、同じ段の Hyperliquid の今の数字より後ろにする
         # （12/19 9時 効果測定 11/24〜 昼の枠: 米国株の終値が主役 5件・中央値40、Hyperliquid の今の数字 17件・中央値68。
         #  12/18 12:51 $NVDA +11.75%（米国12/17終値）は9時間で44。朝7:30の枠は終値が新しいので逆: 米国株 83.5・HL 60.5）

@@ -4352,3 +4352,18 @@ def test_stock_move_is_not_money_flow_and_motive_is_not_proof():
     assert any(motive in e for e in checks.check_template(bad2, facts))
     ok2 = "資金調達率は{{f38.funding_annual}}、建玉は24時間で{{f38.oi_change_pct}}。新しい売りが増えているのかもしれない。"
     assert not any(motive in e for e in checks.check_template(ok2, facts))
+
+
+def test_funding_only_angle_ranked_after_oi_change_in_same_tier():
+    """12/22 9時 効果測定 11/22〜: 資金調達率の極端さだけの切り口は27件でプロフィールクリック1回（0.03%）。
+    建玉の変化は0.38%。同じ一番通じる主役の中では、資金調達率の切り口を後ろにする（大きな名前より後ろにはしない）。"""
+    from aiedit import pipeline
+    facts = {"s": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}}, "x": {"kind": "hl", "fields": {"coin": "xyz:XYZ100"}},
+             "k": {"kind": "hl", "fields": {"coin": "xyz:SKHX"}}}
+    cands = [{"fact_ids": ["s"], "total": 90, "topic_key": "hl:xyz:SOXL:funding_extreme"},
+             {"fact_ids": ["x"], "total": 80, "topic_key": "hl:xyz:XYZ100:oi_change"},
+             {"fact_ids": ["k"], "total": 95, "topic_key": "hl:xyz:SKHX:oi_change"}]
+    order = [c["topic_key"] for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
+    assert order.index("hl:xyz:XYZ100:oi_change") < order.index("hl:xyz:SOXL:funding_extreme")
+    # 一番通じる主役の資金調達率は、馴染みの薄い銘柄の建玉の変化より前のまま
+    assert order.index("hl:xyz:SOXL:funding_extreme") < order.index("hl:xyz:SKHX:oi_change")
