@@ -1170,8 +1170,10 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     lead = lambda c: facts_by_id.get((c.get("fact_ids") or [""])[0]) or {}  # noqa: E731
     checks.MOVED_AGAIN_SYMS.clear()
     checks.MOVED_AGAIN_SYMS.update(moved_again_syms(list(facts_by_id.values()), used_moves))
-    stale = lambda c: not moved_again(lead(c), used_moves) and (  # noqa: E731
-        c.get("topic_key") in recent_topics or (slot["id"] != "news" and (_cand_symbol(c, facts_by_id) or "-") in recent_syms))
+    # 同じ話題（topic_key）の例外は値動きの切り口だけ（checks.moved_again_topic と同じ。12/22 23:01 TSM の建玉の急増を12時間で2回）
+    stale = lambda c: (c.get("topic_key") in recent_topics and not (  # noqa: E731
+        moved_again(lead(c), used_moves) and str(c.get("topic_key")).rsplit(":", 1)[-1] in checks.PRICE_ANGLES)) or \
+        (slot["id"] != "news" and (_cand_symbol(c, facts_by_id) or "-") in recent_syms and not moved_again(lead(c), used_moves))
     if cands and all(stale(c) for c in cands):
         log.info("候補がすべて直近に投稿済みの話題・銘柄なので、編集をやり直します")
         all_cands = run_editor(slot, facts, exclude=recent_topics,

@@ -4484,3 +4484,23 @@ def test_watch_points_and_long_post_listing_material_are_not_rejected():
     # 起きた変化として書けば、今までどおり止める
     assert any("減った" in e for e in checks.check_template("建玉は24時間で{{f47.oi_change_pct}}と減った。", facts))
     assert any("急増・急減" in e for e in checks.check_template("建玉が{{f47.oi_change_pct}}と急減した。", facts))
+
+
+def test_same_non_price_angle_waits_even_if_price_moved_again_and_obvious_proof_is_rejected():
+    """12/22 10:40 と 23:01 に TSM の「建玉が24時間で+33.7%→+30.8%」を2回出した。価格が+0.49%→-5.02%と動き直したので
+    「動き直した主役」の例外で同じ話題の間隔（24時間）を飛ばしたが、切り口は価格ではなく建玉の変化で、中身はほとんど同じだった。
+    例外は値動きの切り口（big_move・hip3_top）だけ。あわせて「明らかに売りが先行してる証拠」の断定を止める。"""
+    from aiedit import checks
+    checks.MOVED_AGAIN_SYMS.clear()
+    checks.MOVED_AGAIN_SYMS.add("TSM")
+    try:
+        assert checks.moved_again_topic("hl:xyz:TSM:big_move") and checks.moved_again_topic("hl:xyz:TSM:hip3_top")
+        assert not checks.moved_again_topic("hl:xyz:TSM:oi_change")
+        assert not checks.moved_again_topic("hl:xyz:TSM:funding_extreme")
+    finally:
+        checks.MOVED_AGAIN_SYMS.clear()
+    facts = {"f19": {"kind": "hl", "fields": {"coin": "TSM", "change_pct": "-5.02%", "oi": "約1,611万ドル", "oi_change_pct": "+30.8%"}}}
+    bad = "価格が{{f19.change_pct}}と沈む中で建玉が{{f19.oi}}まで膨らむのは、明らかに売りが先行してる証拠だな。建玉は24時間で{{f19.oi_change_pct}}。"
+    assert any("明らかに" in e for e in checks.check_template(bad, facts))
+    ok = "価格が{{f19.change_pct}}と沈む中で、建玉は24時間で{{f19.oi_change_pct}}増えて{{f19.oi}}。新しい売りが入ったとも読める。"
+    assert not any("明らかに" in e for e in checks.check_template(ok, facts))
