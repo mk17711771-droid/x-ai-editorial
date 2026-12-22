@@ -4393,6 +4393,13 @@ def test_listing_news_does_not_repeat_headline_or_claim_trend():
     bad2 = "【速報】{{f1.headline}}\n\n{{f25.market}}の${{f25.coin}}がメインネットに登場。\n価格は{{f25.price}}。"
     assert any(rep in e for e in checks.check_template(bad2, facts))
     assert any(trend in e for e in checks.check_template("{{f1.headline}}\n個別株の無期限先物の追加ペースが早いな。", facts))
+    # 12/22 14:13 見出しを差し込みでなく文字のまま書いた案は「使っている」。文字のままでも繰り返しは止める
+    head = "【速報】Hyperliquid、新市場「xyz:IBIDEN」の無期限先物を上場。"
+    lit_ok = head + "\n\n{{f25.market}}として追加されたイビデン（${{f25.coin}}）の価格は{{f25.price}}（{{f25.asof_short}}）。"
+    assert not checks.news_fact_missing(lit_ok, facts) and not any(rep in e for e in checks.check_template(lit_ok, facts))
+    lit_bad = "${{f25.coin}}の無期限先物がHyperliquidで新しく取引できるようになった。\n\n" + head
+    assert any(rep in e for e in checks.check_template(lit_bad, facts))
+    assert checks.news_fact_missing("イビデンの先物の価格は{{f25.price}}。", facts)
     # 上場でない見出し（ハッキングなど）は対象外
     facts["f1"]["fields"]["headline"] = "取引所Xで約50億円の流出"
     assert not any(rep in e or trend in e for e in checks.check_template("{{f1.headline}}。\n流出が続々と増えている。", facts))

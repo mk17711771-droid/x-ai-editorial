@@ -705,11 +705,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 数（何銘柄になったか）の材料はないので「どんどん増えていく・拡大が加速」のような傾向も書かない
     # （12/22 11:50「株式先物（HIP-3）にテンセント（$TENCENT）が追加されたな。／Hyperliquid、テンセント（TENCENT）の無期限先物を上場。
     #  …オンチェーンで扱える株式Perpがどんどん増えていく」。破棄された2案も同じ形。12/21 22:35 NU「銘柄拡大が加速」）
-    listing_verbs = r"上場|追加|取引開始|取引が始ま|取引可能|登場|ローンチ"
-    for fid, fld in set(PLACEHOLDER.findall(template)):
-        f_ = facts.get(fid) or {}
+    listing_verbs = r"上場|追加|取引開始|取引が始ま|取引可能|取引できる|登場|ローンチ"
+    plain_n = _norm_headline(template)
+    for fid, f_ in facts.items():
         head = str((f_.get("fields") or {}).get("headline", ""))
-        if fld != "headline" or f_.get("category") != "breaking_news" or not re.search(listing_verbs, head):
+        literal = len(_norm_headline(head)) >= 8 and _norm_headline(head) in plain_n
+        if f_.get("category") != "breaking_news" or not re.search(listing_verbs, head) or \
+                not (literal or f"{{{{{fid}.headline}}}}" in template.replace(" ", "")):
             continue
         names = set(re.findall(r"[ァ-ヴー]{3,}", head)) | {w for w in re.findall(r"[A-Z][A-Z0-9]{2,}", head) if w not in ("HIP", "XYZ")}
 
@@ -719,7 +721,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         # 価格などを伝える文の飾りに使うのはよい（12/22 13:58 イビデンの上場の速報で、この形まで止めて6案すべて破棄→速報が出なかった）
         repeated = False
         for line in template.split("\n"):
-            if f"{fid}.headline" in line.replace(" ", ""):
+            if f"{fid}.headline" in line.replace(" ", "") or (literal and _norm_headline(head) in _norm_headline(line)):
                 continue
             for sen in re.split(r"(?<=[。！!？?])", _render(line)):
                 sen = sen.strip().rstrip("。！!？?")
@@ -1473,6 +1475,10 @@ def max_similarity(text: str) -> tuple[float, str]:
     return best, best_text
 
 
+def _norm_headline(s: str) -> str:
+    return re.sub(r"\s|【速報】|。", "", s)
+
+
 def news_fact_missing(template: str, facts: dict[str, dict]) -> list[str]:
     """速報の投稿は、ニュースの材料（見出し・内容）を本文で必ず使う。
     11/26 20:09 GCEXの株式Perp開始の速報で、ニュースの中身を書かずに「GCEXの動きを見るに…HyperliquidのNVDAの出来高はプロの資金の証拠かも」と
@@ -1481,6 +1487,12 @@ def news_fact_missing(template: str, facts: dict[str, dict]) -> list[str]:
     if not news_ids:
         return []
     used = {fid for fid, field in PLACEHOLDER.findall(template) if fid in news_ids and field in ("headline", "what")}
+    # 材料の見出し・内容を、差し込みでなく同じ文字のまま書いたものも「使っている」（12/22 14:13 イビデンの上場の出し直しで、
+    # 6案すべてが見出しを文字のまま書いて破棄された。中身は材料どおり。数字が入る見出しは「データ以外の数字」の確認が別に止める）
+    plain = _norm_headline(template)
+    used |= {fid for fid in news_ids for k in ("headline", "what")
+             if len(_norm_headline(str(facts[fid]["fields"].get(k, "")))) >= 8
+             and _norm_headline(str(facts[fid]["fields"].get(k, ""))) in plain}
     return [] if used else ["速報なのに、ニュースの見出し・内容（{{fN.headline}} か {{fN.what}}）を本文で使っていない"]
 
 
