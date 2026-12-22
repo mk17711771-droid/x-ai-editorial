@@ -4403,3 +4403,11 @@ def test_listing_news_does_not_repeat_headline_or_claim_trend():
     # 上場でない見出し（ハッキングなど）は対象外
     facts["f1"]["fields"]["headline"] = "取引所Xで約50億円の流出"
     assert not any(rep in e or trend in e for e in checks.check_template("{{f1.headline}}。\n流出が続々と増えている。", facts))
+
+
+def test_own_trading_intent_is_banned():
+    """12/22 14:25 イビデンの上場の速報「出来高がついてきた時の歪みを狙っていきたい」: 自分の売買の意思を書いた（管理者の取引を作り上げない・売買を勧めない）。"""
+    from aiedit import checks
+    for t in ("出来高がついてきた時の歪みを狙っていきたい。", "ここはロングしたいところ。", "押し目で仕込みたい。"):
+        assert any("禁止表現" in e for e in checks.check_text(t, "news:x"))
+    assert not any("禁止表現" in e for e in checks.check_text("出来高がついてきたら、資金調達率の偏りがどう動くかを見たい。", "news:x"))
