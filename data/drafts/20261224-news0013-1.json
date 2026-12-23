@@ -1,0 +1,107 @@
+{
+  "id": "20261224-news0013-1",
+  "slot_key": "20261224-news0013",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-23T15:16:50.098534+00:00",
+  "text": "$SOXLの建玉が-34.9%と一気に減ってるな。\n「米11月のコアPCE物価指数、前年比+3.4%で約3年ぶりの高さ」を受けて価格は+5.58%だけど、先物側はかなり整理されたっぽい。\n資金調達率も年率+5.5%と落ち着いてるし、ここからの需給の変化が重要になりそう。",
+  "template": "$SOXLの建玉が{{f23.oi_change_pct}}と一気に減ってるな。\n「{{f1.headline}}」を受けて価格は{{f23.change_pct}}だけど、先物側はかなり整理されたっぽい。\n資金調達率も{{f23.funding_annual}}と落ち着いてるし、ここからの需給の変化が重要になりそう。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:us-pce-2026-11",
+  "angle": "米PCE物価指数の発表を控え、SOXLの先物価格と建玉がどう反応しているかを示す切り口",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f1",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "news:us-pce-2026-11",
+      "kind": "hl",
+      "asof": "2026-12-23T15:12:02.166696+00:00",
+      "expires_at": "2026-12-25T03:12:02.166696+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-23T13:33:00Z",
+      "summary": "米商務省が発表した11月の個人消費支出（PCE）物価指数で、食品とエネルギーを除くコアは前年同月比+3.4%と約3年ぶりの高さになった。FRBが物価の目安として重視する指標。",
+      "fields": {
+        "headline": "米11月のコアPCE物価指数、前年比+3.4%で約3年ぶりの高さ",
+        "what": "FRBが重視する物価の指標（食品・エネルギーを除くコアPCE）が前年同月比+3.4%に上がった",
+        "status": "確定",
+        "who": "米商務省",
+        "event": "us-pce-2026-11"
+      },
+      "raw": {},
+      "source": {
+        "name": "CNBC・FXStreet・Bloomberg・Quartz",
+        "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+5.58%, 価格38.12, 建玉39983406USD, 24時間出来高164891311USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$38.12",
+        "change_pct": "+5.58%",
+        "oi": "約3,998万ドル",
+        "volume": "約1.6億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/24(木) 00:13時点",
+        "asof_short": "00:13時点",
+        "oi_change_pct": "-34.9%"
+      },
+      "raw": {
+        "mark": 38.12,
+        "change_pct": 5.581,
+        "oi_usd": 39983406,
+        "vol_usd": 164891311,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -34.9
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-23T15:13:40.629777+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CNBC・FXStreet・Bloomberg・Quartz",
+      "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2135756539654709500",
+  "posted_at": "2026-12-23T15:16:54.396401+00:00"
+}
