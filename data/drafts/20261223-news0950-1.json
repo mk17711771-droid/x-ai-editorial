@@ -1,0 +1,60 @@
+{
+  "id": "20261223-news0950-1",
+  "slot_key": "20261223-news0950",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-23T00:51:29.718381+00:00",
+  "text": "「フィラデルフィア半導体指数が4.57%急落」と報じられてるな。\n\n米国の半導体輸出規制の強化やS&P、Nvidiaを巡る懸念から、セクター全体に売り圧力がかかってるっぽい。\n\nこの流れでデリバティブ側の建玉や資金調達率にどんな歪みが出るか、引き続き見ていく。",
+  "template": "「{{f1.headline}}」と報じられてるな。\n\n米国の半導体輸出規制の強化や{{f1.who}}を巡る懸念から、セクター全体に売り圧力がかかってるっぽい。\n\nこの流れでデリバティブ側の建玉や資金調達率にどんな歪みが出るか、引き続き見ていく。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:philadelphia-semi-plummets-export-controls",
+  "angle": "半導体輸出規制の強化を受け、Hyperliquid上の半導体3倍ETF（$SOXL）の先物はなぜ24時間で-10.02%まで下落しているのか？",
+  "scores": {
+    "novelty": 19,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 96,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "news:philadelphia-semi-plummets-export-controls",
+      "kind": "hl",
+      "asof": "2026-12-23T00:47:53.868039+00:00",
+      "expires_at": "2026-12-24T12:47:53.868052+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-23T00:25:06Z",
+      "summary": "米国の新たな半導体輸出規制の強化を受け、フィラデルフィア半導体指数（SOX）が4.57%急落した。エヌビディアに対するS&Pによる格下げや地政学的緊張の高まりが嫌気され、株式市場全体の下落を主導した。半導体セクターのボラティリティが再び高まっている。",
+      "fields": {
+        "headline": "フィラデルフィア半導体指数が4.57%急落",
+        "what": "米国の輸出規制強化とエヌビディア格下げを受け、半導体指数が4.57%下落した",
+        "status": "確定",
+        "who": "S&P、Nvidia"
+      },
+      "raw": {},
+      "source": {
+        "name": "marketscreener.com・天下雜誌・재경일보",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "marketscreener.com・天下雜誌・재경일보",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "tweet_id": "2135538756153205034",
+  "posted_at": "2026-12-23T00:51:30.646143+00:00"
+}
