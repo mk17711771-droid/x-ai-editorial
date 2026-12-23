@@ -703,7 +703,8 @@ def recent_used_moves(hours: float = 30) -> dict[str, float]:
             if not isinstance(f, dict) or f.get("id") not in used or _pct(f) is None:
                 continue
             sym = str((f.get("fields") or {}).get("symbol") or (f.get("fields") or {}).get("coin") or "").split(":")[-1].lstrip("$").upper()
-            for k in (str(f.get("key") or ""), sym):
+            # 種類（HLの先物・米国株）＋銘柄ごとの一番新しい値も残す（moved_again はこれと比べる）
+            for k in (str(f.get("key") or ""), sym, f"{f.get('kind')}|{sym}" if sym else ""):
                 if k:
                     out[k] = _pct(f)
     return out
@@ -719,10 +720,16 @@ def _fact_sym(f: dict) -> str:
 
 
 def moved_again(f: dict, used: dict[str, float]) -> bool:
+    """前にその銘柄を出したときから、変化率が REMOVE_POINTS 以上動き直したか。比べるのは同じ銘柄（同じ種類）の一番新しい投稿の値。
+    12/23 12:51: 10:30 に SOXL（-11.73%）を出したのに、前日 12:54 の同じ材料の key（hip3_top・-5.89%）と比べて「動き直した」とし、
+    -13.43%（10:30 から1.7ポイント）で同じ話題をもう一度出した（建玉 -58.3% も同じ）。"""
     now = _pct(f)
     if now is None:
         return False
-    prev = used.get(str(f.get("key") or ""), used.get(_fact_sym(f)))
+    sym = _fact_sym(f)
+    prev = used.get(f"{f.get('kind')}|{sym}") if sym else None
+    if prev is None:
+        prev = used.get(str(f.get("key") or ""), used.get(sym))
     return prev is not None and abs(now - prev) >= REMOVE_POINTS
 
 

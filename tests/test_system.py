@@ -4598,3 +4598,19 @@ def test_us_session_wrap_is_not_breaking_news():
     assert not nw.us_session_wrap({"headline": "米下院、半導体輸出規制法案を可決 エヌビディア3%安"}, closed)
     # 11/7 の一番伸びた速報（866）は Hyperliquid が主語の記録の話
     assert not nw.us_session_wrap({"headline": "Hyperliquid、米株急落時に優先手数料の記録を更新"}, closed)
+
+
+def test_moved_again_compares_with_latest_post_of_same_symbol(isolated, monkeypatch):
+    """12/23 12:51: 10:30 に SOXL -11.73% を出したのに、前日 12:54 の同じ key（-5.89%）と比べて「動き直した」とし、
+    -13.43% で同じ話題をもう一度出した。比べるのは同じ銘柄の一番新しい投稿の値。"""
+    from aiedit import pipeline
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-23T04:00:00+00:00")
+    old = {"id": "f1", "key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-5.89%"}}
+    new = {"id": "f1", "key": "hl:xyz:SOXL:big_move", "kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-11.73%"}}
+    for i, (at, f) in enumerate([("2026-12-22T03:54:00+00:00", old), ("2026-12-23T01:30:00+00:00", new)]):
+        store.save_draft({"id": f"d{i}", "template": "${{f1.coin}}は{{f1.change_pct}}", "facts": [f]})
+        store.record_post({"tweet_id": str(i), "draft_id": f"d{i}", "posted_at": at, "text": "x", "topic_key": f["key"]})
+    used = pipeline.recent_used_moves(30)
+    now_fact = {"key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-13.43%"}}
+    assert not pipeline.moved_again(now_fact, used)          # 10:30 の -11.73% から 1.7 ポイント
+    assert pipeline.moved_again({**now_fact, "fields": {"coin": "xyz:SOXL", "change_pct": "-17.50%"}}, used)
