@@ -4679,3 +4679,15 @@ def test_unverified_story_sources_accumulate_across_runs():
     s2 = {"sources": ["CNBC"]}
     nw.accumulate_sources(s2, {**prev, "posted_or_queued": True})
     assert s2["sources"] == ["CNBC"]
+
+
+def test_year_end_gap_in_events_is_not_flagged(isolated):
+    """12/24 0時: 12/23 のPCEの次は 1/8 の雇用統計まで16日あき、予定表は正しいのに「今後10日に1件もない」と🟡になった。"""
+    from datetime import datetime, timezone
+    from aiedit import departments
+    store.write_json("events.json", [{"key": "us-jobs-2026-12", "name": "米国の12月の雇用統計の発表", "at": "2027-01-08T22:30:00+09:00"}])
+    r = departments.watch_events(datetime(2026, 12, 23, 15, 10, tzinfo=timezone.utc))
+    assert not any("大きな予定" in str(x) and "登録されていない" in str(x) for x in r.get("findings", r))
+    store.write_json("events.json", [{"key": "us-jobs-2027-01", "name": "米国の1月の雇用統計の発表", "at": "2027-02-05T22:30:00+09:00"}])
+    r = departments.watch_events(datetime(2026, 12, 23, 15, 10, tzinfo=timezone.utc))
+    assert any("登録されていない" in str(x) for x in r.get("findings", r))

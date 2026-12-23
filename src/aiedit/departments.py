@@ -418,9 +418,11 @@ def watch_events(now: datetime) -> dict:
     f: list[tuple] = []
     # 大きな予定のない週もある（12/11〜17: FOMC・CPIの翌週）。予定表の手入れ漏れは下の45日・60日の確認と自動更新の確認で見るので、
     # ここは10日先まで（12/11 0時 次のマイクロン決算・日銀が7.2日後で「1件もない」と🟡になった）
-    up = events.upcoming(now, 24 * 10)
+    # 年末年始は発表がない（12/24 0時: 12/23 のPCEの次は 1/8 の雇用統計まで16日あき、「1件もない」と🟡になった。予定表は正しかった）。
+    # 毎月の雇用統計・CPIがあるので、17日先まで1件もなければ登録漏れとみなす
+    up = events.upcoming(now, 24 * 17)
     if not up:
-        f.append(("yellow", "今後10日の大きな予定（FOMC・CPI・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）", "claude"))
+        f.append(("yellow", "今後17日の大きな予定（FOMC・CPI・雇用統計・大型決算）が1件も登録されていない（公式の予定表で確かめて data/events.json に入れる）", "claude"))
     from .news_watch import _event_pattern
     covered = []  # (投稿の時刻, 材料のキー, 本文)
     for k in range(3):  # 発表の前日（18時間前から材料）〜当日の投稿
