@@ -1,0 +1,119 @@
+{
+  "id": "20261223-1000-2",
+  "slot_key": "20261223-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "superseded",
+  "created_at": "2026-12-23T01:30:00.510963+00:00",
+  "text": "ZEC（$ZEC）の無期限先物はなぜ24時間で+23.74%まで急騰し、建玉が+114.3%も急増しているのか？\n\nHyperliquid上の価格は$754.85で、24時間出来高は約11.3億ドルに達している。価格が大きく上昇する中で新規のポジションが急速に積み上がっている状態だ。",
+  "template": "ZEC（$ZEC）の無期限先物はなぜ24時間で{{f4.change_pct}}まで急騰し、建玉が{{f4.oi_change_pct}}も急増しているのか？\n\nHyperliquid上の価格は{{f4.price}}で、24時間出来高は{{f4.volume}}に達している。価格が大きく上昇する中で新規のポジションが急速に積み上がっている状態だ。\n\n次に見るポイントは、{{f4.oi}}の建玉が維持されるかどうかだな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:ZEC:big_move",
+  "angle": "ZECの無期限先物はなぜ24時間で+23.74%まで急騰し、建玉が+114.3%も急増しているのか？",
+  "scores": {
+    "novelty": 17,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 90,
+  "fact_ids": [
+    "f4",
+    "f8"
+  ],
+  "facts": [
+    {
+      "key": "hl:ZEC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ZEC（無期限先物） 24時間騰落率+23.74%, 価格754.85, 建玉354352512USD, 24時間出来高1133074186USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "ZEC",
+        "symbol": "ZEC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$754.85",
+        "change_pct": "+23.74%",
+        "oi": "約3.5億ドル",
+        "volume": "約11.3億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/23(水) 10:28時点",
+        "asof_short": "10:28時点",
+        "oi_change_pct": "+114.3%"
+      },
+      "raw": {
+        "mark": 754.85,
+        "change_pct": 23.742,
+        "oi_usd": 354352512,
+        "vol_usd": 1133074186,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 114.31
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ZEC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ZEC"
+      },
+      "asof": "2026-12-23T01:28:05.708360+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:ZEC:big_move",
+      "kind": "hl",
+      "category": "big_move",
+      "summary": "24時間の急変動: ZEC（無期限先物） 24時間騰落率+23.74%, 価格754.85, 建玉354352512USD, 24時間出来高1133074186USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "ZEC",
+        "symbol": "ZEC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$754.85",
+        "change_pct": "+23.74%",
+        "oi": "約3.5億ドル",
+        "volume": "約11.3億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/23(水) 10:28時点",
+        "asof_short": "10:28時点",
+        "oi_change_pct": "+114.3%"
+      },
+      "raw": {
+        "mark": 754.85,
+        "change_pct": 23.742,
+        "oi_usd": 354352512,
+        "vol_usd": 1133074186,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 114.31
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ZEC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ZEC"
+      },
+      "asof": "2026-12-23T01:28:05.708501+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ZEC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ZEC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}
