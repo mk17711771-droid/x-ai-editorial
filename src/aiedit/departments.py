@@ -361,6 +361,25 @@ def _avg_text(p: dict) -> str:
     return "—" if p.get("avg_impressions") is None else str(p["avg_impressions"])
 
 
+def follower_trend(now: datetime) -> dict | None:
+    """data/followers.jsonl から、フォロワーの1日・7日・14日・28日・運用開始からの増減。"""
+    rows = [r for r in store.read_jsonl("followers.jsonl") if isinstance(r, dict) and r.get("followers") is not None]
+    if not rows:
+        return None
+    by = {r["date"]: int(r["followers"]) for r in rows}
+    last_day = max(d for d in by if d <= f"{now.astimezone(JST):%Y-%m-%d}") if any(d <= f"{now.astimezone(JST):%Y-%m-%d}" for d in by) else None
+    if not last_day:
+        return None
+    cur = by[last_day]
+    base = datetime.fromisoformat(last_day)
+
+    def ago(days: int) -> int | None:
+        older = [d for d in by if d <= f"{base - timedelta(days=days):%Y-%m-%d}"]
+        return cur - by[max(older)] if older else None
+    return {"followers": cur, "d1": ago(1), "d7": ago(7), "d14": ago(14), "d28": ago(28) if ago(28) is not None else 0,
+            "total": cur - by[min(by)]}
+
+
 def watch_growth(now: datetime) -> dict:
     f: list[tuple[str, str]] = []
     p = targets_progress(now)
@@ -377,6 +396,12 @@ def watch_growth(now: datetime) -> dict:
         if p["days_left"] < 0:
             # 期間が終わったまま古い目標で点検し続けない（12/14 9時の点検で次の期間を決めた）
             f.append(("yellow", f"目標の期間（{p['period']}）が終わった。次の期間の目標が未設定", "claude"))
+    # フォロワーの純増の流れ（管理者の指示 12/24: 2か月で+7人に自分で気づかなかった。目標の人数が小さいと🔴でも「数字の対策を実行中」で
+    # 済ませてしまう）。14日で+5人未満なら、数字の対策ではなく型そのものを変える試みを Claude の点検で毎回入れる（resolved に入れない）
+    trend = follower_trend(now)
+    if trend and trend.get("d14") is not None and trend["d14"] < 5:
+        f.append(("red", f"フォロワーが14日で{trend['d14']:+d}人・28日で{trend['d28']:+d}人（運用開始から{trend['total']:+d}人）。"
+                         "数字の対策では流れが変わっていない → 投稿の中身・型そのものを変える試みを1つ入れる", "claude"))
     meets = sorted((store.DATA_DIR / "improve").glob("*-weekly.json")) + sorted((store.DATA_DIR / "improve").glob("*-monthly.json"))
     last = max((m.name[:8] for m in meets), default="")
     if not last or last < (now - timedelta(days=8)).strftime("%Y%m%d"):

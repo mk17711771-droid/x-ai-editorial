@@ -4702,3 +4702,23 @@ def test_news_headline_does_not_cause_24h_move():
     assert any("速報の出来事を受けて値動き" in e for e in checks.check_template(bad, facts))
     ok = "「{{f1.headline}}」。\nSOXLの先物は24時間で{{f23.change_pct}}、建玉は{{f23.oi_change_pct}}。"
     assert not any("速報の出来事を受けて値動き" in e for e in checks.check_template(ok, facts))
+
+
+def test_flat_followers_raise_red_for_claude(isolated):
+    """12/24 管理者の指摘: 2か月でフォロワー+7人に自分で気づかなかった。14日で+5人未満なら🔴（Claudeが型を変える）。"""
+    from datetime import datetime, timezone
+    from aiedit import departments
+    rows = [{"date": f"2026-12-{d:02d}", "followers": 1230 + (d % 3)} for d in range(1, 25)]
+    for r in rows:
+        store.append_jsonl("followers.jsonl", r)
+    now = datetime(2026, 12, 23, 18, 0, tzinfo=timezone.utc)
+    t = departments.follower_trend(now)
+    assert t["followers"] == 1230 and t["d14"] is not None
+    r = departments.watch_growth(now)
+    assert any(lv == "red" and fix == "claude" and "14日で" in txt for lv, txt, fix in r["findings"])
+    # 14日で+5人以上なら出ない
+    store.write_text("followers.jsonl", "") if hasattr(store, "write_text") else (store.DATA_DIR / "followers.jsonl").write_text("")
+    for d in range(1, 25):
+        store.append_jsonl("followers.jsonl", {"date": f"2026-12-{d:02d}", "followers": 1200 + d})
+    r = departments.watch_growth(now)
+    assert not any("14日で" in txt for lv, txt, fix in r["findings"])
