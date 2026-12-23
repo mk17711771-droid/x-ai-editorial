@@ -1,11 +1,17 @@
 {
-  "at": "2026-12-23T01:56:03.909808+00:00",
-  "at_jst": "12/23 10:55",
+  "at": "2026-12-23T02:07:56.817668+00:00",
+  "at_jst": "12/23 11:07",
   "ok": false,
   "issues": [
     {
+      "type": "announced_not_posted",
+      "story": "us-stocks-nvidia-46-drop-chip-curbs",
+      "since": "2026-12-23T01:47:42.754715+00:00",
+      "retried": false
+    },
+    {
       "type": "many_rejections",
-      "n": 64,
+      "n": 52,
       "reasons": [
         "$ の後が銘柄記号ではない: ['Variational']",
         "1つの行に別々の銘柄の値を混ぜている: AMD・NVDA",
@@ -18,5 +24,7 @@
       ]
     }
   ],
-  "actions": []
+  "actions": [
+    "速報 us-stocks-nvidia-46-drop-chip-curbs が投稿されていなかったため出し直し"
+  ]
 }
