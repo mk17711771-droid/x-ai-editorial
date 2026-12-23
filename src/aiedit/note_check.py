@@ -109,7 +109,9 @@ def review(title: str, text: str, n_images: int, published_at: datetime | None, 
         return issues
 
     # タイトル（# の行）は本文と別の欄に貼るので、本文の比較から外す（10/31 タイトルの数字を「本文にない」と誤って知らせた）
-    src = _md_plain(re.sub(r"\A#\s[^\n]*\n", "", gen["md"].split("\n---\n")[0]))
+    # 末尾の案内（最後の区切り線の後）だけを外す。本文の途中に区切り線があっても、その後ろを原稿から外さない
+    # （12/23 17:30 公開の記事: 冒頭の区切り線より後ろの数字を「原稿にない数字」と誤って知らせた）
+    src = _md_plain(re.sub(r"\A#\s[^\n]*\n", "", gen["md"].rsplit("\n---\n", 1)[0]))
     if len(text) < len(src) * 0.8:
         issues.append(f"本文が原稿より短くなっています（原稿{len(src)}字→公開{len(text)}字）。貼り付けの途中で切れていないか確認してください")
     want = len(gen.get("images", []))

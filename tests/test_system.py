@@ -4614,3 +4614,17 @@ def test_moved_again_compares_with_latest_post_of_same_symbol(isolated, monkeypa
     now_fact = {"key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-13.43%"}}
     assert not pipeline.moved_again(now_fact, used)          # 10:30 の -11.73% から 1.7 ポイント
     assert pipeline.moved_again({**now_fact, "fields": {"coin": "xyz:SOXL", "change_pct": "-17.50%"}}, used)
+
+
+def test_note_check_keeps_body_after_an_early_horizontal_rule():
+    """12/23 17:30 公開の記事: 冒頭の「この記事でわかること」の後の区切り線より後ろを原稿から外し、
+    本文の数字（-4.68% など）を「原稿にない数字」と誤って管理者に知らせた。外すのは最後の区切り線の後（末尾の案内）だけ。"""
+    from aiedit import note_check
+    gen = {"md": "# 【急落の裏側】SOXL\n\nこの記事でわかること\n- 建玉の急減\n\n---\n\n## いま何が\nSOXXは-4.68%、NVDAは$134.93。\n\n---\n\n免責",
+           "images": [], "created_at": "2026-12-23T07:44:00+09:00", "title": "【急落の裏側】SOXL"}
+    text = "この記事でわかること\n建玉の急減\nいま何が\nSOXXは-4.68%、NVDAは$134.93。\n免責\n売買を勧めるものではありません"
+    issues = note_check.review("【急落の裏側】SOXL", text, 0, None, gen)
+    assert not any("原稿にない数字" in i for i in issues), issues
+    # 本当に原稿にない数字は引き続き知らせる
+    issues = note_check.review("【急落の裏側】SOXL", text.replace("-4.68%", "-9.99%"), 0, None, gen)
+    assert any("-9.99" in i for i in issues)
