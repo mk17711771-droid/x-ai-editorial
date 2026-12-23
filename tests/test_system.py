@@ -4628,3 +4628,28 @@ def test_note_check_keeps_body_after_an_early_horizontal_rule():
     # 本当に原稿にない数字は引き続き知らせる
     issues = note_check.review("【急落の裏側】SOXL", text.replace("-4.68%", "-9.99%"), 0, None, gen)
     assert any("-9.99" in i for i in issues)
+
+
+def test_same_name_same_move_is_same_event():
+    """12/23 21:07「米議会が技術輸出規制法案を可決、エヌビディア4.6%安」を、11:13 に出した「米株下落、エヌビディア4.6%安」と別の話題として速報にした。"""
+    from aiedit import news_watch as nw
+    assert nw.same_event("米議会が技術輸出規制法案を可決、エヌビディア4.6%安 半導体株が下落",
+                         "米株下落、エヌビディア4.6%安 半導体規制と原油高が市場を直撃")
+    assert nw.same_event("フィラデルフィア半導体指数が4.57%急落", "米国の輸出規制で半導体指数が4.57%下落")
+    assert not nw.same_event("エヌビディア4.6%安", "エヌビディア3.1%高")
+    assert not nw.same_event("エヌビディア4.6%安", "AMDが4.6%安")
+
+
+def test_funding_payer_direction_is_checked():
+    """12/23 21:05 NVDA 年率+14.9% に「ショート側が手数料を受け取るどころか、依然としてロング側がコストを支払っている」（プラスならショートは受け取る側）。"""
+    from aiedit import checks
+    facts = {"f1": {"fields": {"coin": "xyz:NVDA", "funding_annual": "+14.9%"}, "raw": {"funding_annual_pct": 14.9}}}
+    bad = "資金調達率は年率{{f1.funding_annual}}。ショート側が手数料を受け取るどころか、依然としてロング側がコストを支払っている。"
+    assert checks.funding_payer_errors(bad, facts)
+    assert checks.funding_payer_errors("年率{{f1.funding_annual}}で、ショートが手数料を払っている。", facts)
+    ok = "年率{{f1.funding_annual}}。ショートが払う側に回るどころか、ロングがコストを払い続けている。"
+    assert not checks.funding_payer_errors(ok, facts)
+    assert not checks.funding_payer_errors("年率{{f1.funding_annual}}。マイナスに転じればショートが払う側に回る。", facts)
+    neg = {"f1": {"fields": {"coin": "xyz:SOXL"}, "raw": {"funding_annual_pct": -286.1}}}
+    assert checks.funding_payer_errors("年率{{f1.funding_annual}}。ロングが高いコストを払っている。", neg)
+    assert not checks.funding_payer_errors("年率{{f1.funding_annual}}。ショートがロングに払っている。", neg)

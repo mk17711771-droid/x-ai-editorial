@@ -1675,7 +1675,31 @@ def funding_baseline_misread(template: str, facts: dict[str, dict]) -> list[str]
                 errs.append("使った資金調達率がどれも基準値（HIP-3は年率+5.5%・通常は+11%）以下なのに「ロング選好・ロング優勢」と書いている。"
                             "基準値より低いプラスは、むしろ売りが少し多い状態")
                 break
-    return errs
+    return errs + funding_payer_errors(template, facts)
+
+
+PAYER_IF = re.compile(r"れば|なら|もし|通常|本来|ではなく")
+
+
+def funding_payer_errors(template: str, facts: dict[str, dict]) -> list[str]:
+    """資金調達率の向きと「どちらが払う・受け取るか」が逆のもの。プラスはロングが払いショートが受け取る、マイナスはその逆。
+    12/23 21:05 NVDA 年率+14.9% に「ショート側が手数料を受け取るどころか、依然としてロング側がコストを支払っている」
+    （プラスならショートは受け取る側。言いたいのは「ショートが払う側に回るどころか」）。"""
+    vals = [float(v) for fid, field in PLACEHOLDER.findall(template)
+            if field == "funding_annual" and (v := ((facts.get(fid) or {}).get("raw") or {}).get("funding_annual_pct")) is not None]
+    if not vals or not (all(v > 0 for v in vals) or all(v < 0 for v in vals)):
+        return []
+    receiver, payer = ("ショート", "ロング") if vals[0] > 0 else ("ロング", "ショート")
+    for sen in re.split(r"(?<=[。\n！？])", PLACEHOLDER.sub("", template)):
+        if PAYER_IF.search(sen):
+            continue
+        wrong = re.search(rf"{receiver}(側|勢)?(が|は)[^。、\n]{{0,12}}受け取るどころか", sen) or (
+            "どころか" not in sen and (re.search(rf"{receiver}(側|勢)?(が|は)[^。、\n]{{0,12}}(支払|払って|払う|払い続)", sen)
+                                      or re.search(rf"{payer}(側|勢)?(が|は)[^。、\n]{{0,12}}受け取(って|る|り)", sen)))
+        if wrong:
+            sign = "プラス" if vals[0] > 0 else "マイナス"
+            return [f"資金調達率が{sign}なのに、払う側・受け取る側を逆に書いている（{sign}は{payer}が払い{receiver}が受け取る）: {sen.strip()[:40]}"]
+    return []
 
 
 def trader_asof_missing(template: str, facts: dict[str, dict]) -> list[str]:

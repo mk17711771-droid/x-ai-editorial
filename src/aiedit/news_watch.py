@@ -294,7 +294,18 @@ def _tokens(text: str) -> set[str]:
 
 def same_event(a: str, b: str) -> bool:
     """同じ出来事か（社名・人名・金額などの固有の語が2つ以上重なる）。AIの判定が外れても重複投稿しないための機械の判定。"""
-    return len(_tokens(a) & _tokens(b)) >= 2
+    return len(_tokens(a) & _tokens(b)) >= 2 or same_move(a, b)
+
+
+MOVE = re.compile(r"([ァ-ヶー]{3,}|[A-Za-z][A-Za-z0-9.&]{1,}|[一-龥]{2,})\s*[がは]?\s*([0-9]+\.[0-9]+)\s*[%％]")
+
+
+def same_move(a: str, b: str) -> bool:
+    """同じ名前の同じ値動き（「エヌビディア4.6%安」）が両方の見出しにあれば同じ出来事。
+    12/23 21:07「米議会が技術輸出規制法案を可決、エヌビディア4.6%安」を、11:13 に出した「米株下落、エヌビディア4.6%安」と
+    別の話題として速報にした（エヌビディアはよく出る名前として固有の語から外していて、重なる語が0だった）。"""
+    pairs = lambda t: {(n.lower(), v) for n, v in MOVE.findall(t or "")}
+    return bool(pairs(a) & pairs(b))
 
 
 # 予定された大きな発表（data/events.json）の結果は、AIの判定に任せきりにせず必ず速報の候補にする
