@@ -647,6 +647,30 @@ PERIODIC_STATS = re.compile(r"(週次|週間|月次|月間|四半期|先週|week
                             r"|(収益|収入|手数料|出来高|revenue|fees?|volume)[^。\n]{0,20}(週次|週間|月次|月間|weekly|monthly)", re.I)
 
 
+US_WRAP = re.compile(r"(米株|米国株|株式市場|株価指数|指数|ナスダック|ダウ|S&P|SOX|半導体株|ハイテク株|エヌビディア|NVDA|"
+                     r"Nasdaq|Dow|stocks?|chip stocks|semiconductor)[^。]{0,25}"
+                     r"([0-9.]+\s*%\s*(安|高|下落|上昇|急落|急騰|続落|反発|drop|fall|slide|plunge|rise|gain|jump)|"
+                     r"(急落|急騰|続落|反発|下落|上昇|大幅安|大幅高|end lower|end higher|slide|tumble|plunge))", re.I)
+# 出来事が主語の見出しは出す。Hyperliquid が主語の話（「米株急落時に優先手数料の記録を更新」11/7 866）も値動きのまとめではない
+US_WRAP_EVENT = re.compile(r"可決|承認|発表|上場|ハッキング|流出|停止|再開|買収|提携|格下げ|格上げ|制裁|提訴|辞任|決算|記録|更新|過去最高|"
+                           r"Hyperliquid|ハイパーリキッド|HIP-3|trade\[?XYZ\]?|"
+                           r"passes|approv|announc|downgrad|upgrad|sanction|acqui|resign|earnings")
+
+
+def us_session_wrap(story: dict, now: datetime | None = None) -> bool:
+    """米国株・株価指数の値動きを、取引が終わった後にまとめた記事か（「フィラデルフィア半導体指数が4.57%急落」「米株下落、エヌビディア4.6%安」）。
+    値動きは自分のデータの枠で扱い、まとめの記事は速報にしない。出来事（可決・格下げ・決算など）が見出しの主語なら出す。
+    12/23 09:51・11:13: 米国市場が06:00に閉まった後のまとめの記事（初報 06:27 Reuters・07:01 NHK）を、記事ごとの時刻で
+    「3時間以内」と判断して2回速報にした（同じ出来事。1件目は数字の材料もなく削除）。"""
+    head = story.get("headline", "")
+    if story.get("_event") or not US_WRAP.search(head) or US_WRAP_EVENT.search(head):
+        return False
+    from zoneinfo import ZoneInfo
+    ny = (now or now_utc()).astimezone(ZoneInfo("America/New_York"))
+    in_session = ny.weekday() < 5 and (9, 30) <= (ny.hour, ny.minute) and ny.hour < 17
+    return not in_session
+
+
 def continuing_total(story: dict) -> bool:
     """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字の話題なら True（公式の1回きりの発表は除く）。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
@@ -854,6 +878,10 @@ def run(payload: dict | None = None) -> dict:
             continue
         # 上場の報道なのに、その銘柄は前から上場している（12/15 02:45 OpenAI の先物 io:OAI）
         if not s.get("_event") and _already_listed(s):
+            continue
+        # 米国株の取引が終わった後の値動きのまとめは速報にしない（us_session_wrap）
+        if us_session_wrap(s):
+            log.info("取引後の値動きのまとめは速報にしません: %s", s.get("headline"))
             continue
         # Hyperliquid・trade[XYZ]への1銘柄の上場は速報で出さない（中央値52。single_hl_listing）
         if single_hl_listing(s):

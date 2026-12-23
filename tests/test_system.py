@@ -4580,3 +4580,21 @@ def test_same_symbol_same_field_with_two_values_is_rejected():
     # 同じ材料を2回、または現物（終値）と先物の別の銘柄はよい
     assert not any("別々の材料の違う値" in e for e in checks.check_template("BTCは{{f9.change_pct}}。\nもう一度{{f9.change_pct}}。", facts))
     assert not any("別々の材料の違う値" in e for e in checks.check_template("NVDAの終値は{{f4.change_pct}}、先物は{{f5.change_pct}}。", facts))
+
+
+def test_us_session_wrap_is_not_breaking_news():
+    """12/23 09:51「フィラデルフィア半導体指数が4.57%急落」・11:13「米株下落、エヌビディア4.6%安」: 米国市場が06:00に閉まった後の
+    まとめの記事を2回速報にした。取引時間外の値動きのまとめは速報にしない。出来事（格下げ・可決・決算）が主語なら出す。"""
+    from datetime import datetime, timezone
+    from aiedit import news_watch as nw
+    closed = datetime(2026, 12, 23, 0, 47, tzinfo=timezone.utc)    # 日本時間 09:47・ニューヨーク 19:47
+    session = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)   # ニューヨーク 11:00（取引中）
+    sox = {"headline": "フィラデルフィア半導体指数が4.57%急落、米国の輸出規制強化を受け"}
+    assert nw.us_session_wrap(sox, closed)
+    assert nw.us_session_wrap({"headline": "米株下落、エヌビディア4.6%安 半導体規制と原油高が市場を直撃"}, closed)
+    assert not nw.us_session_wrap(sox, session)
+    assert not nw.us_session_wrap({"headline": "S&P、エヌビディアを格下げ AA-に"}, closed)
+    assert not nw.us_session_wrap({"headline": "ビットコインが4万4000ドルを下回る"}, closed)
+    assert not nw.us_session_wrap({"headline": "米下院、半導体輸出規制法案を可決 エヌビディア3%安"}, closed)
+    # 11/7 の一番伸びた速報（866）は Hyperliquid が主語の記録の話
+    assert not nw.us_session_wrap({"headline": "Hyperliquid、米株急落時に優先手数料の記録を更新"}, closed)
