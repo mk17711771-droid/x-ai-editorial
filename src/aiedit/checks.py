@@ -882,6 +882,12 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 errors.append(f"{sym}の別々の市場（{seen_coin[sym]} と {fid}）を並べている。主な市場の1つだけにする")
                 break
             seen_coin.setdefault(sym, fid)
+    # 速報の見出しを「受けて」、24時間の値動きが出たように書かない（24時間の数字は出来事の前も含む）
+    # （12/24 00:16「「米11月のコアPCE…」を受けて価格は{{f23.change_pct}}」: SOXL の24時間の+5.58%。発表は1時間45分前）
+    m_cause = re.search(r"\{\{(f\d+)\.(headline|what)\}\}」?[^。\n{]{0,6}(を受けて|を受け|をきっかけに|から|により|によって)"
+                        r"[^。\n]{0,20}\{\{(f\d+)\.(change_pct|oi_change_pct|price)\}\}", template)
+    if m_cause and (facts.get(m_cause.group(4)) or {}).get("kind") in ("hl", "stock"):
+        errors.append("速報の出来事を受けて値動き（24時間・前日比の数字）が出たように書いている。数字は出来事の前の動きも含むので、並べるだけにして因果で結ばない")
     # 「先物では」と書いた句に、米国株（現物）の値を差し込まない
     # （12/23 21:21「先物市場では安値{{f6.low}}からの切り返し」: f6 は米国12/22の現物の安値。先物の安値の材料はない）
     for clause in re.split(r"[。、\n]", template):

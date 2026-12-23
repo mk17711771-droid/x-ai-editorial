@@ -4691,3 +4691,14 @@ def test_year_end_gap_in_events_is_not_flagged(isolated):
     store.write_json("events.json", [{"key": "us-jobs-2027-01", "name": "米国の1月の雇用統計の発表", "at": "2027-02-05T22:30:00+09:00"}])
     r = departments.watch_events(datetime(2026, 12, 23, 15, 10, tzinfo=timezone.utc))
     assert any("登録されていない" in str(x) for x in r.get("findings", r))
+
+
+def test_news_headline_does_not_cause_24h_move():
+    """12/24 00:16「「米11月のコアPCE物価指数…」を受けて価格は+5.58%」: SOXL の24時間の騰落率を、1時間45分前の発表の結果のように書いた。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "key": "news:us-pce-2026-11", "fields": {"headline": "米11月のコアPCE"}},
+             "f23": {"kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "+5.58%", "oi_change_pct": "-34.9%"}}}
+    bad = "$SOXLの建玉が{{f23.oi_change_pct}}。\n「{{f1.headline}}」を受けて価格は{{f23.change_pct}}だけど、整理された。"
+    assert any("速報の出来事を受けて値動き" in e for e in checks.check_template(bad, facts))
+    ok = "「{{f1.headline}}」。\nSOXLの先物は24時間で{{f23.change_pct}}、建玉は{{f23.oi_change_pct}}。"
+    assert not any("速報の出来事を受けて値動き" in e for e in checks.check_template(ok, facts))
