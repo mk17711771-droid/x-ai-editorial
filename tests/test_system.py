@@ -4665,3 +4665,17 @@ def test_spot_value_in_futures_clause_is_rejected():
     ok = ("{{f6.asof}}の安値{{f6.low}}から、先物価格は{{f43.price}}まで値を戻している。\n"
           "③ {{f43.coin}}先物の価格{{f43.price}}が終値{{f6.price}}を上回り続けられるか")
     assert not any("「先物」と書いた句に米国株" in e for e in checks.check_template(ok, facts))
+
+
+def test_unverified_story_sources_accumulate_across_runs():
+    """12/23 22:37 米11月のPCE: 見張りが毎回その回の新しい記事（1社ずつ）だけで数え、裏取りがそろわなかった。前の回の報道と合わせて数える。"""
+    from aiedit import news_watch as nw
+    prev = {"at": "2026-12-23T13:37:00+00:00", "notified": True, "sources": ["Bloomberg.com", "Investing.com Canada"]}
+    s = {"story_key": "us-pce-2026-11", "headline": "米11月のコアPCE", "sources": ["CNBC"]}
+    assert not nw._verified(s)
+    nw.accumulate_sources(s, prev)
+    assert nw._verified(s) and set(s["sources"]) == {"Bloomberg.com", "Investing.com Canada", "CNBC"}
+    # 投稿済み・投稿待ちの話題には足さない（続報の判定は今回の報道で）
+    s2 = {"sources": ["CNBC"]}
+    nw.accumulate_sources(s2, {**prev, "posted_or_queued": True})
+    assert s2["sources"] == ["CNBC"]

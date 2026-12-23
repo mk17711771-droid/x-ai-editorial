@@ -682,6 +682,14 @@ def us_session_wrap(story: dict, now: datetime | None = None) -> bool:
     return not in_session
 
 
+def accumulate_sources(story: dict, prev: dict) -> None:
+    """裏取り待ちの話題は、前の見張りで見た報道と今回の報道を合わせて数える。
+    12/23 22:37 米11月のPCE: 1回目は Bloomberg（ほかは転載の Investing.com・Yahoo）で「1社だけ」。その後の見張りは毎回その回に
+    新しく出た記事（CNBC・FXStreet など1社ずつ）だけで数え、2社にそろわないまま3時間を過ぎかけた（定期点検が手動で出した）。"""
+    if prev.get("sources") and not prev.get("posted_or_queued"):
+        story["sources"] = sorted(set(story.get("sources") or []) | set(prev["sources"]))
+
+
 def continuing_total(story: dict) -> bool:
     """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字の話題なら True（公式の1回きりの発表は除く）。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
@@ -924,6 +932,7 @@ def run(payload: dict | None = None) -> dict:
         if not s.get("story_key") or not hot or s.get("in_scope") is False or s.get("fresh") is False or individual:
             continue
         prev = handled.get(s["story_key"], {})
+        accumulate_sources(s, prev)
         if not _verified(s) and _price_level_confirmed(s):
             s["sources"] = list(s.get("sources") or []) + ["Hyperliquidの価格（オンチェーン）"]
             log.info("価格の節目の話題を Hyperliquid の価格で確かめました: %s", s.get("headline"))
@@ -963,7 +972,9 @@ def run(payload: dict | None = None) -> dict:
                             "posts": posts + 1, "last_post_at": now_utc().isoformat()}
         else:
             action = "まだ1社の報道だけなので、裏取りできしだい投稿します"
-            handled[s["story_key"]] = {"at": now_utc().isoformat(), "notified": True, "headline": s.get("headline", "")}
+            # 最初に見た時刻と、これまでに見た報道を残す（次の見張りで新しい報道と合わせて裏取りする）
+            handled[s["story_key"]] = {"at": prev.get("at") or now_utc().isoformat(), "notified": True, "headline": s.get("headline", ""),
+                                       "sources": sorted(set(s.get("sources") or []))[:12]}
         _notify(s, action)
         result["actions"].append(f"{s['story_key']}: {action}")
     store.write_json("news/stories.json", handled)
