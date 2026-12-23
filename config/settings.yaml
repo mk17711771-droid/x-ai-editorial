@@ -183,7 +183,8 @@ research:
 news_watch:
   # 12/1 速報どうしの間隔。2時間あけていたため、OURA停止（23:44）のあとに来たフィデリティのHyperliquidファンド登録（23:56・重要度5）を3時間以内に出せなかった
   news_gap_minutes: 30
-  min_importance: 4              # 1〜5。4以上を速報として扱う
+  min_importance: 5              # 1〜5。12/24〜 5だけを速報にする（速報は2か月で中央値48・ふだんの投稿の約半分）
+  min_buzz: 5                    # バズる条件（buzz_patterns.md）にこの数以上当てはまれば重要度に関係なく速報
   max_posts_per_day: 5            # 熱い話題の速報・続報（通常の投稿とは別枠）
   official_accounts: []          # 公式アカウントは Cloudflare Worker が10分おきに確認する（直近11分の投稿だけ読むので、新しい投稿がなければ無料）
   official_monthly_read_limit: 150               # 約110円（費用を抑える）

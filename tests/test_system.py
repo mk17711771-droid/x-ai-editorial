@@ -3515,7 +3515,7 @@ def test_same_forecast_report_days_later_is_not_new_news(isolated, monkeypatch):
     monkeypatch.setattr(news_watch, "triage", lambda *a: [{"story_key": "grayscale-hyperliquid-us-launch-2027",
                         "headline": "グレースケール、ハイパーリキッドの米国展開を2027年と予測",
                         "summary_ja": "グレースケールは2027年の見通しで、ハイパーリキッドが米国で利用できるようになると予測した",
-                        "importance": 4, "buzz_fit": 4, "in_scope": True, "fresh": True, "new_development": True,
+                        "importance": 5, "buzz_fit": 4, "in_scope": True, "fresh": True, "new_development": True,
                         "sources": ["あたらしい経済", "CoinPost"]}])
     monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
     monkeypatch.setattr(news_watch, "official_posts", lambda: [])

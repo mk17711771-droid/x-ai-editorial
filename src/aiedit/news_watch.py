@@ -879,7 +879,11 @@ def run(payload: dict | None = None) -> dict:
         # （12/8 11:18 buzz_fit 4 なのに挙げた条件は3つ。trade[XYZ]の銘柄の取引再開のお知らせが速報で出た）
         if isinstance(s.get("buzz_reasons"), list):
             s["buzz_fit"] = min(int(s.get("buzz_fit") or 0), len(s["buzz_reasons"]))
-        hot = s.get("importance", 0) >= _cfg().get("min_importance", 4) or s.get("buzz_fit", 0) >= 4
+        # 12/24: 【速報】の投稿は2か月で15件・中央値48・プロフィールのクリック1（ふだんの投稿は中央値88）。削除も速報に多い。
+        # 速報は重要度5か、バズる条件5つ以上に絞る（settings の min_importance・min_buzz）
+        # 予定された発表の結果（FOMC・CPI・雇用統計・PCE・日銀・大型決算）は、これまでどおり必ず速報の候補にする
+        hot = (s.get("importance", 0) >= _cfg().get("min_importance", 5) or s.get("buzz_fit", 0) >= _cfg().get("min_buzz", 5)
+               or bool(s.get("_event")))
         # アカウントの属性からぶれない: 範囲外の話題はどれだけ熱くても出さない
         # 速報＝ネット上でいち早くキャッチした情報。ネットに最初に出てから3時間を過ぎていたら、もう速報ではない（管理者の定義）
         if _hours_since(s.get("first_reported_at")) > STORY_FRESH_HOURS:
