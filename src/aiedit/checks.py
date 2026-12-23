@@ -739,6 +739,21 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                      r"ラインナップ(が|の)?(拡大|充実)|広がってきた|増えていく|(追加|上場)(の)?ペース", plain0):
             errors.append("上場の速報で「どんどん増えていく・拡大が加速」と書いているが、銘柄の数の材料はない。今回の1銘柄のことだけを書く")
         break
+    # 同じ銘柄の同じ項目（24時間の騰落率・価格など）に、別々の材料の違う値を差し込まない（読み手には数字の食い違いに見える）
+    # （12/23 07:44 のnote記事: BTCの24時間の上昇率を前半は+6.69%、後半は+7.53%と書いた。取った時刻の違う2つの材料だった）
+    seen_vals: dict[tuple, set] = {}
+    for fid, fld in PLACEHOLDER.findall(template):
+        if fld not in ("change_pct", "price", "oi", "funding_annual", "oi_change_pct"):
+            continue
+        f_ = facts.get(fid) or {}
+        sym = str((f_.get("fields") or {}).get("coin") or (f_.get("fields") or {}).get("symbol") or "").upper().split(":")[-1]
+        val = str((f_.get("fields") or {}).get(fld, ""))
+        if sym and val:
+            seen_vals.setdefault((f_.get("kind"), sym, fld), set()).add(val)
+    for (kind, sym, fld), vals in seen_vals.items():
+        if len(vals) > 1:
+            errors.append(f"{sym}の同じ項目（{fld}）に、別々の材料の違う値（{'・'.join(sorted(vals))}）を使っている。1つの材料の値にそろえる")
+            break
     # 材料にない出来事（情勢・政策・心理）を値動きの原因として書かない。原因に使えるのは、材料のニュース・予定に出てくる出来事だけ
     # （12/23 07:57「AI関連のセンチメント悪化や中東情勢の緊迫化を背景に、米国市場では半導体株への売りが広がっている」:
     #  中東の話は材料にもニュースの見出しにもなく、実際の原因は半導体の輸出規制法案とエヌビディアの格下げだった。削除）

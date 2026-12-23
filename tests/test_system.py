@@ -4566,3 +4566,17 @@ def test_single_hl_listing_is_not_breaking_news():
     assert not nw.single_hl_listing({**one, "headline": "Hyperliquid、株式の無期限先物を7銘柄追加"})
     assert not nw.single_hl_listing({"headline": "Coinbase、株式の無期限先物を7銘柄上場", "summary_ja": "", "importance": 4})
     assert not nw.single_hl_listing({"headline": "Hyperliquidがハッキング被害", "summary_ja": "", "importance": 4})
+
+
+def test_same_symbol_same_field_with_two_values_is_rejected():
+    """12/23 07:44 のnote記事: BTCの24時間の上昇率を前半+6.69%・後半+7.53%と、取った時刻の違う2つの材料から書いた。"""
+    from aiedit import checks
+    facts = {"f3": {"kind": "hl", "fields": {"coin": "BTC", "change_pct": "+6.69%"}},
+             "f9": {"kind": "hl", "fields": {"coin": "BTC", "change_pct": "+7.53%", "price": "$48,493"}},
+             "f4": {"kind": "stock", "fields": {"symbol": "NVDA", "change_pct": "-4.60%"}},
+             "f5": {"kind": "hl", "fields": {"coin": "xyz:NVDA", "change_pct": "-6.20%"}}}
+    bad = "BTCは{{f3.change_pct}}の上昇。\n後半: BTCは{{f9.price}}まで戻し、24時間で{{f9.change_pct}}。"
+    assert any("別々の材料の違う値" in e for e in checks.check_template(bad, facts))
+    # 同じ材料を2回、または現物（終値）と先物の別の銘柄はよい
+    assert not any("別々の材料の違う値" in e for e in checks.check_template("BTCは{{f9.change_pct}}。\nもう一度{{f9.change_pct}}。", facts))
+    assert not any("別々の材料の違う値" in e for e in checks.check_template("NVDAの終値は{{f4.change_pct}}、先物は{{f5.change_pct}}。", facts))
