@@ -1,0 +1,103 @@
+{
+  "id": "20261223-1215-3",
+  "slot_key": "20261223-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "superseded",
+  "created_at": "2026-12-23T03:51:04.852777+00:00",
+  "text": "アドバンスト・マイクロ・デバイス（$AMD）はなぜ-5.80%まで叩き売りられているのか？\n\n米国12/22終値の価格は$475.64（安値$463.00）まで沈んでる。\n半導体株安を引っぱる主要銘柄の売り圧力がどこまで続くか気になるな。",
+  "template": "アドバンスト・マイクロ・デバイス（$AMD）はなぜ{{f7.change_pct}}まで叩き売りられているのか？\n\n{{f7.asof}}の価格は{{f7.price}}（安値{{f7.low}}）まで沈んでる。\n半導体株安を引っぱる主要銘柄の売り圧力がどこまで続くか気になるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "stock:AMD:big_move",
+  "angle": "AMD（$AMD）の株価はなぜ前日比-5.80%まで叩き売られているのか？半導体株安を牽引する主要銘柄の異変を解説。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 90,
+  "fact_ids": [
+    "f7",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "stock:AMD:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】AMD 価格475.64, 前日比-5.80%, 前日終値504.94, 高値479.75, 安値463",
+      "fields": {
+        "symbol": "AMD",
+        "price": "$475.64",
+        "change_pct": "-5.80%",
+        "prev_close": "$504.94",
+        "high": "$479.75",
+        "low": "$463.00",
+        "asof": "米国12/22終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 475.64,
+        "change_pct": -5.803,
+        "prev_close": 504.94
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AMD"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2026-12-23T03:49:47.874952+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格140.61, 前日比-4.68%, 前日終値147.52, 高値142.39249, 安値138.11",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$140.61",
+        "change_pct": "-4.68%",
+        "prev_close": "$147.52",
+        "high": "$142.39",
+        "low": "$138.11",
+        "asof": "米国12/22終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 140.61,
+        "change_pct": -4.684,
+        "prev_close": 147.52
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-23T03:49:47.742394+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

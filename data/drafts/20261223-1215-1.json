@@ -1,0 +1,115 @@
+{
+  "id": "20261223-1215-1",
+  "slot_key": "20261223-1215",
+  "slot_theme": "12:26 市場の異変の解説: 一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つを1行目で言い切る",
+  "status": "posted",
+  "created_at": "2026-12-23T03:51:01.177101+00:00",
+  "text": "$SOXLのHyperliquid上の先物はなぜ24時間で-13.43%まで急落しているのか？\n\n12:49時点で価格は$36.47まで下がり、建玉は-58.3%と急減してる。\n現物指数SOXXも前日終値比（米国12/22終値）で-4.68%と下げていて、ポジションの清算が一気に進んだっぽいな。",
+  "template": "${{f42.symbol}}のHyperliquid上の先物はなぜ24時間で{{f42.change_pct}}まで急落しているのか？\n\n{{f42.asof_short}}時点で価格は{{f42.price}}まで下がり、建玉は{{f42.oi_change_pct}}と急減してる。\n現物指数SOXXも{{f5.basis}}（{{f5.asof}}）で{{f5.change_pct}}と下げていて、ポジションの清算が一気に進んだっぽいな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXL:big_move",
+  "angle": "$SOXLの先物はなぜ24時間で-13.43%まで急落しているのか？現物指数SOXX（-4.68%）の急落と市場の動揺を追う切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f42",
+    "f5"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率-13.43%, 価格36.468, 建玉41429680USD, 24時間出来高252871001USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.47",
+        "change_pct": "-13.43%",
+        "oi": "約4,143万ドル",
+        "volume": "約2.5億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/23(水) 12:49時点",
+        "asof_short": "12:49時点",
+        "oi_change_pct": "-58.3%"
+      },
+      "raw": {
+        "mark": 36.468,
+        "change_pct": -13.433,
+        "oi_usd": 41429680,
+        "vol_usd": 252871001,
+        "funding_annual_pct": 5.48,
+        "us_change_pct": -13.766,
+        "oi_change_pct": -58.31
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-23T03:49:53.045113+00:00",
+      "confidence": "confirmed",
+      "id": "f42"
+    },
+    {
+      "key": "stock:SOXX:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】SOXX 価格140.61, 前日比-4.68%, 前日終値147.52, 高値142.39249, 安値138.11",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$140.61",
+        "change_pct": "-4.68%",
+        "prev_close": "$147.52",
+        "high": "$142.39",
+        "low": "$138.11",
+        "asof": "米国12/22終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 140.61,
+        "change_pct": -4.684,
+        "prev_close": 147.52
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-23T03:49:47.742394+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2135583961547997390",
+  "posted_at": "2026-12-23T03:51:08.592721+00:00"
+}
