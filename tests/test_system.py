@@ -2018,7 +2018,8 @@ def test_new_listing_not_merged_into_previous_listing(monkeypatch, isolated):
         "headline": "Hyperliquid、新市場「xyz:WULF」の無期限先物を上場", "last_post_at": "2026-12-03T13:46:00+00:00"}})
     monkeypatch.setattr(llm, "generate_json", lambda s, u, **k: {"stories": [
         {"story_key": "hyperliquid-lists-wulf-perpetual", "headline": "Hyperliquid、新市場「xyz:RBLX」の無期限先物を上場",
-         "summary_ja": "Hyperliquid上で新しい市場 xyz:RBLX の取引が始まった", "importance": 4, "buzz_fit": 4, "in_scope": True,
+         # 12/23〜 1銘柄の上場は重要度4では速報にしない（single_hl_listing）。続報と取り違えないかの確認なので重要度5にする
+         "summary_ja": "Hyperliquid上で新しい市場 xyz:RBLX の取引が始まった", "importance": 5, "buzz_fit": 4, "in_scope": True,
          "fresh": True, "first_reported_at": "2026-12-03T14:56:00Z", "sources": ["Hyperliquid（オンチェーン）"]}]})
     res = news_watch.run({"items": [{"title": "New market xyz:RBLX", "source": "Hyperliquid"}]})
     assert res["stories"] and res["stories"][0]["story_key"] != "hyperliquid-lists-wulf-perpetual"
@@ -4551,3 +4552,17 @@ def test_cause_not_in_materials_is_rejected():
     assert not any("材料にない出来事" in e for e in checks.check_template(ok, facts))
     # 原因の言い方でなければ対象外（予定の説明など）
     assert not any("材料にない出来事" in e for e in checks.check_template("AMDは{{f1.change_pct}}。FRBの発表はまだ先。", {"f1": facts["f1"]}))
+
+
+def test_single_hl_listing_is_not_breaking_news():
+    """12/23 9時 効果測定: 上場の速報12件の中央値52（ほかの速報86・ふだんの投稿89）。1銘柄の上場は速報で出さない。
+    複数の市場・別の大手の参入・重要度5は出す。"""
+    from aiedit import news_watch as nw
+    one = {"headline": "Hyperliquid、新市場AMECの無期限先物を上場", "summary_ja": "HIP-3にAMECの市場が追加された。", "importance": 4}
+    assert nw.single_hl_listing(one)
+    assert nw.single_hl_listing({**one, "headline": "trade[XYZ]、テンセント（TENCENT）の無期限先物を追加"})
+    assert not nw.single_hl_listing({**one, "importance": 5})
+    assert not nw.single_hl_listing({**one, "headline": "trade[XYZ]、STXとCOHRの無期限先物を上場"})
+    assert not nw.single_hl_listing({**one, "headline": "Hyperliquid、株式の無期限先物を7銘柄追加"})
+    assert not nw.single_hl_listing({"headline": "Coinbase、株式の無期限先物を7銘柄上場", "summary_ja": "", "importance": 4})
+    assert not nw.single_hl_listing({"headline": "Hyperliquidがハッキング被害", "summary_ja": "", "importance": 4})

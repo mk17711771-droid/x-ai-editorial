@@ -689,6 +689,23 @@ PREIPO_ALIASES = {"openai": ("OAI", "OPENAI"), "オープンai": ("OAI", "OPENAI
 _PREV_UNIVERSE: set[str] = set()
 
 
+def single_hl_listing(story: dict) -> bool:
+    """Hyperliquid・trade[XYZ]に1つの市場が上場しただけの話題か。速報では出さない。
+    12/23 9時 効果測定: 11月以降の上場の速報12件の表示の中央値は52（ほかの速報86・ふだんの投稿89）。名前の知られた銘柄でも
+    AMD 30・テンセント19で、伸びたのは別の大手の参入（コインベースの株式Perp 7銘柄 164）や複数の市場（142）だけ。
+    12/22 は1銘柄の上場の速報が4件続き、10件の投稿の中に低い数字が並んでフォロワーが減った。重要度5（業界の構図が変わる）は出す。"""
+    head = story.get("headline", "")
+    text = f"{head} {story.get('summary_ja', '')}"
+    if story.get("_event") or int(story.get("importance") or 0) >= 5:
+        return False
+    if not LISTING_WORDS.search(head) or not re.search(r"hyperliquid|ハイパーリキッド|hip-3|trade\[?xyz\]?|tradexyz", text, re.I):
+        return False
+    # 複数の市場（「7銘柄」「STXとCOHR」「・」で並べた名前）は対象外
+    if re.search(r"[2-9２-９]\s*(銘柄|市場|種類)|[0-9]{2,}\s*(銘柄|市場)|[A-Za-z0-9]+\s*(・|と|、|and|&)\s*[A-Za-z0-9]+[^。]{0,6}(の)?(無期限|先物|perp)", head):
+        return False
+    return True
+
+
 def _already_listed(story: dict) -> bool:
     """Hyperliquid の「上場」の報道なのに、その銘柄が今回の見張りより前から上場の一覧（hl_universe.json）にあれば古い話。
     本当の新規上場は Worker がオンチェーンで先に見つける（その回の一覧の更新前と比べるので、オンチェーンの新規上場は通る）。"""
@@ -837,6 +854,10 @@ def run(payload: dict | None = None) -> dict:
             continue
         # 上場の報道なのに、その銘柄は前から上場している（12/15 02:45 OpenAI の先物 io:OAI）
         if not s.get("_event") and _already_listed(s):
+            continue
+        # Hyperliquid・trade[XYZ]への1銘柄の上場は速報で出さない（中央値52。single_hl_listing）
+        if single_hl_listing(s):
+            log.info("1銘柄の上場は速報にしません（数字が取れない）: %s", s.get("headline"))
             continue
         # 文中の出来事の時刻（「日本時間午前11時から開始」）が3時間より前なら、もう速報ではない（12/7 17:43 米国株の23時間取引）
         if not s.get("_event") and _event_started_long_ago(s):
