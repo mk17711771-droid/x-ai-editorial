@@ -4722,3 +4722,13 @@ def test_flat_followers_raise_red_for_claude(isolated):
         store.append_jsonl("followers.jsonl", {"date": f"2026-12-{d:02d}", "followers": 1200 + d})
     r = departments.watch_growth(now)
     assert not any("14日で" in txt for lv, txt, fix in r["findings"])
+
+
+def test_series_labels_pass_number_check():
+    """12/24〜 朝『けさの数字』・昼『1分でわかる』の決まった見出し。見出しの「1」をデータ以外の数字として破棄しない。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-13.43%", "funding_annual": "-286.1%"},
+                    "raw": {"funding_annual_pct": -286.1}}}
+    for t in ("【1分でわかる】$SOXLの先物の資金調達率は年率{{f1.funding_annual}}。\nつまり、売りが混み合っている。",
+              "【けさの数字】$SOXLは{{f1.change_pct}}。"):
+        assert not any("データ以外の数字" in e for e in checks.check_template(t, facts))
