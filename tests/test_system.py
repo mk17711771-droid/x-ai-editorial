@@ -4535,3 +4535,19 @@ def test_late_2300_rerun_does_not_say_before_us_open(monkeypatch):
     assert pipeline.us_open_lead_errors(slot, "hl:xyz:SOXS:big_move", plain, now=before_open)
     monkeypatch.setattr(common, "now_utc", lambda: before_open)
     assert not any("オープン前" in e for e in checks.check_text(text, "hl:xyz:SOXS:big_move", "short"))
+
+
+def test_cause_not_in_materials_is_rejected():
+    """12/23 07:57「AI関連のセンチメント悪化や中東情勢の緊迫化を背景に、米国市場では半導体株への売りが広がっている」:
+    中東の話は材料にもニュースの見出しにもなかった（実際の原因は半導体の輸出規制法案とエヌビディアの格下げ）。削除した。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "stock", "fields": {"symbol": "AMD", "change_pct": "-5.80%"}}}
+    bad = "AI関連のセンチメント悪化や中東情勢の緊迫化を背景に、半導体株への売りが広がっている。AMDは{{f1.change_pct}}。"
+    assert any("材料にない出来事" in e for e in checks.check_template(bad, facts))
+    # 材料のニュースにある出来事なら原因に書いてよい
+    facts["f2"] = {"kind": "news", "category": "breaking_news",
+                   "fields": {"headline": "米議会、半導体の輸出規制法案を可決", "what": "下院が輸出規制法案を可決した。"}}
+    ok = "{{f2.headline}}。輸出規制を受けて、AMDは{{f1.change_pct}}。"
+    assert not any("材料にない出来事" in e for e in checks.check_template(ok, facts))
+    # 原因の言い方でなければ対象外（予定の説明など）
+    assert not any("材料にない出来事" in e for e in checks.check_template("AMDは{{f1.change_pct}}。FRBの発表はまだ先。", {"f1": facts["f1"]}))
