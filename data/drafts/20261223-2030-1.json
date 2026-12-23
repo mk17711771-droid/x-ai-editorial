@@ -1,0 +1,174 @@
+{
+  "id": "20261223-2030-1",
+  "slot_key": "20261223-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点",
+  "status": "posted",
+  "created_at": "2026-12-23T12:04:41.905741+00:00",
+  "text": "エヌビディア（$NVDA）はなぜ現物が-4.60%と急落したのか？\n\n米株下落、エヌビディア4.6%安 半導体規制と原油高が市場を直撃。\n米国市場では半導体規制への警戒からNVDAが-4.60%と大きく売られたが、Hyperliquidの先物市場では異なる需給が見える。\n\n【数字で見る】21:02時点\n・NVDA（米国12/22終値）：価格$134.93（-4.60%）\n・NVDA（株式先物、HIP-3）：建玉約3.5億ドル（24時間変化：-0.4%）\n・NVDA（株式先物、HIP-3）：24時間騰落率+0.97%\n・NVDA（株式先物、HIP-3）：価格$135.11\n・NVDA（株式先物、HIP-3）：資金調達率（年率）+14.9%\n\n【なぜ「歪み」なのか】\n米国の11月の個人消費支出（PCE）物価指数の発表は日本時間12/23(水)午後10時30分。\nこの重要な指標の発表を前に、現物市場ではリスクオフの動きが強まった。しかし21:02時点の先物価格$135.11は、現物の終値$134.93をわずかに上回って推移している。\n\n意外な事実は、これほどの急落後にもかかわらず、先物の資金調達率が年率+14.9%とプラス圏を維持していることだ。ショート側が手数料を受け取るどころか、依然としてロング側がコストを支払っている。\n\n建玉が約3.5億ドルと高水準にある中で、一部の買い手がリバウンドを期待してポジションを外していない可能性がある。あるいは、現物のヘッジが追いついていない「ねじれ」とも読める。\n\n【次に見るポイント】\n①米国の11月の個人消費支出（PCE）物価指数の発表後のNVDA先物の価格反応\n② 年率+14.9%の資金調達率がマイナスに転じるか\n③ 建玉約3.5億ドルの急激な減少を伴う投げ売りの有無",
+  "template": "エヌビディア（$NVDA）はなぜ現物が{{f6.change_pct}}と急落したのか？\n\n{{f1.headline}}。\n米国市場では半導体規制への警戒から{{f6.symbol}}が{{f6.change_pct}}と大きく売られたが、Hyperliquidの先物市場では異なる需給が見える。\n\n【数字で見る】{{f43.asof_short}}\n・{{f6.symbol}}（{{f6.asof}}）：価格{{f6.price}}（{{f6.change_pct}}）\n・{{f43.symbol}}（{{f43.market}}）：建玉{{f43.oi}}（24時間変化：{{f43.oi_change_pct}}）\n・{{f43.symbol}}（{{f43.market}}）：24時間騰落率{{f43.change_pct}}\n・{{f43.symbol}}（{{f43.market}}）：価格{{f43.price}}\n・{{f43.symbol}}（{{f43.market}}）：資金調達率（年率）{{f43.funding_annual}}\n\n【なぜ「歪み」なのか】\n{{f2.headline}}。\nこの重要な指標の発表を前に、現物市場ではリスクオフの動きが強まった。しかし{{f43.asof_short}}の先物価格{{f43.price}}は、現物の終値{{f6.price}}をわずかに上回って推移している。\n\n意外な事実は、これほどの急落後にもかかわらず、先物の資金調達率が年率{{f43.funding_annual}}とプラス圏を維持していることだ。ショート側が手数料を受け取るどころか、依然としてロング側がコストを支払っている。\n\n建玉が{{f43.oi}}と高水準にある中で、一部の買い手がリバウンドを期待してポジションを外していない可能性がある。あるいは、現物のヘッジが追いついていない「ねじれ」とも読める。\n\n【次に見るポイント】\n① {{f2.event}}後の{{f43.symbol}}先物の価格反応\n② 年率{{f43.funding_annual}}の資金調達率がマイナスに転じるか\n③ 建玉{{f43.oi}}の急激な減少を伴う投げ売りの有無",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:NVDA:divergence_anomaly",
+  "angle": "現物が-4.60%と急落したエヌビディア（$NVDA）に対し、Hyperliquidの先物では資金調達率が年率+14.9%と「強気」が残るねじれに注目。PCEを前にしたリバウンド期待かヘッジ不足かの歪みを突く。",
+  "scores": {
+    "novelty": 19,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 96,
+  "fact_ids": [
+    "f6",
+    "f43",
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格134.93, 前日比-4.60%, 前日終値141.44, 高値136.45, 安値133.89",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$134.93",
+        "change_pct": "-4.60%",
+        "prev_close": "$141.44",
+        "high": "$136.45",
+        "low": "$133.89",
+        "asof": "米国12/22終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 134.93,
+        "change_pct": -4.603,
+        "prev_close": 141.44
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-23T12:02:42.986831+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+0.97%, 価格135.11, 建玉348115921USD, 24時間出来高139330421USD, 資金調達率(年率)+14.9%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$135.11",
+        "change_pct": "+0.97%",
+        "oi": "約3.5億ドル",
+        "volume": "約1.4億ドル",
+        "funding_annual": "+14.9%",
+        "asof": "日本時間12/23(水) 21:02時点",
+        "asof_short": "21:02時点",
+        "oi_change_pct": "-0.4%"
+      },
+      "raw": {
+        "mark": 135.11,
+        "change_pct": 0.972,
+        "oi_usd": 348115921,
+        "vol_usd": 139330421,
+        "funding_annual_pct": 14.87,
+        "oi_change_pct": -0.36
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-23T12:02:47.241958+00:00",
+      "confidence": "confirmed",
+      "id": "f43"
+    },
+    {
+      "key": "news:us-stocks-nvidia-46-drop-chip-curbs",
+      "kind": "hl",
+      "asof": "2026-12-23T01:47:42.443245+00:00",
+      "expires_at": "2026-12-24T13:47:42.443257+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-23T01:27:33Z",
+      "summary": "米株式市場は下落して取引を終えた。エヌビディアが4.6%下落したほか、半導体への追加輸出規制や原油価格の高騰が市場全体のリスクオフを誘発している。フィラデルフィア半導体指数を含む関連銘柄のボラティリティが急増中。",
+      "fields": {
+        "headline": "米株下落、エヌビディア4.6%安 半導体規制と原油高が市場を直撃",
+        "what": "米株市場でエヌビディアが4.6%下落し、半導体規制と原油高が市場を圧迫",
+        "status": "確定",
+        "who": "NVIDIA"
+      },
+      "raw": {},
+      "source": {
+        "name": "The Financial Express・TradingView・digitimes",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "event:us-pce-2026-11",
+      "kind": "hl",
+      "category": "breaking_news",
+      "status": "context",
+      "asof": "2026-12-23T12:02:44.970139+00:00",
+      "expires_at": "2026-12-23T22:30:00+09:00",
+      "first_reported_at": "2026-01-01T00:00:00Z",
+      "summary": "米国の11月の個人消費支出（PCE）物価指数の発表が日本時間12/23(水)午後10時30分に予定されている（FRBが一番重視する物価の統計。7〜9月期のGDP確報も同じ時刻に出る）。結果はまだ出ていない。",
+      "fields": {
+        "headline": "米国の11月の個人消費支出（PCE）物価指数の発表は日本時間12/23(水)午後10時30分",
+        "what": "米国の11月の個人消費支出（PCE）物価指数の発表が日本時間12/23(水)午後10時30分に予定されている（FRBが一番重視する物価の統計。7〜9月期のGDP確報も同じ時刻に出る）",
+        "event": "米国の11月の個人消費支出（PCE）物価指数の発表",
+        "when": "日本時間12/23(水)午後10時30分",
+        "status": "予定（結果は未発表）",
+        "who": "米商務省経済分析局（BEA）"
+      },
+      "raw": {},
+      "source": {
+        "name": "BEA（公式の発表予定）",
+        "url": "https://www.bea.gov/news/schedule/full"
+      },
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "The Financial Express・TradingView・digitimes",
+      "url": ""
+    },
+    {
+      "name": "BEA（公式の発表予定）",
+      "url": "https://www.bea.gov/news/schedule/full"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2135708320698957917",
+  "posted_at": "2026-12-23T12:05:18.086606+00:00"
+}
