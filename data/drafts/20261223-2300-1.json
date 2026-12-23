@@ -1,0 +1,122 @@
+{
+  "id": "20261223-2300-1",
+  "slot_key": "20261223-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-23T14:04:18.013304+00:00",
+  "text": "今夜の米国株開場を前に、$SP500の先物で資金調達率が年率-8.8%まで沈んでるのが気になるな。\n\n23:02時点の価格は+0.07%と膠着してるのに、ショート側が手数料を払うねじれが起きてる。\n建玉が-2.8%と減ってるし、売り手の撤退戦が始まってるのかも。",
+  "template": "今夜の米国株開場を前に、${{f20.symbol}}の先物で資金調達率が年率{{f20.funding_annual}}まで沈んでるのが気になるな。\n\n{{f20.asof_short}}の価格は{{f20.change_pct}}と膠着してるのに、ショート側が手数料を払うねじれが起きてる。\n建玉が{{f20.oi_change_pct}}と減ってるし、売り手の撤退戦が始まってるのかも。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "直近で主役にしていないS&P500を主軸に。開場前の+0.07%という膠着状態に対し、資金調達率が年率-8.8%とショート側がコストを払うわずかなねじれを1行目の問いから解説する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 93,
+  "fact_ids": [
+    "f20",
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.07%, 価格7313.1, 建玉471415312USD, 24時間出来高236409935USD, 資金調達率(年率)-8.8%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,313",
+        "change_pct": "+0.07%",
+        "oi": "約4.7億ドル",
+        "volume": "約2.4億ドル",
+        "funding_annual": "-8.8%",
+        "asof": "日本時間12/23(水) 23:02時点",
+        "asof_short": "23:02時点",
+        "oi_change_pct": "-2.8%"
+      },
+      "raw": {
+        "mark": 7313.1,
+        "change_pct": 0.067,
+        "oi_usd": 471415312,
+        "vol_usd": 236409935,
+        "funding_annual_pct": -8.79,
+        "oi_change_pct": -2.78
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-23T14:02:24.661954+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+3.88%, 価格46874.3, 建玉2250314295USD, 24時間出来高3995166488USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$46,874",
+        "change_pct": "+3.88%",
+        "oi": "約22.5億ドル",
+        "volume": "約40.0億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/23(水) 23:02時点",
+        "asof_short": "23:02時点",
+        "oi_change_pct": "+8.5%"
+      },
+      "raw": {
+        "mark": 46874.3,
+        "change_pct": 3.879,
+        "oi_usd": 2250314295,
+        "vol_usd": 3995166488,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 8.46
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-23T14:02:24.661248+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2135738419200368829",
+  "posted_at": "2026-12-23T14:04:54.153507+00:00"
+}
