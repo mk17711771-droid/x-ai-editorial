@@ -4653,3 +4653,15 @@ def test_funding_payer_direction_is_checked():
     neg = {"f1": {"fields": {"coin": "xyz:SOXL"}, "raw": {"funding_annual_pct": -286.1}}}
     assert checks.funding_payer_errors("年率{{f1.funding_annual}}。ロングが高いコストを払っている。", neg)
     assert not checks.funding_payer_errors("年率{{f1.funding_annual}}。ショートがロングに払っている。", neg)
+
+
+def test_spot_value_in_futures_clause_is_rejected():
+    """12/23 21:21「先物市場では安値{{f6.low}}からの切り返しが確認できる」: f6 は米国12/22の現物の安値（先物の安値の材料はない）。"""
+    from aiedit import checks
+    facts = {"f6": {"kind": "stock", "fields": {"symbol": "NVDA", "low": "$133.89", "price": "$134.93", "asof": "米国12/22終値"}},
+             "f43": {"kind": "hl", "fields": {"coin": "xyz:NVDA", "price": "$135.30", "change_pct": "+0.80%"}}}
+    bad = "今夜の重要イベントを前に先物市場では安値{{f6.low}}からの切り返しが確認できる。"
+    assert any("「先物」と書いた句に米国株" in e for e in checks.check_template(bad, facts))
+    ok = ("{{f6.asof}}の安値{{f6.low}}から、先物価格は{{f43.price}}まで値を戻している。\n"
+          "③ {{f43.coin}}先物の価格{{f43.price}}が終値{{f6.price}}を上回り続けられるか")
+    assert not any("「先物」と書いた句に米国株" in e for e in checks.check_template(ok, facts))

@@ -882,6 +882,16 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 errors.append(f"{sym}の別々の市場（{seen_coin[sym]} と {fid}）を並べている。主な市場の1つだけにする")
                 break
             seen_coin.setdefault(sym, fid)
+    # 「先物では」と書いた句に、米国株（現物）の値を差し込まない
+    # （12/23 21:21「先物市場では安値{{f6.low}}からの切り返し」: f6 は米国12/22の現物の安値。先物の安値の材料はない）
+    for clause in re.split(r"[。、\n]", template):
+        if "先物" not in clause or re.search(r"現物|米国|終値|引け", PLACEHOLDER.sub("", clause)):
+            continue
+        spot = [fid for fid, field in PLACEHOLDER.findall(clause)
+                if (facts.get(fid) or {}).get("kind") == "stock" and field in ("low", "high", "price", "change_pct", "prev_close")]
+        if spot:
+            errors.append(f"「先物」と書いた句に米国株（現物）の値（{spot[0]}）を差し込んでいる。現物の値なら「現物・米国◯/◯終値」と書く")
+            break
     # 1つの箇条書きの行に、別々の銘柄の材料を混ぜない（11/6 21:29「・$SOXX 価格{{f5}}…高値{{f14}}」で高値・安値が別銘柄）
     for ln in template.split("\n"):
         if not ln.strip().startswith(("・", "-")):
