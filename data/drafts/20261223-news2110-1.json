@@ -1,0 +1,106 @@
+{
+  "id": "20261223-news2110-1",
+  "slot_key": "20261223-news2110",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-23T12:11:29.879553+00:00",
+  "text": "「米議会が輸出規制法案可決、エヌビディア4.6%安」と報じられているな。\n\n報道で緊張が高まる一方で、Hyperliquid上の株式先物（HIP-3）における$NVDAの先物価格は+0.76%とプラス圏。\n\n資金調達率も年率+12.2%で、先物市場では即座の投げ売りには至っていないっぽい。",
+  "template": "「{{f1.headline}}」と報じられているな。\n\n報道で緊張が高まる一方で、{{f23.venue}}上の{{f23.market}}における${{f23.symbol}}の先物価格は{{f23.change_pct}}とプラス圏。\n\n資金調達率も年率{{f23.funding_annual}}で、先物市場では即座の投げ売りには至っていないっぽい。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:story-892270c0x",
+  "angle": "$SOXLの先物はなぜ24時間で-2.87%まで戻しているのか？米輸出規制強化法案の可決により$NVDAなどに緊張が走る中、前日の二桁安から下落幅を縮小する半導体先物の変化を数字で追う。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f1",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "news:story-892270c0x",
+      "kind": "hl",
+      "asof": "2026-12-23T12:07:52.291665+00:00",
+      "expires_at": "2026-12-25T00:07:52.291678+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-23T11:40:40Z",
+      "summary": "米議会が先端技術の輸出規制を強化する法案を可決し、半導体株の下落を誘った。中国側が報復を表明する中、エヌビディア株は4.6%下落し、市場に緊張が走っている。規制法案の行方と米中関係の動向に注目が集まる。",
+      "fields": {
+        "headline": "米議会が輸出規制法案可決、エヌビディア4.6%安",
+        "what": "技術輸出規制を強化する法案が米議会で可決され、半導体株が下落した。",
+        "status": "確定",
+        "who": "米議会、エヌビディア"
+      },
+      "raw": {},
+      "source": {
+        "name": "International Business Times・SBS 뉴스・TradingKey・Finbold",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+0.76%, 価格135.25, 建玉348335272USD, 24時間出来高137162778USD, 資金調達率(年率)+12.2%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$135.25",
+        "change_pct": "+0.76%",
+        "oi": "約3.5億ドル",
+        "volume": "約1.4億ドル",
+        "funding_annual": "+12.2%",
+        "asof": "日本時間12/23(水) 21:10時点",
+        "asof_short": "21:10時点",
+        "oi_change_pct": "-0.3%"
+      },
+      "raw": {
+        "mark": 135.25,
+        "change_pct": 0.76,
+        "oi_usd": 348335272,
+        "vol_usd": 137162778,
+        "funding_annual_pct": 12.18,
+        "oi_change_pct": -0.3
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-23T12:10:51.390932+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "International Business Times・SBS 뉴스・TradingKey・Finbold",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2135709889854885982",
+  "posted_at": "2026-12-23T12:11:32.448039+00:00"
+}
