@@ -1,0 +1,255 @@
+{
+  "id": "20261224-0730-1",
+  "slot_key": "20261224-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形。読めば前夜の市場が1分で分かる投稿）: 1行目は【けさの数字】のあとに、前夜の米国株で一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）の終値の数字1つで言い切る。続けて【前夜の数字】に、指数・半導体・暗号資産（BTCなど）から1行に1銘柄ずつ3行（各行は「名前：数字」だけ。説明は付けない）。続けて【ひとこと】で、知らない人にも分かる言葉で前夜の現物の動き（何が上げ・何が下げたか、どの予定や材料の後か）を3〜4文。【ひとこと】では先物の話をせず、現物と先物を比べない（SOXLとSOXXの比較は自動で破棄される）。最後に【今日の注目】で、今日見る点を1つだけ（材料にある予定の時刻か、HIP-3株式先物の今の価格・資金調達率）。全体で450字以上（長文の最低文字数）。専門用語は一言で言い換える。前夜の米国市場が休場なら休場と書き、HIP-3株式先物とBTCの今の数字で並べる。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-24T00:15:28.266001+00:00",
+  "text": "【けさの数字】\nナスダック100（$QQQ、米国12/23終値）の終値は前日比+1.21%の上昇。\n\n【前夜の数字】\n・ナスダック100（QQQ）：$677.26（+1.21%）\n・S&P500（SPY、米国12/23終値）：$734.44（+0.79%）\n・アップル（AAPL、米国12/23終値）：$342.43（+0.26%）\n\n【ひとこと】\n前夜の米国市場では、「米11月のコアPCE物価指数、前年比+3.4%で約3年ぶりの高さ」と報じられる波乱含みのマクロ環境となった。FRB（米連邦準備制度理事会）が物価の目安として重視するインフレ指標が約数年ぶりの高水準となったにもかかわらず、現物の株式市場では売り崩されることなく買いが先行する展開となった。\n個別銘柄を見ても、主力ハイテク株のアップルが前日比+0.26%、マイクロソフトが前日比+0.28%（米国12/23終値）とプラス圏を維持し、指数全体の下支え役を果たしている。市場全体を表すS&P500も前日比+0.79%と上昇し、インフレ再燃への警戒感よりも年末に向けた押し目買い意欲の強さが現物市場を押し上げた格好だ。\n\n【今日の注目】\nHyperliquid上のナスダック100先物における資金調達率年率-14.4%の偏り（日本時間12/24(木) 09:14時点の価格は$27,859）。ショート（売り手）側がコストを払い続ける状態が解消に向かうかどうかが今日の焦点となる。",
+  "template": "【けさの数字】\nナスダック100（${{f3.symbol}}（{{f3.asof}}））の終値は前日比{{f3.change_pct}}の上昇。\n\n【前夜の数字】\n・ナスダック100（${{f3.symbol}}）：{{f3.price}}（{{f3.change_pct}}）\n・S&P500（${{f2.symbol}}（{{f2.asof}}））：{{f2.price}}（{{f2.change_pct}}）\n・アップル（${{f18.symbol}}（{{f18.asof}}））：{{f18.price}}（{{f18.change_pct}}）\n\n【ひとこと】\n前夜の米国市場では、「{{f1.headline}}」と報じられる波乱含みのマクロ環境となった。FRB（米連邦準備制度理事会）が物価の目安として重視するインフレ指標が約数年ぶりの高水準となったにもかかわらず、現物の株式市場では売り崩されることなく買いが先行する展開となった。\n個別銘柄を見ても、主力ハイテク株のアップルが前日比{{f18.change_pct}}、マイクロソフトが前日比{{f14.change_pct}}（{{f14.asof}}）とプラス圏を維持し、指数全体の下支え役を果たしている。市場全体を表すS&P500も前日比{{f2.change_pct}}と上昇し、インフレ再燃への警戒感よりも年末に向けた押し目買い意欲の強さが現物市場を押し上げた格好だ。\n\n【今日の注目】\nHyperliquid上のナスダック100先物における資金調達率{{f39.funding_annual}}の偏り（{{f39.asof}}の価格は{{f39.price}}）。ショート（売り手）側がコストを払い続ける状態が解消に向かうかどうかが今日の焦点となる。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:QQQ:quote",
+  "angle": "【けさの数字】ナスダック100（$QQQ）の+1.21%の上昇を軸に、インフレ再燃の兆しを見せながらもハイテク株が買われた市場の「歪み」を解説する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 89,
+  "fact_ids": [
+    "f3",
+    "f2",
+    "f1",
+    "f14",
+    "f18",
+    "f39"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格677.26, 前日比+1.21%, 前日終値669.19, 高値677.74, 安値666.39",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$677.26",
+        "change_pct": "+1.21%",
+        "prev_close": "$669.19",
+        "high": "$677.74",
+        "low": "$666.39",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 677.26,
+        "change_pct": 1.206,
+        "prev_close": 669.19
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-24T00:14:15.547308+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格734.44, 前日比+0.79%, 前日終値728.7, 高値734.82, 安値726.94",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$734.44",
+        "change_pct": "+0.79%",
+        "prev_close": "$728.70",
+        "high": "$734.82",
+        "low": "$726.94",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 734.44,
+        "change_pct": 0.788,
+        "prev_close": 728.7
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-24T00:14:15.512489+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "news:us-core-pce-3yr-high",
+      "kind": "hl",
+      "asof": "2026-12-23T15:19:46.635805+00:00",
+      "expires_at": "2026-12-25T03:19:46.635805+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-23T13:33:00Z",
+      "summary": "米商務省が発表した11月の個人消費支出（PCE）物価指数で、食品とエネルギーを除くコアは前年同月比+3.4%と約3年ぶりの高さになった。FRBが物価の目安として重視する指標。",
+      "fields": {
+        "headline": "米11月のコアPCE物価指数、前年比+3.4%で約3年ぶりの高さ",
+        "what": "FRBが重視する物価の指標（食品・エネルギーを除くコアPCE）が前年同月比+3.4%に上がった",
+        "status": "確定",
+        "who": "米商務省",
+        "event": "us-pce-2026-11"
+      },
+      "raw": {},
+      "source": {
+        "name": "CNBC・FXStreet・Bloomberg・Quartz",
+        "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格460.21, 前日比+0.28%, 前日終値458.91, 高値460.3199, 安値454.6",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$460.21",
+        "change_pct": "+0.28%",
+        "prev_close": "$458.91",
+        "high": "$460.32",
+        "low": "$454.60",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 460.21,
+        "change_pct": 0.283,
+        "prev_close": 458.91
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-24T00:14:16.248470+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "stock:AAPL:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "AAPL 価格342.43, 前日比+0.26%, 前日終値341.54, 高値343.1079, 安値340.38",
+      "fields": {
+        "symbol": "AAPL",
+        "price": "$342.43",
+        "change_pct": "+0.26%",
+        "prev_close": "$341.54",
+        "high": "$343.11",
+        "low": "$340.38",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 342.43,
+        "change_pct": 0.261,
+        "prev_close": 341.54
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "AAPL"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AAPL"
+      },
+      "asof": "2026-12-24T00:14:16.464084+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+1.11%, 価格27859.0, 建玉655700400USD, 24時間出来高260071921USD, 資金調達率(年率)-14.4%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,859",
+        "change_pct": "+1.11%",
+        "oi": "約6.6億ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "-14.4%",
+        "asof": "日本時間12/24(木) 09:14時点",
+        "asof_short": "09:14時点",
+        "oi_change_pct": "+8.3%"
+      },
+      "raw": {
+        "mark": 27859.0,
+        "change_pct": 1.111,
+        "oi_usd": 655700400,
+        "vol_usd": 260071921,
+        "funding_annual_pct": -14.39,
+        "oi_change_pct": 8.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-24T00:14:20.398378+00:00",
+      "confidence": "confirmed",
+      "id": "f39"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "CNBC・FXStreet・Bloomberg・Quartz",
+      "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AAPL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest",
+  "has_image": true,
+  "tweet_id": "2135892519778967598",
+  "posted_at": "2026-12-24T00:17:14.577495+00:00"
+}
