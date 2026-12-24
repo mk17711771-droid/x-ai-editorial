@@ -888,6 +888,15 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                         r"[^。\n]{0,20}\{\{(f\d+)\.(change_pct|oi_change_pct|price)\}\}", template)
     if m_cause and (facts.get(m_cause.group(4)) or {}).get("kind") in ("hl", "stock"):
         errors.append("速報の出来事を受けて値動き（24時間・前日比の数字）が出たように書いている。数字は出来事の前の動きも含むので、並べるだけにして因果で結ばない")
+    # 先物の24時間の騰落率を「開場して・寄り付きから」の動きとして書かない（12/24 23:43「開場して価格は{{f22.change_pct}}と上がってる」:
+    # +0.98% は先物の24時間の騰落率。開場は13分前で、開場後の動きの材料はない）
+    for clause in re.split(r"[。\n]", template):
+        if re.search(r"開場して|開場後|開場から|寄り付きから|寄り付いて|寄り付き後|取引開始から|開いてから", PLACEHOLDER.sub("", clause)):
+            moved = [fid for fid, field in PLACEHOLDER.findall(clause)
+                     if (facts.get(fid) or {}).get("kind") == "hl" and field in ("change_pct", "oi_change_pct")]
+            if moved:
+                errors.append(f"先物の24時間の変化（{moved[0]}）を「開場して・寄り付きから」の動きとして書いている。24時間の数字は開場前も含むので「24時間で」と書く")
+                break
     # 「先物では」と書いた句に、米国株（現物）の値を差し込まない
     # （12/23 21:21「先物市場では安値{{f6.low}}からの切り返し」: f6 は米国12/22の現物の安値。先物の安値の材料はない）
     for clause in re.split(r"[。、\n]", template):
@@ -1472,6 +1481,12 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         nyd = _now2().astimezone(ZoneInfo("America/New_York"))
         if nyd.weekday() < 5 and f"{nyd:%m-%d}" not in US_HOLIDAYS:
             errors.append("米国市場は休場ではない（平日の取引開始前・取引後）。「休場」と書かない")
+    # 米国の休場日（クリスマス・元日など）に「今夜の米国株が開く」と書かない（12/25 は休場。23時台の枠の決まり文句「今夜の米国株」）
+    if re.search(r"今夜の米国株|今夜の米国市場|米国株の開場|開場して|開場後|寄り付き|オープン前|取引開始前", text) and not re.search(r"休場|休み|閉まって", text):
+        from zoneinfo import ZoneInfo
+        from .common import now_utc as _now3
+        if f"{_now3().astimezone(ZoneInfo('America/New_York')):%m-%d}" in US_HOLIDAYS:
+            errors.append("今日は米国市場の休場日（祝日）。「今夜の米国株・開場・寄り付き」と書かない。休場であることを書き、Hyperliquidで取引が続いている先物の数字で書く")
     # 1行目が資金調達率の投稿は1日2件まで（11/23 朝から3本続けて「資金調達率が年率◯%」で始まった。単調になりフォロワーが減った疑い）
     first_line = text.strip().split("\n")[0]
     if "資金調達率" in first_line and not str(topic_key).startswith("news:"):

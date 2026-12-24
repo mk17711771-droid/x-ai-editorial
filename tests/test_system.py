@@ -4768,3 +4768,26 @@ def test_weekend_ranking_label_passes_number_check():
     t = ("【週末の先物ランキング】$SOXLの先物は24時間で{{f1.change_pct}}。\n\n"
          "🥇 SOXL（株式先物）：{{f1.change_pct}}\n🥈 ナスダック100（株式先物）：{{f2.change_pct}}")
     assert checks.check_template(t, facts) == []
+
+
+def test_24h_change_is_not_called_since_open():
+    """12/24 23:43「開場して価格は+0.98%と上がってる」: 先物の24時間の騰落率を開場後の動きとして書いた。"""
+    from aiedit import checks
+    facts = {"f22": {"kind": "hl", "fields": {"coin": "xyz:SP500", "change_pct": "+0.98%", "funding_annual": "-11.4%"}, "raw": {}}}
+    bad = "今夜の米国株、$SP500の資金調達率が年率{{f22.funding_annual}}。\\n開場して価格は{{f22.change_pct}}と上がってるのに、売り手が払ってる。"
+    ok = "今夜の米国株、$SP500の資金調達率が年率{{f22.funding_annual}}。\\n先物の価格は24時間で{{f22.change_pct}}と上がってるのに、売り手が払ってる。"
+    assert any("開場" in e for e in checks.check_template(bad, facts))
+    assert not any("開場" in e for e in checks.check_template(ok, facts))
+
+
+def test_us_holiday_does_not_say_market_opens_tonight(monkeypatch):
+    """12/25 は米国の休場日。23時台の枠が「今夜の米国株」と開場を前提に書かない。"""
+    from datetime import datetime, timezone
+    from aiedit import checks, common
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc))
+    errs = checks.check_text("今夜の米国株、S&P500の先物は24時間で+0.5%。開場前に買いが入ってる。", "hl:xyz:SP500:hip3_top")
+    assert any("休場日" in e for e in errs)
+    ok = checks.check_text("今日の米国市場はクリスマスで休場。S&P500の先物は24時間で+0.5%と動いてる。", "hl:xyz:SP500:hip3_top")
+    assert not any("休場日" in e for e in ok)
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 23, 13, 30, tzinfo=timezone.utc))
+    assert not any("休場日" in e for e in checks.check_text("今夜の米国株、S&P500の先物は24時間で+0.5%。", "hl:xyz:SP500:hip3_top"))
