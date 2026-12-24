@@ -4271,7 +4271,9 @@ def test_weekend_morning_slot_is_long():
     """12/21 14時: 長文の枠は中央値84〜182、短文の枠は51〜86（週末朝0730w 57）。週末の朝も長文にする（長文が全部破棄されたら短文で書き直す）。"""
     from aiedit import pipeline
     slots = {s["id"]: s for s in pipeline.settings()["slots"]}
-    assert slots["0730w"].get("format") == "long" and slots["0730w"]["days"] == "weekend"
+    # 12/25〜 土曜（0730w）と日曜（0730s・『週末も動く米国株』）に分けた。どちらも長文
+    assert slots["0730w"].get("format") == "long" and slots["0730w"]["days"] == "sat"
+    assert slots["0730s"].get("format") == "long" and slots["0730s"]["days"] == "sun"
     assert slots["0730"].get("format") == "long"
 
 
