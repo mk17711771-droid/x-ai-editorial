@@ -1,0 +1,77 @@
+{
+  "id": "20261224-2300-1",
+  "slot_key": "20261224-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は「今夜の米国株」など読み手の今夜につながる言葉で入る。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない",
+  "status": "posted",
+  "created_at": "2026-12-24T14:43:09.255143+00:00",
+  "text": "今夜の米国株、$SP500の資金調達率が年率-11.4%まで沈んでるな。\n\n開場して価格は+0.98%と上がってるのに、売り手がコストを払う「ねじれ」が起きてる。\n現物買いの勢いに対して、先物でヘッジ売りをぶつけてる勢力がかなり多そうだ。",
+  "template": "今夜の米国株、${{f22.symbol}}の資金調達率が年率{{f22.funding_annual}}まで沈んでるな。\n\n開場して価格は{{f22.change_pct}}と上がってるのに、売り手がコストを払う「ねじれ」が起きてる。\n現物買いの勢いに対して、先物でヘッジ売りをぶつけてる勢力がかなり多そうだ。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:hip3_top",
+  "angle": "今夜の米国株開場を前に、S&P500の先物はなぜ24時間で+0.98%と小幅な上昇に留まっているのか？",
+  "scores": {
+    "novelty": 16,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 87,
+  "fact_ids": [
+    "f22"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.98%, 価格7413.7, 建玉483658667USD, 24時間出来高250529273USD, 資金調達率(年率)-11.4%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,414",
+        "change_pct": "+0.98%",
+        "oi": "約4.8億ドル",
+        "volume": "約2.5億ドル",
+        "funding_annual": "-11.4%",
+        "asof": "日本時間12/24(木) 23:42時点",
+        "asof_short": "23:42時点",
+        "oi_change_pct": "+7.3%"
+      },
+      "raw": {
+        "mark": 7413.7,
+        "change_pct": 0.975,
+        "oi_usd": 483658667,
+        "vol_usd": 250529273,
+        "funding_annual_pct": -11.39,
+        "oi_change_pct": 7.29
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-24T14:42:09.976930+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2136110442388865145",
+  "posted_at": "2026-12-24T14:43:11.399694+00:00"
+}
