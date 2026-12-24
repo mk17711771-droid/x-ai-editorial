@@ -1,0 +1,189 @@
+{
+  "id": "20261224-1215-1",
+  "slot_key": "20261224-1215",
+  "slot_theme": "12:26 昼の定番『1分でわかる』（毎日同じ形・長文で450字以上。短文の140字では説明が入らないため）: 1行目は【1分でわかる】のあとに、一番通じる主役（SOXL・ナスダック100・S&P500・QQQ・NVDAなど）の極端な数字1つで言い切る。続けて【これはどういうこと？】で、その数字が何を意味するかを、先物を知らない人にも分かる言葉で3〜5文で説明する。【数字で見る】で根拠の数字を「・」で2〜3行（1行に1銘柄）（例: 資金調達率がマイナス＝売りを持つ人が買いを持つ人に手数料を払っている状態。建玉が減った＝持っていた人が手じまいした）。専門用語は1つの投稿に1つまでにし、必ず一言で言い換える。最後は【つまり】で、読み手が持ち帰れることを1〜2文で書いて締める（売買を勧めない・この先の値動きを予想しない）。最後に1行だけ、この形を毎日昼に出していることを自分の言葉で添える（例: 昼はこの形で、気になった数字をひとつ噛みくだいてる。「フォローして」とは書かない・毎回言い回しを変える・数字は入れない）。",
+  "status": "posted",
+  "created_at": "2026-12-24T03:40:43.403710+00:00",
+  "text": "【1分でわかる】半導体ブル3倍ETF（$SOXL）の先物はなぜ24時間で+8.60%まで上昇しているのか？\n\n【これはどういうこと？】\n価格が上昇している一方で、先物の資金調達率はマイナス圏に沈んでいる状態を指す。資金調達率がマイナスとは、先物の売り手が買い手に手数料を支払っている仕組みのことだ。つまり、価格が上がっているにもかかわらず、売り手がコストを払いながらショートポジションを維持し続けている特殊なねじれが起きている。\n\n【数字で見る】日本時間12/24(木) 12:38時点\n・SOXL（株式先物、HIP-3）：価格$39.26（+8.60%）\n・SOXL（株式先物、HIP-3）の資金調達率：年率-14.7%\n・SOXL（株式先物、HIP-3）の建玉：約3,709万ドル（24時間変化：-10.5%）\n\n【つまり】\n価格の上昇と反比例するように建玉が減少しつつ、強いマイナスの資金調達率が残されている。デリバティブ市場におけるポジションの清算と新たな売り手の構えが交錯している局面といえる。\n\n昼はこの形で、気になった数字をひとつ噛みくだいてる。",
+  "template": "【1分でわかる】半導体ブル3倍ETF（$SOXL）の先物はなぜ24時間で{{f41.change_pct}}まで上昇しているのか？\n\n【これはどういうこと？】\n価格が上昇している一方で、先物の資金調達率はマイナス圏に沈んでいる状態を指す。資金調達率がマイナスとは、先物の売り手が買い手に手数料を支払っている仕組みのことだ。つまり、価格が上がっているにもかかわらず、売り手がコストを払いながらショートポジションを維持し続けている特殊なねじれが起きている。\n\n【数字で見る】{{f41.asof}}\n・SOXL（株式先物、HIP-3）：価格{{f41.price}}（{{f41.change_pct}}）\n・SOXL（株式先物、HIP-3）の資金調達率：年率{{f41.funding_annual}}\n・SOXL（株式先物、HIP-3）の建玉：{{f41.oi}}（24時間変化：{{f41.oi_change_pct}}）\n\n【つまり】\n価格の上昇と反比例するように建玉が減少しつつ、強いマイナスの資金調達率が残されている。デリバティブ市場におけるポジションの清算と新たな売り手の構えが交錯している局面といえる。\n\n昼はこの形で、気になった数字をひとつ噛みくだいてる。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SOXL:hip3_top",
+  "angle": "半導体ブル3倍ETF（$SOXL）の価格はなぜ24時間で+8.60%？",
+  "scores": {
+    "novelty": 18,
+    "interest": 19,
+    "evidence": 19,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 91,
+  "fact_ids": [
+    "f41",
+    "f3",
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+8.60%, 価格39.262, 建玉37093316USD, 24時間出来高108162304USD, 資金調達率(年率)-14.7%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$39.26",
+        "change_pct": "+8.60%",
+        "oi": "約3,709万ドル",
+        "volume": "約1.1億ドル",
+        "funding_annual": "-14.7%",
+        "asof": "日本時間12/24(木) 12:38時点",
+        "asof_short": "12:38時点",
+        "oi_change_pct": "-10.5%"
+      },
+      "raw": {
+        "mark": 39.262,
+        "change_pct": 8.6,
+        "oi_usd": 37093316,
+        "vol_usd": 108162304,
+        "funding_annual_pct": -14.66,
+        "us_change_pct": 4.98,
+        "oi_change_pct": -10.47
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-24T03:38:41.108692+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    },
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格143.13, 前日比+1.79%, 前日終値140.61, 高値143.63, 安値138.18",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$143.13",
+        "change_pct": "+1.79%",
+        "prev_close": "$140.61",
+        "high": "$143.63",
+        "low": "$138.18",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 143.13,
+        "change_pct": 1.792,
+        "prev_close": 140.61
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-24T03:38:36.893781+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格734.44, 前日比+0.79%, 前日終値728.7, 高値734.82, 安値726.94",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$734.44",
+        "change_pct": "+0.79%",
+        "prev_close": "$728.70",
+        "high": "$734.82",
+        "low": "$726.94",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 734.44,
+        "change_pct": 0.788,
+        "prev_close": 728.7
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-24T03:38:36.769292+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格677.26, 前日比+1.21%, 前日終値669.19, 高値677.74, 安値666.39",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$677.26",
+        "change_pct": "+1.21%",
+        "prev_close": "$669.19",
+        "high": "$677.74",
+        "low": "$666.39",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 677.26,
+        "change_pct": 1.206,
+        "prev_close": 669.19
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-24T03:38:36.825398+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash-lite",
+  "has_image": true,
+  "tweet_id": "2135943772647092553",
+  "posted_at": "2026-12-24T03:40:54.224466+00:00"
+}
