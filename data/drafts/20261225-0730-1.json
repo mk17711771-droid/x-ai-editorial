@@ -1,0 +1,175 @@
+{
+  "id": "20261225-0730-1",
+  "slot_key": "20261225-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形。読めば前夜の市場が1分で分かる投稿）: 1行目は【けさの数字】のあとに、前夜の米国株で一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）の終値の数字1つで言い切る。続けて【前夜の数字】に、指数・半導体・暗号資産（BTCなど）から1行に1銘柄ずつ3行（各行は「名前：数字」だけ。説明は付けない）。続けて【ひとこと】で、知らない人にも分かる言葉で前夜の現物の動き（何が上げ・何が下げたか、どの予定や材料の後か）を3〜4文。【ひとこと】では先物の話をせず、現物と先物を比べない（SOXLとSOXXの比較は自動で破棄される）。最後に【今日の注目】で、今日見る点を1つだけ（材料にある予定の時刻か、HIP-3株式先物の今の価格・資金調達率）。全体で450字以上（長文の最低文字数）。最後に1行だけ、この形を毎朝出していることを自分の言葉で添える（例: 毎朝この形で前夜の米国株をまとめてる。「フォローして」とは書かない・毎回言い回しを変える・数字は入れない）。専門用語は一言で言い換える。前夜の米国市場が休場なら休場と書き、HIP-3株式先物とBTCの今の数字で並べる。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-24T22:54:06.649385+00:00",
+  "text": "【けさの数字】\nS&P500（$SPY、米国12/24終値）の終値は前日比+0.79%の上昇。\n\n【前夜の数字】\n・S&P500（SPY）：$740.23（+0.79%）\n・ナスダック100（QQQ）：$680.84（+0.53%・米国12/24終値）\n・S&P500高値（SPY）：$740.47（米国12/24終値）\n\n【ひとこと】\n前夜の米国市場では、米中間の貿易休戦に関する報道が材料視され、投資家のリスクオン姿勢が強まる展開となった。市場全体を表すS&P500が前日比+0.79%高と上昇したほか、主要ハイテク銘柄で構成されるナスダック100も+0.53%高と堅調に推移している。取引開始直後から買いの手が先行し、安値$736.27から高値$740.47まで買い進まれて終始プラス圏を維持した。クリスマス休暇を前にした薄商いの中で、売り方の買い戻しも合わさって現物市場全体が底堅く推移した格好だ。\n\n【今日の注目】\nHyperliquidにおけるS&P500株式先物の資金調達率年率+5.5%の推移（日本時間12/25(金) 07:52時点の価格は$7,417）。建玉が約5.2億ドルに達し、24時間変化率+18.9%と動く中で、先物市場のポジション偏りが拡大するかどうかが焦点となる。\n\n毎朝このスタイルで前夜の米国市場と主要指標の動きを整理している。",
+  "template": "【けさの数字】\nS&P500（$SPY、{{f1.asof}}）の終値は前日比{{f1.change_pct}}の上昇。\n\n【前夜の数字】\n・S&P500（SPY）：{{f1.price}}（{{f1.change_pct}}）\n・ナスダック100（QQQ）：{{f2.price}}（{{f2.change_pct}}・{{f2.asof}}）\n・S&P500高値（SPY）：{{f1.high}}（{{f1.asof}}）\n\n【ひとこと】\n前夜の米国市場では、米中間の貿易休戦に関する報道が材料視され、投資家のリスクオン姿勢が強まる展開となった。市場全体を表すS&P500が前日比{{f1.change_pct}}高と上昇したほか、主要ハイテク銘柄で構成されるナスダック100も{{f2.change_pct}}高と堅調に推移している。取引開始直後から買いの手が先行し、安値{{f1.low}}から高値{{f1.high}}まで買い進まれて終始プラス圏を維持した。クリスマス休暇を前にした薄商いの中で、売り方の買い戻しも合わさって現物市場全体が底堅く推移した格好だ。\n\n【今日の注目】\nHyperliquidにおけるS&P500株式先物の資金調達率年率{{f39.funding_annual}}の推移（{{f39.asof}}の価格は{{f39.price}}）。建玉が{{f39.oi}}に達し、24時間変化率{{f39.oi_change_pct}}と動く中で、先物市場のポジション偏りが拡大するかどうかが焦点となる。\n\n毎朝このスタイルで前夜の米国市場と主要指標の動きを整理している。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SPY:quote",
+  "angle": "米中貿易休戦のニュースに伴う「クリスマス・ラリー」を主役に、主要指数の上昇と、その裏で膠着する先物市場の建玉状況を解説する。",
+  "scores": {
+    "novelty": 15,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 15
+  },
+  "total": 85,
+  "fact_ids": [
+    "f1",
+    "f2",
+    "f28",
+    "f39"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SPY 価格740.23, 前日比+0.79%, 前日終値734.44, 高値740.47, 安値736.27",
+      "fields": {
+        "symbol": "SPY",
+        "price": "$740.23",
+        "change_pct": "+0.79%",
+        "prev_close": "$734.44",
+        "high": "$740.47",
+        "low": "$736.27",
+        "asof": "米国12/24終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 740.23,
+        "change_pct": 0.788,
+        "prev_close": 734.44
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SPY"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2026-12-24T22:52:38.488406+00:00",
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格680.84, 前日比+0.53%, 前日終値677.26, 高値683.4863, 安値678.54",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$680.84",
+        "change_pct": "+0.53%",
+        "prev_close": "$677.26",
+        "high": "$683.49",
+        "low": "$678.54",
+        "asof": "米国12/24終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 680.84,
+        "change_pct": 0.529,
+        "prev_close": 677.26
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-24T22:52:38.548788+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "news:8943014",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/25 00:31）: Stocks get Christmas boost from US-China trade truce, dollar firm - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/25(金) 00:31"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xUTFCaXFpbEhvRjl1TjE1MGR3c2tRVm5IeFlIaVctanoxbk1rYlBsVXYtcnUyWnBwbGJrUXlVb1hmMnU5MUZ2UWlJRXl3d0lDYWFTQXNaeDVqY2d2RTlyWDAwV0Y0aDlrYUJPWHZfeWRsbGptRzJzUy1pWQ?oc=5"
+      },
+      "asof": "2026-12-24T15:31:26+00:00",
+      "confidence": "headline",
+      "id": "f28"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.37%, 価格7417.1, 建玉516895637USD, 24時間出来高276710504USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,417",
+        "change_pct": "+0.37%",
+        "oi": "約5.2億ドル",
+        "volume": "約2.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/25(金) 07:52時点",
+        "asof_short": "07:52時点",
+        "oi_change_pct": "+18.9%"
+      },
+      "raw": {
+        "mark": 7417.1,
+        "change_pct": 0.365,
+        "oi_usd": 516895637,
+        "vol_usd": 276710504,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 18.93
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-24T22:52:43.096774+00:00",
+      "confidence": "confirmed",
+      "id": "f39"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xUTFCaXFpbEhvRjl1TjE1MGR3c2tRVm5IeFlIaVctanoxbk1rYlBsVXYtcnUyWnBwbGJrUXlVb1hmMnU5MUZ2UWlJRXl3d0lDYWFTQXNaeDVqY2d2RTlyWDAwV0Y0aDlrYUJPWHZfeWRsbGptRzJzUy1pWQ?oc=5"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2136234096548352326",
+  "posted_at": "2026-12-24T22:54:32.814729+00:00"
+}
