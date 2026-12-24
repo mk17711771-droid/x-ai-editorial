@@ -4753,3 +4753,13 @@ def test_reader_choice_must_not_be_trade():
     bad2 = "【あなたはどっち？】\nA まだ上がる\nB もう下がる"
     assert not checks.reader_choice_errors(ok)
     assert checks.reader_choice_errors(bad) and checks.reader_choice_errors(bad2)
+
+
+def test_weekend_ranking_label_passes_number_check():
+    """12/24〜 週末昼の定番『週末の先物ランキング』。見出しと🥇🥈🥉の並びがチェックで破棄されない。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "-6.10%"}, "raw": {}},
+             "f2": {"kind": "hl", "fields": {"coin": "xyz:XYZ100", "change_pct": "-1.20%"}, "raw": {}}}
+    t = ("【週末の先物ランキング】$SOXLの先物は24時間で{{f1.change_pct}}。\n\n"
+         "🥇 SOXL（株式先物）：{{f1.change_pct}}\n🥈 ナスダック100（株式先物）：{{f2.change_pct}}")
+    assert checks.check_template(t, facts) == []
