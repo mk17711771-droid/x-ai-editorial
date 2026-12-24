@@ -1,0 +1,151 @@
+{
+  "id": "20261224-2030-2",
+  "slot_key": "20261224-2030",
+  "slot_theme": "20:47 考察（長文）: 米国株・半導体とHIP-3株式先物から見える資金の流れと、今夜〜翌日の注目点。【次に見るポイント】のあとに【あなたはどっち？】を置き、本文で扱った見方を読み手に2択で聞く（「A 」「B 」で始まる2行。2行とも「◯◯を重く見る」「◯◯が気になる」の見方の形にする。例: A 資金調達率の偏りを重く見る ／ B 建玉の減り方が気になる。仕込む・静観・様子見・待つなどの行動、売買、値動きの予想は選ばせない（自動で破棄）。返信で答えてもらう問いにする）",
+  "status": "posted",
+  "created_at": "2026-12-24T12:52:52.288159+00:00",
+  "text": "$NVDAはなぜ現物で+4.36%（米国12/23終値）も上げたのに、先物市場の建玉は-0.8%と減っているのか？\n\n【構造の違和感】\n半導体セクター（SOXX）が+1.79%と反発し、エヌビディア（NVDA）も現物株が$140.81まで買い戻された。しかし、Hyperliquidの先物データを見ると、需給の構造は見た目ほど強気ではない。\n\n【数字で見る】21:50時点\n・NVDA先物の建玉変化率：-0.8%\n・SOXX（米国12/23終値）：+1.79%\n・NVDA先物の24時間騰落率：+3.35%\n・NVDA先物の資金調達率：年率+5.5%\n・NVDA先物の24時間出来高：約1.5億ドル\n\n【歪みの正体】\n価格が+3.35%と上昇しながら建玉が-0.8%と減る現象は、典型的な「売り手の撤退」を示唆している。もしこれが新規の強気買いによるものなら、建玉は増加するはずだ。\n\nしかし現実は、ショートポジションの決済による買い支えがメインであり、資金調達率も年率+5.5%とニュートラルな水準を維持している。つまり、市場はまだ「確信を持って買っている」わけではなく、昨日の急落に対するポジション調整の域を出ていない。この「冷めた反発」の後に、本当の買いが入るかどうかが次の焦点になる。\n\n【次に見るポイント】\n① 建玉約3.5億ドルが底を打って増加に転じるか\n② NVDA先物の価格が現物の高値$141.33を突破できるか\n③ 資金調達率年率+5.5%にロングの偏りが出てくるか\n\nA 建玉が減りながらの反発を重く見る\nB 資金調達率が基準値で安定していることが気になる",
+  "template": "$NVDAはなぜ現物で{{f4.change_pct}}（{{f4.asof}}）も上げたのに、先物市場の建玉は{{f40.oi_change_pct}}と減っているのか？\n\n【構造の違和感】\n半導体セクター（${{f3.symbol}}）が{{f3.change_pct}}と反発し、エヌビディア（${{f4.symbol}}）も現物株が{{f4.price}}まで買い戻された。しかし、Hyperliquidの先物データを見ると、需給の構造は見た目ほど強気ではない。\n\n【数字で見る】{{f40.asof_short}}時点\n・{{f40.symbol}}先物の建玉変化率：{{f40.oi_change_pct}}\n・{{f3.symbol}}（{{f3.asof}}）：{{f3.change_pct}}\n・{{f40.symbol}}先物の24時間騰落率：{{f40.change_pct}}\n・{{f40.symbol}}先物の資金調達率：年率{{f40.funding_annual}}\n・{{f40.symbol}}先物の24時間出来高：{{f40.volume}}\n\n【歪みの正体】\n価格が{{f40.change_pct}}と上昇しながら建玉が{{f40.oi_change_pct}}と減る現象は、典型的な「売り手の撤退」を示唆している。もしこれが新規の強気買いによるものなら、建玉は増加するはずだ。\n\nしかし現実は、ショートポジションの決済による買い支えがメインであり、資金調達率も年率{{f40.funding_annual}}とニュートラルな水準を維持している。つまり、市場はまだ「確信を持って買っている」わけではなく、昨日の急落に対するポジション調整の域を出ていない。この「冷めた反発」の後に、本当の買いが入るかどうかが次の焦点になる。\n\n【次に見るポイント】\n① 建玉{{f40.oi}}が底を打って増加に転じるか\n② {{f40.symbol}}先物の価格が現物の高値{{f4.high}}を突破できるか\n③ 資金調達率{{f40.funding_annual}}にロングの偏りが出てくるか\n\nA 建玉が減りながらの反発を重く見る\nB 資金調達率が基準値で安定していることが気になる",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "stock:NVDA:big_move",
+  "angle": "エヌビディア（$NVDA）の「動き直し（-4.60% → +4.36%）」を主役に、半導体セクター全体の反発とHIP-3先物の需給を解説する長文考察。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f4",
+    "f40",
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "stock:NVDA:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】NVDA 価格140.81, 前日比+4.36%, 前日終値134.93, 高値141.33, 安値133.6065",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$140.81",
+        "change_pct": "+4.36%",
+        "prev_close": "$134.93",
+        "high": "$141.33",
+        "low": "$133.61",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 140.81,
+        "change_pct": 4.358,
+        "prev_close": 134.93
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-24T12:50:34.230995+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率+3.35%, 価格140.2, 建玉345631176USD, 24時間出来高146687545USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$140.20",
+        "change_pct": "+3.35%",
+        "oi": "約3.5億ドル",
+        "volume": "約1.5億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/24(木) 21:50時点",
+        "asof_short": "21:50時点",
+        "oi_change_pct": "-0.8%"
+      },
+      "raw": {
+        "mark": 140.2,
+        "change_pct": 3.354,
+        "oi_usd": 345631176,
+        "vol_usd": 146687545,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -0.83
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-24T12:50:39.517859+00:00",
+      "confidence": "confirmed",
+      "id": "f40"
+    },
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格143.13, 前日比+1.79%, 前日終値140.61, 高値143.63, 安値138.18",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$143.13",
+        "change_pct": "+1.79%",
+        "prev_close": "$140.61",
+        "high": "$143.63",
+        "low": "$138.18",
+        "asof": "米国12/23終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 143.13,
+        "change_pct": 1.792,
+        "prev_close": 140.61
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-24T12:50:34.101359+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2136083022147731586",
+  "posted_at": "2026-12-24T12:54:13.869517+00:00"
+}
