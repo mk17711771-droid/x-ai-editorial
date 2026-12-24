@@ -4753,6 +4753,11 @@ def test_reader_choice_must_not_be_trade():
     bad2 = "【あなたはどっち？】\nA まだ上がる\nB もう下がる"
     assert not checks.reader_choice_errors(ok)
     assert checks.reader_choice_errors(bad) and checks.reader_choice_errors(bad2)
+    # 12/24 20:55 に通ってしまった実例（行動を選ばせている）
+    real = "【あなたはどっち？】\nA 先物需給がフラットな今のうちに先回りで仕込む\nB 建玉が増えてトレンドが確定するまで静観する"
+    assert checks.reader_choice_errors(real)
+    # 見方の形でない選択肢（行動の言葉がなくても）は通さない
+    assert checks.reader_choice_errors("A 今夜は動く\nB 今夜は動かない")
 
 
 def test_weekend_ranking_label_passes_number_check():

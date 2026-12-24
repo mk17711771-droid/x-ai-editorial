@@ -1373,16 +1373,21 @@ def weak_lead_errors(text: str, topic_key: str) -> list[str]:
 
 # 読み手への2択（12/24 14時〜試み）。売買・価格の予想を選ばせると投資の勧誘に読めるので、見方の2択だけにする
 CHOICE_LINE = re.compile(r"^\s*[AＡBＢ][\s:：.）)]", re.M)
-CHOICE_TRADE = re.compile(r"買|売|押し目|様子見|ロング|ショート|エントリー|利確|損切|上がる|下がる|上がり|下がり|上昇する|下落する|上昇が続く|下落が続く")
+# 12/24 20:55「A 今のうちに先回りで仕込む／B トレンドが確定するまで静観する」が通った（「仕込む」「静観」が抜けていた）。
+# 言葉の禁止だけでは漏れるので、選択肢は「◯◯を重く見る／◯◯が気になる」の見方の形に限る
+CHOICE_TRADE = re.compile(r"買|売|押し目|様子見|静観|仕込|先回り|ロング|ショート|エントリー|利確|損切|ポジション|保有|持つ|持ち続|手放|撤退|"
+                          r"乗る|乗り|参戦|狙|待つ|待ち|見送|逃げ|追いかけ|入る|降り|上がる|下がる|上がり|下がり|上昇する|下落する|続伸|反落|"
+                          r"上昇が続く|下落が続く|天井|底打ち|大底|トレンドが確定")
+CHOICE_VIEW = re.compile(r"重く見る|重視|気になる|注目|大事|効いている|効く")
 
 
 def reader_choice_errors(text: str) -> list[str]:
     lines = [ln for ln in text.split("\n") if CHOICE_LINE.match(ln)]
     if len(lines) < 2:
         return []
-    if any(CHOICE_TRADE.search(ln) for ln in lines):
-        return ["読み手への2択に売買や値動きの予想（買う・売る・様子見・上がる／下がる）を入れている。"
-                "「どちらの数字を重く見る？」「どっちが気になる？」のような見方の2択にする"]
+    if any(CHOICE_TRADE.search(ln) for ln in lines) or not all(CHOICE_VIEW.search(ln) for ln in lines):
+        return ["読み手への2択に売買・行動（仕込む・静観・様子見など）や値動きの予想を入れている。"
+                "選択肢はどちらも「A 資金調達率の偏りを重く見る」「B 建玉の減り方が気になる」のような見方の形にする（行動を選ばせない）"]
     return []
 
 
