@@ -308,7 +308,7 @@ def test_stock_chart_renders():
 
 
 def test_long_format_limits(monkeypatch):
-    text = "【何が起きてるか】" + "SOXLのHIP-3株式先物で資金調達率が大きく偏っている。" * 12
+    text = "【何が起きてるか】" + "SOXLのHIP-3株式先物で資金調達率がかなり大きく偏っている。" * 14
     assert checks.check_text(text, "t", "long") == []
     assert any("上限" in e for e in checks.check_text(text, "t", "short"))
     assert any("短すぎ" in e for e in checks.check_text("短い考察", "t", "long"))
