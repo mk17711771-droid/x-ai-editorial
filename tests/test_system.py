@@ -4743,3 +4743,13 @@ def test_weak_lead_is_rejected():
     assert not checks.weak_lead_errors("【けさの数字】\nナスダック100（$QQQ）の終値は+1.21%。", "stock:QQQ:big_move")
     assert not checks.weak_lead_errors("【1分でわかる】ビットコインの資金調達率は年率+10.9%。", "hl:BTC:funding")
     assert not checks.weak_lead_errors("「Hyperliquidに新しい市場」と報じられてるな。", "news:x")
+
+
+def test_reader_choice_must_not_be_trade():
+    """12/24〜 夜の長文の最後の2択。売買・値動きの予想を選ばせない。"""
+    from aiedit import checks
+    ok = "【あなたはどっち？】\nA 資金調達率の偏りを重く見る\nB 建玉の減り方を重く見る"
+    bad = "【あなたはどっち？】\nA 押し目買い\nB 様子見"
+    bad2 = "【あなたはどっち？】\nA まだ上がる\nB もう下がる"
+    assert not checks.reader_choice_errors(ok)
+    assert checks.reader_choice_errors(bad) and checks.reader_choice_errors(bad2)

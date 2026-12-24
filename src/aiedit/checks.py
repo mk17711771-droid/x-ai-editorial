@@ -1371,8 +1371,23 @@ def weak_lead_errors(text: str, topic_key: str) -> list[str]:
             "名前のない1行目・「Hyperliquid」・知られていない銘柄で始めると表示が半分になる（中央値56.5・48）。主役を強い名前にする"]
 
 
+# 読み手への2択（12/24 14時〜試み）。売買・価格の予想を選ばせると投資の勧誘に読めるので、見方の2択だけにする
+CHOICE_LINE = re.compile(r"^\s*[AＡBＢ][\s:：.）)]", re.M)
+CHOICE_TRADE = re.compile(r"買|売|押し目|様子見|ロング|ショート|エントリー|利確|損切|上がる|下がる|上がり|下がり|上昇する|下落する|上昇が続く|下落が続く")
+
+
+def reader_choice_errors(text: str) -> list[str]:
+    lines = [ln for ln in text.split("\n") if CHOICE_LINE.match(ln)]
+    if len(lines) < 2:
+        return []
+    if any(CHOICE_TRADE.search(ln) for ln in lines):
+        return ["読み手への2択に売買や値動きの予想（買う・売る・様子見・上がる／下がる）を入れている。"
+                "「どちらの数字を重く見る？」「どっちが気になる？」のような見方の2択にする"]
+    return []
+
+
 def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
-    errors = weak_lead_errors(text, topic_key)
+    errors = weak_lead_errors(text, topic_key) + reader_choice_errors(text)
     cfg = settings()["limits"]
     min_chars, _, max_weighted = length_limits(fmt)
 
