@@ -308,7 +308,7 @@ def test_stock_chart_renders():
 
 
 def test_long_format_limits(monkeypatch):
-    text = "【何が起きてるか】" + "HyperliquidのHIP-3株式先物で資金調達率が大きく偏っている。" * 12
+    text = "【何が起きてるか】" + "SOXLのHIP-3株式先物で資金調達率が大きく偏っている。" * 12
     assert checks.check_text(text, "t", "long") == []
     assert any("上限" in e for e in checks.check_text(text, "t", "short"))
     assert any("短すぎ" in e for e in checks.check_text("短い考察", "t", "long"))
@@ -4732,3 +4732,14 @@ def test_series_labels_pass_number_check():
     for t in ("【1分でわかる】$SOXLの先物の資金調達率は年率{{f1.funding_annual}}。\nつまり、売りが混み合っている。",
               "【けさの数字】$SOXLは{{f1.change_pct}}。"):
         assert not any("データ以外の数字" in e for e in checks.check_template(t, facts))
+
+
+def test_weak_lead_is_rejected():
+    """12/24〜試み: 1行目の主役は誰でも知っている名前に（名前なし56.5・Hyperliquid 48 に対し SOXL 147.5・BTC 127.5）。"""
+    from aiedit import checks
+    assert checks.weak_lead_errors("$ONDOはなぜ24時間で-15.88%も急落しているのか？\n…", "hl:ONDO:oi_change")
+    assert not checks.weak_lead_errors("$SOXLの先物は24時間で-13.43%。\n…", "hl:xyz:SOXL:big_move")
+    # 見出しだけの1行目は次の行で見る（朝の「けさの数字」）・速報とnoteの案内は対象外
+    assert not checks.weak_lead_errors("【けさの数字】\nナスダック100（$QQQ）の終値は+1.21%。", "stock:QQQ:big_move")
+    assert not checks.weak_lead_errors("【1分でわかる】ビットコインの資金調達率は年率+10.9%。", "hl:BTC:funding")
+    assert not checks.weak_lead_errors("「Hyperliquidに新しい市場」と報じられてるな。", "news:x")

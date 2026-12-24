@@ -1346,8 +1346,33 @@ NEAR_DUP = re.compile(r"([ァ-ヶー]{4,}|[A-Za-z]{4,})[^。\n]{0,10}?\1")
 KANJI_DUP = re.compile(r"([一-龥]{2,})[一-龥]{0,3}\1")
 
 
+# 1行目の主役は、誰でも知っている名前にする（12/24 9時〜試み・判定 1/7）。11/1〜12/23 の1行目の名前ごとの中央値:
+# SOXL 147.5・ビットコイン 127.5・S&P500 114.5・ナスダック 105・イーサ 103 ／ 名前なし 56.5・SKHX 57.5・HYPE 57・「Hyperliquid」48
+STRONG_LEAD = re.compile(r"SOXL|SOXS|ビットコイン|BTC|S&P|SP500|SPY|ナスダック|XYZ100|QQQ|イーサリアム|イーサ|ETH|エヌビディア|NVDA|"
+                         r"半導体|SOXX|マイクロン|MU\b|テスラ|TSLA|アップル|AAPL|マイクロソフト|MSFT|メタ|META|アマゾン|AMZN|"
+                         r"グーグル|アルファベット|GOOGL|ストラテジー|MSTR|コインベース|COIN|日経|ダウ|金価格|GOLD|原油")
+
+
+def lead_line(text: str) -> str:
+    """1行目（「【けさの数字】」のように見出しだけの行なら次の行）。"""
+    lines = [ln for ln in text.split("\n") if ln.strip()]
+    if not lines:
+        return ""
+    head = re.sub(r"^【[^】]{1,12}】", "", lines[0]).strip()
+    return head if head or len(lines) < 2 else lines[1]
+
+
+def weak_lead_errors(text: str, topic_key: str) -> list[str]:
+    if str(topic_key).startswith(("news:", "note:", "traders:")) or "weekly" in str(topic_key):
+        return []
+    if STRONG_LEAD.search(lead_line(text)):
+        return []
+    return ["1行目の主役が、誰でも知っている名前ではない（SOXL・ビットコイン・S&P500・ナスダック100・イーサリアム・エヌビディア・半導体など）。"
+            "名前のない1行目・「Hyperliquid」・知られていない銘柄で始めると表示が半分になる（中央値56.5・48）。主役を強い名前にする"]
+
+
 def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
-    errors = []
+    errors = weak_lead_errors(text, topic_key)
     cfg = settings()["limits"]
     min_chars, _, max_weighted = length_limits(fmt)
 
