@@ -1,0 +1,122 @@
+{
+  "id": "20261224-1000-1",
+  "slot_key": "20261224-1000",
+  "slot_theme": "10:17 Hyperliquidの24時間の異変（建玉・資金調達率・急変動）",
+  "status": "posted",
+  "created_at": "2026-12-24T01:30:08.430821+00:00",
+  "text": "Hyperliquid上の半導体ブル3倍ETF先物（$SOXL）はなぜ資金調達率が年率+195.0%まで偏ってるのか？\n\n10:28時点の先物価格は+2.46%と反発してるのに、建玉は-10.8%と減ってる。\n買い手が巨額のコストを払って強気に賭けてる状態だな。",
+  "template": "Hyperliquid上の半導体ブル3倍ETF先物（${{f13.symbol}}）はなぜ資金調達率が年率{{f13.funding_annual}}まで偏ってるのか？\n\n{{f13.asof_short}}の先物価格は{{f13.change_pct}}と反発してるのに、建玉は{{f13.oi_change_pct}}と減ってる。\n買い手が巨額のコストを払って強気に賭けてる状態だな。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXL:funding_extreme",
+  "angle": "$SOXLはなぜ資金調達率が年率+195.0%まで跳ね上がっているのか？前日の急落から+2.46%へ反発する中で、Hyperliquidの先物市場ではロング側が巨額のコストを払う強気への「歪み」が発生している。",
+  "scores": {
+    "novelty": 20,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 97,
+  "fact_ids": [
+    "f13",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SOXL（HIP-3株式等先物） 24時間騰落率+2.46%, 価格39.243, 建玉37628164USD, 24時間出来高120826123USD, 資金調達率(年率)+195.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$39.24",
+        "change_pct": "+2.46%",
+        "oi": "約3,763万ドル",
+        "volume": "約1.2億ドル",
+        "funding_annual": "+195.0%",
+        "asof": "日本時間12/24(木) 10:28時点",
+        "asof_short": "10:28時点",
+        "oi_change_pct": "-10.8%"
+      },
+      "raw": {
+        "mark": 39.243,
+        "change_pct": 2.465,
+        "oi_usd": 37628164,
+        "vol_usd": 120826123,
+        "funding_annual_pct": 194.97,
+        "oi_change_pct": -10.78
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-24T01:28:04.954538+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物） 24時間騰落率+2.46%, 価格39.243, 建玉37628164USD, 24時間出来高120826123USD, 資金調達率(年率)+195.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$39.24",
+        "change_pct": "+2.46%",
+        "oi": "約3,763万ドル",
+        "volume": "約1.2億ドル",
+        "funding_annual": "+195.0%",
+        "asof": "日本時間12/24(木) 10:28時点",
+        "asof_short": "10:28時点",
+        "oi_change_pct": "-10.8%"
+      },
+      "raw": {
+        "mark": 39.243,
+        "change_pct": 2.465,
+        "oi_usd": 37628164,
+        "vol_usd": 120826123,
+        "funding_annual_pct": 194.97,
+        "oi_change_pct": -10.78
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-24T01:28:04.954984+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2135911010439401864",
+  "posted_at": "2026-12-24T01:30:43.158244+00:00"
+}
