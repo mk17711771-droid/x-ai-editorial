@@ -1,0 +1,74 @@
+{
+  "id": "20261225-1000-3",
+  "slot_key": "20261225-1000",
+  "slot_theme": "10:17 平日10時の『新NISAの人向け』: 新NISAでS&P500・オール・カントリー・ナスダック100の投資信託を持っている人に向けて書く。米国市場が閉まっている日本の昼の間も取引されている指数の先物（HIP-3のS&P500・ナスダック100）の、24時間の騰落率か今の価格をひとつだけ1行目で言い切る（1行目に必ずS&P500かナスダック100の名前を入れる）。続けて、投資信託の基準価額は米国市場の終値で決まること、先物はその前の今の動きだということを、知らない人にも分かる言葉で一言で説明する。資金調達率・建玉は使うなら一言で言い換える。売買や積立の判断には触れない（買い時・売り時・積立を続けるべきか・この先の値動きは書かない）。指数の先物に大きな動きがない日は、SOXL・エヌビディアなど一番通じる名前の極端な数字ひとつで書く",
+  "status": "superseded",
+  "created_at": "2026-12-25T01:25:36.099498+00:00",
+  "text": "半導体ベア3倍ETF（$SOXS）の先物建玉が24時間で+123.1%と急増してるの、これ気づいてる人少なそう。\n\nS&P500やナスダック100の指数先物が小幅な値動きに留まる一方で、下落に賭けるベア側のポジションだけが急ピッチで積み上がってる。",
+  "template": "半導体ベア3倍ETF（$SOXS）の先物建玉が24時間で{{f16.oi_change_pct}}と急増してるの、これ気づいてる人少なそう。\n\nS&P500やナスダック100の指数先物が小幅な値動きに留まる一方で、下落に賭けるベア側のポジションだけが急ピッチで積み上がってる。\n\n投資信託の基準価額は米国の終値で決まるけど、デリバティブの先物はその前の今の歪みを映してるからな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SOXS:oi_change",
+  "angle": "指数先物が小幅な動きにとどまる裏で、半導体ベア3倍ETF（SOXS）の先物建玉が24時間で+123.1%と急増している異変を捉える切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 15
+  },
+  "total": 87,
+  "fact_ids": [
+    "f16"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXS:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+123.1%: SOXS（HIP-3株式等先物） 24時間騰落率+1.05%, 価格36.943, 建玉9015200USD, 24時間出来高11193340USD, 資金調達率(年率)-2.9%",
+      "fields": {
+        "coin": "SOXS",
+        "symbol": "SOXS",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.94",
+        "change_pct": "+1.05%",
+        "oi": "約902万ドル",
+        "volume": "約1,119万ドル",
+        "funding_annual": "-2.9%",
+        "asof": "日本時間12/25(金) 10:22時点",
+        "asof_short": "10:22時点",
+        "oi_change_pct": "+123.1%"
+      },
+      "raw": {
+        "mark": 36.943,
+        "change_pct": 1.048,
+        "oi_usd": 9015200,
+        "vol_usd": 11193340,
+        "funding_annual_pct": -2.94,
+        "oi_change_pct": 123.07
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXS",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+      },
+      "asof": "2026-12-25T01:22:41.517685+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXS"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

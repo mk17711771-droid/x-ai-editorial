@@ -1,0 +1,77 @@
+{
+  "id": "20261225-1000-1",
+  "slot_key": "20261225-1000",
+  "slot_theme": "10:17 平日10時の『新NISAの人向け』: 新NISAでS&P500・オール・カントリー・ナスダック100の投資信託を持っている人に向けて書く。米国市場が閉まっている日本の昼の間も取引されている指数の先物（HIP-3のS&P500・ナスダック100）の、24時間の騰落率か今の価格をひとつだけ1行目で言い切る（1行目に必ずS&P500かナスダック100の名前を入れる）。続けて、投資信託の基準価額は米国市場の終値で決まること、先物はその前の今の動きだということを、知らない人にも分かる言葉で一言で説明する。資金調達率・建玉は使うなら一言で言い換える。売買や積立の判断には触れない（買い時・売り時・積立を続けるべきか・この先の値動きは書かない）。指数の先物に大きな動きがない日は、SOXL・エヌビディアなど一番通じる名前の極端な数字ひとつで書く",
+  "status": "posted",
+  "created_at": "2026-12-25T01:25:00.276917+00:00",
+  "text": "ナスダック100先物（$XYZ100）が10:22時点に+0.62%。\n\n新NISAで持つ投信の価格は夜の米国市場の終値で計算されるけど、日本の昼の間も先物は動いてる。\n\n先物を見れば今夜の開場に向けた市場の雰囲気が一目で掴める仕組み。今のところじわり買いが勝ってるな。",
+  "template": "ナスダック100先物（${{f22.coin}}）が{{f22.asof_short}}に{{f22.change_pct}}。\n\n新NISAで持つ投信の価格は夜の米国市場の終値で計算されるけど、日本の昼の間も先物は動いてる。\n\n先物を見れば今夜の開場に向けた市場の雰囲気が一目で掴める仕組み。今のところじわり買いが勝ってるな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:hip3_top",
+  "angle": "新NISAのハイテク・オルカン投資家に向けて、ナスダック100先物（+0.62%）のリアルタイム価格を提示し、夜間の現物市場オープン前に進行する価格変化を伝える切り口。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 88,
+  "fact_ids": [
+    "f22"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.62%, 価格27979.0, 建玉718151195USD, 24時間出来高276231987USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,979",
+        "change_pct": "+0.62%",
+        "oi": "約7.2億ドル",
+        "volume": "約2.8億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/25(金) 10:22時点",
+        "asof_short": "10:22時点",
+        "oi_change_pct": "+9.9%"
+      },
+      "raw": {
+        "mark": 27979.0,
+        "change_pct": 0.622,
+        "oi_usd": 718151195,
+        "vol_usd": 276231987,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 9.95
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-25T01:22:41.517832+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2136272144002695258",
+  "posted_at": "2026-12-25T01:25:44.054474+00:00"
+}
