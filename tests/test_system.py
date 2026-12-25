@@ -4911,3 +4911,14 @@ def test_writer_is_told_tonight_us_market_is_closed():
     assert "クリスマスで米国市場は休場" in pipeline.us_market_note(datetime(2026, 12, 25, 1, 25, tzinfo=timezone.utc))
     assert "元日" in pipeline.us_market_note(datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc))
     assert pipeline.us_market_note(datetime(2026, 12, 23, 1, 0, tzinfo=timezone.utc)) == ""
+
+
+def test_short_hl_post_names_which_side_is_crowded():
+    """12/25 14時〜 Hyperliquidの短文は、ロングとショートのどちらに傾いているかを一言（言い換えつき）。10時・速報は対象外。"""
+    from aiedit import pipeline
+    slot = {"id": "2300", "kind": "hl"}
+    assert pipeline.crowd_side_errors(slot, "hl:xyz:SOXL:oi_change", "🇺🇸SOXLの先物は24時間で+5%。建玉も増えてる。", "short")
+    ok = "🇺🇸SOXLの先物は24時間で+5%。資金調達率はマイナスで、ショート（下がると見る人）が手数料を払ってる。"
+    assert not pipeline.crowd_side_errors(slot, "hl:xyz:SOXL:oi_change", ok, "short")
+    assert not pipeline.crowd_side_errors({"id": "1000", "kind": "hl"}, "hl:xyz:SP500:hip3_top", "S&P500先物が+0.3%。", "short")
+    assert not pipeline.crowd_side_errors(slot, "hl:xyz:SOXL:oi_change", "長文", "long")

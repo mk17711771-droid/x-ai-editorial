@@ -1025,7 +1025,8 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = errors or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text) or checks.check_text(text, topic_key, fmt)
+        errors = (errors or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
+                  or crowd_side_errors(slot, topic_key, text, fmt) or checks.check_text(text, topic_key, fmt))
         if errors:
             log.info("案%d（%s）を破棄: %s", idx, v.get("style"), errors)
             # 破棄理由を残し、プロンプト改善に使う
@@ -1065,6 +1066,25 @@ def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | N
 
 CALM_LEAD = re.compile(r"微動だに|動いていな|動いてな|落ち着いて|落ち着き|膠着|横ばい|静か|凪|無風|平常値|基準値|変わらな|ほぼ動")
 CALM_LEAD_MOVE = re.compile(r"急|大きく|先行|跳ね|沈|膨ら|殺到|過熱|偏り|ねじれ|歪|逆行|乖離")
+
+
+CROWD_SIDE = re.compile(r"ロング|ショート")
+CROWD_GLOSS = re.compile(r"上がると見る|下がると見る|上がる方|下がる方|上に賭け|下に賭け|買い側|売り側|強気|弱気")
+
+
+def crowd_side_errors(slot: dict, topic_key: str, text: str, fmt: str) -> list[str]:
+    """短文で、ロングとショートのどちらに傾いているかを一言で書く（12/25 14時〜試み・判定 1/8）。
+    2か月の短文: 「ロング・ショート」がある投稿は プロフィールのクリック 1000表示あたり 2.19・反応があった投稿 43%、ない投稿 1.36・25%
+    （長文も 1.96・53% と 1.32・19%）。11月後半は短文の57%に入っていたが、12月は29〜40%に減った。
+    平日10時（新NISAの人向け）・速報・上位トレーダーは対象外。向きの正しさは checks の資金調達率のチェックが見る。"""
+    if fmt != "short" or slot.get("kind") != "hl" or slot.get("id") in ("1000", "news", "newslong"):
+        return []
+    if str(topic_key).startswith(("news:", "traders:")):
+        return []
+    if CROWD_SIDE.search(text) and CROWD_GLOSS.search(text):
+        return []
+    return ["ロング（上がると見る人）とショート（下がると見る人）のどちらに傾いているかを、材料の数字（資金調達率・建玉）から一言で書く"
+            "（「ロング＝上がると見る人」のように一度だけ言い換える）。この一言がある短文はプロフィールのクリックが1.6倍"]
 
 
 def calm_lead_errors(topic_key: str, text: str) -> list[str]:
