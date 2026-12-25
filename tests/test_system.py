@@ -4950,3 +4950,12 @@ def test_streak_word_needs_streak_material():
     # 「◯/◯以来の高い終値」は過去最高ではない
     facts["f1"].update({"category": "streak", "summary": "【記録】AMZN 6日続伸・10/28以降で最も高い終値"})
     assert any("過去最高" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は過去最高の{{f1.streak}}。", facts))
+
+
+def test_chart_title_uses_plain_name():
+    """12/25 21時〜 図の見出しは「xyz:SP500」ではなく誰でも分かる名前。"""
+    from aiedit import charts
+    assert charts.display_name("xyz:SP500") == "S&P500"
+    assert charts.display_name("xyz:NVDA") == "エヌビディア（NVDA）"
+    assert charts.display_name("BTC") == "ビットコイン"
+    assert charts.display_name("xyz:ZZZZ") == "ZZZZ"

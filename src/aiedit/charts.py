@@ -87,6 +87,25 @@ def chart_focus(draft: dict, fact: dict) -> str | None:
     return None
 
 
+CHART_NAMES = {"SP500": "S&P500", "XYZ100": "ナスダック100", "SOXL": "SOXL（半導体ブル3倍）", "SOXS": "SOXS（半導体ベア3倍）",
+               "BTC": "ビットコイン", "ETH": "イーサリアム", "SOL": "ソラナ", "HYPE": "HYPE（ハイパーリキッド）",
+               "ANT": "アンソロピック（上場前）", "OAI": "オープンAI（上場前）", "SPCX": "スペースX（上場前）", "GOLD": "金", "SILVER": "銀"}
+
+
+def display_name(coin: str) -> str:
+    """図の見出しの名前。「xyz:SP500」のような取引所の中の名前ではなく、誰でも分かる名前にする
+    （12/25 21時〜試み・判定 1/8: 見出しが「Hyperliquid ・ xyz:SP500」で、Hyperliquidを知らない人には何の図か分からなかった）。"""
+    sym = str(coin).split(":")[-1].upper()
+    if sym in CHART_NAMES:
+        return CHART_NAMES[sym]
+    from .checks import read_list
+    for ln in read_list("ticker_ja.txt"):
+        parts = ln.split("\t")
+        if len(parts) >= 2 and parts[0].strip().upper() == sym:
+            return f"{parts[1].strip()}（{sym}）"
+    return sym
+
+
 def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) -> bytes:
     """Hyperliquid銘柄の価格（7日・1時間足）と出来高、主要指標のカード。
     focus（funding_annual / oi_change_pct）があれば、その数字を右上に一番大きく出す。"""
@@ -102,8 +121,9 @@ def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) ->
     vols = [float(c["v"]) * float(c["c"]) for c in candles]
 
     fig = plt.figure(figsize=(16, 9), facecolor=BG)
-    fig.text(0.04, 0.9, f"Hyperliquid  ・  {name}", color=TEXT, fontsize=30, fontweight="bold")
-    fig.text(0.04, 0.852, "HIP-3 株式先物（無期限）" if hip3 else "無期限先物", color=MUTED, fontsize=16)
+    fig.text(0.04, 0.9, f"{display_name(name)}の先物", color=TEXT, fontsize=30, fontweight="bold")
+    fig.text(0.04, 0.852, "Hyperliquid ・ HIP-3 株式先物（24時間取引）" if hip3 else "Hyperliquid ・ 無期限先物（24時間取引）",
+             color=MUTED, fontsize=16)
     if focus_value:
         fcolor = DOWN if focus_value.lstrip("年率").startswith("-") else UP
         fig.text(0.96, 0.9, focus_value if focus_value.startswith("年率") or focus != "funding_annual" else f"年率 {focus_value}",
