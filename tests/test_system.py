@@ -4987,3 +4987,17 @@ def test_weekend_night_three_numbers_format_passes_checks():
             + "個人的には、SOXLの建玉が戻るかどうかが気になる。")
     errs = checks.check_text(text, "hl:xyz:SOXL:hip3_top", "long")
     assert not any("データ以外の数字" in e or "1行目の主役" in e or "中の人" in e for e in errs), errs
+
+
+def test_note_promo_strips_bullets_and_lists_headings(isolated, monkeypatch):
+    """12/23 19:46 紹介の1行目が「- 米国市場で…」（Markdownの記号）。12/26〜 記事の見出しを①②③で並べる。"""
+    from aiedit import note_check, store
+    d = store.DATA_DIR / "note_articles/20261223-0744"
+    d.mkdir(parents=True)
+    (d / "article.md").write_text(
+        "# 【急落の裏側】SOXLが-10.04%\n\n- 米国市場で半導体株全般が下落し、先物でもSOXLが-10.04%下落した\n\n"
+        "## いま市場で何が起きているのか\n本文。\n## SOXLの建玉が急減するとはどういう意味？\n本文。\n"
+        "## 数字で見る半導体の歪み（図解）\n本文。\n## 次に見ておきたいポイント\n本文。\n", encoding="utf-8")
+    text = note_check.promote_text({"id": "20261223-0744", "title": "【急落の裏側】SOXLが-10.04%"}, "記事はプロフィールのリンク（note）から読めます。")
+    assert not text.startswith("-") and "\n- " not in text
+    assert "①いま市場で何が起きているのか" in text and "②SOXLの建玉が急減するとはどういう意味？" in text and "③数字で見る半導体の歪み" in text

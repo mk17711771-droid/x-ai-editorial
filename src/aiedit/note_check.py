@@ -222,8 +222,13 @@ def promote_text(meta: dict, url: str) -> str:
     """公開したnote記事をXで知らせる文（数字はタイトル・リード文＝実データから作った原稿のものだけ）。"""
     md_path = store.DATA_DIR / f"note_articles/{meta['id']}/article.md"
     body = md_path.read_text(encoding="utf-8") if md_path.exists() else ""
-    lines = [re.sub(r"\*\*", "", ln.strip()) for ln in body.splitlines()[1:]
+    # 箇条書きの記号（- ・ 1.）は外す（12/23 19:46 紹介の1行目が「- 米国市場で…」と Markdown の記号から始まった）
+    lines = [re.sub(r"^([-*・•]|\d+[.)．])\s*", "", re.sub(r"\*\*", "", ln.strip())) for ln in body.splitlines()[1:]
              if ln.strip() and not ln.startswith(("#", "!", "<", "|", "※"))]
+    # 記事の見出し（## 〜）。紹介の本文に「noteに書いたこと」として①②③で並べる（12/26〜試み・判定 1/14）
+    heads = [re.sub(r"[（(]図解[）)]", "", ln[3:].strip()).strip() for ln in body.splitlines() if ln.startswith("## ")]
+    # 「数字で見る」だけの短い見出しは、何が分かるか伝わらないので並べない
+    heads = [h for h in heads if len(h) >= 7 and not re.search(r"免責|注意|おわりに|まとめ$", h)][:3]
     # 括弧の中の「。」では区切らない（11/25 19:36「資金調達率（…手数料。買いが多いとプラスになる）は…」が括弧の途中から始まる1行目になった）
     sentences = [x for ln in lines for x in split_sentences(ln)
                  if x.count("（") == x.count("）") and x.count("(") == x.count(")") and x.count("「") == x.count("」")]
@@ -246,6 +251,8 @@ def promote_text(meta: dict, url: str) -> str:
     # タイトルの主役の銘柄（top_names でなくても。12/9 タイトルは BTC なのに、記事中の NATGAS の文が1行目になった）
     title_syms = [t for t in re.findall(r"(?<![A-Za-z])([A-Z]{2,6})(?![A-Za-z])", str(meta.get("title", ""))) if t not in ("HIP", "AI")]
     numeric = [x for x in numeric if not re.match(r"^(例えば|たとえば|特に|実際|実際に|つまり|このため|そのため|その結果|これにより|しかし|ただし|ところが)、", x)] or numeric
+    # 報道の見出しをかぎ括弧で引いた文は1行目にしない（外部の見出し・数字は投稿に使わない。12/19 19:36「「ビットコインが…流出。」。」）
+    numeric = [x for x in numeric if not x.startswith("「")] or numeric
     # タイトルの主役は日本語名（ビットコイン・エヌビディアなど）で書かれた文も同じ主役として数える
     # （12/16 19:36 タイトルは BTC なのに、本文は「ビットコイン」と書いていたため、S&P500 の文が1行目になった）
     names = {**COIN_JA}
@@ -266,6 +273,9 @@ def promote_text(meta: dict, url: str) -> str:
     if not settings().get("note", {}).get("promo_link", True):
         url = "記事はプロフィールのリンク（note）から読めます。"
     cands = []
+    if hook and len(heads) == 3:
+        # 記事で何が分かるかを先に見せる（紹介は「数字1文＋タイトル」で中央値66・プロフィールのクリック14件で3回）
+        cands += [f"{hook}\n\nnoteに書いたこと\n" + "\n".join(f"{m}{h}" for m, h in zip("①②③", heads)) + f"\n\n{url}"]
     if hook:
         cands += [f"{hook}\n\nこの理由をnoteで深掘りしました。\n\n「{meta['title']}」\n\n{url}",
                   f"{hook}\n\nnoteで深掘りしました。\n\n{url}"]
