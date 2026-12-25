@@ -973,6 +973,21 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
 US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "09-07", "11-26", "12-25"}
 
 
+def us_session_dates(now=None):
+    """(ニューヨークの今日, 日本から見た「今夜の米国市場」の日付)。ニューヨークの16時（取引の終わり）を過ぎたら、次の取引は翌日。
+    12/25 は日本の昼（ニューヨークは12/24の夜）でも「今夜の米国市場」はクリスマスで休場（12/25 10:25「今夜の開場」が、
+    ニューヨークの日付で見ていたため通っていた。同じ理由で、正しい「今日の米国市場は休場」が破棄されていた）。"""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    from .common import now_utc as _now
+    ny = (now or _now()).astimezone(ZoneInfo("America/New_York"))
+    return ny.date(), (ny + timedelta(days=1)).date() if ny.hour >= 16 else ny.date()
+
+
+def _us_closed(d) -> bool:
+    return d.weekday() >= 5 or f"{d:%m-%d}" in US_HOLIDAYS
+
+
 # 大きく動いている暗号資産（BTC・ETH が±7%以上）。pipeline が材料を集めたあとに入れる
 BIG_MOVE_SYMS: set[str] = set()
 # 前に投稿したときから変化率が大きく動き直した銘柄（pipeline.moved_again_syms が入れる）。直近に主役にしていても通す
@@ -1588,17 +1603,13 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
     # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
     if re.search(r"米国[^。\n]{0,6}(休場|市場が休み|休み|休ん)|休場中", text):
-        from zoneinfo import ZoneInfo
-        from .common import now_utc as _now2
-        nyd = _now2().astimezone(ZoneInfo("America/New_York"))
-        if nyd.weekday() < 5 and f"{nyd:%m-%d}" not in US_HOLIDAYS:
+        today_ny, tonight = us_session_dates()
+        if not _us_closed(today_ny) and not _us_closed(tonight):
             errors.append("米国市場は休場ではない（平日の取引開始前・取引後）。「休場」と書かない")
     # 米国の休場日（クリスマス・元日など）に「今夜の米国株が開く」と書かない（12/25 は休場。23時台の枠の決まり文句「今夜の米国株」）
     # 12/25 10:25「今夜の開場に向けた市場の雰囲気」が抜けた（言い回しを列挙すると漏れる）→「開場・寄り付き・取引開始・オープン」を広く見る
     if re.search(r"今夜の米国|開場|寄り付|取引開始|オープン|今夜の取引|今夜の市場", text) and not re.search(r"休場|休み|閉まって", text):
-        from zoneinfo import ZoneInfo
-        from .common import now_utc as _now3
-        if f"{_now3().astimezone(ZoneInfo('America/New_York')):%m-%d}" in US_HOLIDAYS:
+        if f"{us_session_dates()[1]:%m-%d}" in US_HOLIDAYS:
             errors.append("今日は米国市場の休場日（祝日）。「今夜の米国株・開場・寄り付き」と書かない。休場であることを書き、Hyperliquidで取引が続いている先物の数字で書く")
     # 1行目が資金調達率の投稿は1日2件まで（11/23 朝から3本続けて「資金調達率が年率◯%」で始まった。単調になりフォロワーが減った疑い）
     first_line = text.strip().split("\n")[0]

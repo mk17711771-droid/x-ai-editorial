@@ -863,6 +863,20 @@ def timeline_text(used: list[dict], now: datetime | None = None) -> str:
     return "\n".join(f"・{t:%-m/%-d %H:%M} {label}" for t, label in sorted(rows, key=lambda r: r[0]))
 
 
+US_HOLIDAY_NAMES = {"01-01": "元日", "01-19": "キング牧師の日", "02-16": "大統領の日", "04-03": "聖金曜日", "05-25": "戦没将兵追悼記念日",
+                    "06-19": "奴隷解放記念日", "07-03": "独立記念日の振替", "09-07": "労働者の日", "11-26": "感謝祭", "12-25": "クリスマス"}
+
+
+def us_market_note(now: datetime | None = None) -> str:
+    """今夜の米国市場が祝日で休場なら、執筆AIにそう伝える（12/25 10:25 休場日なのに「今夜の開場」と書いた。執筆AIは休場を知らなかった）。"""
+    tonight = checks.us_session_dates(now)[1]
+    name = US_HOLIDAY_NAMES.get(f"{tonight:%m-%d}")
+    if not name:
+        return ""
+    return (f"\n\n# 今夜の米国市場\n{tonight:%-m/%-d}は{name}で米国市場は休場（今夜の取引・開場はない）。"
+            "「今夜の開場・寄り付き」とは書かず、休場であることと、Hyperliquidで取引が続いている先物の数字で書く")
+
+
 def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | None:
     """原稿を3案作らせ、チェックを通過した中で最良の1案を返す。"""
     fmt = slot_format(slot)
@@ -872,7 +886,7 @@ def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | N
     used = [facts_by_id[i] for i in cand["fact_ids"]]
     shape = ("\n\n# 形式（朝のまとめ）\n1行目に「今朝の米国株」の一言要約。続けて「・」の箇条書きで指数→上げた銘柄→下げた銘柄（明暗）→今日の予定を並べ、"
              "最後に1〜2行で自分の見立て。箇条書きの行は短く（銘柄名と数字だけでよい）。" if fmt == "summary" else "")
-    user = (f"# 投稿枠\n{slot['theme']}{shape}\n\n# 編集長の切り口\n{cand.get('angle', '')}\n\n"
+    user = (f"# 投稿枠\n{slot['theme']}{shape}{us_market_note()}\n\n# 編集長の切り口\n{cand.get('angle', '')}\n\n"
             f"# 材料（この差し込み記号だけ使える）\n{_facts_for_llm(used, with_fields=True)}\n\n"
             f"# 直近の投稿 (recent_posts)\n{json.dumps(list(store.recent_texts(10)), ensure_ascii=False)}")
     ref = sources.reference_digest()
@@ -1035,7 +1049,7 @@ def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | N
     if slot.get("id") != "2300" or str(topic_key).startswith("news:"):
         return []
     now = now or now_utc()
-    if now.astimezone(JST).strftime("%m-%d") in checks.US_HOLIDAYS:
+    if f"{checks.us_session_dates(now)[1]:%m-%d}" in checks.US_HOLIDAYS:
         return []
     if US_OPEN_LEAD.search(text.split("\n")[0]):
         return []

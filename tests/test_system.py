@@ -4796,6 +4796,15 @@ def test_us_holiday_does_not_say_market_opens_tonight(monkeypatch):
     assert not any("休場日" in e for e in ok)
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 23, 13, 30, tzinfo=timezone.utc))
     assert not any("休場日" in e for e in checks.check_text("今夜の米国株、S&P500の先物は24時間で+0.5%。", "hl:xyz:SP500:hip3_top"))
+    # 日本の昼（ニューヨークは前の日の夜）でも、今夜の米国市場が休場なら同じ（12/25 10:25 はニューヨークの日付で見て通っていた）
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 25, 1, 25, tzinfo=timezone.utc))
+    errs = checks.check_text("ナスダック100先物が+0.62%。\n先物を見れば今夜の開場に向けた市場の雰囲気が一目で掴める。", "hl:xyz:XYZ100:hip3_top")
+    assert any("休場日" in e for e in errs)
+    # 同じ時刻に「今日の米国市場は休場」は正しいので通す（12/25 朝に3件破棄されていた）
+    assert not any("休場ではない" in e for e in checks.check_text("今日の米国市場はクリスマスで休場。S&P500の先物は+0.5%。", "hl:xyz:SP500:hip3_top"))
+    # ふつうの平日の昼に「米国は休場」は誤り
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 23, 3, 0, tzinfo=timezone.utc))
+    assert any("休場ではない" in e for e in checks.check_text("米国は休場中。S&P500の先物は+0.5%。", "hl:xyz:SP500:hip3_top"))
 
 
 def test_contrast_question_allowed_only_within_same_window():
@@ -4893,3 +4902,12 @@ def test_other_symbol_number_must_be_named():
     ok = ("【1分でわかる】コインベース（${{f20.symbol}}）は前日比{{f20.change_pct}}。\n"
           "別の話題では、アンソロピック（ANT）の上場前の先物で資金調達率が年率{{f37.funding_annual}}。")
     assert not checks.unnamed_other_symbol_errors(ok, facts)
+
+
+def test_writer_is_told_tonight_us_market_is_closed():
+    """12/25 10:25 執筆AIが休場を知らずに「今夜の開場」と書いた。日本の昼（ニューヨークは前日の夜）でも休場を伝える。"""
+    from datetime import datetime, timezone
+    from aiedit import pipeline
+    assert "クリスマスで米国市場は休場" in pipeline.us_market_note(datetime(2026, 12, 25, 1, 25, tzinfo=timezone.utc))
+    assert "元日" in pipeline.us_market_note(datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc))
+    assert pipeline.us_market_note(datetime(2026, 12, 23, 1, 0, tzinfo=timezone.utc)) == ""
