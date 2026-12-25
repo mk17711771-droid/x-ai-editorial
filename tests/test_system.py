@@ -4947,3 +4947,6 @@ def test_streak_word_needs_streak_material():
     facts = {"f1": {"kind": "stock", "fields": {"symbol": "AMZN", "change_pct": "+0.5%", "streak": "6日続伸"}}}
     assert any("続伸" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は{{f1.change_pct}}で続伸。", facts))
     assert not any("日数の材料" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は{{f1.streak}}。", facts))
+    # 「◯/◯以来の高い終値」は過去最高ではない
+    facts["f1"].update({"category": "streak", "summary": "【記録】AMZN 6日続伸・10/28以降で最も高い終値"})
+    assert any("過去最高" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は過去最高の{{f1.streak}}。", facts))

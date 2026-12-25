@@ -434,7 +434,8 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         # ほかの銘柄の数字を「記録的」と書けてしまっていた（12/19 20:46 Anthropic 先物の上限の速報を添えて「TAOの建玉が記録的に増えている」）
         rec = lambda f: re.search(r"記録|最高|最大|史上|ぶり|最安|最低", " ".join(  # noqa: E731
             str(x) for x in (f.get("summary", ""), (f.get("fields") or {}).get("headline", ""), (f.get("fields") or {}).get("what", ""))))
-        if not any(f.get("category") in ("record", "ath") or rec(f) for f in used):
+        # 記録の切り口（streak: ◯日続伸・◯/◯以来の高い終値）は期間つきの記録で、過去最高・史上最高の材料にはならない（12/25〜）
+        if not any(f.get("category") in ("record", "ath") or (f.get("category") != "streak" and rec(f)) for f in used):
             errors.append("「記録的・歴史的・過去最高」と書いているが、記録を示す材料がない")
     # 2日以上前の米国の終値（週明けの朝の金曜終値など）を、時点を書かずに「今日の動き」として使わない。
     # Hyperliquidの24時間の動きと対比するのも不可（11/9 08:10「現物が大きく買われる日に」がAMDの金曜+11.04%だった）
