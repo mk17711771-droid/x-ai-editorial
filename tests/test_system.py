@@ -4789,6 +4789,9 @@ def test_us_holiday_does_not_say_market_opens_tonight(monkeypatch):
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc))
     errs = checks.check_text("今夜の米国株、S&P500の先物は24時間で+0.5%。開場前に買いが入ってる。", "hl:xyz:SP500:hip3_top")
     assert any("休場日" in e for e in errs)
+    # 12/25 10:25 に抜けた実例
+    errs = checks.check_text("ナスダック100先物が+0.62%。\n先物を見れば今夜の開場に向けた市場の雰囲気が一目で掴める。", "hl:xyz:XYZ100:hip3_top")
+    assert any("休場日" in e for e in errs)
     ok = checks.check_text("今日の米国市場はクリスマスで休場。S&P500の先物は24時間で+0.5%と動いてる。", "hl:xyz:SP500:hip3_top")
     assert not any("休場日" in e for e in ok)
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 23, 13, 30, tzinfo=timezone.utc))

@@ -1494,7 +1494,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         if nyd.weekday() < 5 and f"{nyd:%m-%d}" not in US_HOLIDAYS:
             errors.append("米国市場は休場ではない（平日の取引開始前・取引後）。「休場」と書かない")
     # 米国の休場日（クリスマス・元日など）に「今夜の米国株が開く」と書かない（12/25 は休場。23時台の枠の決まり文句「今夜の米国株」）
-    if re.search(r"今夜の米国株|今夜の米国市場|米国株の開場|開場して|開場後|寄り付き|オープン前|取引開始前", text) and not re.search(r"休場|休み|閉まって", text):
+    # 12/25 10:25「今夜の開場に向けた市場の雰囲気」が抜けた（言い回しを列挙すると漏れる）→「開場・寄り付き・取引開始・オープン」を広く見る
+    if re.search(r"今夜の米国|開場|寄り付|取引開始|オープン|今夜の取引|今夜の市場", text) and not re.search(r"休場|休み|閉まって", text):
         from zoneinfo import ZoneInfo
         from .common import now_utc as _now3
         if f"{_now3().astimezone(ZoneInfo('America/New_York')):%m-%d}" in US_HOLIDAYS:
