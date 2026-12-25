@@ -308,7 +308,7 @@ def test_stock_chart_renders():
 
 
 def test_long_format_limits(monkeypatch):
-    text = "【何が起きてるか】" + "SOXLのHIP-3株式先物で資金調達率がかなり大きく偏っている。" * 14
+    text = "【何が起きてるか】" + "SOXLのHIP-3株式先物で資金調達率がかなり大きく偏っている。" * 14 + "個人的には、この偏りがいつ戻るかが気になる。"
     assert checks.check_text(text, "t", "long") == []
     assert any("上限" in e for e in checks.check_text(text, "t", "short"))
     assert any("短すぎ" in e for e in checks.check_text("短い考察", "t", "long"))
@@ -4838,3 +4838,16 @@ def test_measure_verdict_uses_click_rate(monkeypatch):
     # 表示は同じでもクリック率が1.5倍（3回以上） → 効いた
     out = run({"avg": 500, "n_days": 2, "rate": 0.30, "clk": 4, "fol": 0}, {"avg": 500, "n_days": 7, "rate": 0.20, "clk": 7, "fol": 0})
     assert "→ 効いた" in out
+
+
+def test_long_post_needs_first_person_view():
+    """12/25〜 長文には中の人の見方の1文（個人的には〜）。売買を入れた見方は破棄。速報・note は対象外。"""
+    from aiedit import checks
+    body = "SOXLの先物は24時間で+5%。建玉は-10%。"
+    assert checks.first_person_errors(body, "hl:xyz:SOXL:big_move", "long")
+    assert not checks.first_person_errors(body + "個人的には、建玉の減り方が気になる。", "hl:xyz:SOXL:big_move", "long")
+    assert checks.first_person_errors(body + "個人的には、ここで買いを仕込みたい。", "hl:xyz:SOXL:big_move", "long")
+    assert not checks.first_person_errors(body + "個人的には、買い手が払う手数料の重さが気になる。", "hl:xyz:SOXL:big_move", "long")
+    assert not checks.first_person_errors(body, "hl:xyz:SOXL:big_move", "short")
+    assert not checks.first_person_errors(body, "news:x", "long")
+    assert not checks.first_person_errors("【けさの数字】\n" + body, "hl:xyz:SOXL:big_move", "long")

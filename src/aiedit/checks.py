@@ -1412,8 +1412,29 @@ def reader_choice_errors(text: str) -> list[str]:
     return []
 
 
+# 中の人の見方（12/25 12時〜試み・判定 1/8）。長文の24時間後の数字: 「個人的には〜」の1文がある投稿は プロフィールのクリック 1000表示あたり4.36、
+# ない投稿は0.97（20〜21時の長文でも3.14と0.54）。12月はこの1文がほとんど消えていた（23件中5件）
+FIRST_PERSON = re.compile(r"個人的|自分は|自分が|自分的|俺は|僕は")
+FIRST_PERSON_TRADE = re.compile(r"買|売|仕込|エントリー|利確|損切|ロングを持|ショートを持|ポジションを持|参戦|乗りたい|狙いたい")
+
+
+def first_person_errors(text: str, topic_key: str, fmt: str) -> list[str]:
+    if fmt != "long" or str(topic_key).startswith(("news:", "note:", "traders:")):
+        return []
+    # 決まった形の連載（けさの数字など）は別の試みの最中なので、同じ投稿に試みを重ねない（どちらが効いたか分からなくなる）
+    if re.search(r"【(けさの数字|1分でわかる|週末の先物ランキング|週末も動く米国株)】", text):
+        return []
+    lines = [ln for ln in re.split(r"[。\n]", text) if FIRST_PERSON.search(ln)]
+    if not lines:
+        return ["中の人の見方の1文がない。「個人的には〜が気になる」「自分は〜に注目してる」のように、何に注目しているかを1文入れる"
+                "（この1文がある長文はプロフィールのクリックが4倍）。売買・この先の値動きの予想は書かない"]
+    if any(FIRST_PERSON_TRADE.search(ln.replace("買い手", "").replace("売り手", "").replace("買い戻し", "")) for ln in lines):
+        return ["中の人の見方の1文に売買（買う・売る・仕込む・ポジションを持つ）を入れている。何に注目しているか・何が気になるかだけを書く"]
+    return []
+
+
 def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
-    errors = weak_lead_errors(text, topic_key) + reader_choice_errors(text)
+    errors = weak_lead_errors(text, topic_key) + reader_choice_errors(text) + first_person_errors(text, topic_key, fmt)
     cfg = settings()["limits"]
     min_chars, _, max_weighted = length_limits(fmt)
 
