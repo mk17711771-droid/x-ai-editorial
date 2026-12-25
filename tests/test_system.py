@@ -4922,3 +4922,28 @@ def test_short_hl_post_names_which_side_is_crowded():
     assert not pipeline.crowd_side_errors(slot, "hl:xyz:SOXL:oi_change", ok, "short")
     assert not pipeline.crowd_side_errors({"id": "1000", "kind": "hl"}, "hl:xyz:SP500:hip3_top", "S&P500先物が+0.3%。", "short")
     assert not pipeline.crowd_side_errors(slot, "hl:xyz:SOXL:oi_change", "長文", "long")
+
+
+def test_streak_facts_from_recorded_closes(monkeypatch):
+    """12/25 18時〜 記録の切り口: 記録した終値から「◯日続伸」「◯/◯以来の高い終値」を作る。抜けた取引日がある銘柄は出さない。"""
+    from datetime import date, timedelta
+    from aiedit import collect_stocks, checks
+    days, d = [], date(2026, 11, 2)
+    while len(days) < 15:
+        if d.weekday() < 5 and f"{d:%m-%d}" not in checks.US_HOLIDAYS:
+            days.append(d.isoformat())
+        d += timedelta(days=1)
+    vals = [100, 120, 110, 105, 104, 103, 102, 101, 100, 99, 98, 100, 105, 110, 121]  # 最後が 11/3 の120を超えた・4日続伸
+    gap = dict(zip(days, vals)); gap.pop(days[5])
+    monkeypatch.setattr(collect_stocks.store, "read_json", lambda name, d=None: {"AAA": dict(zip(days, vals)), "BBB": gap})
+    out = {f["fields"]["symbol"]: f["fields"] for f in collect_stocks.streak_facts()}
+    assert out["AAA"]["streak"] == "4日続伸"
+    assert out["AAA"]["range_note"] == "11/2以降で最も高い終値"
+    assert "BBB" not in out
+
+
+def test_streak_word_needs_streak_material():
+    from aiedit import checks
+    facts = {"f1": {"kind": "stock", "fields": {"symbol": "AMZN", "change_pct": "+0.5%", "streak": "6日続伸"}}}
+    assert any("続伸" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は{{f1.change_pct}}で続伸。", facts))
+    assert not any("日数の材料" in e for e in checks.check_template("アマゾン（${{f1.symbol}}）は{{f1.streak}}。", facts))

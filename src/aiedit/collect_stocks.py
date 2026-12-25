@@ -124,6 +124,87 @@ def week_change_facts() -> list[dict]:
     return sorted(out, key=lambda f: abs(f["raw"]["week_change_pct"]), reverse=True)[:8]
 
 
+def _md(d: str) -> str:
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.month}/{dt.day}"
+
+
+def _missing_trading_days(days: list[str]) -> list[str]:
+    from .checks import US_HOLIDAYS
+    have, miss = set(days), []
+    d, end = datetime.strptime(days[0], "%Y-%m-%d"), datetime.strptime(days[-1], "%Y-%m-%d")
+    while d <= end:
+        if d.weekday() < 5 and f"{d:%m-%d}" not in US_HOLIDAYS and f"{d:%Y-%m-%d}" not in have:
+            miss.append(f"{d:%Y-%m-%d}")
+        d += timedelta(days=1)
+    return miss
+
+
+STREAK_MIN = 3        # ◯日続伸・続落は3日から
+RANGE_MIN_DAYS = 10  # 「直近◯営業日で最も高い（安い）終値」は10営業日から
+
+
+def streak_facts() -> list[dict]:
+    """記録した終値から「◯日続伸・続落」「直近◯営業日で最も高い（安い）終値」を作る（12/25 18時〜試み・判定 1/8）。
+    記録の言葉（過去最高・○日ぶり・最大）がある投稿は 24時間表示 145・プロフィールのクリック 1000表示あたり 2.13、ない投稿 107・1.68。
+    これまで米国株の材料は前日比だけで、記録の切り口を作れなかった。数字（日数）は材料の差し込みで出す。"""
+    closes = store.read_json("stock_closes.json", {})
+    out = []
+    for sym, by_day in closes.items():
+        by_day = after_last_break(by_day)
+        days = sorted(by_day)
+        if len(days) < RANGE_MIN_DAYS + 1:
+            continue
+        vals = [by_day[d] for d in days]
+        last, last_day = vals[-1], days[-1]
+        # 連続して上げた（下げた）日数
+        up = down = 0
+        for i in range(len(vals) - 1, 0, -1):
+            if vals[i] > vals[i - 1] and down == 0:
+                up += 1
+            elif vals[i] < vals[i - 1] and up == 0:
+                down += 1
+            else:
+                break
+        # 直近で、今の終値より高い（安い）終値がなかった日数（今日を含めて数える）
+        k_hi = next((i for i in range(1, len(vals)) if vals[-1 - i] >= last), len(vals))
+        k_lo = next((i for i in range(1, len(vals)) if vals[-1 - i] <= last), len(vals))
+        # 記録に抜けた取引日があると「続伸・最も高い」が言えないので、抜けがある銘柄は出さない
+        if _missing_trading_days(days):
+            continue
+        fields = {"symbol": sym, "price": fmt.usd_price(last), "asof": f"米国{_date_ja(last_day)}終値"}
+        notes = []
+        if up >= STREAK_MIN:
+            fields["streak"] = f"{up}日続伸"
+            notes.append(fields["streak"])
+        elif down >= STREAK_MIN:
+            fields["streak"] = f"{down}日続落"
+            notes.append(fields["streak"])
+        # 日数より日付のほうが読み手に通じ、数え違いもない（「12/3以来の高い終値」「10/28以降で最も高い終値」）
+        def _since(k: int, word: str) -> str:
+            if k >= len(vals):
+                return f"{_md(days[0])}以降で最も{word}終値"
+            return f"{_md(days[-1 - k])}以来の{word}終値"
+        if k_hi >= RANGE_MIN_DAYS:
+            fields["range_note"] = _since(k_hi, "高い")
+            notes.append(fields["range_note"])
+        elif k_lo >= RANGE_MIN_DAYS:
+            fields["range_note"] = _since(k_lo, "安い")
+            notes.append(fields["range_note"])
+        if not notes:
+            continue
+        out.append({
+            "key": f"stock:{sym}:streak", "kind": "stock", "category": "streak",
+            "summary": f"【記録】{sym} {'・'.join(notes)}（{fields['asof']} {fields['price']}）",
+            "fields": fields,
+            "raw": {"streak_days": max(up, down), "range_days": max(k_hi if k_hi >= RANGE_MIN_DAYS else 0, k_lo if k_lo >= RANGE_MIN_DAYS else 0)},
+            "refresh": None,
+            "source": {"name": SOURCE_NAME, "url": f"https://finance.yahoo.com/quote/{sym}"},
+            "asof": now_utc().isoformat(), "confidence": "confirmed",
+        })
+    return sorted(out, key=lambda f: (f["raw"]["range_days"], f["raw"]["streak_days"]), reverse=True)[:6]
+
+
 def collect() -> list[dict]:
     cfg = settings()["stocks"]
     facts: list[dict] = []

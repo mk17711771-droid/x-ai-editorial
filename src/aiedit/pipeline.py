@@ -254,6 +254,8 @@ def collect(kind: str, weekly: bool = False, pending_news: bool = False) -> list
     # 11/27〜 Xの投稿では上位トレーダーの集計を材料にしない（11/1〜の7件中6件が誤りで削除・残った1件も94表示で他と同じ。
     # 「合計…以上」「落ち込んだ」「利確」「2人のポジション」「1銘柄の平均レバレッジを全体のように」）。noteの記事では引き続き使う
     raw = collect_stocks.collect() if kind == "stock" else collect_hyperliquid.collect() + (traders.facts() if settings().get("x_use_traders", False) else [])
+    if kind == "stock":
+        raw += collect_stocks.streak_facts()  # 記録の切り口（◯日続伸・直近◯営業日で最も高い終値。12/25〜）
     raw = news_facts(pending_only=pending_news, weekly=weekly) + raw  # 確認済みの速報（あれば最優先の材料）
     news = [f for f in raw if f.get("category") == "breaking_news"]
     if news:
