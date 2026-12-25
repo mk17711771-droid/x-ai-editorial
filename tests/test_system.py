@@ -4793,3 +4793,17 @@ def test_us_holiday_does_not_say_market_opens_tonight(monkeypatch):
     assert not any("休場日" in e for e in ok)
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 23, 13, 30, tzinfo=timezone.utc))
     assert not any("休場日" in e for e in checks.check_text("今夜の米国株、S&P500の先物は24時間で+0.5%。", "hl:xyz:SP500:hip3_top"))
+
+
+def test_contrast_question_allowed_only_within_same_window():
+    """12/25〜 同じ24時間の材料どうしの対比の問いは使ってよい（反応が一番多い型）。前提に数字がない・終値と先物を混ぜた対比は止める。"""
+    from aiedit import checks
+    facts = {"f1": {"kind": "hl", "fields": {"coin": "xyz:SOXL", "change_pct": "+5.12%", "oi_change_pct": "-10.4%"}, "raw": {}},
+             "f2": {"kind": "stock", "fields": {"symbol": "NVDA", "change_pct": "+4.36%", "asof": "米国12/23終値"}, "raw": {}},
+             "f3": {"kind": "hl", "fields": {"coin": "BTC", "change_pct": "-2.10%"}, "raw": {}}}
+    def contrast(t):
+        return [e for e in checks.check_template(t, facts) if "対比の問い" in e]
+    assert not contrast("$SOXLの価格は24時間で{{f1.change_pct}}なのに、なぜ建玉は{{f1.oi_change_pct}}と減ってるのか？\n続き")
+    assert not contrast("ビットコインが24時間で{{f3.change_pct}}の中で、なぜ$SOXLの建玉は{{f1.oi_change_pct}}？\n続き")
+    assert contrast("半導体株が急落する中で、なぜ$SOXLの建玉は{{f1.oi_change_pct}}なのか？\n続き")
+    assert contrast("$NVDAは現物で{{f2.change_pct}}上げたのに、なぜ先物の建玉は{{f1.oi_change_pct}}？\n続き")
