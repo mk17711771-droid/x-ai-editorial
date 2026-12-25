@@ -604,8 +604,31 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
         # ナスダック100 5件・89、S&P500 5件・41。12/19(土) 07:41 $XYZ100 の建玉は6時間で26）
         if slot.get("days") == "weekend" and sym == "SOXL":
             tier += 0.5
-        return (angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
+        return (bool(lead_syms) and sym not in lead_syms, angle_family(c.get("topic_key", "")) == repeat, not stock_led, -tier, -c["total"])
+    lead_syms = {str(x).upper() for x in slot.get("lead_symbols") or []}
     return sorted(cands, key=priority)
+
+
+def add_lead_symbol_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict, min_total: int) -> list[dict]:
+    """枠の主役が決まっている枠（lead_symbols。平日10時の新NISAの人向け＝S&P500・ナスダック100）で、
+    編集長の候補にその銘柄がなければ足す（12/25 12:20 10時の出し直しで SOXL が主役になり、1行目の S&P500 が答えのない問いになった）。"""
+    lead = [str(x).upper() for x in slot.get("lead_symbols") or []]
+    if not lead:
+        return cands
+    have = {_cand_symbol(c, facts_by_id).upper() for c in cands}
+    for fid, f in facts_by_id.items():
+        fl = f.get("fields") or {}
+        sym = str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+        if f.get("kind") != "hl" or sym not in lead or sym in have or f.get("category") in ("week_change", "news_party", "volume_top"):
+            continue
+        if not isinstance((f.get("raw") or {}).get("change_pct"), (int, float)):
+            continue
+        have.add(sym)
+        cands = cands + [{"fact_ids": [fid], "topic_key": f["key"], "scores": {},
+                          "angle": f"{sym}の先物の24時間の動きを主役に、枠のテーマどおりに書く",
+                          "total": max([int(c.get("total") or 0) for c in cands] + [min_total]),
+                          "reason": "枠の主役（lead_symbols）の候補がなかったため自動で追加"}]
+    return cands
 
 
 def recent_angle_lines(n: int = 8) -> str:
@@ -1163,8 +1186,9 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
 
     recent_topics = recent_topic_keys(cfg)
     recent_topics |= recent_used_fact_keys(12)
+    # 誤りで削除した投稿の銘柄は数えない（出し直しで枠の主役を使えるように。12/25 10:25 の $XYZ100 を削除 → 12:20 の出し直しが SOXL に）
     recent_syms = {s.lstrip("$") for p in store.recent_posts(cfg["limits"].get("same_symbol_cooldown_hours", 18))
-                   for s in checks.CASHTAG.findall(p["text"])}
+                   if not p.get("deleted") for s in checks.CASHTAG.findall(p["text"])}
     # いちばん通じる主役（top_names）は20時間あければ使ってよい（checks.check_text と同じ基準）
     top_names = {n.upper() for n in checks.read_list("top_names.txt")}
     # 速報に添えただけの一番通じる名前は数えない（12/11 06:51 グレースケールの予測の速報に $SOXL -16.64% を添えたため、
@@ -1198,6 +1222,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     big = {n.upper() for n in checks.read_list("big_names.txt")}
     cands.sort(key=lambda c: (_cand_symbol(c, facts_by_id).upper() in big, c["total"]), reverse=True)
     cands = add_top_move_candidate(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
+    cands = add_lead_symbol_candidates(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
     # 切り口が3回続かないように、直近2件と同じ系統の候補は後回しにする
     recent_angles = [angle_family(p.get("topic_key", "")) for p in store.recent_posts(36)][-2:]
     repeat = recent_angles[0] if len(recent_angles) == 2 and recent_angles[0] == recent_angles[1] else None

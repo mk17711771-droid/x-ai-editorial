@@ -4851,3 +4851,31 @@ def test_long_post_needs_first_person_view():
     assert not checks.first_person_errors(body, "hl:xyz:SOXL:big_move", "short")
     assert not checks.first_person_errors(body, "news:x", "long")
     assert not checks.first_person_errors("【けさの数字】\n" + body, "hl:xyz:SOXL:big_move", "long")
+
+
+def test_lead_question_must_be_answered_with_same_name():
+    """12/25 12:20「S&P500先物はどう動いてる？SOXL先物は-2.21%」: 問いの主役に、別の銘柄で答えた。"""
+    from aiedit import checks
+    bad = "S&P500先物はどう動いてる？SOXL先物は-2.21%と反落してるな。\n\n投資信託の基準価額は米国市場の終値で決まる。"
+    assert checks.unanswered_lead_question_errors(bad)
+    assert not checks.unanswered_lead_question_errors("S&P500先物はどう動いてる？ HIP-3のSP500は+0.4%。\n続き")
+    assert not checks.unanswered_lead_question_errors("$NVDAはなぜ今週-8%？\n建玉が減っている。")
+
+
+def test_series_tagline_only_in_series_post():
+    """12/25 12:20 10時の出し直しが、けさの数字の締め「毎朝このスタイルで〜」をまねた。"""
+    from aiedit import checks
+    assert checks.series_tagline_errors("SOXL先物は-2.21%。\n毎朝このスタイルで前夜の米国市場を整理している。")
+    assert not checks.series_tagline_errors("【けさの数字】\nS&P500 +0.3%\n毎朝この形で前夜の米国株をまとめてる")
+
+
+def test_lead_symbols_slot_puts_index_first():
+    """12/25〜 平日10時（lead_symbols: SP500・XYZ100）は、編集長の候補になくても指数の先物を主役にする。"""
+    from aiedit import pipeline
+    facts = {"f1": {"kind": "hl", "key": "hl:xyz:SOXL:hip3_top", "fields": {"coin": "xyz:SOXL"}, "raw": {"change_pct": -2.21}},
+             "f2": {"kind": "hl", "key": "hl:xyz:SP500:hip3_top", "fields": {"coin": "xyz:SP500"}, "raw": {"change_pct": 0.31}}}
+    slot = {"id": "1000", "kind": "hl", "lead_symbols": ["SP500", "XYZ100"]}
+    cands = [{"fact_ids": ["f1"], "topic_key": "hl:xyz:SOXL:hip3_top", "total": 80}]
+    cands = pipeline.add_lead_symbol_candidates(cands, facts, slot, 60)
+    ranked = pipeline.rank_candidates(cands, facts, slot)
+    assert pipeline._cand_symbol(ranked[0], facts).upper() == "SP500"

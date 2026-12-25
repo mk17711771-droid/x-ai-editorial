@@ -1392,6 +1392,43 @@ def weak_lead_errors(text: str, topic_key: str) -> list[str]:
             "名前のない1行目・「Hyperliquid」・知られていない銘柄で始めると表示が半分になる（中央値56.5・48）。主役を強い名前にする"]
 
 
+# 同じ主役の言い方（1行目の問いの主役が、問いの後に出てくるかを見る）
+NAME_GROUPS = [r"S&P|SP500|SPY", r"ナスダック|XYZ100|QQQ", r"SOXL", r"SOXS", r"ビットコイン|BTC", r"イーサリアム|イーサ|ETH",
+               r"エヌビディア|NVDA", r"SOXX|半導体", r"マイクロン|MU\b", r"テスラ|TSLA", r"アップル|AAPL", r"マイクロソフト|MSFT",
+               r"メタ|META", r"アマゾン|AMZN", r"グーグル|アルファベット|GOOGL", r"ストラテジー|MSTR", r"コインベース|COIN",
+               r"日経", r"ダウ", r"金価格|GOLD", r"原油"]
+
+
+def unanswered_lead_question_errors(text: str) -> list[str]:
+    """1行目の問いの主役が、そのあと一度も出てこない（12/25 12:20「S&P500先物はどう動いてる？SOXL先物は-2.21%」
+    → S&P500の問いにSOXLの数字で答えた。枠の指示の「1行目にS&P500」を、答えのない問いで埋めた）。"""
+    lead = lead_line(text)
+    m = re.search(r"[？?]", lead)
+    if not m:
+        return []
+    q = lead[:m.start()]
+    if re.search(r"[0-9０-９]", re.sub(r"S&P ?500|SP500|XYZ100|ナスダック ?100|日経 ?225|HIP-3|SOX[LSX]", "", q)):  # 名前の中の数字は数えない
+        return []  # 問いの中に数字がある（「$NVDAはなぜ今週-8%？」）は、問い自体が主役の数字を持っている
+    rest = text[text.index(lead) + m.end():] if lead in text else ""
+    missing = [g for g in NAME_GROUPS if re.search(g, q) and not re.search(g, rest)]
+    if missing:
+        name = re.search(missing[0], q).group(0)
+        return [f"1行目で{name}を問いにしたのに、そのあと{name}の数字・答えが出てこない（別の銘柄の数字で答えている）。問いの主役と答えの主役をそろえる"]
+    return []
+
+
+# 連載の締めの一文（「毎朝この形で〜」「昼はこの形で〜」）は、その連載の投稿にだけ書く
+# （12/25 12:20 平日10時の出し直しが、7:54 のけさの数字の締め「毎朝このスタイルで前夜の米国市場を整理している」をまねた → 昼の投稿で事実と違う）
+SERIES_TAGLINE = re.compile(r"(毎朝|毎晩|毎日|毎週|昼は|朝は|週末は)[^。\n]{0,6}(この形|このスタイル|同じ形|この型)")
+SERIES_LABEL = re.compile(r"【(けさの数字|1分でわかる|週末の先物ランキング|週末も動く米国株)】")
+
+
+def series_tagline_errors(text: str) -> list[str]:
+    if SERIES_TAGLINE.search(text) and not SERIES_LABEL.search(text):
+        return ["連載の締めの一文（「毎朝この形で〜」など）を、連載ではない投稿に書いている。直近の投稿の締めをまねない"]
+    return []
+
+
 # 読み手への2択（12/24 14時〜試み）。売買・価格の予想を選ばせると投資の勧誘に読めるので、見方の2択だけにする
 CHOICE_LINE = re.compile(r"^\s*[AＡBＢ][\s:：.）)]", re.M)
 # 12/24 20:55「A 今のうちに先回りで仕込む／B トレンドが確定するまで静観する」が通った（「仕込む」「静観」が抜けていた）。
@@ -1434,7 +1471,8 @@ def first_person_errors(text: str, topic_key: str, fmt: str) -> list[str]:
 
 
 def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
-    errors = weak_lead_errors(text, topic_key) + reader_choice_errors(text) + first_person_errors(text, topic_key, fmt)
+    errors = (weak_lead_errors(text, topic_key) + reader_choice_errors(text) + first_person_errors(text, topic_key, fmt)
+              + unanswered_lead_question_errors(text) + series_tagline_errors(text))
     cfg = settings()["limits"]
     min_chars, _, max_weighted = length_limits(fmt)
 
