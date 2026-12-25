@@ -4959,3 +4959,16 @@ def test_chart_title_uses_plain_name():
     assert charts.display_name("xyz:NVDA") == "エヌビディア（NVDA）"
     assert charts.display_name("BTC") == "ビットコイン"
     assert charts.display_name("xyz:ZZZZ") == "ZZZZ"
+
+
+def test_weekly_slot_gets_streak_facts(monkeypatch):
+    """12/26〜 週の振り返り（1000w）にも記録の材料（streak）を入れる。"""
+    from aiedit import pipeline, collect_stocks, collect_hyperliquid
+    monkeypatch.setattr(collect_hyperliquid, "collect", lambda: [])
+    monkeypatch.setattr(collect_hyperliquid, "week_changes", lambda: [])
+    monkeypatch.setattr(collect_stocks, "week_change_facts", lambda: [])
+    monkeypatch.setattr(collect_stocks, "streak_facts", lambda: [{"key": "stock:AMZN:streak", "kind": "stock", "category": "streak", "fields": {"symbol": "AMZN"}}])
+    monkeypatch.setattr(pipeline, "news_facts", lambda **k: [])
+    facts = pipeline.collect("hl", weekly=True)
+    assert any(f.get("category") == "streak" for f in facts)
+    assert not any(f.get("category") == "streak" for f in pipeline.collect("hl", weekly=False))
