@@ -4972,3 +4972,18 @@ def test_weekly_slot_gets_streak_facts(monkeypatch):
     facts = pipeline.collect("hl", weekly=True)
     assert any(f.get("category") == "streak" for f in facts)
     assert not any(f.get("category") == "streak" for f in pipeline.collect("hl", weekly=False))
+
+
+def test_weekend_night_three_numbers_format_passes_checks():
+    """12/26〜 週末23時の『週明けに見る3つの数字』: 見出しの数字は許可・1行目（見出しの次）に強い名前・長文のチェックを通る形。"""
+    from aiedit import checks, pipeline
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2300w")
+    assert slot.get("format") == "long" and slot.get("days") == "weekend"
+    text = ("【週明けに見る3つの数字】\n"
+            "① SOXLの先物は24時間で+5.12%。半導体の週明けの入り方の目安になる\n"
+            "② S&P500の先物は資金調達率が年率+21.5%。ロング（上がると見る人）が払う側\n"
+            "③ エヌビディアの先物の建玉は24時間で-8.3%。ポジションが抜けている\n\n"
+            "【ひとこと】\n" + "週末も先物は動き続けていて、休み明けの米国市場の前に数字の向きがそろうかが分かりやすい。" * 5
+            + "個人的には、SOXLの建玉が戻るかどうかが気になる。")
+    errs = checks.check_text(text, "hl:xyz:SOXL:hip3_top", "long")
+    assert not any("データ以外の数字" in e or "1行目の主役" in e or "中の人" in e for e in errs), errs
