@@ -4807,3 +4807,31 @@ def test_contrast_question_allowed_only_within_same_window():
     assert not contrast("ビットコインが24時間で{{f3.change_pct}}の中で、なぜ$SOXLの建玉は{{f1.oi_change_pct}}？\n続き")
     assert contrast("半導体株が急落する中で、なぜ$SOXLの建玉は{{f1.oi_change_pct}}なのか？\n続き")
     assert contrast("$NVDAは現物で{{f2.change_pct}}上げたのに、なぜ先物の建玉は{{f1.oi_change_pct}}？\n続き")
+
+
+def test_measure_verdict_uses_click_rate(monkeypatch):
+    """12/25: 判定を表示だけで決めない。表示が伸びてもクリック率が大きく落ちたら「効いた」にしない・クリック率が大きく上がれば効いた。"""
+    from aiedit import remedies
+    from datetime import datetime, timedelta, timezone
+    calls = []
+    def fake_stats(days):
+        calls.append(days)
+        return fake_stats.vals[len(calls) - 1]
+    def run(during, before):
+        calls.clear(); fake_stats.vals = [during, before]
+        monkeypatch.setattr(remedies, "_period_stats", fake_stats)
+        start = datetime(2026, 12, 10, 3, tzinfo=timezone.utc)
+        monkeypatch.setattr(remedies.store, "read_jsonl", lambda name: [{"key": "top_lead", "at": start.isoformat(), "until": (start + timedelta(days=2)).isoformat()}] if "measures_log" in name else [])
+        monkeypatch.setattr(remedies.store, "read_json", lambda name, d=None: {} if d is None else d)
+        written = {}
+        monkeypatch.setattr(remedies.store, "write_json", lambda name, v: written.setdefault(name, v))
+        monkeypatch.setattr(remedies.store, "read_text", lambda name, d="": "")
+        monkeypatch.setattr(remedies.store, "write_text", lambda name, v: None)
+        monkeypatch.setattr(remedies, "followed_share", lambda *a: (0, 0))
+        return remedies.judge_measures(start + timedelta(days=5))[0]
+    # 表示 +20% でもクリック率が半分 → 効いたにしない
+    out = run({"avg": 600, "n_days": 2, "rate": 0.10, "clk": 1, "fol": 0}, {"avg": 500, "n_days": 7, "rate": 0.20, "clk": 7, "fol": 0})
+    assert "→ 効いた" not in out
+    # 表示は同じでもクリック率が1.5倍（3回以上） → 効いた
+    out = run({"avg": 500, "n_days": 2, "rate": 0.30, "clk": 4, "fol": 0}, {"avg": 500, "n_days": 7, "rate": 0.20, "clk": 7, "fol": 0})
+    assert "→ 効いた" in out

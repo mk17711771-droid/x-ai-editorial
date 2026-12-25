@@ -193,7 +193,7 @@ def _period_stats(days: list[str]) -> dict:
     fd = [fl[d] - fl[p] for d, p in ((d, (datetime.fromisoformat(d) - timedelta(days=1)).strftime("%Y-%m-%d")) for d in days)
           if d in fl and p in fl]
     return {"avg": round(sum(totals) / len(totals)) if totals else None, "n_days": len(totals),
-            "rate": clk / imp * 100 if imp else None, "fol": sum(fd) / len(fd) if fd else None}
+            "rate": clk / imp * 100 if imp else None, "clk": clk, "fol": sum(fd) / len(fd) if fd else None}
 
 
 def judge_measures(now: datetime | None = None) -> list[str]:
@@ -224,7 +224,16 @@ def judge_measures(now: datetime | None = None) -> list[str]:
         else:
             ratio = a["avg"] / b["avg"]
             fol_up = a["fol"] is not None and b["fol"] is not None and a["fol"] > b["fol"] + 0.5
-            verdict = "効いた" if ratio >= 1.1 or fol_up else "効かなかった" if ratio < 0.95 else "はっきりした差なし"
+            # 12/25: 表示だけで判定しない（フォローにつながる数字＝プロフィールのクリック率も見る）。クリックが少ない期間は誤差が大きいので3回以上のときだけ
+            # 1日あたりのクリック（表示×クリック率）で、表示が伸びてもクリックが減った・表示が減ってもクリックが増えた、を見分ける
+            rates = a.get("rate") is not None and bool(b.get("rate"))
+            cpd_a = a["avg"] * a["rate"] if rates else None
+            cpd_b = b["avg"] * b["rate"] if rates else None
+            fewer_clicks = rates and b.get("clk", 0) >= 3 and cpd_a < cpd_b * 0.9
+            more_clicks = rates and a.get("clk", 0) >= 3 and a["rate"] >= b["rate"] * 1.3 and cpd_a >= cpd_b * 1.1
+            verdict = ("効いた" if fol_up or more_clicks or (ratio >= 1.1 and not fewer_clicks)
+                       else "効かなかった" if ratio < 0.95 and not more_clicks
+                       else "はっきりした差なし")
         label = MEASURES[r["key"]][1]
         rate = (f"・プロフィールのクリック率 {a['rate']:.2f}%（前 {b['rate']:.2f}%）" if a["rate"] is not None and b["rate"] is not None else "")
         fol = (f"・フォロワー 1日{a['fol']:+.1f}人（前 {b['fol']:+.1f}人）" if a["fol"] is not None and b["fol"] is not None else "")
