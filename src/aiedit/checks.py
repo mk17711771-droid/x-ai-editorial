@@ -827,6 +827,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # 1行目の「〜の裏で／中で／一方で、なぜ〜」の対比の問いは使わない。疑問の1行目は対比なしの問いにする
     # （12/12 の集計: 対比の問い 中央値102・削除27%（12/44）、対比なしの問い 104・22%、問いなし 79・13%。
     #  対比の問いは期間の違う数字・根拠のない因果の削除が多い。12/11 07:42 NVDA・09:22 COIN、12/12 10:44 テスラ）
+    errors += unnamed_other_symbol_errors(template, facts)
     first0 = PLACEHOLDER.sub("◯", template.strip().split("\n")[0])
     # 米国以外に上場している銘柄（日本・韓国・中国・インド）を「今夜の米国株」の主役にしない
     # （12/14 23:19「今夜の米国株、キオクシア（$KIOXIA）の先物価格が-3.81%の下落」: キオクシアは東証の銘柄 → 削除）
@@ -1397,6 +1398,46 @@ NAME_GROUPS = [r"S&P|SP500|SPY", r"ナスダック|XYZ100|QQQ", r"SOXL", r"SOXS"
                r"エヌビディア|NVDA", r"SOXX|半導体", r"マイクロン|MU\b", r"テスラ|TSLA", r"アップル|AAPL", r"マイクロソフト|MSFT",
                r"メタ|META", r"アマゾン|AMZN", r"グーグル|アルファベット|GOOGL", r"ストラテジー|MSTR", r"コインベース|COIN",
                r"日経", r"ダウ", r"金価格|GOLD", r"原油"]
+
+
+NAME_ALIASES = {"SP500": ["S&P", "SP500"], "SPY": ["S&P", "SPY"], "XYZ100": ["ナスダック", "XYZ100"], "QQQ": ["ナスダック", "QQQ"],
+                "SOXX": ["半導体", "SOXX"], "BTC": ["ビットコイン", "BTC"], "ETH": ["イーサ", "ETH"],
+                "ANT": ["アンソロピック", "Anthropic", "ANT"], "OAI": ["オープンAI", "OpenAI", "OAI"], "SPCX": ["スペースX", "SpaceX", "SPCX"]}
+NON_VALUE_FIELDS = {"symbol", "coin", "asof", "asof_short", "name", "headline", "source"}
+
+
+def unnamed_other_symbol_errors(template: str, facts: dict) -> list[str]:
+    """主役ではない銘柄の数字を、その銘柄の名前を書かずに文の中で使っている
+    （12/25 12:31「株式先物市場（HIP-3）において資金調達率が年率{{f37}}」: f37 は ANT（アンソロピックの上場前の先物）なのに名前を伏せ、
+    主役のコインベースの上昇とつなげて「現物株の上昇に伴い、売り手側が耐え切れるか」と書いた → 関係のない銘柄の因果）。"""
+    def sym_of(fid: str) -> str:
+        fl = (facts.get(fid) or {}).get("fields") or {}
+        return str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+    fids = [fid for fid, _ in PLACEHOLDER.findall(template)]
+    if not fids:
+        return []
+    lead_sym = sym_of(fids[0])
+    ja = {}
+    for ln in read_list("ticker_ja.txt"):
+        parts = ln.split("\t")
+        if len(parts) >= 2:
+            ja[parts[0].strip().upper()] = parts[1].strip()
+    # 文章の部分（箇条書きの行を除く）で、その銘柄の名前が一度も出てこないときだけ（前の文で名前を出した続きの文は通す）
+    sents = [x for x in re.split(r"[。\n]", template) if x.strip() and not re.match(r"\s*[・\-–•▶︎✅🥇🥈🥉]", x)]
+    prose = PLACEHOLDER.sub(lambda m: sym_of(m.group(1)) if m.group(2) in ("symbol", "coin") else "", "。".join(sents)).upper()
+    errors = []
+    for sent in sents:
+        for fid, field in PLACEHOLDER.findall(sent):
+            sym = sym_of(fid)
+            if field in NON_VALUE_FIELDS or not sym or sym == lead_sym or (facts.get(fid) or {}).get("kind") not in ("hl", "stock"):
+                continue
+            names = NAME_ALIASES.get(sym, [sym]) + ([ja[sym]] if sym in ja else [])
+            vague = re.search(r"一部の|ある銘柄|特定の|某|別の(株式)?先物|ほかの(株式)?先物", PLACEHOLDER.sub("", sent))
+            if vague or not any(n.upper() in prose for n in names):
+                errors.append(f"主役ではない銘柄（{sym}）の数字を、名前を書かずに使っている（「一部の株式先物」など）。"
+                              f"使うなら同じ文に{sym}の名前を書き、主役との関係のない因果（〜に伴い・〜の裏で）は書かない")
+                break
+    return errors[:1]
 
 
 def unanswered_lead_question_errors(text: str) -> list[str]:

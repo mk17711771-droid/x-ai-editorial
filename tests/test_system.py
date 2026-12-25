@@ -4879,3 +4879,17 @@ def test_lead_symbols_slot_puts_index_first():
     cands = pipeline.add_lead_symbol_candidates(cands, facts, slot, 60)
     ranked = pipeline.rank_candidates(cands, facts, slot)
     assert pipeline._cand_symbol(ranked[0], facts).upper() == "SP500"
+
+
+def test_other_symbol_number_must_be_named():
+    """12/25 12:31 1分でわかる: 主役のコインベースの上昇と、名前を伏せた ANT（上場前の先物）の資金調達率をつなげた。"""
+    from aiedit import checks
+    facts = {"f20": {"kind": "stock", "fields": {"symbol": "COIN", "change_pct": "+3.55%"}},
+             "f37": {"kind": "hl", "fields": {"coin": "xyz:ANT", "funding_annual": "-66.4%", "price": "$156.49"}}}
+    bad = ("【1分でわかる】コインベース（${{f20.symbol}}）は前日比{{f20.change_pct}}。\n"
+           "一部の株式先物で資金調達率が年率{{f37.funding_annual}}と沈み込んでいる。現物株の上昇に伴い、売り手が耐え切れるか。\n"
+           "・ANT（株式先物）：{{f37.price}}")
+    assert checks.unnamed_other_symbol_errors(bad, facts)
+    ok = ("【1分でわかる】コインベース（${{f20.symbol}}）は前日比{{f20.change_pct}}。\n"
+          "別の話題では、アンソロピック（ANT）の上場前の先物で資金調達率が年率{{f37.funding_annual}}。")
+    assert not checks.unnamed_other_symbol_errors(ok, facts)
