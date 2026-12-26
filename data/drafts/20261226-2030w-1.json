@@ -1,0 +1,122 @@
+{
+  "id": "20261226-2030w-1",
+  "slot_key": "20261226-2030w",
+  "slot_theme": "20:47 週末考察（長文）: Hyperliquidの資金の流れと、来週見るべきポイント。直近36時間に速報で出した出来事の銘柄の先物が主役のとき（12/26〜試み・判定 1/10）は、1行目でその銘柄の名前と先物の数字1つを書き、本文で「米国の現物はまだ取引されていない（週末・休場）のに、先物ではもう〇〇」という時間の順番を、ニュースの日付（〜日夜に報じられた）と先物の24時間の数字で並べる。ニュースが先物を動かしたとは断定せず、被害額など未確定の数字は書かない。材料に category: week_ahead（来週の大きな予定。公式の予定表で確認済み）があれば、【次に見るポイント】でその予定を差し込み（{{fN.event1}} など）で並べ、いまの先物の数字（建玉・資金調達率）と結びつける。予定の結果は予想しない",
+  "status": "posted",
+  "created_at": "2026-12-26T12:09:10.398934+00:00",
+  "text": "コインベース（$COIN）の先物は、現物市場が休みの週末に下落しながらなぜ建玉が+177.4%と急増しているのか？\n\n【いま起きてること】\n金曜夜に報道が出た後、米国の現物株市場は週末で取引が行われていない。一方で24時間動くHyperliquidの株式先物（HIP-3）市場では、すでに売買が大きく交錯している。\n\n【数字で見る】日本時間12/26(土) 21:08時点\n・COIN先物の24時間騰落率：-5.00%\n・COIN先物の資金調達率：年率+14.7%\n・COIN先物の24時間出来高：約3,116万ドル\n・COIN先物の建玉変化率：+177.4%\n\n【構造の歪み】\n価格は24時間で-5.00%と落としているが、建玉は+177.4%と大幅に増えている。\n下落局面で建玉が増えるだけでも注目だが、意外なのは資金調達率が年率+14.7%とプラスを保っている点だ。売り手が有利な展開にもかかわらず、ロング（上がると見る人）が手数料を支払いながら買いを維持しているねじれが生じている。\n現物が動かない時間帯にポジションが急膨張しており、個人的には約2,420万ドル規模まで積み上がった建玉の行方が気になっている。\n\n【次に見るポイント】\n① 資金調達率が年率+14.7%からマイナスへ傾くか\n②約2,420万ドルまで膨らんだ建玉が決済に向かうタイミング\n③ 週明けの米国現物市場が開場した際の初期の反応",
+  "template": "コインベース（$COIN）の先物は、現物市場が休みの週末に下落しながらなぜ建玉が{{f6.oi_change_pct}}と急増しているのか？\n\n【いま起きてること】\n金曜夜に報道が出た後、米国の現物株市場は週末で取引が行われていない。一方で24時間動くHyperliquidの{{f6.market}}市場では、すでに売買が大きく交錯している。\n\n【数字で見る】{{f6.asof}}\n・COIN先物の24時間騰落率：{{f6.change_pct}}\n・COIN先物の資金調達率：年率{{f6.funding_annual}}\n・COIN先物の24時間出来高：{{f6.volume}}\n・COIN先物の建玉変化率：{{f6.oi_change_pct}}\n\n【構造の歪み】\n価格は24時間で{{f6.change_pct}}と落としているが、建玉は{{f6.oi_change_pct}}と大幅に増えている。\n下落局面で建玉が増えるだけでも注目だが、意外なのは資金調達率が年率{{f6.funding_annual}}とプラスを保っている点だ。売り手が有利な展開にもかかわらず、ロング（上がると見る人）が手数料を支払いながら買いを維持しているねじれが生じている。\n現物が動かない時間帯にポジションが急膨張しており、個人的には{{f6.oi}}規模まで積み上がった建玉の行方が気になっている。\n\n【次に見るポイント】\n① 資金調達率が年率{{f6.funding_annual}}からマイナスへ傾くか\n② {{f6.oi}}まで膨らんだ建玉が決済に向かうタイミング\n③ 週明けの米国現物市場が開場した際の初期の反応",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:COIN:oi_change",
+  "angle": "不正流出報道後の週末、現物市場が動かない中でCOIN先物の建玉が24時間で+177.4%と急増。24時間騰落率-5.00%の下落局面で資金調達率が年率+14.7%へ上昇しているポジショニングの偏りを追う切り口。",
+  "scores": {
+    "novelty": 15,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 18
+  },
+  "total": 88,
+  "fact_ids": [
+    "f6",
+    "f9"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:COIN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+177.4%: COIN（HIP-3株式等先物） 24時間騰落率-5.00%, 価格98.345, 建玉24203721USD, 24時間出来高31156847USD, 資金調達率(年率)+14.7%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$98.34",
+        "change_pct": "-5.00%",
+        "oi": "約2,420万ドル",
+        "volume": "約3,116万ドル",
+        "funding_annual": "+14.7%",
+        "asof": "日本時間12/26(土) 21:08時点",
+        "asof_short": "21:08時点",
+        "oi_change_pct": "+177.4%"
+      },
+      "raw": {
+        "mark": 98.345,
+        "change_pct": -4.999,
+        "oi_usd": 24203721,
+        "vol_usd": 31156847,
+        "funding_annual_pct": 14.66,
+        "oi_change_pct": 177.42
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-26T12:08:31.768482+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:COIN:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: COIN（HIP-3株式等先物） 24時間騰落率-5.00%, 価格98.345, 建玉24203721USD, 24時間出来高31156847USD, 資金調達率(年率)+14.7%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$98.34",
+        "change_pct": "-5.00%",
+        "oi": "約2,420万ドル",
+        "volume": "約3,116万ドル",
+        "funding_annual": "+14.7%",
+        "asof": "日本時間12/26(土) 21:08時点",
+        "asof_short": "21:08時点",
+        "oi_change_pct": "+177.4%"
+      },
+      "raw": {
+        "mark": 98.345,
+        "change_pct": -4.999,
+        "oi_usd": 24203721,
+        "vol_usd": 31156847,
+        "funding_annual_pct": 14.66,
+        "oi_change_pct": 177.42
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-26T12:08:31.768583+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2136796949994938582",
+  "posted_at": "2026-12-26T12:11:07.548338+00:00"
+}
