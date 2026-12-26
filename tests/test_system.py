@@ -4977,8 +4977,8 @@ def test_weekly_slot_gets_streak_facts(monkeypatch):
 def test_weekend_night_three_numbers_format_passes_checks():
     """12/26〜 週末23時の『週明けに見る3つの数字』: 見出しの数字は許可・1行目（見出しの次）に強い名前・長文のチェックを通る形。"""
     from aiedit import checks, pipeline
-    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2300w")
-    assert slot.get("format") == "long" and slot.get("days") == "weekend"
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2300s")
+    assert slot.get("format") == "long" and slot.get("days") == "sun"
     text = ("【週明けに見る3つの数字】\n"
             "① SOXLの先物は24時間で+5.12%。半導体の週明けの入り方の目安になる\n"
             "② S&P500の先物は資金調達率が年率+21.5%。ロング（上がると見る人）が払う側\n"
@@ -5202,3 +5202,23 @@ def test_every_slot_time_has_a_worker_window():
         weekend_only = s["days"] in ("weekend", "sat", "sun")
         ok = [w for w in wins if (t - w[0]) % 1440 <= 25 and (w[0] + w[1] - t) % 1440 <= 35 and (weekend_only or not w[2])]
         assert ok, f"枠 {s['id']}（{s['time']}）を起動するWorkerの時間帯がない"
+
+
+
+def test_saturday_night_explainer_rotates_terms_and_passes_checks():
+    """12/26〜 土曜の夜23時は『数字の読み方』（日曜は『週明けに見る3つの数字』。土日とも同じ形だと日曜が焼き直しになる）。"""
+    from datetime import datetime
+    from aiedit import checks, pipeline
+    slots = {s["id"]: s for s in pipeline.settings()["slots"]}
+    sat, sun = slots["2300w"], slots["2300s"]
+    assert sat["days"] == "sat" and sun["days"] == "sun" and sat["time"] == sun["time"]
+    terms = {pipeline.explain_term(sat, datetime(2026, 12, 26) + __import__("datetime").timedelta(weeks=w)) for w in range(4)}
+    assert terms == set(sat["explain_terms"])
+    assert pipeline.explain_term(sat, datetime(2026, 12, 26)) != pipeline.explain_term(sat, datetime(2027, 1, 2))
+    text = ("【数字の読み方】SOXLの資金調達率がマイナスって、何が起きてるの？\n\n"
+            "【ひとことで】\n先物の買い手と売り手のあいだで払う手数料のこと。マイナスなら売り手が払う側。\n\n"
+            "【今週の実例】\nSOXLの先物は資金調達率が年率-71.8%。\n\n"
+            "【ここから言えること】\n" + "下がると見る人が手数料を払ってでもポジションを持ち続けている。それだけ売りが混んでいるということ。" * 4 +
+            "\n\n【持ち帰り】\n値動きと一緒に、払っているのがどちら側かを見ると、混み具合が分かる。")
+    errs = checks.check_text(text, "hl:xyz:SOXL:funding", "long")
+    assert not any("データ以外の数字" in e or "1行目の主役" in e for e in errs), errs

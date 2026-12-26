@@ -657,6 +657,13 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
     return sorted(cands, key=priority)
 
 
+def explain_term(slot: dict, now: datetime) -> str:
+    """土曜の夜の『数字の読み方』で教える言葉。週ごとに順番に替える（同じ言葉を続けない）。"""
+    terms = slot.get("explain_terms") or []
+    # 週の番号（isocalendar）は年をまたぐと53→1に戻って同じ言葉が続くので、通しの週の数で数える
+    return terms[(now.toordinal() // 7) % len(terms)] if terms else ""
+
+
 def news_lead_symbols(now: datetime | None = None, hours: float = 36) -> list[str]:
     """直近 hours 時間に投稿した速報の主役の銘柄（見出し・主語に ticker_ja の名前かティッカーがあるもの）。
     12/26 9時〜試み（判定 1/10）: 週末は米国の現物が取引されないので、ニュースの出た銘柄の反応は先物にしか出ない。
@@ -1275,6 +1282,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 24時間動いているHIP-3の株式先物を主役にする（11/9 月曜は朝・昼・夜の米国株の枠が期間の違う対比で全滅・削除）
         slot = {**slot, "kind": "hl", "theme": slot["theme"] + "。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする"}
         log.info("米国株の終値が2日以上前のため、HIP-3の株式先物を主役にします")
+    if slot.get("explain_terms"):
+        slot = {**slot, "theme": slot["theme"] + f"。今週の言葉は「{explain_term(slot, now_jst())}」"}
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
         # 週末・祝日明けは米国株の日々の終値が2日以上前。今の24時間の数字と並べると期間の違う対比になるので材料から外す
