@@ -83,7 +83,12 @@ def _now_metrics() -> dict[str, dict]:
 
 
 def _lead_symbol(text: str) -> str:
-    first = (text or "").split("\n")[0]
+    # 1行目が「【週末の先物ランキング】」のように見出しだけなら次の行を見る（12/26 12:37 SOXLが主役のランキングを
+    # 「一番通じる主役の投稿がない」と数えた）
+    lines = [ln for ln in (text or "").split("\n") if ln.strip()]
+    first = lines[0] if lines else ""
+    if re.fullmatch(r"\s*【[^】]{1,16}】\s*", first) and len(lines) > 1:
+        first = lines[1]
     m = re.search(r"\$([A-Z][A-Z0-9]{1,6})", first)
     if m:
         return m.group(1)
@@ -191,7 +196,7 @@ def watch_posting(now: datetime) -> dict:
     posts = _posts_on(today)
     for i in _issues(("missed_slot",)):
         f.append(("red", f"枠{i.get('slot')}の投稿漏れ", "generate"))
-    regular = [p for p in posts if "news" not in str(p.get("slot_key", ""))]
+    regular = [p for p in posts if "news" not in str(p.get("slot_key", "")) and not str(p.get("topic_key", "")).startswith("note:")]
     top = {n.upper() for n in read_list("top_names.txt")}
     leads = [_lead_symbol(p.get("text", "")) for p in regular]
     n_top = sum(1 for s in leads if s.upper() in top)

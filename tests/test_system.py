@@ -5222,3 +5222,11 @@ def test_saturday_night_explainer_rotates_terms_and_passes_checks():
             "\n\n【持ち帰り】\n値動きと一緒に、払っているのがどちら側かを見ると、混み具合が分かる。")
     errs = checks.check_text(text, "hl:xyz:SOXL:funding", "long")
     assert not any("データ以外の数字" in e or "1行目の主役" in e for e in errs), errs
+
+
+def test_lead_symbol_skips_label_only_first_line():
+    """12/26 12:37【週末の先物ランキング】の次の行が $SOXL の投稿を、見張りが「一番通じる主役の投稿がない」と数えた。"""
+    from aiedit import departments
+    assert departments._lead_symbol("【週末の先物ランキング】\n半導体ブル3倍ETF（$SOXL）の先物は…\n\n🥇 SOXL") == "SOXL"
+    assert departments._lead_symbol("【けさの数字】S&P500の先物は…") == "SP500"
+    assert departments._lead_symbol("エヌビディア（$NVDA）の先物は…\n$SOXL") == "NVDA"
