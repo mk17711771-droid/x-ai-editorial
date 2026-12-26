@@ -5167,3 +5167,10 @@ def test_sector_label_matches_listed_symbols():
     assert not checks.sector_label_errors(bad.replace("暗号資産関連株の先物市場", "HIP-3の株式先物"), facts)
     # 本文の途中で業種に触れるだけなら、並べた行のくくりではない
     assert not checks.sector_label_errors("$MSTRの先物が{{f6.change_pct}}\n\n暗号資産関連株は強い。\n・SOXL：{{f18.change_pct}}", facts)
+
+
+def test_pre_ipo_ticker_named_in_ranking_lines():
+    """12/26 12:37 週末の先物ランキングの「🥈 ANT：」: 上場前の会社の記号だけでは通じない。"""
+    assert checks.fix_names("🥈 ANT：24時間騰落率+0.84%") == "🥈 アンソロピック（上場前・ANT）：24時間騰落率+0.84%"
+    assert checks.fix_names("・SPCX：-2%") == "・スペースX（上場前・SPCX）：-2%"
+    assert checks.fix_names("🥈 XANT：x") == "🥈 XANT：x"
