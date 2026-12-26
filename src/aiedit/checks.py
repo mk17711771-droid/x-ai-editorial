@@ -97,6 +97,60 @@ def fix_names(text: str) -> str:
     return text
 
 
+OI_CHANGE_PH = re.compile(r"\{\{(f\d+)\.(oi_change_pct|hip3_oi_change_pct|total_oi_change_pct)\}\}")
+OI_WORD = re.compile(r"建玉|オープンインタレスト|(?<![A-Z])OI(?![A-Z])|ポジション|持ち高|積み上が|積み増")
+
+
+def unlabeled_oi_change_errors(template: str) -> list[str]:
+    """建玉の変化（%）を、何の数字か書かずに置いている（12/26 note のタイトル「COIN先物が+151.0%の歪み」は
+    建玉の24時間変化。値動きが+151%に読める）。同じ文の中に「建玉」などの言葉がないときに止める。"""
+    for m in OI_CHANGE_PH.finditer(template):
+        before = re.split(r"[。\n]", template[:m.start()])[-1]
+        after = re.split(r"[。\n]", template[m.end():])[0][:15]
+        if not OI_WORD.search(before + after):
+            return ["建玉の変化（%）を「建玉」と書かずに置いている（「COIN先物が+151.0%」は値動きに読める）。"
+                    "「COIN先物の建玉が24時間で+151.0%」のように、何の数字かを同じ文に書く"]
+    return []
+
+
+US_CLOSE_DATE = re.compile(r"米国(\d{1,2})/(\d{1,2})(?:\([月火水木金土日]\))?終値")
+NEWS_REACTION = re.compile(r"跳ね返|受けて|反応|嫌気|好感|織り込|材料視|ものともせ|にもかかわらず|をよそに|消化")
+
+
+def close_before_news_errors(text: str, facts) -> list[str]:
+    """ニュースより前の米国の終値を、そのニュースへの反応として書いている（12/26 note: 12/25夜に出たコインベースの盗難を、
+    12/24の終値+3.55%が「悪材料を跳ね返す動き」と書いた。12/25は米国が休場で、現物はまだ反応していない）。"""
+    from datetime import datetime, timedelta, timezone
+    news = []
+    for f in (facts.values() if isinstance(facts, dict) else facts):
+        if not (f.get("category") == "news" or str(f.get("key", "")).startswith("news:")):
+            continue
+        try:
+            at = datetime.fromisoformat(str(f.get("first_reported_at") or f.get("asof")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        flds = f.get("fields") or {}
+        names = {str(flds.get("who", "")).strip()} | {str(flds.get("headline", "")).split("、")[0].strip()}
+        names = {n for n in names if 2 <= len(n) <= 12}
+        if names:
+            news.append((at, names))
+    for sent in re.split(r"[。\n]", text):
+        if not NEWS_REACTION.search(sent):
+            continue
+        for m in US_CLOSE_DATE.finditer(sent):
+            for at, names in news:
+                if not any(n in sent for n in names):
+                    continue
+                year = at.year - (1 if int(m.group(1)) > at.month + 1 else 0)
+                # 米国の取引終了（16時）は、日本時間の翌朝。夏は20時（UTC）、冬は21時（UTC）
+                close = datetime(year, int(m.group(1)), int(m.group(2)), 20 if 4 <= int(m.group(1)) <= 10 else 21, tzinfo=timezone.utc)
+                if at > close:
+                    return [f"{m.group(0)}はニュース（{at.astimezone(timezone(timedelta(hours=9))).strftime('%m/%d')}に初めて報道）より前の終値なのに、"
+                            "ニュースへの反応（跳ね返す・受けて など）として書いている。終値の日付とニュースの日付の順番を合わせ、"
+                            "現物がまだ反応していないなら「ニュースの前の終値」と書く"]
+    return []
+
+
 def tidy_parens(text: str) -> str:
     """括弧の重なりを整える（12/9 note記事「BTC（BTC）」「マイクロソフト（MSFT）（MSFT）」「-0.77%（米国12/8終値））」）。"""
     text = re.sub(r"(?<![A-Za-z0-9:])([A-Za-z][A-Za-z0-9&]{0,9})（\1）", r"\1", text)
@@ -831,6 +885,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # （12/12 の集計: 対比の問い 中央値102・削除27%（12/44）、対比なしの問い 104・22%、問いなし 79・13%。
     #  対比の問いは期間の違う数字・根拠のない因果の削除が多い。12/11 07:42 NVDA・09:22 COIN、12/12 10:44 テスラ）
     errors += unnamed_other_symbol_errors(template, facts)
+    errors += unlabeled_oi_change_errors(template)
     first0 = PLACEHOLDER.sub("◯", template.strip().split("\n")[0])
     # 米国以外に上場している銘柄（日本・韓国・中国・インド）を「今夜の米国株」の主役にしない
     # （12/14 23:19「今夜の米国株、キオクシア（$KIOXIA）の先物価格が-3.81%の下落」: キオクシアは東証の銘柄 → 削除）

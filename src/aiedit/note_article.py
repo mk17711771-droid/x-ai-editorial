@@ -240,8 +240,9 @@ def write(theme: str | None = None) -> dict | None:
                 errors = checks.check_template(title_t + "\n" + body_t, by_id)
         if errors:
             continue
-        title = checks.render(title_t, by_id)
-        body = checks.render(body_t, by_id)
+        # 表記の統一（12/26「エーエムディー（AMD）」: noteの記事は表記の統一を通っていなかった）
+        title = checks.fix_names(checks.render(title_t, by_id))
+        body = checks.fix_names(checks.render(body_t, by_id))
         dup = checks.REPEAT_PHRASE.search(title) or checks.NEAR_DUP.search(title)
         if dup:  # 11/4「バイナンスでバイナンスで」（差し込む値と地の文で語が重なった）
             errors = [f"タイトルで同じ語句「{dup.group(1)}」が重なっている。差し込む値の中身を見て、重ならないように書く"]
@@ -254,6 +255,10 @@ def write(theme: str | None = None) -> dict | None:
         # 言い直し・崩れた文（11/25「前日比9人…ではなく-11.01%」が公開された）
         if checks.RESTATE.search(body) or re.search(r"…\s*ではなく|ではなく[^。\n]{0,3}[-+]?\d", body):
             errors = ["数字の言い直し（「〜…ではなく〜」）など崩れた文がある。1つの数字を1回だけ、材料の差し込みで書く"]
+            continue
+        stale = checks.close_before_news_errors(body, by_id)
+        if stale:
+            errors = stale
             continue
         gap = checks.missing_number(title + body)
         if gap:

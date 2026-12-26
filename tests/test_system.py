@@ -5001,3 +5001,38 @@ def test_note_promo_strips_bullets_and_lists_headings(isolated, monkeypatch):
     text = note_check.promote_text({"id": "20261223-0744", "title": "【急落の裏側】SOXLが-10.04%"}, "記事はプロフィールのリンク（note）から読めます。")
     assert not text.startswith("-") and "\n- " not in text
     assert "①いま市場で何が起きているのか" in text and "②SOXLの建玉が急減するとはどういう意味？" in text and "③数字で見る半導体の歪み" in text
+
+
+def test_oi_change_number_needs_label():
+    """12/26 note のタイトル「COIN先物が+151.0%の歪み」: 建玉の24時間変化が値動きに読めた。"""
+    from aiedit import checks
+    assert checks.unlabeled_oi_change_errors("盗難ニュースでCOIN先物が{{f3.oi_change_pct}}の歪み")
+    assert not checks.unlabeled_oi_change_errors("COIN先物の建玉が24時間で{{f3.oi_change_pct}}")
+    assert not checks.unlabeled_oi_change_errors("建玉{{f22.hip3_oi}}（24時間で{{f22.hip3_oi_change_pct}}）")
+    assert not checks.unlabeled_oi_change_errors("24時間で{{f20.oi_change_pct}}も積み上がってる")
+
+
+def test_close_before_news_is_not_a_reaction():
+    """12/26 note: 12/25夜のコインベースの盗難を、12/24の終値+3.55%が「悪材料を跳ね返す」と書いた（時間の順番が逆）。"""
+    from aiedit import checks
+    news = {"f9": {"key": "news:coinbase", "category": "news", "first_reported_at": "2026-12-25T12:43:33Z",
+                   "fields": {"who": "Coinbase", "headline": "コインベース、プラットフォームの不具合で法人資金が盗難被害に"}}}
+    bad = "コインベース（COIN）は前日比+3.55%（米国12/24終値）と、悪材料を跳ね返すような動きを見せています。"
+    assert checks.close_before_news_errors(bad, news)
+    ok = "コインベース（COIN）は、ニュースが出る前の取引日（米国12/24終値）に前日比+3.55%でした。"
+    assert not checks.close_before_news_errors(ok, news)
+    older = {"f9": {**news["f9"], "first_reported_at": "2026-12-24T15:00:00Z"}}
+    assert not checks.close_before_news_errors(bad, older)  # ニュースが終値より前なら反応として書いてよい
+    other = "エヌビディアは前日比+0.72%（米国12/24終値）と、発表を受けて上げた。"
+    assert not checks.close_before_news_errors(other, news)  # 別の話題（ニュースの主役の名前がない）
+
+
+def test_note_article_goes_through_name_fixes():
+    """12/26 note「エーエムディー（AMD）」「建玉（未決済の注文）」: noteの記事は表記の統一を通っていなかった。"""
+    import inspect
+    from aiedit import checks, note_article
+    assert checks.fix_names("エーエムディー（AMD）は前日比") == "AMDは前日比"
+    assert checks.fix_names("AMD（エーエムディー）") == "AMD"
+    assert checks.fix_names("建玉（未決済の注文）は") == "建玉（まだ決済されていないポジション）は"
+    src = inspect.getsource(note_article.write)
+    assert "checks.fix_names(checks.render(title_t" in src and "checks.close_before_news_errors(body" in src

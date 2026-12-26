@@ -1028,7 +1028,8 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
         errors = (errors or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
-                  or crowd_side_errors(slot, topic_key, text, fmt) or checks.check_text(text, topic_key, fmt))
+                  or crowd_side_errors(slot, topic_key, text, fmt) or checks.close_before_news_errors(text, usable)
+                  or checks.check_text(text, topic_key, fmt))
         if errors:
             log.info("案%d（%s）を破棄: %s", idx, v.get("style"), errors)
             # 破棄理由を残し、プロンプト改善に使う
