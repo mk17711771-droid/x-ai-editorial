@@ -5155,3 +5155,15 @@ def test_prev_top_material_attached_to_lead_candidate():
     src = inspect.getsource(pipeline.generate)
     assert '"fact_ids": list(c.get("fact_ids") or []) + [pt[0]["id"]]' in src
     assert 'prev_top=bool(slot.get("prev_top"))' in src
+
+
+def test_sector_label_matches_listed_symbols():
+    """12/26 12:27【週末の先物ランキング】「暗号資産関連株の先物」で、半導体ブル3倍の SOXL を2位に並べた。"""
+    facts = {"f6": {"fields": {"coin": "xyz:MSTR"}}, "f18": {"fields": {"coin": "xyz:SOXL"}}, "f7": {"fields": {"coin": "xyz:COIN"}}}
+    bad = ("【週末の先物ランキング】暗号資産関連株の先物市場で、$MSTRが{{f6.change_pct}}\n\n"
+           "🥇MSTR：{{f6.change_pct}}\n🥈SOXL：{{f18.change_pct}}\n🥉COIN：{{f7.change_pct}}")
+    assert checks.sector_label_errors(bad, facts)
+    assert not checks.sector_label_errors(bad.replace("🥈SOXL：{{f18.change_pct}}\n", ""), facts)
+    assert not checks.sector_label_errors(bad.replace("暗号資産関連株の先物市場", "HIP-3の株式先物"), facts)
+    # 本文の途中で業種に触れるだけなら、並べた行のくくりではない
+    assert not checks.sector_label_errors("$MSTRの先物が{{f6.change_pct}}\n\n暗号資産関連株は強い。\n・SOXL：{{f18.change_pct}}", facts)

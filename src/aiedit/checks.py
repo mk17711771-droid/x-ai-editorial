@@ -101,6 +101,40 @@ OI_CHANGE_PH = re.compile(r"\{\{(f\d+)\.(oi_change_pct|hip3_oi_change_pct|total_
 OI_WORD = re.compile(r"建玉|オープンインタレスト|(?<![A-Z])OI(?![A-Z])|ポジション|持ち高|積み上が|積み増")
 
 
+# 業種のくくり（「暗号資産関連株」「半導体株」）と、その中に入る銘柄。くくりで呼んだ投稿で、並べた銘柄が外れていないか見る
+# （12/26 12:27 【週末の先物ランキング】「暗号資産関連株の先物」で、半導体ブル3倍の SOXL を2位に並べた）
+SECTOR_GROUPS = {
+    "暗号資産": ("暗号資産関連|仮想通貨関連|暗号資産株|クリプト関連",
+              {"COIN", "MSTR", "HOOD", "CRCL", "BMNR", "IREN", "WULF", "STRC", "KRAKEN", "GLXY", "MARA", "RIOT", "CLSK", "HUT", "CORZ", "CIFR", "BITF", "SBET"}),
+    "半導体": ("半導体(関連)?株の(株式)?(先物|ランキング)|半導体(関連)?株(先物)?ランキング",
+            {"NVDA", "AMD", "AVGO", "TSM", "MU", "INTC", "QCOM", "ARM", "ASML", "AMAT", "LRCX", "MRVL", "SMCI", "SOXL", "SOXS", "SMH", "SOXX",
+             "SKHX", "SKHY", "SMSN", "KIOXIA", "SNDK", "WDC", "STX", "ADVANTEST", "UMC", "CXMT", "GIGADEV", "CAMBRICON", "AMEC", "IBIDEN",
+             "DRAM", "MUU", "AAOI", "COHR", "LITE", "GLW"}),
+}
+
+
+def sector_label_errors(template: str, facts: dict) -> list[str]:
+    """「暗号資産関連株の先物」のように業種でくくったのに、並べた行（・🥇 など）にくくりの外の銘柄がある。"""
+    # くくりが並べた行の見出しになっているのは1行目（本文の途中の「半導体株が〜」は、並べた行のくくりではない）
+    plain = PLACEHOLDER.sub("", template.strip().split("\n")[0])
+    for name, (label, members) in SECTOR_GROUPS.items():
+        if not re.search(label, plain):
+            continue
+        outside = set()
+        for ln in template.split("\n"):
+            if not re.match(r"^\s*([・\-*•]|[🥇🥈🥉]|[①-⑩]|\d+位)", ln):
+                continue
+            for fid, _ in PLACEHOLDER.findall(ln):
+                fl = (facts.get(fid) or {}).get("fields") or {}
+                sym = str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+                if sym and sym not in members:
+                    outside.add(sym)
+        if outside:
+            return [f"「{name}」でくくったのに、並べた銘柄に{name}ではない銘柄（{'・'.join(sorted(outside))}）がある。"
+                    "くくりの名前を外す（「HIP-3の株式先物」など）か、くくりに入る銘柄だけを並べる"]
+    return []
+
+
 def unlabeled_oi_change_errors(template: str) -> list[str]:
     """建玉の変化（%）を、何の数字か書かずに置いている（12/26 note のタイトル「COIN先物が+151.0%の歪み」は
     建玉の24時間変化。値動きが+151%に読める）。同じ文の中に「建玉」などの言葉がないときに止める。"""
@@ -886,6 +920,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     #  対比の問いは期間の違う数字・根拠のない因果の削除が多い。12/11 07:42 NVDA・09:22 COIN、12/12 10:44 テスラ）
     errors += unnamed_other_symbol_errors(template, facts)
     errors += unlabeled_oi_change_errors(template)
+    errors += sector_label_errors(template, facts)
     first0 = PLACEHOLDER.sub("◯", template.strip().split("\n")[0])
     # 米国以外に上場している銘柄（日本・韓国・中国・インド）を「今夜の米国株」の主役にしない
     # （12/14 23:19「今夜の米国株、キオクシア（$KIOXIA）の先物価格が-3.81%の下落」: キオクシアは東証の銘柄 → 削除）
