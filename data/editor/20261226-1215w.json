@@ -1,61 +1,61 @@
 [
   {
     "fact_ids": [
-      "f7",
-      "f11",
-      "f16",
       "f18",
-      "f13"
+      "f14",
+      "f6",
+      "f17",
+      "f9"
     ],
-    "topic_key": "hl:xyz:COIN:hip3_top",
-    "angle": "週末の株式先物（HIP-3）ランキング。コインベース（$COIN -3.86%）の急落と建玉急増を首位に、SOXLやナスダック100の週末需給を整理して解説。",
+    "topic_key": "hl:xyz:SOXL:big_move",
+    "angle": "週末の先物ランキングとして、下落が目立つ半導体ブル3倍（$SOXL）を主役に、週末のオンチェーン市場で起きているショートの偏りと需給の歪みを解説する。",
     "scores": {
-      "novelty": 16,
-      "interest": 19,
+      "novelty": 18,
+      "interest": 20,
       "evidence": 20,
       "utility": 18,
       "insight": 18
     },
-    "total": 91,
-    "reason": "米国株休場中に最も大きく動いたCOINと主要指標・レバレッジETF（SOXL・ナスダック100）を組み合わせた定番枠の最適解。"
-  },
-  {
-    "fact_ids": [
-      "f9",
-      "f18",
-      "f7",
-      "f11",
-      "f15"
-    ],
-    "topic_key": "hl:xyz:SOXL:hip3_top",
-    "angle": "SOXL（-1.60%）を軸にした週末先物ランキング。半導体株ブル3倍先物のショート偏りとCOIN・S&P500の騰落率を比較解説。",
-    "scores": {
-      "novelty": 15,
-      "interest": 19,
-      "evidence": 20,
-      "utility": 18,
-      "insight": 17
-    },
-    "total": 89,
-    "reason": "一番通じる名前であるSOXLをメインとし、週末の半導体・全体指数の偏りを網羅できるため読者の関心が高い。"
+    "total": 94,
+    "reason": "読者の関心が最も高いSOXLを主役に据え、週末の株式市場が閉まっている間に進行しているショートの過熱（年率-71.8%）という具体的な歪みを提示できるため。"
   },
   {
     "fact_ids": [
       "f6",
-      "f7",
-      "f11",
-      "f18"
+      "f14",
+      "f17",
+      "f7"
     ],
     "topic_key": "hl:xyz:MSTR:funding_extreme",
-    "angle": "資金調達率のマイナス（ショート加熱）が際立つMSTR（+0.36%）やCOIN（-3.86%）を中心とした暗号資産関連株先物の週末ランキング。",
+    "angle": "週末のビットコイン連動銘柄であるマイクロストラテジー（$MSTR）のショート過熱を主役にし、週末ランキング形式でオンチェーン独自の需給バランスを浮き彫りにする。",
     "scores": {
-      "novelty": 16,
-      "interest": 17,
+      "novelty": 17,
+      "interest": 19,
       "evidence": 20,
       "utility": 17,
       "insight": 17
     },
+    "total": 90,
+    "reason": "MSTRの年率-257.1%という極端な資金調達率は「数字のインパクト」が強く、週末の暗号資産市場と株式先物の接点を解説するのに適しているため。"
+  },
+  {
+    "fact_ids": [
+      "f14",
+      "f6",
+      "f17",
+      "f15",
+      "f13"
+    ],
+    "topic_key": "hl:xyz:ANT:hip3_top",
+    "angle": "週末に唯一明確な逆行高を見せているAIスタートアップ先物（$ANT）を起点に、週末の株式先物市場全体のランキングと、指数銘柄の膠着状態を対比させる。",
+    "scores": {
+      "novelty": 19,
+      "interest": 16,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 16
+    },
     "total": 87,
-    "reason": "MSTRとCOINの極端な資金調達率に焦点を当て、ショート過熱の歪みを比較する独自の視点を提供できる。"
+    "reason": "Anthropic（ANT）の逆行高は新規性が高いが、SOXLやMSTRに比べると読者の認知度が一段下がるため、興味関心のスコアを調整。"
   }
 ]

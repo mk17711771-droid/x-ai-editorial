@@ -1,0 +1,257 @@
+{
+  "id": "20261226-1215w-2",
+  "slot_key": "20261226-1215w",
+  "slot_theme": "12:26 週末の定番『週末の先物ランキング』（毎週末同じ形・長文で450字以上）: 1行目は【週末の先物ランキング】のあとに、米国市場が閉まっている間もHyperliquidで取引されている株式先物（HIP-3）で、24時間でいちばん大きく動いた一番通じる名前とその数字を言い切る。続けて🥇🥈🥉の3行で、24時間の騰落率が大きい順に3つの銘柄を並べる（1行に1銘柄・その銘柄の24時間騰落率だけ。SOXL・ナスダック100・S&P500・エヌビディアなど一番通じる名前を優先し、レバレッジ型のSOXLとSOXXのように倍率の違う同じ中身は並べない）。そのあと【ひとこと】で、それぞれの動きを知らない人にも分かる言葉で2〜3文（建玉・資金調達率は一言で言い換える）。最後に1行だけ、毎週末この形で出していることを自分の言葉で添える（「フォローして」とは書かない・数字は入れない）。現物の終値と先物の24時間騰落率は比べない。この先の値動きは予想しない",
+  "status": "posted",
+  "created_at": "2026-12-26T03:36:17.057050+00:00",
+  "text": "【週末の先物ランキング】\n半導体ブル3倍ETF（$SOXL）の先物は、週末のオンチェーン市場でなぜ下落が目立っているのか？\n\n🥇 SOXL：24時間騰落率-1.62%\n🥈 ANT：24時間騰落率+0.84%\n🥉 ストラテジー（MSTR）：24時間騰落率+0.34%\n\n【ひとこと】\n米国市場が休場となる週末も24時間取引が続くHyperliquidの株式先物（HIP-3）において、半導体ブル3倍のSOXLは価格が$37.96と小幅に下げる展開となった。注目すべきは、資金調達率（買い手と売り手の間でやり取りする手数料）が年率-71.8%という強いマイナス圏で推移している点だ。マイナスの資金調達率とは、先物の売り手が買い手にコストを支払っている状態を指す。つまり、価格が下がっているにもかかわらず、ショート（下がると見る人）側が手数料を払いながらポジションを維持し続けている珍しいねじれが起きている。建玉（市場に残る未決済のポジション総額）も約3,810万ドル規模を保ちつつ24時間で+2.0%と微増しており、売り手の踏ん張りが続いている。\n\n週末もこの形でオンチェーンの先物市場に現れている需給の歪みを追っている。",
+  "template": "【週末の先物ランキング】\n半導体ブル3倍ETF（$SOXL）の先物は、週末のオンチェーン市場でなぜ下落が目立っているのか？\n\n🥇 SOXL：24時間騰落率{{f18.change_pct}}\n🥈 ANT：24時間騰落率{{f14.change_pct}}\n🥉 MSTR：24時間騰落率{{f6.change_pct}}\n\n【ひとこと】\n米国市場が休場となる週末も24時間取引が続くHyperliquidの{{f18.market}}において、半導体ブル3倍の$SOXLは価格が{{f18.price}}と小幅に下げる展開となった。注目すべきは、資金調達率（買い手と売り手の間でやり取りする手数料）が年率{{f18.funding_annual}}という強いマイナス圏で推移している点だ。マイナスの資金調達率とは、先物の売り手が買い手にコストを支払っている状態を指す。つまり、価格が下がっているにもかかわらず、ショート（下がると見る人）側が手数料を払いながらポジションを維持し続けている珍しいねじれが起きている。建玉（市場に残る未決済のポジション総額）も{{f18.oi}}規模を保ちつつ24時間で{{f18.oi_change_pct}}と微増しており、売り手の踏ん張りが続いている。\n\n週末もこの形でオンチェーンの先物市場に現れている需給の歪みを追っている。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:SOXL:big_move",
+  "angle": "週末の先物ランキングとして、下落が目立つ半導体ブル3倍（$SOXL）を主役に、週末のオンチェーン市場で起きているショートの偏りと需給の歪みを解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 94,
+  "fact_ids": [
+    "f18",
+    "f14",
+    "f6",
+    "f17",
+    "f9"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物） 24時間騰落率-1.62%, 価格37.964, 建玉38100610USD, 24時間出来高8488878USD, 資金調達率(年率)-71.8%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$37.96",
+        "change_pct": "-1.62%",
+        "oi": "約3,810万ドル",
+        "volume": "約849万ドル",
+        "funding_annual": "-71.8%",
+        "asof": "日本時間12/26(土) 12:34時点",
+        "asof_short": "12:34時点",
+        "oi_change_pct": "+2.0%"
+      },
+      "raw": {
+        "mark": 37.964,
+        "change_pct": -1.62,
+        "oi_usd": 38100610,
+        "vol_usd": 8488878,
+        "funding_annual_pct": -71.75,
+        "oi_change_pct": 1.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-26T03:34:23.758521+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "hl:xyz:ANT:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率+0.84%, 価格157.83, 建玉714504927USD, 24時間出来高45321600USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "ANT",
+        "symbol": "ANT",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$157.83",
+        "change_pct": "+0.84%",
+        "oi": "約7.1億ドル",
+        "volume": "約4,532万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/26(土) 12:34時点",
+        "asof_short": "12:34時点",
+        "oi_change_pct": "-0.5%"
+      },
+      "raw": {
+        "mark": 157.83,
+        "change_pct": 0.837,
+        "oi_usd": 714504927,
+        "vol_usd": 45321600,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -0.45
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:ANT",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+      },
+      "asof": "2026-12-26T03:34:23.758307+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    },
+    {
+      "key": "hl:xyz:MSTR:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: MSTR（HIP-3株式等先物） 24時間騰落率+0.34%, 価格65.885, 建玉33820243USD, 24時間出来高5596766USD, 資金調達率(年率)-257.1%",
+      "fields": {
+        "coin": "MSTR",
+        "symbol": "MSTR",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$65.89",
+        "change_pct": "+0.34%",
+        "oi": "約3,382万ドル",
+        "volume": "約560万ドル",
+        "funding_annual": "-257.1%",
+        "asof": "日本時間12/26(土) 12:34時点",
+        "asof_short": "12:34時点",
+        "oi_change_pct": "+2.0%"
+      },
+      "raw": {
+        "mark": 65.885,
+        "change_pct": 0.341,
+        "oi_usd": 33820243,
+        "vol_usd": 5596766,
+        "funding_annual_pct": -257.08,
+        "oi_change_pct": 2.0
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MSTR",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+      },
+      "asof": "2026-12-26T03:34:23.758039+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:SILVER:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SILVER（HIP-3株式等先物） 24時間騰落率+0.30%, 価格42.685, 建玉93422550USD, 24時間出来高15180910USD, 資金調達率(年率)-9.1%",
+      "fields": {
+        "coin": "SILVER",
+        "symbol": "SILVER",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$42.69",
+        "change_pct": "+0.30%",
+        "oi": "約9,342万ドル",
+        "volume": "約1,518万ドル",
+        "funding_annual": "-9.1%",
+        "asof": "日本時間12/26(土) 12:34時点",
+        "asof_short": "12:34時点",
+        "oi_change_pct": "+4.3%"
+      },
+      "raw": {
+        "mark": 42.685,
+        "change_pct": 0.301,
+        "oi_usd": 93422550,
+        "vol_usd": 15180910,
+        "funding_annual_pct": -9.14,
+        "oi_change_pct": 4.32
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SILVER",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SILVER"
+      },
+      "asof": "2026-12-26T03:34:23.758389+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:xyz:SOXL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SOXL（HIP-3株式等先物） 24時間騰落率-1.62%, 価格37.964, 建玉38100610USD, 24時間出来高8488878USD, 資金調達率(年率)-71.8%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$37.96",
+        "change_pct": "-1.62%",
+        "oi": "約3,810万ドル",
+        "volume": "約849万ドル",
+        "funding_annual": "-71.8%",
+        "asof": "日本時間12/26(土) 12:34時点",
+        "asof_short": "12:34時点",
+        "oi_change_pct": "+2.0%"
+      },
+      "raw": {
+        "mark": 37.964,
+        "change_pct": -1.62,
+        "oi_usd": 38100610,
+        "vol_usd": 8488878,
+        "funding_annual_pct": -71.75,
+        "oi_change_pct": 1.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-26T03:34:23.758132+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SILVER"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2136667654991859842",
+  "posted_at": "2026-12-26T03:37:21.249628+00:00"
+}
