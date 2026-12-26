@@ -339,6 +339,16 @@ def _health_action(fix: str, now: datetime) -> str:
     return next((a for a in h.get("actions", []) if word in a), "") if fresh else ""
 
 
+def missed_slot_payload(now: datetime | None = None) -> dict | None:
+    """受付時間内（within_grace）で、まだ投稿されていない枠を名指しで作り直す起動の中身（slot・force）。"""
+    from .health import missed_slots
+    now = now or now_utc()
+    for m in missed_slots(now.astimezone(JST)):
+        if m.get("within_grace"):
+            return {"slot": m["slot"], "force": True}
+    return None
+
+
 def apply(depts: list[dict], now: datetime | None = None, dry: bool = False) -> None:
     """各部署の指摘の fix を実行し、何をしたかを部署の "auto" に書く（status.json・日報に載る）。"""
     now = now or now_utc()
@@ -363,6 +373,19 @@ def apply(depts: list[dict], now: datetime | None = None, dry: bool = False) -> 
                 txt = f"見回りが{h_act}（{now.astimezone(JST):%H:%M}）"
             elif fix in DISPATCH:
                 event, payload, gap_h, per_day, label = DISPATCH[fix]
+                if fix == "generate":
+                    # 投稿漏れの枠を名指しで、生成済みでも作り直す（12/26 1000w: 枠を書かずに起動したため、今の時刻の枠
+                    # （1215w）を起動し、1000w は「生成済み」で飛ばされて、まだ間に合うのに出し直せなかった）
+                    slot_pay = missed_slot_payload(now)
+                    if not slot_pay:
+                        txt = f"投稿漏れの枠は受付時間を過ぎた → Claudeの定期点検（{next_inspection(now)}）で原因を直して出し直す"
+                        done_now[fix] = txt
+                        if txt not in auto:
+                            auto.append(txt)
+                        x["auto"] = txt
+                        continue
+                    payload = {**payload, **slot_pay}
+                    label = f"枠{slot_pay['slot']}の投稿をもう一度起動（まだ間に合う枠）"
                 rec = st.get(fix, {})
                 n = rec.get("n", 0) if rec.get("day") == today else 0
                 last = datetime.fromisoformat(rec["last"]) if rec.get("last") else None

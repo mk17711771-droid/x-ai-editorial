@@ -5056,3 +5056,53 @@ def test_weekend_night_long_leads_with_recent_news_symbol(isolated):
     assert slot.get("news_lead") is True
     import inspect
     assert 'slot = {**slot, "lead_symbols": nl}' in inspect.getsource(pipeline)
+
+
+def test_news_follow_symbol_not_blocked_by_its_own_news_post():
+    """12/26 夜の長文で COIN を主役にしたいが、12/25 22:14 の速報（$COIN）から30時間の間隔に入っていた。
+    速報だけで出した銘柄は、速報の銘柄の先物を主役にする枠（news_lead）では続けて使ってよい。"""
+    from aiedit.common import now_utc
+    at = now_utc() - timedelta(hours=22)
+    store.record_post({"tweet_id": "9", "slot_key": "20261225-news2211", "posted_at": at.isoformat(),
+                       "posted_at_jst": "2026-12-25 22:14", "text": "【速報】$COIN コインベースで盗難", "topic_key": "news:coinbase"})
+    text = "コインベース（$COIN）の先物は、資金調達率が年率+113.5%まで上がってる。"
+    try:
+        checks.NEWS_FOLLOW_SYMS.clear()
+        assert any("主役の銘柄" in e for e in checks.check_text(text, "hl:xyz:COIN:funding_extreme"))
+        checks.NEWS_FOLLOW_SYMS.update({"COIN"})
+        assert not any("主役の銘柄" in e for e in checks.check_text(text, "hl:xyz:COIN:funding_extreme"))
+        # 速報でない投稿で出していれば、続けて使わない
+        store.record_post({"tweet_id": "10", "slot_key": "20261226-1215w", "posted_at": (at + timedelta(hours=14)).isoformat(),
+                           "posted_at_jst": "2026-12-26 12:14", "text": "$COIN の先物の建玉", "topic_key": "hl:xyz:COIN:oi_change"})
+        assert any("主役の銘柄" in e for e in checks.check_text(text, "hl:xyz:COIN:funding_extreme"))
+    finally:
+        checks.NEWS_FOLLOW_SYMS.clear()
+
+
+def test_missed_slot_fix_names_the_slot(isolated, monkeypatch):
+    """12/26 1000w: 見張りの出し直しが枠を書かずに起動し、今の時刻の枠（1215w）を起動。1000w は「生成済み」で飛ばされた。"""
+    from datetime import datetime, timezone
+    from aiedit import health, remedies
+    now = datetime(2026, 12, 26, 2, 40, tzinfo=timezone.utc)
+    monkeypatch.setattr(health, "missed_slots", lambda n=None: [{"slot": "1000w", "key": "20261226-1000w", "generated": True, "within_grace": True}])
+    assert remedies.missed_slot_payload(now) == {"slot": "1000w", "force": True}
+    sent = []
+    monkeypatch.setattr(remedies, "_dispatch", lambda ev, pl: sent.append((ev, pl)) or True)
+    depts = [{"id": "posting", "findings": [{"level": "red", "text": "枠1000wの投稿漏れ", "fix": "generate"}]}]
+    remedies.apply(depts, now)
+    assert sent and sent[0][1]["slot"] == "1000w" and sent[0][1]["force"] is True
+    assert "枠1000w" in depts[0]["auto"][0]
+    monkeypatch.setattr(health, "missed_slots", lambda n=None: [{"slot": "1000w", "key": "20261226-1000w", "generated": True, "within_grace": False}])
+    sent.clear()
+    depts = [{"id": "posting", "findings": [{"level": "red", "text": "枠1000wの投稿漏れ", "fix": "generate"}]}]
+    remedies.apply(depts, now + timedelta(hours=2))
+    assert not sent and "受付時間を過ぎた" in depts[0]["auto"][0]
+    import inspect
+    from aiedit import pipeline
+    assert 'os.environ.get("DISPATCH_BY") == "dept"' in inspect.getsource(pipeline.generate)
+
+
+def test_only_range_hint_has_no_number():
+    """12/26 1000w: 「だけ」の指摘が「並べた4銘柄の中で」と勧め、書いた「4」がデータ以外の数字で破棄された（矛盾で10案）。"""
+    src = open(checks.__file__, encoding="utf-8").read()
+    assert "並べた4銘柄" not in src

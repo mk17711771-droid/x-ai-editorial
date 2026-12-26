@@ -1204,6 +1204,11 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if key in st.get("generated_slots", []) and not force:
         log.info("枠 %s は生成済みです", key)
         return []
+    if force and os.environ.get("DISPATCH_BY") == "dept" and slot["id"] not in ("news", "newslong") and any(
+            p.get("slot_key") == key and not p.get("deleted") for p in store.posts(include_deleted=True)):
+        # 見張りの自動の出し直しが、待っているあいだに投稿された枠をもう一度出さない
+        log.info("枠 %s は投稿済みなので、見張りの出し直しは見送ります", key)
+        return []
 
     if slot["id"] == "news" and recent_news_post(minutes=news_gap_minutes()):
         # 速報を短時間に連発しない。ただし見送ると3時間の鮮度を逃す（12/1 フィデリティの件）ので、残りの間隔だけ待ってから出す
@@ -1267,6 +1272,20 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                                 if sym in ("BTC", "ETH") and abs(float((f.get("raw") or {}).get("change_pct") or 0)) >= 7)
     top_names = top_names | checks.BIG_MOVE_SYMS
     recent_syms = {s for s in recent_syms if s.upper() not in top_names or s in recent_top}
+    checks.NEWS_FOLLOW_SYMS.clear()
+    if slot.get("news_lead") and not slot.get("lead_symbols"):
+        # 週末の夜の長文: 直近の速報の銘柄の先物を主役にする（12/26 9時〜試み・判定 1/10）。
+        # その銘柄を直近に出したのが速報だけなら、30時間の間隔を待たない（速報はニュースだけで、先物の数字は書いていない）
+        cooldown = cfg["limits"].get("same_symbol_cooldown_hours", 18)
+        non_news = {s_.lstrip("$").upper() for p in store.recent_posts(cooldown) if not p.get("deleted") and not checks.is_news_post(p)
+                    for s_ in checks.CASHTAG.findall(p["text"])}
+        nl = [s_ for s_ in news_lead_symbols() if s_ not in non_news and any(
+            f.get("kind") == "hl" and str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() == s_ for f in facts_by_id.values())]
+        if nl:
+            log.info("直近の速報の銘柄を主役にします: %s", nl)
+            slot = {**slot, "lead_symbols": nl}
+            checks.NEWS_FOLLOW_SYMS.update(nl)
+            recent_syms = {s_ for s_ in recent_syms if s_.upper() not in nl}
     # 前に出したときから大きく動き直した主役は、間隔を待たずに使ってよい（checks.check_text も同じ銘柄を通す）
     used_moves = recent_used_moves(30)
     lead = lambda c: facts_by_id.get((c.get("fact_ids") or [""])[0]) or {}  # noqa: E731
@@ -1287,13 +1306,6 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     big = {n.upper() for n in checks.read_list("big_names.txt")}
     cands.sort(key=lambda c: (_cand_symbol(c, facts_by_id).upper() in big, c["total"]), reverse=True)
     cands = add_top_move_candidate(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
-    if slot.get("news_lead") and not slot.get("lead_symbols"):
-        # 週末の夜の長文: 直近の速報の銘柄の先物を主役にする（12/26 9時〜試み・判定 1/10）
-        nl = [s_ for s_ in news_lead_symbols() if any(
-            f.get("kind") == "hl" and str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() == s_ for f in facts_by_id.values())]
-        if nl:
-            log.info("直近の速報の銘柄を主役にします: %s", nl)
-            slot = {**slot, "lead_symbols": nl}
     cands = add_lead_symbol_candidates(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
     # 切り口が3回続かないように、直近2件と同じ系統の候補は後回しにする
     recent_angles = [angle_family(p.get("topic_key", "")) for p in store.recent_posts(36)][-2:]

@@ -924,7 +924,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 # 「独歩高・一人勝ち」も「だけ」と同じ（12/13 14:16「BTC先物が週足で+4.31%と独歩高」: 同じ投稿のコインベースは+6.80%）
                 or re.search(r"独歩(高|安)|一人勝ち|独り勝ち|一人負け|独り負け|唯一(の)?(上昇|下落|プラス|マイナス)", sen)) and \
                 not re.search(r"(並べた|上の|この|材料の|挙げた)[^。\n]{0,12}(中で|うち)|(\d+|[二三四五六七八九十])(銘柄|社|つ)の?(中で|うち)", sen):
-            errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた4銘柄の中で」のように範囲を書くか、「だけ」を使わない）")
+            errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた中で」「この中で」のように範囲を書くか、「だけ」を使わない。数（4銘柄など）は書かない＝データ以外の数字になる）")
             break
     # 指数の動きを、数銘柄の動きで「埋めた・相殺した・支えた」と説明しない（指数は多くの銘柄の合計で、寄与の材料はない）
     # （12/12 10:44「指数の-1.50%は、テスラの-14.97%の穴をブロードコムの+10.60%やメタの+9.85%が埋めることで成立している」）
@@ -1050,6 +1050,8 @@ def _us_closed(d) -> bool:
 BIG_MOVE_SYMS: set[str] = set()
 # 前に投稿したときから変化率が大きく動き直した銘柄（pipeline.moved_again_syms が入れる）。直近に主役にしていても通す
 MOVED_AGAIN_SYMS: set[str] = set()
+# 週末の夜の長文で、直近の速報の銘柄の先物を主役にするとき（12/26〜試み）の銘柄。速報だけで出した銘柄は間隔を待たない
+NEWS_FOLLOW_SYMS: set[str] = set()
 
 
 LEVER3_SYMS = {"SOXL", "TQQQ", "SOXS", "SQQQ", "SPXL", "UPRO"}
@@ -1741,6 +1743,10 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     top = top | BIG_MOVE_SYMS
     recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in top or t in recent_top}
     recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in MOVED_AGAIN_SYMS}
+    if NEWS_FOLLOW_SYMS:
+        non_news = {t for p in store.recent_posts(cfg.get("same_symbol_cooldown_hours", 18)) if not is_news_post(p)
+                    for t in CASHTAG.findall(p["text"])}
+        recent_tags = {t for t in recent_tags if t.lstrip("$").upper() not in NEWS_FOLLOW_SYMS or t in non_news}
     if tags & recent_tags:
         errors.append(f"主役の銘柄{'・'.join(sorted(tags & recent_tags))}を直近に投稿済み（別の銘柄を主役にする）")
     return errors
