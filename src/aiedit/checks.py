@@ -1907,6 +1907,9 @@ def news_unrelated_market(template: str, facts: dict[str, dict]) -> list[str]:
 
 FUNDING_UP = re.compile(r"跳ね上が|急上昇|高騰|急騰|吹き上が|上昇して|上昇中|上がって|跳ねて|跳ね返|急伸|拡大")
 FUNDING_DOWN = re.compile(r"沈み込|沈んで|急低下|低下して|落ち込|下がって|急落|深まっ|突っ込")
+# 「年率+5.5%のまま動かない」（12/26 23:02 SOXL。同じ日の12:37は年率-71.8%で、数時間で大きく動いていた）
+# 「このまま維持されるか」（これからの問い）・「基準値のまま」（水準の言い方）は数えない
+FUNDING_FLAT = re.compile(r"(?<!こ)(?<!基準値)(?<!平常値)のまま|動かない|動いていない|微動|変わらない|変わっていない|横ばい|張り付|据え置|ずっと|続いている|保ち続け")
 
 
 def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[str, float]) -> list[str]:
@@ -1921,11 +1924,15 @@ def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[s
         coin = str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").split(":")[-1].upper()
         cur = (f.get("raw") or {}).get("funding_annual_pct")
         p = prev.get(coin)
-        if cur is None or p is None:
-            continue
         # 動きの言葉は「資金調達率が…{{年率}}」の間か、値のすぐ後ろ（「まで跳ね上がっている」）にあるものだけを見る
         head = template[max(0, m.start() - 20):m.start()]
         near = (head[head.rfind("資金調達率"):] if "資金調達率" in head else "") + re.split(r"[。\n、]", template[m.end():m.end() + 15])[0]
+        if cur is not None and FUNDING_FLAT.search(near) and (p is None or abs(float(cur) - float(p)) > max(5.0, 0.1 * abs(float(p)))):
+            was = f"直前の記録は年率{float(p):+.1f}%で、動いている" if p is not None else "時間の変化の材料がない"
+            errs.append(f"{coin}の資金調達率を「〜のまま・動かない・横ばい」と書いているが、{was}。資金調達率は数時間で大きく動くので、今の水準（年率{float(cur):+.1f}%）だけを書く")
+            continue
+        if cur is None or p is None:
+            continue
         margin = max(30.0, 0.25 * abs(float(p)))
         if FUNDING_UP.search(near) and float(cur) < float(p) - margin:
             errs.append(f"{coin}の資金調達率は直前の記録（年率{float(p):+.1f}%）から下がっているのに「上がった」と書いている。今の水準（年率{float(cur):+.1f}%）だけを書く")

@@ -5246,3 +5246,14 @@ def test_ranking_post_gets_ranking_chart():
     assert png and png[:4] == b"\x89PNG"
     # 2つしか並べていなければ、これまでの図
     assert charts.ranking_facts({**draft, "template": draft["template"].replace("🥉", "・")}) == []
+
+
+def test_funding_flat_claim_needs_record():
+    """12/26 23:02『数字の読み方』の1行目「SOXLの資金調達率が年率+5.5%のまま動かない」: 同じ日の12:37は年率-71.8%だった。"""
+    from aiedit import checks
+    facts = {"f13": {"fields": {"coin": "xyz:SOXL", "funding_annual": "+5.5%"}, "raw": {"funding_annual_pct": 5.5}}}
+    t = "【数字の読み方】$SOXLの先物で「資金調達率」が年率{{f13.funding_annual}}のまま動かないのは、どういう状態？"
+    assert checks.funding_direction_errors(t, facts, {"SOXL": -71.8})
+    assert checks.funding_direction_errors(t, facts, {})
+    assert not checks.funding_direction_errors(t, facts, {"SOXL": 5.4})
+    assert not checks.funding_direction_errors("$SOXLの資金調達率は年率{{f13.funding_annual}}。", facts, {"SOXL": -71.8})
