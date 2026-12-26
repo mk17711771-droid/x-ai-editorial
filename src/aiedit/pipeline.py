@@ -611,6 +611,34 @@ def rank_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict,
     return sorted(cands, key=priority)
 
 
+def news_lead_symbols(now: datetime | None = None, hours: float = 36) -> list[str]:
+    """直近 hours 時間に投稿した速報の主役の銘柄（見出し・主語に ticker_ja の名前かティッカーがあるもの）。
+    12/26 9時〜試み（判定 1/10）: 週末は米国の現物が取引されないので、ニュースの出た銘柄の反応は先物にしか出ない。
+    その先物の数字を週末の夜の長文の主役にする（話題の名前＋このアカウントにしかない数字）。"""
+    now = now or now_utc()
+    names = []
+    for ln in checks.read_list("ticker_ja.txt"):
+        parts = ln.split("\t")
+        if len(parts) >= 2 and parts[0].strip() and parts[1].strip():
+            names.append((parts[0].strip().upper(), parts[1].strip()))
+    out: list[str] = []
+    for f in store.read_json("news_facts.json", []) or []:
+        if f.get("status") != "posted":
+            continue
+        try:
+            at = datetime.fromisoformat(str(f.get("first_reported_at") or f.get("asof")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if not timedelta(0) <= now - at <= timedelta(hours=hours):
+            continue
+        fl = f.get("fields") or {}
+        text = f"{fl.get('headline', '')} {fl.get('who', '')}"
+        for tk, nm in names:
+            if tk not in out and (nm in text or re.search(rf"(?<![A-Za-z]){re.escape(tk)}(?![A-Za-z])", text)):
+                out.append(tk)
+    return out
+
+
 def add_lead_symbol_candidates(cands: list[dict], facts_by_id: dict[str, dict], slot: dict, min_total: int) -> list[dict]:
     """枠の主役が決まっている枠（lead_symbols。平日10時の新NISAの人向け＝S&P500・ナスダック100）で、
     編集長の候補にその銘柄がなければ足す（12/25 12:20 10時の出し直しで SOXL が主役になり、1行目の S&P500 が答えのない問いになった）。"""
@@ -1259,6 +1287,13 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     big = {n.upper() for n in checks.read_list("big_names.txt")}
     cands.sort(key=lambda c: (_cand_symbol(c, facts_by_id).upper() in big, c["total"]), reverse=True)
     cands = add_top_move_candidate(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
+    if slot.get("news_lead") and not slot.get("lead_symbols"):
+        # 週末の夜の長文: 直近の速報の銘柄の先物を主役にする（12/26 9時〜試み・判定 1/10）
+        nl = [s_ for s_ in news_lead_symbols() if any(
+            f.get("kind") == "hl" and str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() == s_ for f in facts_by_id.values())]
+        if nl:
+            log.info("直近の速報の銘柄を主役にします: %s", nl)
+            slot = {**slot, "lead_symbols": nl}
     cands = add_lead_symbol_candidates(cands, facts_by_id, slot, cfg["scoring"]["auto_post_min"])
     # 切り口が3回続かないように、直近2件と同じ系統の候補は後回しにする
     recent_angles = [angle_family(p.get("topic_key", "")) for p in store.recent_posts(36)][-2:]

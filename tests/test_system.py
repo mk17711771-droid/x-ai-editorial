@@ -5036,3 +5036,23 @@ def test_note_article_goes_through_name_fixes():
     assert checks.fix_names("建玉（未決済の注文）は") == "建玉（まだ決済されていないポジション）は"
     src = inspect.getsource(note_article.write)
     assert "checks.fix_names(checks.render(title_t" in src and "checks.close_before_news_errors(body" in src
+
+
+def test_weekend_night_long_leads_with_recent_news_symbol(isolated):
+    """12/26 9時〜試み: 週末の夜の長文は、直近36時間に速報で出した出来事の銘柄（コインベースの盗難 → COIN）の先物を主役にする。"""
+    from datetime import datetime, timezone
+    from aiedit import pipeline, store
+    store.write_json("news_facts.json", [
+        {"key": "news:coinbase", "status": "posted", "first_reported_at": "2026-12-25T12:43:33Z",
+         "fields": {"headline": "コインベース、プラットフォームの不具合で法人資金が盗難被害に", "who": "Coinbase"}},
+        {"key": "news:old", "status": "posted", "first_reported_at": "2026-12-23T01:27:33Z",
+         "fields": {"headline": "米国株、エヌビディア4.6%安", "who": "NVIDIA"}},
+        {"key": "news:del", "status": "deleted", "first_reported_at": "2026-12-25T13:00:00Z",
+         "fields": {"headline": "テスラが急落", "who": "Tesla"}},
+    ])
+    now = datetime(2026, 12, 26, 11, 47, tzinfo=timezone.utc)
+    assert pipeline.news_lead_symbols(now) == ["COIN"]
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2030w")
+    assert slot.get("news_lead") is True
+    import inspect
+    assert 'slot = {**slot, "lead_symbols": nl}' in inspect.getsource(pipeline)
