@@ -250,13 +250,15 @@ def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
     return out
 
 
-def collect(kind: str, weekly: bool = False, pending_news: bool = False) -> list[dict]:
+def collect(kind: str, weekly: bool = False, pending_news: bool = False, prev_top: bool = False) -> list[dict]:
     # 11/27〜 Xの投稿では上位トレーダーの集計を材料にしない（11/1〜の7件中6件が誤りで削除・残った1件も94表示で他と同じ。
     # 「合計…以上」「落ち込んだ」「利確」「2人のポジション」「1銘柄の平均レバレッジを全体のように」）。noteの記事では引き続き使う
     raw = collect_stocks.collect() if kind == "stock" else collect_hyperliquid.collect() + (traders.facts() if settings().get("x_use_traders", False) else [])
     if kind == "stock" or weekly:
         raw += collect_stocks.streak_facts()  # 記録の切り口（◯日続伸・◯/◯以来の高い終値。12/25〜。週の振り返りは12/26〜）
     raw = news_facts(pending_only=pending_news, weekly=weekly) + raw  # 確認済みの速報（あれば最優先の材料）
+    if prev_top:
+        raw = prev_top_facts() + raw  # 日曜の朝『あの数字のその後』（12/26〜試み）
     news = [f for f in raw if f.get("category") == "breaking_news"]
     if news:
         # 速報の当事者の銘柄が Hyperliquid にあれば、その数字を材料に足す（12/15 オラクル決算の速報を出せなかった反省）
@@ -282,6 +284,50 @@ def collect(kind: str, weekly: bool = False, pending_news: bool = False) -> list
         f["id"] = f"f{i}"
         facts.append(f)
     return facts
+
+
+PREV_TOP_LABELS = {"change_pct": "24時間の騰落率", "funding_annual": "資金調達率（年率）", "oi_change_pct": "建玉の24時間変化"}
+
+
+def prev_top_facts(now: datetime | None = None, min_hours: float = 30, days: float = 7) -> list[dict]:
+    """先週いちばん読まれた投稿（24時間後の表示が最も多い通常の投稿・30時間〜7日前）の1行目の数字（日曜の朝『あの数字のその後』。
+    12/26 12時〜試み・判定 1/11）。数字はその投稿の下書きの材料の値（AIに書かせない）。Hyperliquidの先物の数字だけ。"""
+    now = now or now_utc()
+    m = store.read_json("metrics.json", {}) or {}
+    best = None
+    for p in store.posts():
+        if p.get("deleted") or checks.is_news_post(p) or str(p.get("topic_key", "")).startswith(("note:", "news:")):
+            continue
+        try:
+            age = now - datetime.fromisoformat(p["posted_at"])
+        except (KeyError, ValueError):
+            continue
+        if not timedelta(hours=min_hours) <= age <= timedelta(days=days):
+            continue
+        imp = ((m.get(str(p.get("tweet_id"))) or {}).get("24h") or {}).get("impressions")
+        if isinstance(imp, (int, float)) and (best is None or imp > best[0]):
+            best = (imp, p)
+    if not best:
+        return []
+    p = best[1]
+    d = store.read_json(f"drafts/{p.get('draft_id')}.json", {}) or {}
+    first = str(d.get("template", "")).strip().split("\n")[0]
+    by = {f.get("id"): f for f in d.get("facts", []) if isinstance(f, dict)}
+    for fid, field in checks.PLACEHOLDER.findall(first):
+        f = by.get(fid) or {}
+        fl = f.get("fields") or {}
+        if field not in PREV_TOP_LABELS or f.get("kind") != "hl" or not fl.get(field):
+            continue
+        sym = str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+        when = datetime.fromisoformat(p["posted_at"]).astimezone(JST)
+        date = f"{when.month}/{when.day}（{'月火水木金土日'[when.weekday()]}）"
+        return [{"key": f"prev_top:{sym}", "kind": "hl", "category": "prev_top", "asof": p["posted_at"],
+                 "summary": f"【{date}の投稿の数字。今の値ではない】先週いちばん読まれた投稿の主役 {sym} の{PREV_TOP_LABELS[field]} {fl[field]}"
+                            f"（{fl.get('asof', '')}）",
+                 "fields": {"symbol": sym, "date": date, "label": PREV_TOP_LABELS[field], "value": str(fl[field]),
+                            "then_asof": str(fl.get("asof", ""))},
+                 "raw": {}, "source": {"name": "このアカウントの過去の投稿（Hyperliquid公式データ）", "url": ""}, "confidence": "confirmed"}]
+    return []
 
 
 def news_party_ids(fact_ids: list[str], news: list[dict], facts_by_id: dict[str, dict]) -> list[str]:
@@ -1229,7 +1275,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 24時間動いているHIP-3の株式先物を主役にする（11/9 月曜は朝・昼・夜の米国株の枠が期間の違う対比で全滅・削除）
         slot = {**slot, "kind": "hl", "theme": slot["theme"] + "。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする"}
         log.info("米国株の終値が2日以上前のため、HIP-3の株式先物を主役にします")
-    facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news")
+    facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
         # 週末・祝日明けは米国株の日々の終値が2日以上前。今の24時間の数字と並べると期間の違う対比になるので材料から外す
         # （1週間の値動きは期間を書く前提なので残す。11/15 日曜の週末長文が「11/13の終値と今の24時間の対比」で全案破棄）
@@ -1273,6 +1319,15 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     top_names = top_names | checks.BIG_MOVE_SYMS
     recent_syms = {s for s in recent_syms if s.upper() not in top_names or s in recent_top}
     checks.NEWS_FOLLOW_SYMS.clear()
+    pt = [f for f in facts_by_id.values() if f.get("category") == "prev_top"]
+    if slot.get("prev_top") and pt and not slot.get("lead_symbols"):
+        # 日曜の朝『あの数字のその後』: 先週いちばん読まれた投稿の銘柄の先物を主役にする（材料に今の数字があるときだけ）
+        sym = pt[0]["fields"]["symbol"]
+        if any(f.get("kind") == "hl" and f.get("category") != "prev_top"
+               and str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() == sym for f in facts_by_id.values()):
+            log.info("先週いちばん読まれた投稿の銘柄を主役にします: %s", sym)
+            slot = {**slot, "lead_symbols": [sym]}
+            recent_syms = {s_ for s_ in recent_syms if s_.upper() != sym}
     if slot.get("news_lead") and not slot.get("lead_symbols"):
         # 週末の夜の長文: 直近の速報の銘柄の先物を主役にする（12/26 9時〜試み・判定 1/10）。
         # その銘柄を直近に出したのが速報だけなら、30時間の間隔を待たない（速報はニュースだけで、先物の数字は書いていない）
@@ -1312,6 +1367,11 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     repeat = recent_angles[0] if len(recent_angles) == 2 and recent_angles[0] == recent_angles[1] else None
     # 米国株の枠では、米国株の材料が主役の候補を先にする（Hyperliquidばかりにならないように）
     cands = rank_candidates(cands, facts_by_id, slot, repeat)
+    if pt and slot.get("lead_symbols") == [pt[0]["fields"]["symbol"]]:
+        # 『あの数字のその後』: 主役の銘柄の候補に、先週の数字（prev_top）の材料を添える（執筆AIは候補の材料しか見ない）
+        cands = [{**c, "fact_ids": list(c.get("fact_ids") or []) + [pt[0]["id"]]}
+                 if _cand_symbol(c, facts_by_id).upper() == pt[0]["fields"]["symbol"] and pt[0]["id"] not in (c.get("fact_ids") or [])
+                 else c for c in cands]
     # 書く順番を記録する（主役の順番の試みを、あとで実際の候補と照らして確かめるため。12/9）
     log.info("書く順番: %s", " > ".join(f"{_cand_symbol(c, facts_by_id) or '-'}({c.get('total')})" for c in cands[:6]))
     if slot["id"] in ("news", "newslong"):

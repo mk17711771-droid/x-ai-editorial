@@ -5106,3 +5106,52 @@ def test_only_range_hint_has_no_number():
     """12/26 1000w: 「だけ」の指摘が「並べた4銘柄の中で」と勧め、書いた「4」がデータ以外の数字で破棄された（矛盾で10案）。"""
     src = open(checks.__file__, encoding="utf-8").read()
     assert "並べた4銘柄" not in src
+
+
+def test_note_promo_skips_quoted_headline_numbers(isolated):
+    """12/26 紹介の1行目が、報道の見出しの引用（未確定の被害額）の文になり、①②③の形も長さで入らなかった。"""
+    from aiedit import note_check, store
+    d = store.DATA_DIR / "note_articles/20261226-0744"
+    d.mkdir(parents=True)
+    (d / "article.md").write_text(
+        "# 【コインベース（COIN）の裏側】盗難ニュースの裏でCOIN先物の建玉が+151.0%\n\n"
+        "- コインベースで「プラットフォームの不具合で約8000万ドルの法人資金が盗難被害に」と報じられた事態が発覚。\n"
+        "- 悪材料の裏で、HIP-3市場のCOIN先物の建玉は+151.0%と爆発的に増加。\n\n"
+        "## 資金調達率がプラス（過熱）とはどういう意味？\n本文。\n## 数字で見る、オンチェーンの「ねじれ」\n本文。\n"
+        "## なぜ悪材料の裏で「買い」が加速したのか\n本文。\n", encoding="utf-8")
+    text = note_check.promote_text({"id": "20261226-0744", "title": "【コインベース（COIN）の裏側】盗難ニュースの裏でCOIN先物の建玉が+151.0%"},
+                                   "記事はプロフィールのリンク（note）から読めます。")
+    assert text.startswith("悪材料の裏で、HIP-3市場のCOIN先物の建玉は+151.0%") and "8000万ドル" not in text
+    assert "①資金調達率がプラス（過熱）とはどういう意味？" in text
+
+
+def test_prev_top_fact_from_most_read_post(isolated):
+    """12/26 12時〜試み: 日曜の朝『あの数字のその後』。先週いちばん読まれた投稿（30時間〜7日前）の1行目の数字を、その下書きの材料から取る。"""
+    from datetime import datetime, timezone
+    from aiedit import pipeline
+    now = datetime(2026, 12, 27, 1, 17, tzinfo=timezone.utc)
+    def post(tid, did, at, text="x"):
+        store.record_post({"tweet_id": tid, "draft_id": did, "slot_key": did.rsplit("-", 1)[0], "posted_at": at,
+                           "posted_at_jst": "-", "text": text, "topic_key": "hl:ETH:volume_top"})
+    post("1", "20261220-2030w-1", "2026-12-20T12:03:05+00:00")
+    post("2", "20261223-2300-1", "2026-12-23T14:30:00+00:00")
+    post("3", "20261226-0730w-1", "2026-12-25T22:53:00+00:00")  # 30時間以内（数えない）
+    store.write_json("metrics.json", {"1": {"24h": {"impressions": 231}}, "2": {"24h": {"impressions": 162}}, "3": {"24h": {"impressions": 999}}})
+    store.write_json("drafts/20261220-2030w-1.json", {
+        "template": "$ETHの建玉が24時間で{{f2.oi_change_pct}}も減少したのはなぜか。\n本文",
+        "facts": [{"id": "f2", "kind": "hl", "fields": {"coin": "ETH", "oi_change_pct": "-4.5%", "asof": "日本時間12/20(日) 20:59時点"}}]})
+    pt = pipeline.prev_top_facts(now)
+    assert pt and pt[0]["fields"] == {"symbol": "ETH", "date": "12/20（日）", "label": "建玉の24時間変化", "value": "-4.5%",
+                                      "then_asof": "日本時間12/20(日) 20:59時点"}
+    assert "今の値ではない" in pt[0]["summary"]
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "1000s")
+    assert slot.get("prev_top") is True
+
+
+def test_prev_top_material_attached_to_lead_candidate():
+    """執筆AIは候補の材料しか見ないので、『あの数字のその後』の主役の候補に先週の数字（prev_top）を添える。"""
+    import inspect
+    from aiedit import pipeline
+    src = inspect.getsource(pipeline.generate)
+    assert '"fact_ids": list(c.get("fact_ids") or []) + [pt[0]["id"]]' in src
+    assert 'prev_top=bool(slot.get("prev_top"))' in src
