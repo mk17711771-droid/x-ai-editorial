@@ -2,20 +2,60 @@
   {
     "fact_ids": [
       "f7",
-      "f9",
-      "f15",
-      "f18"
+      "f11",
+      "f16",
+      "f18",
+      "f13"
     ],
-    "topic_key": "hl:xyz:COIN:funding_extreme",
-    "angle": "週末の先物ランキング（コインベース・SOXL・S&P500）",
+    "topic_key": "hl:xyz:COIN:hip3_top",
+    "angle": "週末の株式先物（HIP-3）ランキング。コインベース（$COIN -3.86%）の急落と建玉急増を首位に、SOXLやナスダック100の週末需給を整理して解説。",
     "scores": {
-      "novelty": 18,
-      "interest": 20,
+      "novelty": 16,
+      "interest": 19,
       "evidence": 20,
       "utility": 18,
-      "insight": 19
+      "insight": 18
     },
-    "total": 95,
-    "reason": "週末の定番枠として、一番通じる主要銘柄の先物騰落率と極端な資金調達率の偏りをランキング形式で分かりやすく整理しているため。"
+    "total": 91,
+    "reason": "米国株休場中に最も大きく動いたCOINと主要指標・レバレッジETF（SOXL・ナスダック100）を組み合わせた定番枠の最適解。"
+  },
+  {
+    "fact_ids": [
+      "f9",
+      "f18",
+      "f7",
+      "f11",
+      "f15"
+    ],
+    "topic_key": "hl:xyz:SOXL:hip3_top",
+    "angle": "SOXL（-1.60%）を軸にした週末先物ランキング。半導体株ブル3倍先物のショート偏りとCOIN・S&P500の騰落率を比較解説。",
+    "scores": {
+      "novelty": 15,
+      "interest": 19,
+      "evidence": 20,
+      "utility": 18,
+      "insight": 17
+    },
+    "total": 89,
+    "reason": "一番通じる名前であるSOXLをメインとし、週末の半導体・全体指数の偏りを網羅できるため読者の関心が高い。"
+  },
+  {
+    "fact_ids": [
+      "f6",
+      "f7",
+      "f11",
+      "f18"
+    ],
+    "topic_key": "hl:xyz:MSTR:funding_extreme",
+    "angle": "資金調達率のマイナス（ショート加熱）が際立つMSTR（+0.36%）やCOIN（-3.86%）を中心とした暗号資産関連株先物の週末ランキング。",
+    "scores": {
+      "novelty": 16,
+      "interest": 17,
+      "evidence": 20,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 87,
+    "reason": "MSTRとCOINの極端な資金調達率に焦点を当て、ショート過熱の歪みを比較する独自の視点を提供できる。"
   }
 ]

@@ -1,0 +1,212 @@
+{
+  "id": "20261226-1215w-1",
+  "slot_key": "20261226-1215w",
+  "slot_theme": "12:26 週末の定番『週末の先物ランキング』（毎週末同じ形・長文で450字以上）: 1行目は【週末の先物ランキング】のあとに、米国市場が閉まっている間もHyperliquidで取引されている株式先物（HIP-3）で、24時間でいちばん大きく動いた一番通じる名前とその数字を言い切る。続けて🥇🥈🥉の3行で、24時間の騰落率が大きい順に3つの銘柄を並べる（1行に1銘柄・その銘柄の24時間騰落率だけ。SOXL・ナスダック100・S&P500・エヌビディアなど一番通じる名前を優先し、レバレッジ型のSOXLとSOXXのように倍率の違う同じ中身は並べない）。そのあと【ひとこと】で、それぞれの動きを知らない人にも分かる言葉で2〜3文（建玉・資金調達率は一言で言い換える）。最後に1行だけ、毎週末この形で出していることを自分の言葉で添える（「フォローして」とは書かない・数字は入れない）。現物の終値と先物の24時間騰落率は比べない。この先の値動きは予想しない",
+  "status": "posted",
+  "created_at": "2026-12-26T03:27:34.365076+00:00",
+  "text": "【週末の先物ランキング】暗号資産関連株の先物市場（HIP-3）において、マイクロストラテジー（$MSTR）の先物が24時間で+0.36%と底堅く推移している。\n\n🥇MSTR（株式先物、HIP-3）：+0.36%\n🥈SOXL（株式先物、HIP-3）：-1.60%\n🥉COIN（株式先物、HIP-3）：-3.86%\n\n【ひとこと】\n米国市場が閉まっている週末も取引が続くHyperliquidの暗号資産関連株先物では、ショートポジション（下がると見る人）が買い手に手数料を支払うマイナスの資金調達率が際立っている。MSTRの資金調達率は年率-280.0%と非常に強いマイナスを示しており、価格がプラスで推移する中で売り手が重いコストを支払いながらポジションを維持している状態だ。また、コインベース（COIN）の先物も価格が-3.86%と下落する一方で、建玉が+152.4%と急増しており、デリバティブ市場で新たな売り手が急速に集まっている異様なねじれが起きている。\n\n毎週末この形で暗号資産関連株の先物市場における需給の偏りを整理している。",
+  "template": "【週末の先物ランキング】暗号資産関連株の先物市場（HIP-3）において、マイクロストラテジー（$MSTR）の先物が24時間で{{f6.change_pct}}と底堅く推移している。\n\n🥇MSTR（株式先物、HIP-3）：{{f6.change_pct}}\n🥈SOXL（株式先物、HIP-3）：{{f18.change_pct}}\n🥉COIN（株式先物、HIP-3）：{{f7.change_pct}}\n\n【ひとこと】\n米国市場が閉まっている週末も取引が続くHyperliquidの暗号資産関連株先物では、ショートポジション（下がると見る人）が買い手に手数料を支払うマイナスの資金調達率が際立っている。MSTR（$MSTR）の資金調達率は年率{{f6.funding_annual}}と非常に強いマイナスを示しており、価格がプラスで推移する中で売り手が重いコストを支払いながらポジションを維持している状態だ。また、コインベース（COIN）の先物も価格が{{f7.change_pct}}と下落する一方で、建玉が{{f7.oi_change_pct}}と急増しており、デリバティブ市場で新たな売り手が急速に集まっている異様なねじれが起きている。\n\n毎週末この形で暗号資産関連株の先物市場における需給の偏りを整理している。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:MSTR:funding_extreme",
+  "angle": "資金調達率のマイナス（ショート加熱）が際立つMSTR（+0.36%）やCOIN（-3.86%）を中心とした暗号資産関連株先物の週末ランキング。",
+  "scores": {
+    "novelty": 16,
+    "interest": 17,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 87,
+  "fact_ids": [
+    "f6",
+    "f7",
+    "f11",
+    "f18"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:MSTR:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: MSTR（HIP-3株式等先物） 24時間騰落率+0.36%, 価格65.9, 建玉33847523USD, 24時間出来高5584264USD, 資金調達率(年率)-280.0%",
+      "fields": {
+        "coin": "MSTR",
+        "symbol": "MSTR",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$65.90",
+        "change_pct": "+0.36%",
+        "oi": "約3,385万ドル",
+        "volume": "約558万ドル",
+        "funding_annual": "-280.0%",
+        "asof": "日本時間12/26(土) 12:24時点",
+        "asof_short": "12:24時点",
+        "oi_change_pct": "+2.0%"
+      },
+      "raw": {
+        "mark": 65.9,
+        "change_pct": 0.364,
+        "oi_usd": 33847523,
+        "vol_usd": 5584264,
+        "funding_annual_pct": -280.01,
+        "oi_change_pct": 1.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:MSTR",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+      },
+      "asof": "2026-12-26T03:24:33.563654+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:COIN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: COIN（HIP-3株式等先物） 24時間騰落率-3.86%, 価格97.796, 建玉21876669USD, 24時間出来高29184661USD, 資金調達率(年率)-233.9%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$97.80",
+        "change_pct": "-3.86%",
+        "oi": "約2,188万ドル",
+        "volume": "約2,918万ドル",
+        "funding_annual": "-233.9%",
+        "asof": "日本時間12/26(土) 12:24時点",
+        "asof_short": "12:24時点",
+        "oi_change_pct": "+152.4%"
+      },
+      "raw": {
+        "mark": 97.796,
+        "change_pct": -3.858,
+        "oi_usd": 21876669,
+        "vol_usd": 29184661,
+        "funding_annual_pct": -233.95,
+        "oi_change_pct": 152.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-26T03:24:33.563679+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:xyz:COIN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+152.4%: COIN（HIP-3株式等先物） 24時間騰落率-3.86%, 価格97.796, 建玉21876669USD, 24時間出来高29184661USD, 資金調達率(年率)-233.9%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$97.80",
+        "change_pct": "-3.86%",
+        "oi": "約2,188万ドル",
+        "volume": "約2,918万ドル",
+        "funding_annual": "-233.9%",
+        "asof": "日本時間12/26(土) 12:24時点",
+        "asof_short": "12:24時点",
+        "oi_change_pct": "+152.4%"
+      },
+      "raw": {
+        "mark": 97.796,
+        "change_pct": -3.858,
+        "oi_usd": 21876669,
+        "vol_usd": 29184661,
+        "funding_annual_pct": -233.95,
+        "oi_change_pct": 152.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-26T03:24:33.563784+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物） 24時間騰落率-1.60%, 価格37.971, 建玉38116668USD, 24時間出来高8470047USD, 資金調達率(年率)-89.7%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$37.97",
+        "change_pct": "-1.60%",
+        "oi": "約3,812万ドル",
+        "volume": "約847万ドル",
+        "funding_annual": "-89.7%",
+        "asof": "日本時間12/26(土) 12:24時点",
+        "asof_short": "12:24時点",
+        "oi_change_pct": "+1.9%"
+      },
+      "raw": {
+        "mark": 37.971,
+        "change_pct": -1.601,
+        "oi_usd": 38116668,
+        "vol_usd": 8470047,
+        "funding_annual_pct": -89.68,
+        "oi_change_pct": 1.91
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-26T03:24:33.564031+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:MSTR"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2136665206306881607",
+  "posted_at": "2026-12-26T03:27:37.376658+00:00"
+}
