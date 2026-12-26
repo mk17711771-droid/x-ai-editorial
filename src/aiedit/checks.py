@@ -1951,7 +1951,8 @@ HYPOTHETICAL = re.compile(r"通常|普通|本来|れば|なら|ではなく|ど�
 def funding_baseline(fact: dict) -> float:
     """その材料の資金調達率の基準値（年率%）。HIP-3 は +5.5%、それ以外は +10.95%。"""
     return FUNDING_BASELINE_HIP3 if "HIP-3" in str((fact.get("fields") or {}).get("market", "")) else FUNDING_BASELINE
-FUNDING_SENTIMENT = re.compile(r"高い|高水準|高め|過熱|群が|ロング優勢|買い優勢|強気|底と見る|買い手が[^。\n]{0,10}残|プラス圏を(保|維持)|プラス圏にある|ロングが(優勢|積極)")
+FUNDING_SENTIMENT = re.compile(r"高い|高水準|高め|過熱|群が|ロング優勢|買い優勢|強気|底と見る|買い手が[^。\n]{0,10}残|プラス圏を(保|維持)|プラス圏にある|ロングが(優勢|積極)|"
+                               r"払ってでも|意欲|持ち越そう")  # 12/27 0:18 基準値の年率+5.5%を「ロングがコストを払ってでも持ち越そうとする意欲」
 
 
 def funding_baseline_misread(template: str, facts: dict[str, dict]) -> list[str]:

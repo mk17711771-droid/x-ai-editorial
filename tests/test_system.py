@@ -5257,3 +5257,16 @@ def test_funding_flat_claim_needs_record():
     assert checks.funding_direction_errors(t, facts, {})
     assert not checks.funding_direction_errors(t, facts, {"SOXL": 5.4})
     assert not checks.funding_direction_errors("$SOXLの資金調達率は年率{{f13.funding_annual}}。", facts, {"SOXL": -71.8})
+
+
+def test_explainer_term_follows_slot_date_and_baseline_eagerness():
+    """12/27 0:18 土曜23時の枠の出し直し: 日曜0時に書いて次の週の言葉（建玉）になった・基準値の資金調達率を「払ってでも持ち越そうとする意欲」・建玉を「注文」。"""
+    from datetime import datetime
+    from aiedit import checks, pipeline
+    sat = next(s for s in pipeline.settings()["slots"] if s["id"] == "2300w")
+    base = pipeline.slot_base(sat, datetime(2026, 12, 27, 0, 18, tzinfo=pipeline.JST))
+    assert base.day == 26 and pipeline.explain_term(sat, base) == "資金調達率"
+    facts = {"f1": {"fields": {"coin": "xyz:SOXL", "market": "株式先物（HIP-3）"}, "raw": {"funding_annual_pct": 5.5}}}
+    t = "資金調達率も年率{{f1.funding_annual}}と、ロング（上がると見る人）がコストを払ってでも持ち越そうとする意欲が見て取れる。"
+    assert checks.funding_baseline_misread(t, facts)
+    assert "ポジション" in checks.fix_names("まだ決済されずに市場に残っている注文の総額のこと")

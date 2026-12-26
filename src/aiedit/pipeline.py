@@ -1283,7 +1283,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         slot = {**slot, "kind": "hl", "theme": slot["theme"] + "。※米国株は前営業日の終値しかないため、24時間動いているHIP-3の株式先物（大きな名前の銘柄）の今の数字を主役にする"}
         log.info("米国株の終値が2日以上前のため、HIP-3の株式先物を主役にします")
     if slot.get("explain_terms"):
-        slot = {**slot, "theme": slot["theme"] + f"。今週の言葉は「{explain_term(slot, now_jst())}」"}
+        # 枠の日付で決める（12/27 0:18 土曜23時の枠の出し直しが日曜になり、次の週の言葉で書いた）
+        slot = {**slot, "theme": slot["theme"] + f"。今週の言葉は「{explain_term(slot, slot_base(slot))}」"}
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
         # 週末・祝日明けは米国株の日々の終値が2日以上前。今の24時間の数字と並べると期間の違う対比になるので材料から外す
