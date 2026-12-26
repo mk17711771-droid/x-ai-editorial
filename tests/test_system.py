@@ -5230,3 +5230,19 @@ def test_lead_symbol_skips_label_only_first_line():
     assert departments._lead_symbol("【週末の先物ランキング】\n半導体ブル3倍ETF（$SOXL）の先物は…\n\n🥇 SOXL") == "SOXL"
     assert departments._lead_symbol("【けさの数字】S&P500の先物は…") == "SP500"
     assert departments._lead_symbol("エヌビディア（$NVDA）の先物は…\n$SOXL") == "NVDA"
+
+
+def test_ranking_post_gets_ranking_chart():
+    """12/26〜 🥇🥈🥉 で並べた投稿の図は、1位の銘柄の価格の図ではなく、並べた銘柄の24時間の騰落率を並べた順に。"""
+    from aiedit import charts
+
+    def fact(fid, coin, ch):
+        return {"id": fid, "kind": "hl", "fields": {"coin": coin}, "raw": {"change_pct": ch},
+                "asof": "2026-12-26T03:34:23+00:00", "refresh": {"coin": f"xyz:{coin}", "dex": "xyz"}}
+    draft = {"template": "【週末の先物ランキング】\n$SOXLは…\n\n🥇 SOXL：{{f18.change_pct}}\n🥈 ANT：{{f14.change_pct}}\n🥉 MSTR：{{f6.change_pct}}",
+             "facts": [fact("f6", "MSTR", 0.34), fact("f18", "SOXL", -1.62), fact("f14", "ANT", 0.84)]}
+    assert [f["fields"]["coin"] for f in charts.ranking_facts(draft)] == ["SOXL", "ANT", "MSTR"]
+    png = charts.build_for_draft(draft)
+    assert png and png[:4] == b"\x89PNG"
+    # 2つしか並べていなければ、これまでの図
+    assert charts.ranking_facts({**draft, "template": draft["template"].replace("🥉", "・")}) == []

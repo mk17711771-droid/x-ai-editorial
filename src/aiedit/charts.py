@@ -289,6 +289,56 @@ def funnel_chart(funnel: list[dict], asof: datetime) -> bytes:
     return _to_png(fig)
 
 
+MEDALS = ("🥇", "🥈", "🥉")
+
+
+def ranking_facts(draft: dict) -> list[dict]:
+    """🥇🥈🥉 の行で並べた銘柄の材料（並べた順）。3つそろわなければ空。"""
+    by_id = {f.get("id"): f for f in draft.get("facts", [])}
+    out = []
+    for line in str(draft.get("template") or "").split("\n"):
+        if not line.strip().startswith(MEDALS):
+            continue
+        m = re.search(r"\{\{\s*(f\d+)\.change_pct\s*\}\}", line)
+        f = by_id.get(m.group(1)) if m else None
+        if f and f.get("kind") == "hl" and isinstance((f.get("raw") or {}).get("change_pct"), (int, float)):
+            out.append(f)
+    return out if len(out) >= 3 else []
+
+
+def hl_ranking_chart(facts: list[dict]) -> bytes:
+    """週末の先物ランキング（🥇🥈🥉）の図: 並べた銘柄の24時間の騰落率を、並べた順に横棒で（12/26〜試み）。
+    これまでは1位の銘柄の7日の価格の図だけで、図を見てもランキングが分からなかった。"""
+    names = [display_name(f["fields"]["coin"]) for f in facts]
+    vals = [float(f["raw"]["change_pct"]) for f in facts]
+    fig = plt.figure(figsize=(16, 9), facecolor=BG)
+    fig.text(0.04, 0.9, "週末の先物ランキング  ・  24時間の値動き", color=TEXT, fontsize=30, fontweight="bold")
+    fig.text(0.04, 0.852, "Hyperliquid ・ HIP-3 株式先物（米国市場が閉まっていても24時間取引）", color=MUTED, fontsize=16)
+    ax = fig.add_axes([0.3, 0.14, 0.62, 0.64], facecolor=BG)
+    ax.set_axisbelow(True)  # 目盛りの線を棒の下に
+    ys = list(range(len(vals)))[::-1]  # 1位を一番上に
+    bars = ax.barh(ys, vals, color=[(UP if v >= 0 else DOWN) for v in vals], height=0.55)
+    span = max((abs(v) for v in vals), default=1) * 1.35
+    for b, v in zip(bars, vals):
+        ax.text(v + (span * 0.02 if v >= 0 else -span * 0.02), b.get_y() + b.get_height() / 2, f"{v:+.2f}%",
+                va="center", ha="left" if v >= 0 else "right", color=TEXT, fontsize=22, fontweight="bold")
+    ax.set_yticks(ys)
+    ax.set_yticklabels([f"{MEDAL_JA[i]}  {n}" for i, n in enumerate(names)], color=TEXT, fontsize=20, fontweight="bold")
+    ax.axvline(0, color=GRID, linewidth=1)
+    ax.set_xlim(-span, span)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    ax.tick_params(axis="x", colors=MUTED, labelsize=12)
+    ax.tick_params(axis="y", length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:+.0f}%" if span >= 3 else f"{v:+.1f}%"))
+    _footer(fig, "Hyperliquid", max(datetime.fromisoformat(f["asof"]) for f in facts))
+    return _to_png(fig)
+
+
+MEDAL_JA = ("1位", "2位", "3位")
+
+
 def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes | None:
     """下書きの主役の材料に合わせてチャートを作る。作れなければ None（画像なしで投稿する）。"""
     from . import collect_hyperliquid, store
@@ -300,6 +350,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     if smart:
         snap = store.read_json("traders/latest.json")
         return smart_money_chart(snap, {f["fields"]["coin"] for f in smart}) if snap else None
+    ranked = ranking_facts(draft)
+    if ranked:
+        return hl_ranking_chart(ranked)
     main = next((f for f in draft["facts"] if f.get("refresh")), None)
     if not main:
         # 週の振り返り（米国株の1週間の値動き）は refresh がないので図なしになっていた（11/8 12:16 ARMの長文）
