@@ -5174,3 +5174,11 @@ def test_pre_ipo_ticker_named_in_ranking_lines():
     assert checks.fix_names("🥈 ANT：24時間騰落率+0.84%") == "🥈 アンソロピック（上場前・ANT）：24時間騰落率+0.84%"
     assert checks.fix_names("・SPCX：-2%") == "・スペースX（上場前・SPCX）：-2%"
     assert checks.fix_names("🥈 XANT：x") == "🥈 XANT：x"
+
+
+def test_next_inspection_counts_the_round_starting_this_hour():
+    """12/26 14:06 の見回りが、4分後に始まる14時台の点検を飛ばして「18時台」と書いた。"""
+    from datetime import datetime, timezone
+    from aiedit import remedies
+    assert remedies.next_inspection(datetime(2026, 12, 26, 5, 6, tzinfo=timezone.utc)) == "14時台"
+    assert remedies.next_inspection(datetime(2026, 12, 26, 5, 30, tzinfo=timezone.utc)) == "18時台"

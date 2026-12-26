@@ -130,7 +130,8 @@ def _save(st: dict) -> None:
 def next_inspection(now: datetime) -> str:
     now = now.astimezone(JST)
     for h in INSPECTION_HOURS:
-        if h > now.hour:
+        # 点検はその時台の10分ごろに始まる（12/26 14:06 の見回りが、4分後の14時台の点検を飛ばして「18時台」と書いた）
+        if h > now.hour or (h == now.hour and now.minute < 10):
             return f"{h}時台"
     return "0時台"
 
