@@ -164,6 +164,7 @@ const POST_WINDOWS = [
   { start: 3 * 60 + 5, len: 50 },   // 12:26枠 → 12:05〜12:55
   { start: 11 * 60 + 25, len: 50 }, // 20:47枠 → 20:25〜21:15
   { start: 13 * 60 + 50, len: 50 }, // 23:13枠 → 22:50〜23:40
+  { start: 8 * 60 + 5, len: 50, weekend: true }, // 17:26枠（土日だけ・週末の先物ランキング。12/26〜）→ 17:05〜17:55
 ];
 
 function dailyRandom(key) {
@@ -178,6 +179,10 @@ function isPostingTick(t) {
   return POST_WINDOWS.some((w, i) => {
     const off = (minute - w.start + 1440) % 1440;
     if (off >= w.len) return false;
+    if (w.weekend) {
+      const dow = new Date(t.getTime() + 9 * 3600 * 1000).getUTCDay(); // 日本時間の曜日（0=日・6=土）
+      if (dow !== 0 && dow !== 6) return false;
+    }
     const target = dailyRandom(`${jstDate}-${i}`) % (w.len / 5);
     return Math.floor(off / 5) === target;
   });

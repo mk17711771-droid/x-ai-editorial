@@ -5182,3 +5182,23 @@ def test_next_inspection_counts_the_round_starting_this_hour():
     from aiedit import remedies
     assert remedies.next_inspection(datetime(2026, 12, 26, 5, 6, tzinfo=timezone.utc)) == "14時台"
     assert remedies.next_inspection(datetime(2026, 12, 26, 5, 30, tzinfo=timezone.utc)) == "18時台"
+
+
+def test_every_slot_time_has_a_worker_window():
+    """投稿枠の時刻が、Workerの起動の時間帯（POST_WINDOWS）に入っているか（12/26 週末の先物ランキングを17:26に移した）。
+    入っていない枠は一度も起動されない。週末だけの時間帯（weekend: true）は、週末だけの枠にしか使えない。"""
+    import re
+    from pathlib import Path
+    from aiedit import pipeline
+    js = (Path(__file__).resolve().parents[1] / "worker/src/index.js").read_text(encoding="utf-8")
+    block = js[js.index("const POST_WINDOWS"):js.index("];", js.index("const POST_WINDOWS"))]
+    wins = [((int(h) * 60 + int(mi) + 9 * 60) % 1440, int(ln), bool(wk))
+            for h, mi, ln, wk in re.findall(r"start: (\d+) \* 60 \+ (\d+), len: (\d+)(, weekend: true)?", block)]
+    for s in pipeline.settings()["slots"]:
+        if s["days"] == "manual":
+            continue
+        h, m = map(int, s["time"].split(":"))
+        t = h * 60 + m
+        weekend_only = s["days"] in ("weekend", "sat", "sun")
+        ok = [w for w in wins if (t - w[0]) % 1440 <= 25 and (w[0] + w[1] - t) % 1440 <= 35 and (weekend_only or not w[2])]
+        assert ok, f"枠 {s['id']}（{s['time']}）を起動するWorkerの時間帯がない"
