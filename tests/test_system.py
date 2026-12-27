@@ -5333,3 +5333,21 @@ def test_side_unwind_claim_from_oi_drop_rejected():
     assert any("どちらが手じまい" in e for e in checks.check_template(t, facts))
     ok = t.replace("ショート（下がると見る人）のポジション解消が一気に進んだな", "ポジションが一気に減った")
     assert not any("どちらが手じまい" in e for e in checks.check_template(ok, facts))
+
+
+def test_oi_growth_word_gets_matching_change_from_same_fact():
+    """12/24〜27 の破棄で一番多い「建玉が{{oi}}まで膨らんだ（変化の材料なし）」: 同じ材料に同じ向きの変化があれば添えて通す。"""
+    facts = {"f2": {"kind": "hl", "fields": {"coin": "SOXL", "oi": "約3,860万ドル", "oi_change_pct": "+12.0%", "price": "$37"},
+                    "raw": {"oi_usd": 38600000, "oi_change_pct": 12.0}},
+             "f3": {"kind": "hl", "fields": {"coin": "NVDA", "oi": "約2億ドル", "oi_change_pct": "-8.0%"}, "raw": {"oi_change_pct": -8.0}},
+             "f24": {"kind": "hl", "fields": {"hip3_oi": "約46.8億ドル", "hip3_oi_change_pct": "+0.3%"}, "raw": {"hip3_oi_change_pct": 0.3}}}
+    t = "$SOXLの先物の建玉が{{f2.oi}}まで膨らんでる。"
+    fixed = checks.add_oi_change(t, facts)
+    assert fixed == "$SOXLの先物の建玉が{{f2.oi}}（24時間で{{f2.oi_change_pct}}）まで膨らんでる。"
+    assert not any("拡大・増加・膨らんだ" in e for e in checks.check_template(fixed, facts))
+    # 向きが逆・小さい変化・すでに変化を書いているときは足さない
+    assert checks.add_oi_change("建玉が{{f3.oi}}まで膨らんでる。", facts) == "建玉が{{f3.oi}}まで膨らんでる。"
+    assert checks.add_oi_change("HIP-3の建玉が{{f24.hip3_oi}}まで伸びてる。", facts) == "HIP-3の建玉が{{f24.hip3_oi}}まで伸びてる。"
+    assert checks.add_oi_change("建玉は{{f3.oi}}まで減った。", facts) == "建玉は{{f3.oi}}（24時間で{{f3.oi_change_pct}}）まで減った。"
+    t2 = "建玉が24時間で{{f2.oi_change_pct}}、{{f2.oi}}まで膨らんだ。"
+    assert checks.add_oi_change(t2, facts) == t2

@@ -1071,6 +1071,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
             if fid in facts_by_id:
                 usable[fid] = facts_by_id[fid]
         tmpl = checks.fix_stock_24h(checks.add_close_asof(checks.quote_embedded_news(checks.relink(checks.fix_names(v.get("template", "")), usable)), usable), usable)
+        tmpl = checks.add_oi_change(tmpl, usable)  # 「建玉が{{oi}}まで膨らんだ」に同じ向きの24時間の変化を添える（12/27〜）
         v["template"] = tmpl
         errors = checks.check_template(tmpl, usable)
         # 全自動では、未検証の報道の見出し（confidence: headline）を本文に使った案は出せない（人の承認が要る）。

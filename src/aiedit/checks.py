@@ -280,6 +280,36 @@ def render(template: str, facts: dict[str, dict]) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+OI_UP_WORDS = "拡大|増加|膨らん|膨らむ|膨れ|急増|伸び|積み上が|膨張|増え|増して"
+OI_DOWN_WORDS = "減っ|減り|減少|縮小|萎ん"
+_OI_GROWTH = re.compile(r"\{\{\s*(f\d+)\.(oi|hip3_oi)\s*\}\}([^。\n{}]{0,15}?)(" + OI_UP_WORDS + "|" + OI_DOWN_WORDS + ")")
+
+
+def add_oi_change(template: str, facts: dict) -> str:
+    """「建玉が{{fN.oi}}まで膨らんだ」と今の量だけで増減を書いた原稿に、同じ材料の24時間の変化が同じ向きであれば
+    「（24時間で{{fN.oi_change_pct}}）」を添える（数字は材料のまま。向きが逆・変化がない・小さいときは何もしない＝チェックで破棄）。
+    12/24〜27 の破棄 342件のうち「変化の材料なしに膨らんだ」が48件で一番多く、その7割は同じ材料に変化の数字があった。
+    破棄が重なると Gemini の上限に当たり、12/26 は週の振り返りの枠を落とした。"""
+    done: set[str] = set()
+
+    def sub(m: re.Match) -> str:
+        fid, field = m.group(1), m.group(2)
+        ch_field = "oi_change_pct" if field == "oi" else "hip3_oi_change_pct"
+        f = facts.get(fid) or {}
+        val = (f.get("raw") or {}).get(ch_field)
+        if fid in done or not (f.get("fields") or {}).get(ch_field) or not isinstance(val, (int, float)) \
+                or f"{{{{{fid}.{ch_field}}}}}" in template.replace(" ", ""):
+            return m.group(0)
+        up = re.match(f"(?:{OI_UP_WORDS})", m.group(4)) is not None
+        if (up and val < 1) or (not up and val > -1):
+            return m.group(0)
+        done.add(fid)
+        whole = m.group(0)
+        end = whole.index("}}") + 2  # 差し込みの直後に変化を添える
+        return whole[:end] + f"（24時間で{{{{{fid}.{ch_field}}}}}）" + whole[end:]
+    return _OI_GROWTH.sub(sub, template)
+
+
 PREV_TOP_FIELDS = {"24時間の騰落率": "change_pct", "資金調達率（年率）": "funding_annual", "建玉の24時間変化": "oi_change_pct"}
 
 
