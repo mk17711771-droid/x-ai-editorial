@@ -190,7 +190,8 @@ def _verify_hip3_moves(markets: list[dict]) -> list[dict]:
     return kept
 
 
-def collect() -> list[dict]:
+def collect(must: set[str] | None = None) -> list[dict]:
+    """must: 出来高が小さくても今の数字を材料に入れる銘柄（『あの数字のその後』の主役。12/27〜）。"""
     cfg = settings()["hyperliquid"]
     markets = _verify_hip3_moves(fetch_markets())
     prev_oi = _snapshot_oi(markets)
@@ -254,6 +255,15 @@ def collect() -> list[dict]:
     for m in sorted(hip3, key=lambda m: m["vol_usd"], reverse=True):
         if display_name(m).upper() in top:
             add(m, "hip3_top", "HIP-3市場（株式先物など）の一番通じる銘柄: " + desc(m))
+
+    # 『あの数字のその後』の銘柄（先週の投稿の主役）は、週末で出来高が基準に届かなくても今の数字を入れる。
+    # 取引がほとんどない市場（NEW_MARKET_VOL_USD 未満）は入れない
+    have = {display_name(m).upper() for m in liquid if any(f["key"].startswith(f"hl:{m['coin']}:") for f in facts)}
+    for name in sorted({s.upper() for s in (must or set())} - have):
+        cands = [m for m in markets if display_name(m).upper() == name and m["vol_usd"] >= NEW_MARKET_VOL_USD]
+        if cands:
+            m = max(cands, key=lambda m: m["oi_usd"])
+            add(m, "prev_top_now", "先週いちばん読まれた投稿の主役の今の数字: " + desc(m))
 
     # 市場全体
     total_oi = sum(m["oi_usd"] for m in markets)

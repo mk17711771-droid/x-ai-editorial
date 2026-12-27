@@ -280,6 +280,33 @@ def render(template: str, facts: dict[str, dict]) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+PREV_TOP_FIELDS = {"24時間の騰落率": "change_pct", "資金調達率（年率）": "funding_annual", "建玉の24時間変化": "oi_change_pct"}
+
+
+def prev_top_errors(template: str, facts: dict) -> list[str]:
+    """『あの数字のその後』（先週の数字＝prev_top）は、同じ銘柄の今の数字を並べて初めて「その後」に答えられる。
+    12/27 10:48「12/25（金）にいちばん読まれた$SOXLの建玉の24時間変化-21.3%、その後どうなった？」が今の数字なしで投稿された
+    （材料に SOXL の今の数字がなかった。問いだけで答えがない）。"""
+    used = PLACEHOLDER.findall(template)
+    pts = {fid for fid, _ in used if (facts.get(fid) or {}).get("category") == "prev_top"}
+    errors = []
+    for fid in pts:
+        fl = facts[fid].get("fields") or {}
+        sym = str(fl.get("symbol", "")).upper()
+        want = PREV_TOP_FIELDS.get(str(fl.get("label", "")))
+        now_fields = {fld for f2, fld in used
+                      if f2 not in pts and (facts.get(f2) or {}).get("kind") == "hl"
+                      and str(((facts.get(f2) or {}).get("fields") or {}).get("coin", "")).split(":")[-1].upper() == sym}
+        if not now_fields & {"change_pct", "funding_annual", "oi_change_pct", "price", "oi"}:
+            errors.append(f"先週の数字（{sym}の{fl.get('label', '')}）を書いたのに、{sym}の今の数字を差し込んでいない。"
+                          "「その後どうなった？」には、同じ銘柄の今の値で答える")
+        elif want and want not in now_fields and any(
+                f2 not in pts and (facts.get(f2) or {}).get("kind") == "hl" and want in ((facts.get(f2) or {}).get("fields") or {})
+                and str(((facts.get(f2) or {}).get("fields") or {}).get("coin", "")).split(":")[-1].upper() == sym for f2 in facts):
+            errors.append(f"先週の{fl.get('label', '')}と比べるなら、{sym}の今の同じ項目（{{{{fN.{want}}}}}）を並べる")
+    return errors
+
+
 def add_ja_names(text: str) -> str:
     """ティッカーだけでは何の会社か伝わらない（管理者の指示 12/4「知らない人にも分かる言葉で」）。
     本文で最初に出てくるティッカーに日本語の社名を添える（「$SKHXの先物」→「SKハイニックス（$SKHX）の先物」）。
@@ -867,6 +894,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     if re.search(r"(と見た|と見て|と読んだ|と判断した|を見越した|を見込んだ|と考えた|と踏んだ|と予想した)[^。\n]{0,30}"
                  r"(証拠|裏付け|表れ)(だ|である|と言える|。|$)", plain0, re.M):
         errors.append("参加者の考え（「〜と見た」「〜を見越した」）を数字の「証拠」として断定している。数字で言えるのは「建玉が増え、資金調達率がマイナス」まで。考えは「〜かもしれない」と書くか、書かない")
+    # 建玉の減少から「ショート（ロング）の解消が進んだ」と、どちらの側が手じまいしたかを言い切らない。
+    # 建玉は買いと売りが同じ量なので、減ったことからはどちらが閉じたかは分からない
+    # （12/27 10:48『あの数字のその後』「12/25 23:02時点はショート（下がると見る人）のポジション解消が一気に進んだな」）
+    if re.search(r"(ロング|ショート|買い手|売り手|買い方|売り方)[^。\n]{0,25}?(解消|手じまい|手仕舞い|撤退|買い戻し|投げ売り|損切り|逃げ)"
+                 r"[^。\n]{0,6}(が|を)?[^。\n]{0,4}(進|起き|起こ|広が|入っ|出て|出た|相次|加速|一気)", plain0):
+        errors.append("ロング・ショートのどちらが手じまいした（解消が進んだ）と言い切っている。建玉は買いと売りが同じ量なので、"
+                      "減ったことからはどちらが閉じたかは分からない。「ポジションが24時間で◯%減った」と数字で書く")
     # 建玉が「びくともしない・変わらない・減っていない」も変化の主張。変化の材料（oi_change_pct）があるときだけ
     # （12/12 07:24「$BTC先物の建玉約20.5億ドルはびくともしてないな」: 変化の材料なし。たまたま24時間で+0.1%だった）
     if re.search(r"(建玉|オープンインタレスト)[^。\n]{0,25}(びくとも|動いていな|動いてな|変わらな|変わってな|横ばい|維持|減っていな|減ってな|崩れていな|崩れてな|踏みとどま|微動だに)", plain) and \

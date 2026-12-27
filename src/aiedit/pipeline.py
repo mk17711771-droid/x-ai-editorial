@@ -253,12 +253,19 @@ def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
 def collect(kind: str, weekly: bool = False, pending_news: bool = False, prev_top: bool = False) -> list[dict]:
     # 11/27〜 Xの投稿では上位トレーダーの集計を材料にしない（11/1〜の7件中6件が誤りで削除・残った1件も94表示で他と同じ。
     # 「合計…以上」「落ち込んだ」「利確」「2人のポジション」「1銘柄の平均レバレッジを全体のように」）。noteの記事では引き続き使う
-    raw = collect_stocks.collect() if kind == "stock" else collect_hyperliquid.collect() + (traders.facts() if settings().get("x_use_traders", False) else [])
+    pt = prev_top_facts() if prev_top else []
+    # 『あの数字のその後』の銘柄は、出来高が小さい週末でも今の数字を材料に入れる（12/27 10:48 SOXL の今の数字がなく、問いだけの投稿になった）
+    hl = (collect_hyperliquid.collect(must={f["fields"]["symbol"] for f in pt}) if pt else collect_hyperliquid.collect()) if kind != "stock" else []
+    raw = collect_stocks.collect() if kind == "stock" else hl + (traders.facts() if settings().get("x_use_traders", False) else [])
     if kind == "stock" or weekly:
         raw += collect_stocks.streak_facts()  # 記録の切り口（◯日続伸・◯/◯以来の高い終値。12/25〜。週の振り返りは12/26〜）
     raw = news_facts(pending_only=pending_news, weekly=weekly) + raw  # 確認済みの速報（あれば最優先の材料）
-    if prev_top:
-        raw = prev_top_facts() + raw  # 日曜の朝『あの数字のその後』（12/26〜試み）
+    if pt:
+        sym = pt[0]["fields"]["symbol"]
+        if any(f.get("kind") == "hl" and str((f.get("fields") or {}).get("coin", "")).split(":")[-1].upper() == sym for f in raw):
+            raw = pt + raw  # 日曜の朝『あの数字のその後』（12/26〜試み）
+        else:
+            log.info("先週いちばん読まれた投稿の銘柄 %s の今の数字が取れないため、『あの数字のその後』は使いません", sym)
     news = [f for f in raw if f.get("category") == "breaking_news"]
     if news:
         # 速報の当事者の銘柄が Hyperliquid にあれば、その数字を材料に足す（12/15 オラクル決算の速報を出せなかった反省）
@@ -445,7 +452,7 @@ def angle_family(topic_key: str) -> str:
     if t.startswith("stock:"):
         return "stock"
     last = t.rsplit(":", 1)[-1]
-    if last in ("funding_extreme", "hip3_top", "oi_change", "volume_top", "overview"):
+    if last in ("funding_extreme", "hip3_top", "oi_change", "volume_top", "overview", "prev_top_now"):
         return "hl_flow"
     if last in ("big_move",):
         return "move"
@@ -1108,7 +1115,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = (errors or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
+        errors = (errors or checks.prev_top_errors(tmpl, usable) or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
                   or crowd_side_errors(slot, topic_key, text, fmt) or checks.close_before_news_errors(text, usable)
                   or checks.check_text(text, topic_key, fmt))
         if errors:

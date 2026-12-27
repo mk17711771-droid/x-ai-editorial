@@ -5279,3 +5279,57 @@ def test_ja_name_not_doubled_when_base_name_present():
     assert checks.add_ja_names(t) == t
     assert checks.add_ja_names("$ANTの建玉が約7.1億ドル。").startswith("アンソロピック（上場前・$ANT）")
     assert checks.add_ja_names("$SKHXの先物").startswith("SKハイニックス（$SKHX）")
+
+
+def test_prev_top_symbol_current_number_collected_even_with_low_volume(monkeypatch):
+    """12/27 10:48『あの数字のその後』: 週末で SOXL の出来高が基準（500万ドル）に届かず、材料に今の数字がなかった。"""
+    big = [{"coin": f"xyz:S{i}", "dex": "xyz", "mark": 100.0, "change_pct": -1.0, "oi_usd": 5e8, "vol_usd": 5e8 - i,
+            "funding_annual_pct": 5.5} for i in range(6)]
+    soxl = {"coin": "xyz:SOXL", "dex": "xyz", "mark": 40.0, "change_pct": -1.2, "oi_usd": 3e7, "vol_usd": 2e6,
+            "funding_annual_pct": 5.5}
+    monkeypatch.setattr(collect_hyperliquid, "fetch_markets", lambda: [dict(m) for m in big + [soxl]])
+    monkeypatch.setattr(collect_hyperliquid, "_verify_hip3_moves", lambda ms: ms)
+    monkeypatch.setattr(collect_hyperliquid, "_snapshot_oi", lambda ms: {})
+    assert not any(f["fields"].get("coin") == "SOXL" for f in collect_hyperliquid.collect())
+    got = [f for f in collect_hyperliquid.collect(must={"SOXL"}) if f["fields"].get("coin") == "SOXL"]
+    assert got and got[0]["category"] == "prev_top_now"
+    # 取引がほとんどない市場は入れない
+    soxl["vol_usd"] = 500
+    assert not any(f["fields"].get("coin") == "SOXL" for f in collect_hyperliquid.collect(must={"SOXL"}))
+
+
+def test_prev_top_dropped_when_no_current_number(monkeypatch):
+    """今の数字が取れないときは『あの数字のその後』を使わない（問いだけの投稿にしない）。"""
+    from aiedit import pipeline, collect_stocks
+    pt = [{"key": "prev_top:SOXL", "kind": "hl", "category": "prev_top", "fields": {"symbol": "SOXL", "label": "建玉の24時間変化"}}]
+    monkeypatch.setattr(pipeline, "prev_top_facts", lambda: pt)
+    monkeypatch.setattr(pipeline, "news_facts", lambda **k: [])
+    monkeypatch.setattr(collect_stocks, "streak_facts", lambda: [])
+    monkeypatch.setattr(collect_hyperliquid, "collect", lambda must=None: [])
+    assert not any(f.get("category") == "prev_top" for f in pipeline.collect("hl", prev_top=True))
+    now = {"key": "hl:xyz:SOXL:prev_top_now", "kind": "hl", "category": "prev_top_now", "fields": {"coin": "SOXL", "oi_change_pct": "+3.0%"}}
+    monkeypatch.setattr(collect_hyperliquid, "collect", lambda must=None: [dict(now)] if must == {"SOXL"} else [])
+    assert any(f.get("category") == "prev_top" for f in pipeline.collect("hl", prev_top=True))
+
+
+def test_prev_top_post_must_answer_with_current_number():
+    """12/27 10:48「…建玉の24時間変化-21.3%、その後どうなった？」に、SOXL の今の数字が1つもなかった。"""
+    facts = {"f1": {"kind": "hl", "category": "prev_top", "fields": {"symbol": "SOXL", "label": "建玉の24時間変化", "value": "-21.3%"}},
+             "f2": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "SOXL", "price": "$40", "oi_change_pct": "+3.0%"}},
+             "f3": {"kind": "hl", "category": "hip3_top", "fields": {"coin": "SP500", "oi_change_pct": "+1.0%"}}}
+    head = "{{f1.date}}にいちばん読まれた${{f1.symbol}}の{{f1.label}}{{f1.value}}、その後どうなった？\n\n"
+    assert checks.prev_top_errors(head + "当時は大きく動いた。", facts)
+    assert checks.prev_top_errors(head + "S&P500は{{f3.oi_change_pct}}。", facts)
+    assert checks.prev_top_errors(head + "いまの価格は{{f2.price}}。", facts)  # 同じ項目（建玉の変化）の今の値を並べる
+    assert not checks.prev_top_errors(head + "いまは24時間で{{f2.oi_change_pct}}。", facts)
+
+
+def test_side_unwind_claim_from_oi_drop_rejected():
+    """12/27 10:48「ショート（下がると見る人）のポジション解消が一気に進んだな」: 建玉の減少からはどちらが閉じたか分からない。"""
+    facts = {"f1": {"kind": "hl", "category": "prev_top", "fields": {"symbol": "SOXL", "date": "12/25（金）", "label": "建玉の24時間変化",
+                                                                     "value": "-21.3%", "then_asof": "日本時間12/25(金) 23:02時点"}}}
+    t = ("{{f1.date}}にいちばん読まれた${{f1.symbol}}の{{f1.label}}{{f1.value}}、その後どうなった？\n\n"
+         "{{f1.then_asof}}はショート（下がると見る人）のポジション解消が一気に進んだな。")
+    assert any("どちらが手じまい" in e for e in checks.check_template(t, facts))
+    ok = t.replace("ショート（下がると見る人）のポジション解消が一気に進んだな", "ポジションが一気に減った")
+    assert not any("どちらが手じまい" in e for e in checks.check_template(ok, facts))
