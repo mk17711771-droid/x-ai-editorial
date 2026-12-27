@@ -5367,3 +5367,12 @@ def test_ranking_states_scope_when_bigger_mover_left_out():
     assert not checks.ranking_scope_errors(t, facts, facts)
     swapped = t.replace("🥇 エヌビディア（$NVDA）：{{f11.change_pct}}\n🥈 SOXL：{{f13.change_pct}}", "🥇 SOXL：{{f13.change_pct}}\n🥈 エヌビディア（$NVDA）：{{f11.change_pct}}")
     assert "順になっていない" in checks.ranking_scope_errors(swapped, facts, facts)[0]
+
+
+def test_funding_flat_claim_in_next_sentence():
+    """12/27 18:27「資金調達率は年率-29.6%とマイナス。売り手のコスト負担が続いている」: 55分前は年率+13.4%（買い手が払う側）だった。"""
+    facts = {"f14": {"kind": "hl", "fields": {"coin": "SOXL", "funding_annual": "-29.6%"}, "raw": {"funding_annual_pct": -29.65}}}
+    t = "③ SOXL：資金調達率は年率{{f14.funding_annual}}とマイナス。売り手のコスト負担が続いている。"
+    assert checks.funding_direction_errors(t, facts, {"SOXL": 13.45})
+    assert not checks.funding_direction_errors(t, facts, {"SOXL": -28.0})
+    assert not checks.funding_direction_errors("資金調達率は年率{{f14.funding_annual}}とマイナス。週明けが気になる。", facts, {"SOXL": 13.45})

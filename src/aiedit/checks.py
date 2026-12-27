@@ -2026,6 +2026,13 @@ def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[s
         # 動きの言葉は「資金調達率が…{{年率}}」の間か、値のすぐ後ろ（「まで跳ね上がっている」）にあるものだけを見る
         head = template[max(0, m.start() - 20):m.start()]
         near = (head[head.rfind("資金調達率"):] if "資金調達率" in head else "") + re.split(r"[。\n、]", template[m.end():m.end() + 15])[0]
+        # 次の文が払う側の話（「売り手のコスト負担が続いている」）なら、それも値の動きの言い方として見る
+        # （12/27 18:27 SOXL「資金調達率は年率-29.6%とマイナス。売り手のコスト負担が続いている」: 55分前は年率+13.4%で買い手が払う側だった）
+        rest = template[m.end():m.end() + 80]
+        if "。" in rest[:20]:
+            nxt = re.split(r"[。\n]", rest[rest.index("。") + 1:])[0]
+            if re.search(r"コスト|負担|手数料|払", nxt) and not PLACEHOLDER.search(nxt):
+                near += nxt
         if cur is not None and FUNDING_FLAT.search(near) and (p is None or abs(float(cur) - float(p)) > max(5.0, 0.1 * abs(float(p)))):
             was = f"直前の記録は年率{float(p):+.1f}%で、動いている" if p is not None else "時間の変化の材料がない"
             errs.append(f"{coin}の資金調達率を「〜のまま・動かない・横ばい」と書いているが、{was}。資金調達率は数時間で大きく動くので、今の水準（年率{float(cur):+.1f}%）だけを書く")
