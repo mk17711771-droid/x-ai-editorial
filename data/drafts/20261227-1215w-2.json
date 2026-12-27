@@ -1,0 +1,212 @@
+{
+  "id": "20261227-1215w-2",
+  "slot_key": "20261227-1215w",
+  "slot_theme": "17:26 週末の定番『週末の先物ランキング』（毎週末同じ形・長文で450字以上）: 1行目は【週末の先物ランキング】のあとに、米国市場が閉まっている間もHyperliquidで取引されている株式先物（HIP-3）のよく知られた銘柄の中で（並べる範囲を必ず書く。HIP-3 全体の1位ではないので「HIP-3で1位」と読める書き方にしない）、24時間でいちばん大きく動いた一番通じる名前とその数字を言い切る。続けて🥇🥈🥉の3行で、24時間の騰落率が大きい順に3つの銘柄を並べる（1行に1銘柄・その銘柄の24時間騰落率だけ。SOXL・ナスダック100・S&P500・エヌビディアなど一番通じる名前を優先し、レバレッジ型のSOXLとSOXXのように倍率の違う同じ中身は並べない）。そのあと【ひとこと】で、それぞれの動きを知らない人にも分かる言葉で2〜3文（建玉・資金調達率は一言で言い換える）。最後に1行だけ、毎週末この形で出していることを自分の言葉で添える（「フォローして」とは書かない・数字は入れない）。現物の終値と先物の24時間騰落率は比べない。この先の値動きは予想しない",
+  "status": "posted",
+  "created_at": "2026-12-27T09:25:59.673929+00:00",
+  "text": "【週末の先物ランキング】S&P500（$SP500）の価格が+0.01%とほぼ動かない中で、Hyperliquidの主要な株式先物（HIP-3）では韓国株レバレッジETF（KORU）の建玉が+26.5%と急増している。\n\n🥇 KORU：24時間騰落率+0.64%\n🥈 EWY：24時間騰落率+0.26%\n🥉 SOXL：24時間騰落率+0.23%\n\n【ひとこと】\n市場全体が膠着する週末のオンチェーン市場において、特定のテーマへの資金流入が際立っている。\n\n① KORU：韓国株のレバレッジ型先物。価格は+0.64%の上昇だが、建玉（まだ決済されていないポジションの総額）が24時間で+26.5%も積み上がっている。資金調達率（買い手と売り手の間でやり取りする手数料）は年率-43.0%。ショート（下がると見る人）が手数料を払ってでも耐えている状態だ。\n\n② EWY：韓国株ETFの先物。騰落率は+0.26%だが、建玉は+15.7%増加。週末の間に韓国市場へのヘッジや先回り買いが交錯している。\n\n③ SOXL：半導体ブルレバレッジETF。価格は+0.23%と静かだが、資金調達率は年率-29.6%とマイナス。売り手のコスト負担が続いている。\n\n個人的には、指数が+0.01%と動かないときほど、こうした個別テーマの需給のねじれに次の市場のヒントが隠れていると考えている。\n\n週末もこの形でオンチェーン市場の需給を数字で追いかけている。",
+  "template": "【週末の先物ランキング】S&P500（${{f10.coin}}）の価格が{{f10.change_pct}}とほぼ動かない中で、Hyperliquidの主要な{{f7.market}}では韓国株レバレッジETF（$KORU）の建玉が{{f7.oi_change_pct}}と急増している。\n\n🥇 {{f7.symbol}}：24時間騰落率{{f7.change_pct}}\n🥈 {{f8.symbol}}：24時間騰落率{{f8.change_pct}}\n🥉 {{f14.symbol}}：24時間騰落率{{f14.change_pct}}\n\n【ひとこと】\n市場全体が膠着する週末のオンチェーン市場において、特定のテーマへの資金流入が際立っている。\n\n① {{f7.symbol}}：韓国株のレバレッジ型先物。価格は{{f7.change_pct}}の上昇だが、建玉（まだ決済されていないポジションの総額）が24時間で{{f7.oi_change_pct}}も積み上がっている。資金調達率（買い手と売り手の間でやり取りする手数料）は年率{{f7.funding_annual}}。ショート（下がると見る人）が手数料を払ってでも耐えている状態だ。\n\n② {{f8.symbol}}：韓国株ETFの先物。騰落率は{{f8.change_pct}}だが、建玉は{{f8.oi_change_pct}}増加。週末の間に韓国市場へのヘッジや先回り買いが交錯している。\n\n③ {{f14.symbol}}：半導体ブルレバレッジETF。価格は{{f14.change_pct}}と静かだが、資金調達率は年率{{f14.funding_annual}}とマイナス。売り手のコスト負担が続いている。\n\n個人的には、指数が{{f10.change_pct}}と動かないときほど、こうした個別テーマの需給のねじれに次の市場のヒントが隠れていると考えている。\n\n週末もこの形でオンチェーン市場の需給を数字で追いかけている。",
+  "style": "比較型",
+  "format": "long",
+  "topic_key": "hl:xyz:KORU:oi_change",
+  "angle": "週末のHIP-3株式先物騰落率ランキング。韓国3倍ブルETF先物（KORU）が+0.64%で上位となり建玉が24時間で+26.5%急増。主要指数の小動きの裏で特定テーマ先物にポジションが傾く異変を解説。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 86,
+  "fact_ids": [
+    "f7",
+    "f8",
+    "f10",
+    "f14"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:KORU:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+26.5%: KORU（HIP-3株式等先物） 24時間騰落率+0.64%, 価格6.4768, 建玉22641026USD, 24時間出来高8381868USD, 資金調達率(年率)-43.0%",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$6.48",
+        "change_pct": "+0.64%",
+        "oi": "約2,264万ドル",
+        "volume": "約838万ドル",
+        "funding_annual": "-43.0%",
+        "asof": "日本時間12/27(日) 18:18時点",
+        "asof_short": "18:18時点",
+        "oi_change_pct": "+26.5%"
+      },
+      "raw": {
+        "mark": 6.4768,
+        "change_pct": 0.643,
+        "oi_usd": 22641026,
+        "vol_usd": 8381868,
+        "funding_annual_pct": -43.03,
+        "oi_change_pct": 26.5
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-12-27T09:18:17.613349+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    },
+    {
+      "key": "hl:xyz:EWY:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+15.7%: EWY（HIP-3株式等先物） 24時間騰落率+0.26%, 価格126.27, 建玉22378388USD, 24時間出来高5861274USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "EWY",
+        "symbol": "EWY",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$126.27",
+        "change_pct": "+0.26%",
+        "oi": "約2,238万ドル",
+        "volume": "約586万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/27(日) 18:18時点",
+        "asof_short": "18:18時点",
+        "oi_change_pct": "+15.7%"
+      },
+      "raw": {
+        "mark": 126.27,
+        "change_pct": 0.262,
+        "oi_usd": 22378388,
+        "vol_usd": 5861274,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 15.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:EWY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+      },
+      "asof": "2026-12-27T09:18:17.613376+00:00",
+      "confidence": "confirmed",
+      "id": "f8"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.01%, 価格7401.7, 建玉547954764USD, 24時間出来高23899415USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,402",
+        "change_pct": "+0.01%",
+        "oi": "約5.5億ドル",
+        "volume": "約2,390万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/27(日) 18:18時点",
+        "asof_short": "18:18時点",
+        "oi_change_pct": "-0.2%"
+      },
+      "raw": {
+        "mark": 7401.7,
+        "change_pct": 0.008,
+        "oi_usd": 547954764,
+        "vol_usd": 23899415,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -0.22
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-27T09:18:17.613428+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物） 24時間騰落率+0.23%, 価格38.151, 建玉38843832USD, 24時間出来高5662307USD, 資金調達率(年率)-29.6%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$38.15",
+        "change_pct": "+0.23%",
+        "oi": "約3,884万ドル",
+        "volume": "約566万ドル",
+        "funding_annual": "-29.6%",
+        "asof": "日本時間12/27(日) 18:18時点",
+        "asof_short": "18:18時点",
+        "oi_change_pct": "+1.2%"
+      },
+      "raw": {
+        "mark": 38.151,
+        "change_pct": 0.226,
+        "oi_usd": 38843832,
+        "vol_usd": 5662307,
+        "funding_annual_pct": -29.65,
+        "oi_change_pct": 1.16
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-27T09:18:17.613638+00:00",
+      "confidence": "confirmed",
+      "id": "f14"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:EWY"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2137118284520563012",
+  "posted_at": "2026-12-27T09:27:59.682853+00:00"
+}
