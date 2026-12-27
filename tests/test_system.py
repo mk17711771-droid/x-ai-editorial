@@ -5395,3 +5395,21 @@ def test_night_report_uses_latest_follower_snapshot(isolated):
                                                    "x": {"followers": 1239}})
     msg = departments.compose_report(datetime(2026, 12, 27, 12, 40, tzinfo=timezone.utc), rec={"departments": []})[0]
     assert "フォロワー 1239人（21時の集計・前日比+2・けさの記録 1237人から+2）" in msg
+
+
+def test_three_numbers_slot_allows_shorter_long_post():
+    """12/27 23時『週明けに見る3つの数字』: 309〜369字の案が「短すぎる」（長文は450字から）で8つ破棄された。この枠は300字から。"""
+    from aiedit import pipeline
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2300s")
+    assert slot.get("min_chars") == 300
+    assert pipeline.slot_length_ok(slot, ["短すぎる（336文字）"]) == []
+    assert pipeline.slot_length_ok(slot, ["短すぎる（250文字）", "x"]) == ["短すぎる（250文字）", "x"]
+    other = next(s for s in pipeline.settings()["slots"] if s["id"] == "2030")
+    assert pipeline.slot_length_ok(other, ["短すぎる（336文字）"]) == ["短すぎる（336文字）"]
+
+
+def test_numbers_do_not_precisely_reflect_psychology():
+    """12/27 23:38『週明けに見る3つの数字』「現物市場が閉まっている時間帯のオンチェーン参加者の心理を正確に反映している」。"""
+    t = "週末の手数料の偏りは、オンチェーン参加者の心理を正確に反映している。"
+    assert any("心理" in e for e in checks.check_template(t, {}))
+    assert not any("心理" in e for e in checks.check_template("週末の手数料の偏りは、参加者の心理とも読める。", {}))

@@ -1118,7 +1118,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
         errors = (errors or checks.prev_top_errors(tmpl, usable) or checks.ranking_scope_errors(tmpl, usable, facts_by_id) or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
                   or crowd_side_errors(slot, topic_key, text, fmt) or checks.close_before_news_errors(text, usable)
-                  or checks.check_text(text, topic_key, fmt))
+                  or slot_length_ok(slot, checks.check_text(text, topic_key, fmt)))
         if errors:
             log.info("案%d（%s）を破棄: %s", idx, v.get("style"), errors)
             # 破棄理由を残し、プロンプト改善に使う
@@ -1130,6 +1130,21 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
         return {"template": tmpl, "text": text, "style": v.get("style", ""), "topic_key": topic_key,
                 "facts": list(usable.values()), "format": fmt}
     return None
+
+
+def slot_length_ok(slot: dict, errors: list[str]) -> list[str]:
+    """枠ごとの最低字数（settings の min_chars）より長ければ「短すぎる」を外す。
+    12/27 23時『週明けに見る3つの数字』: 3項目＋ひとことの形で 309〜369字の案が8つ「短すぎる」（長文は450字から）で破棄され、
+    短文に切り替えて失敗し、Gemini の上限に当たった（10分後の出し直しで 23:38 に投稿）。"""
+    lo = slot.get("min_chars")
+    if not lo:
+        return errors
+    out = []
+    for e in errors:
+        m = re.match(r"短すぎる（(\d+)文字）", e)
+        if not (m and int(m.group(1)) >= int(lo)):
+            out.append(e)
+    return out
 
 
 US_OPEN_LEAD = re.compile(r"今夜|開場|オープン|取引開始|寄り付き|開く前")
