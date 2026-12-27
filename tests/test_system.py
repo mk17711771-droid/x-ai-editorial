@@ -5351,3 +5351,19 @@ def test_oi_growth_word_gets_matching_change_from_same_fact():
     assert checks.add_oi_change("建玉は{{f3.oi}}まで減った。", facts) == "建玉は{{f3.oi}}（24時間で{{f3.oi_change_pct}}）まで減った。"
     t2 = "建玉が24時間で{{f2.oi_change_pct}}、{{f2.oi}}まで膨らんだ。"
     assert checks.add_oi_change(t2, facts) == t2
+
+
+def test_ranking_states_scope_when_bigger_mover_left_out():
+    """12/27 17:27【週末の先物ランキング】🥇エヌビディア +0.72%: 材料の KORU のほうが上昇していたのに範囲を書かずに1位とした。"""
+    def hl(coin, ch):
+        return {"kind": "hl", "key": f"hl:xyz:{coin}:hip3_top", "fields": {"coin": coin}, "raw": {"change_pct": ch}}
+    facts = {"f11": hl("NVDA", 0.72), "f13": hl("SOXL", 0.50), "f9": hl("XYZ100", 0.13)}
+    all_facts = {**facts, "f7": hl("KORU", 1.9), "f20": {"kind": "hl", "key": "hl:BTC:volume_top", "fields": {"coin": "BTC"}, "raw": {"change_pct": 3.0}}}
+    t = ("【週末の先物ランキング】Hyperliquidの株式先物（HIP-3）で、エヌビディア（$NVDA）の価格が{{f11.change_pct}}と上昇している。\n\n"
+         "🥇 エヌビディア（$NVDA）：{{f11.change_pct}}\n🥈 SOXL：{{f13.change_pct}}\n🥉 ナスダック100：{{f9.change_pct}}")
+    errs = checks.ranking_scope_errors(t, facts, all_facts)
+    assert errs and "KORU" in errs[0] and "BTC" not in errs[0]
+    assert not checks.ranking_scope_errors(t.replace("株式先物（HIP-3）で、", "株式先物（HIP-3）のよく知られた銘柄の中で、"), facts, all_facts)
+    assert not checks.ranking_scope_errors(t, facts, facts)
+    swapped = t.replace("🥇 エヌビディア（$NVDA）：{{f11.change_pct}}\n🥈 SOXL：{{f13.change_pct}}", "🥇 SOXL：{{f13.change_pct}}\n🥈 エヌビディア（$NVDA）：{{f11.change_pct}}")
+    assert "順になっていない" in checks.ranking_scope_errors(swapped, facts, facts)[0]

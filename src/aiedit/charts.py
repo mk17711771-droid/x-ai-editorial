@@ -313,7 +313,8 @@ def hl_ranking_chart(facts: list[dict]) -> bytes:
     vals = [float(f["raw"]["change_pct"]) for f in facts]
     fig = plt.figure(figsize=(16, 9), facecolor=BG)
     fig.text(0.04, 0.9, "週末の先物ランキング  ・  24時間の値動き", color=TEXT, fontsize=30, fontweight="bold")
-    fig.text(0.04, 0.852, "Hyperliquid ・ HIP-3 株式先物（米国市場が閉まっていても24時間取引）", color=MUTED, fontsize=16)
+    # 並べた銘柄だけの順位（HIP-3 全体の順位ではない。12/27 17:27 の反省）
+    fig.text(0.04, 0.852, "Hyperliquid ・ HIP-3 株式先物から並べた銘柄（米国市場が閉まっていても24時間取引）", color=MUTED, fontsize=16)
     ax = fig.add_axes([0.3, 0.14, 0.62, 0.64], facecolor=BG)
     ax.set_axisbelow(True)  # 目盛りの線を棒の下に
     ys = list(range(len(vals)))[::-1]  # 1位を一番上に

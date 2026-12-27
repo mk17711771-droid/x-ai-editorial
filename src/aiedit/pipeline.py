@@ -1116,7 +1116,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = (errors or checks.prev_top_errors(tmpl, usable) or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
+        errors = (errors or checks.prev_top_errors(tmpl, usable) or checks.ranking_scope_errors(tmpl, usable, facts_by_id) or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
                   or crowd_side_errors(slot, topic_key, text, fmt) or checks.close_before_news_errors(text, usable)
                   or checks.check_text(text, topic_key, fmt))
         if errors:

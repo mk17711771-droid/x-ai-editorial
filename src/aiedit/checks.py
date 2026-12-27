@@ -310,6 +310,39 @@ def add_oi_change(template: str, facts: dict) -> str:
     return _OI_GROWTH.sub(sub, template)
 
 
+RANKING_SCOPE = re.compile(r"(よく知られた|主要|代表的な|一番通じる|おなじみ|有名な|大型)[^。\n]{0,12}(銘柄|名前|株)|[0-9０-９一二三四五六七八九十]+銘柄")
+
+
+def ranking_scope_errors(template: str, facts: dict, all_facts: dict) -> list[str]:
+    """🥇🥈🥉 のランキングは、並べた順が騰落率の順で、材料の中にもっと動いた HIP-3 の銘柄があるなら範囲（「よく知られた4銘柄の中で」）を書く。
+    12/27 17:27【週末の先物ランキング】🥇エヌビディア +0.72%: 材料には韓国株3倍の KORU（もっと上昇）があったのに、範囲を書かずに
+    1位としたので、HIP-3 全体の順位に読めた（図の副題も「HIP-3 株式先物」）。"""
+    rows = []
+    for line in template.split("\n"):
+        if not line.strip().startswith(("🥇", "🥈", "🥉")):
+            continue
+        m = re.search(r"\{\{\s*(f\d+)\.change_pct\s*\}\}", line)
+        val = ((facts.get(m.group(1)) or {}).get("raw") or {}).get("change_pct") if m else None
+        if isinstance(val, (int, float)):
+            rows.append((m.group(1), float(val)))
+    if len(rows) < 3:
+        return []
+    vals = [v for _, v in rows]
+    falling = vals[0] < 0 and vals == sorted(vals)
+    if vals != sorted(vals, reverse=True) and not falling:
+        return ["🥇🥈🥉 の並びが24時間の騰落率の順になっていない。大きい順に並べる"]
+    listed = {str(((facts.get(fid) or {}).get("fields") or {}).get("coin", "")).upper() for fid, _ in rows}
+    beyond = sorted({str((f.get("fields") or {}).get("coin", "")).upper() for f in all_facts.values()
+                     if f.get("kind") == "hl" and len(str(f.get("key", "")).split(":")) == 4
+                     and isinstance((f.get("raw") or {}).get("change_pct"), (int, float))
+                     and str((f.get("fields") or {}).get("coin", "")).upper() not in listed
+                     and ((f["raw"]["change_pct"] < vals[0]) if falling else (f["raw"]["change_pct"] > vals[0]))})
+    head = "\n".join(PLACEHOLDER.sub("", template).split("\n")[:3])
+    if beyond and not RANKING_SCOPE.search(head):
+        return [f"材料には🥇より動いた株式先物（{'・'.join(beyond[:3])}）がある。1行目で範囲（「よく知られた4銘柄の中で」など）を書くか、その銘柄を並べる"]
+    return []
+
+
 PREV_TOP_FIELDS = {"24時間の騰落率": "change_pct", "資金調達率（年率）": "funding_annual", "建玉の24時間変化": "oi_change_pct"}
 
 
