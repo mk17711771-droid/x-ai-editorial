@@ -1,0 +1,119 @@
+{
+  "id": "20261227-1000s-3",
+  "slot_key": "20261227-1000s",
+  "slot_theme": "10:17 日曜の朝の定番『あの数字のその後』（12/27〜試み・判定 1/11）: 材料に category: prev_top（先週いちばん読まれた投稿の数字。今の値ではない）があれば、1行目は「{{fN.date}}にいちばん読まれた（一番通じる名前）の{{fN.label}}{{fN.value}}、その後どうなった？」の形にし、2行目以降で同じ銘柄の先物の今の数字（同じ項目の今の値と、24時間の騰落率など1〜2個）を差し込みで並べ、何が変わって何が変わらないかを一言で書く。昔の値は必ず日付つきで書き、今の値と取り違えない。この先の値動きの予想・売買の勧めは書かない。prev_top がなければ次のとおり。日曜の朝: 週末のHIP-3で一番通じる名前（SOXL・ナスダック100・S&P500）の極端な数字1つ（資金調達率の偏り・建玉の24時間変化）を1行目で言い切る。米国株の終値・1週間の騰落率は使わない（前日の週の振り返りで使った）。週末の投稿は 一番通じる名前×極端な数字 141.5・ほか 81〜114",
+  "status": "superseded",
+  "created_at": "2026-12-27T01:48:17.860502+00:00",
+  "text": "イーサリアム（$ETH）の資金調達率は年率-4.0%。\n\nBTCが年率+11.0%を保つ中で、ETHだけショート（下がると見る人）側にコストを払う偏りが出てるな。\n建玉は約10.4億ドルで24時間変化は-0.2%。価格が-0.69%と動かない週末のねじれは面白い。",
+  "template": "イーサリアム（${{f3.symbol}}）の資金調達率は年率{{f3.funding_annual}}。\n\n${{f2.symbol}}が年率{{f2.funding_annual}}を保つ中で、ETHだけショート（下がると見る人）側にコストを払う偏りが出てるな。\n建玉は{{f3.oi}}で24時間変化は{{f3.oi_change_pct}}。価格が{{f3.change_pct}}と動かない週末のねじれは面白い。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:ETH:volume_top",
+  "angle": "暗号資産全体の出来高上位であるイーサリアム（$ETH）先物にて、出来高約2.77億ドルの中で資金調達率が年率-4.0%まで低下し、BTCと対照的なショート偏向が起きている異変を解説する。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 87,
+  "fact_ids": [
+    "f3",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "hl:ETH:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: ETH（無期限先物） 24時間騰落率-0.69%, 価格1580.07, 建玉1038962124USD, 24時間出来高277085398USD, 資金調達率(年率)-4.0%",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,580",
+        "change_pct": "-0.69%",
+        "oi": "約10.4億ドル",
+        "volume": "約2.8億ドル",
+        "funding_annual": "-4.0%",
+        "asof": "日本時間12/27(日) 10:43時点",
+        "asof_short": "10:43時点",
+        "oi_change_pct": "-0.2%"
+      },
+      "raw": {
+        "mark": 1580.07,
+        "change_pct": -0.693,
+        "oi_usd": 1038962124,
+        "vol_usd": 277085398,
+        "funding_annual_pct": -3.99,
+        "oi_change_pct": -0.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "ETH",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-27T01:43:27.267195+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-1.42%, 価格49275.0, 建玉2521965128USD, 24時間出来高1643003515USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$49,275",
+        "change_pct": "-1.42%",
+        "oi": "約25.2億ドル",
+        "volume": "約16.4億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/27(日) 10:43時点",
+        "asof_short": "10:43時点",
+        "oi_change_pct": "+2.8%"
+      },
+      "raw": {
+        "mark": 49275.0,
+        "change_pct": -1.416,
+        "oi_usd": 2521965128,
+        "vol_usd": 1643003515,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 2.77
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-27T01:43:27.267130+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview"
+}
