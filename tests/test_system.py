@@ -5376,3 +5376,10 @@ def test_funding_flat_claim_in_next_sentence():
     assert checks.funding_direction_errors(t, facts, {"SOXL": 13.45})
     assert not checks.funding_direction_errors(t, facts, {"SOXL": -28.0})
     assert not checks.funding_direction_errors("資金調達率は年率{{f14.funding_annual}}とマイナス。週明けが気になる。", facts, {"SOXL": 13.45})
+
+
+def test_btc_eth_sum_not_called_major_crypto_sum():
+    """12/27 20:35「HIP-3全体の建玉…が主要暗号資産の合計を上回っている」: 材料はビットコインとイーサリアムの2つの合計（btc_eth_oi）だけ。"""
+    assert checks.fix_names("HIP-3全体の建玉が主要暗号資産の合計を上回っている") == "HIP-3全体の建玉がビットコインとイーサリアムの合計を上回っている"
+    assert checks.fix_names("B 建玉が主要暗号資産を上回っている規模") == "B 建玉がビットコインとイーサリアムの合計を上回っている規模"
+    assert checks.fix_names("主要な暗号資産から抜けた") == "主要な暗号資産から抜けた"
