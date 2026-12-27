@@ -5383,3 +5383,15 @@ def test_btc_eth_sum_not_called_major_crypto_sum():
     assert checks.fix_names("HIP-3全体の建玉が主要暗号資産の合計を上回っている") == "HIP-3全体の建玉がビットコインとイーサリアムの合計を上回っている"
     assert checks.fix_names("B 建玉が主要暗号資産を上回っている規模") == "B 建玉がビットコインとイーサリアムの合計を上回っている規模"
     assert checks.fix_names("主要な暗号資産から抜けた") == "主要な暗号資産から抜けた"
+
+
+def test_night_report_uses_latest_follower_snapshot(isolated):
+    """12/27 21時の日報が朝の記録 1237人（前日比+0）を載せ、21時の集計の 1239人を載せなかった。"""
+    from datetime import datetime, timezone
+    from aiedit import departments
+    store.append_jsonl("followers.jsonl", {"date": "2026-12-26", "followers": 1237})
+    store.append_jsonl("followers.jsonl", {"date": "2026-12-27", "followers": 1237})
+    store.append_jsonl("numbers/snapshots.jsonl", {"day": "2026-12-27", "slot": 21, "at": "2026-12-27T12:36:00+00:00",
+                                                   "x": {"followers": 1239}})
+    msg = departments.compose_report(datetime(2026, 12, 27, 12, 40, tzinfo=timezone.utc), rec={"departments": []})[0]
+    assert "フォロワー 1239人（21時の集計・前日比+2・けさの記録 1237人から+2）" in msg

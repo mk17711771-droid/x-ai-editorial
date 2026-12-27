@@ -751,7 +751,16 @@ def compose_report(now: datetime | None = None, rec: dict | None = None) -> list
     lines.append(f"昨日 {t1}表示（{c1}件中{n1}件が確定・最高{m1}）／一昨日 {t0}表示（{c0}件中{n0}件・最高{m0}）※24時間後の数字")
     fl = store.read_jsonl("followers.jsonl")
     if len(fl) >= 2 and fl[-1].get("followers") is not None and fl[-2].get("followers") is not None:
-        lines.append(f"フォロワー {fl[-1]['followers']}人（前日比{fl[-1]['followers'] - fl[-2]['followers']:+d}）")
+        cur, prev = fl[-1]["followers"], fl[-2]["followers"]
+        line = f"フォロワー {cur}人（前日比{cur - prev:+d}）"
+        # 朝の記録（followers.jsonl）より新しい今日の定時集計があれば、その数を出す
+        # （12/27 21時の日報が朝の 1237人・前日比+0 のままで、21時の集計の 1239人＝+2 を載せなかった）
+        xs = next((r for r in reversed(store.read_jsonl("numbers/snapshots.jsonl"))
+                   if r.get("day") == today and (r.get("x") or {}).get("followers") is not None), None)
+        if xs and fl[-1].get("date") == today and xs["x"]["followers"] != cur:
+            live = xs["x"]["followers"]
+            line = f"フォロワー {live}人（{xs.get('slot')}時の集計・前日比{live - prev:+d}・けさの記録 {cur}人から{live - cur:+d}）"
+        lines.append(line)
     p = targets_progress(now)
     if p:
         lines.append(f"目標（{p['period']}）: 表示の平均 {_avg_text(p)}/{p['target_impressions']}・フォロワー {p['followers']}/{p['target_followers']}")
