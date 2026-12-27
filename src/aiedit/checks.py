@@ -288,14 +288,16 @@ def add_ja_names(text: str) -> str:
     for ln in read_list("ticker_ja.txt"):
         tk, _, ja = ln.partition("\t")
         tk, ja = tk.strip(), ja.strip()
-        if not tk or not ja or ja in text:
+        # 「アンソロピック（上場前）」の括弧の前の名前がすでに本文にあれば足さない（12/27 7:29「アンソロピック（上場前）（ANT）」）
+        if not tk or not ja or ja in text or ja.split("（")[0] in text:
             continue
         for m in re.finditer(rf"(?<![A-Za-z0-9:$])\$?{re.escape(tk)}(?![A-Za-z0-9])", text):
             before = text[:m.start()]
             # 速報の見出し（「」の中）は書き換えない。括弧の中のティッカーは、すでに名前の言い換えなのでそのまま
             if before.count("「") > before.count("」") or before[-1:] in ("（", "("):
                 continue
-            text = before + f"{ja}（{m.group(0)}）" + text[m.end():]
+            # 名前に括弧があるときは1つにまとめる（「アンソロピック（上場前・$ANT）」）
+            text = before + (f"{ja[:-1]}・{m.group(0)}）" if ja.endswith("）") else f"{ja}（{m.group(0)}）") + text[m.end():]
             break
     return text
 

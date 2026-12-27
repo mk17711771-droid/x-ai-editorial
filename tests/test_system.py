@@ -5270,3 +5270,12 @@ def test_explainer_term_follows_slot_date_and_baseline_eagerness():
     t = "資金調達率も年率{{f1.funding_annual}}と、ロング（上がると見る人）がコストを払ってでも持ち越そうとする意欲が見て取れる。"
     assert checks.funding_baseline_misread(t, facts)
     assert "ポジション" in checks.fix_names("まだ決済されずに市場に残っている注文の総額のこと")
+
+
+def test_ja_name_not_doubled_when_base_name_present():
+    """12/27 7:29 本文に「アンソロピック（$ANT）」があるのに、あとの「$ANTの建玉」に「アンソロピック（上場前）」を足して「アンソロピック（上場前）（ANT）」になった。"""
+    from aiedit import checks
+    t = "AI大手のアンソロピック（$ANT）先物は$156.96。\n\nその裏で$ANTの建玉が約7.1億ドル。"
+    assert checks.add_ja_names(t) == t
+    assert checks.add_ja_names("$ANTの建玉が約7.1億ドル。").startswith("アンソロピック（上場前・$ANT）")
+    assert checks.add_ja_names("$SKHXの先物").startswith("SKハイニックス（$SKHX）")
