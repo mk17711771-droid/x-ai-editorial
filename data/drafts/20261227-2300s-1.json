@@ -1,0 +1,167 @@
+{
+  "id": "20261227-2300s-1",
+  "slot_key": "20261227-2300s",
+  "slot_theme": "23:13 日曜の夜の定番『週明けに見る3つの数字』（長文。12/27〜試み・判定 1/10）: 1行目は【週明けに見る3つの数字】の見出しだけ。続けて ①②③ の3行で、HIP-3株式先物の一番通じる名前（SOXL・S&P500・ナスダック100・エヌビディアなど。①が一番通じる名前）を1行に1銘柄、材料の数字1つ（24時間の騰落率・建玉の変化・資金調達率のどれか）と、なぜ週明けに見るのかを一言で書く。そのあと【ひとこと】で、休み明けの米国市場の前に何に注目しているかを「個人的には〜」の1文で書く。週明けの値動きの予想・売買の勧めは書かない。金曜終値と先物の今の価格を比べるときは「金曜終値」と時点を書く",
+  "status": "posted",
+  "created_at": "2026-12-27T14:38:01.540999+00:00",
+  "text": "【週明けに見る3つの数字】\n\n①SOXL（半導体ブル3倍ETF）の先物：資金調達率は年率+135.1%、建玉は約3,961万ドル。半導体セクターの週末の需給バランスを見る上で、買い手がどの程度コストを負担してポジションを保持しているかを確認するために週明け前に見ておきたい。\n\n②ナスダック100（$XYZ100）の先物：24時間騰落率は+0.19%、24時間出来高は約1,929万ドル。市場全体の基調を測る指標として、週明けの取引開始直後の流動性の変化を比較する基準になる。\n\n③コインベース（COIN）の先物：資金調達率は年率+52.9%、24時間騰落率は+1.01%。暗号資産関連株における週末の先回り買いの偏りを示す数字であり、週明けの現物開場でのボラティリティを予測する材料になる。\n\n【ひとこと】\n週末の間に株式先物（HIP-3）で発生したこうした手数料の偏りは、現物市場が閉まっている時間帯のオンチェーン参加者の心理を正確に反映している。個人的には、これら主要セクターの歪みの違いが週明けの米国市場の初動にどう影響するのかが非常に気になっている。",
+  "template": "【週明けに見る3つの数字】\n\n①SOXL（半導体ブル3倍ETF）の先物：資金調達率は年率{{f6.funding_annual}}、建玉は{{f6.oi}}。半導体セクターの週末の需給バランスを見る上で、買い手がどの程度コストを負担してポジションを保持しているかを確認するために週明け前に見ておきたい。\n\n②ナスダック100（${{f13.coin}}）の先物：24時間騰落率は{{f13.change_pct}}、24時間出来高は{{f13.volume}}。市場全体の基調を測る指標として、週明けの取引開始直後の流動性の変化を比較する基準になる。\n\n③コインベース（$COIN）の先物：資金調達率は年率{{f9.funding_annual}}、24時間騰落率は{{f9.change_pct}}。暗号資産関連株における週末の先回り買いの偏りを示す数字であり、週明けの現物開場でのボラティリティを予測する材料になる。\n\n【ひとこと】\n週末の間に{{f6.market}}で発生したこうした手数料の偏りは、現物市場が閉まっている時間帯のオンチェーン参加者の心理を正確に反映している。個人的には、これら主要セクターの歪みの違いが週明けの米国市場の初動にどう影響するのかが非常に気になっている。",
+  "style": "構造解説型",
+  "format": "long",
+  "topic_key": "hl:xyz:SOXL:funding_extreme",
+  "angle": "①SOXL（資金調達率 年率+135.1%）、②ナスダック100（24時間騰落率+0.19%）、③コインベース（資金調達率 年率+52.9%）を並べ、半導体・ハイテク指数・暗号資産関連株それぞれの週末の需給の歪みを対比する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 18,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f6",
+    "f9",
+    "f13"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SOXL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: SOXL（HIP-3株式等先物） 24時間騰落率+1.55%, 価格38.581, 建玉39606225USD, 24時間出来高6435562USD, 資金調達率(年率)+135.1%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$38.58",
+        "change_pct": "+1.55%",
+        "oi": "約3,961万ドル",
+        "volume": "約644万ドル",
+        "funding_annual": "+135.1%",
+        "asof": "日本時間12/27(日) 23:33時点",
+        "asof_short": "23:33時点",
+        "oi_change_pct": "+2.9%"
+      },
+      "raw": {
+        "mark": 38.581,
+        "change_pct": 1.55,
+        "oi_usd": 39606225,
+        "vol_usd": 6435562,
+        "funding_annual_pct": 135.12,
+        "oi_change_pct": 2.86
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-27T14:33:25.052683+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:COIN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: COIN（HIP-3株式等先物） 24時間騰落率+1.01%, 価格99.598, 建玉25597527USD, 24時間出来高5016681USD, 資金調達率(年率)+52.9%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$99.60",
+        "change_pct": "+1.01%",
+        "oi": "約2,560万ドル",
+        "volume": "約502万ドル",
+        "funding_annual": "+52.9%",
+        "asof": "日本時間12/27(日) 23:33時点",
+        "asof_short": "23:33時点",
+        "oi_change_pct": "+4.8%"
+      },
+      "raw": {
+        "mark": 99.598,
+        "change_pct": 1.012,
+        "oi_usd": 25597527,
+        "vol_usd": 5016681,
+        "funding_annual_pct": 52.86,
+        "oi_change_pct": 4.81
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-27T14:33:25.052749+00:00",
+      "confidence": "confirmed",
+      "id": "f9"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率+0.19%, 価格27917.0, 建玉730365911USD, 24時間出来高19286159USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,917",
+        "change_pct": "+0.19%",
+        "oi": "約7.3億ドル",
+        "volume": "約1,929万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/27(日) 23:33時点",
+        "asof_short": "23:33時点",
+        "oi_change_pct": "+1.2%"
+      },
+      "raw": {
+        "mark": 27917.0,
+        "change_pct": 0.194,
+        "oi_usd": 730365911,
+        "vol_usd": 19286159,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": 1.24
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-27T14:33:25.052850+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2137196317860647182",
+  "posted_at": "2026-12-27T14:38:04.266587+00:00"
+}
