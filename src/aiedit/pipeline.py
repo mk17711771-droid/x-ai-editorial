@@ -1349,7 +1349,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}
 
-    all_cands = run_editor(slot, facts)
+    # 12/29〜試み（判定 1/11）: 平日18時台の定番『夕方の数字』は、材料の数字だけで作る（編集長・執筆AIを呼ばない）
+    all_cands = [] if slot.get("card") else run_editor(slot, facts)
     cands = [c for c in all_cands if c["total"] >= cfg["scoring"]["auto_post_min"]]
     log.info("80点以上の候補 %d 件", len(cands))
     store.write_json(f"editor/{key}.json", all_cands)
@@ -1457,11 +1458,13 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                                                      f"（{target['id']}）を主役にした候補だけを出す。fact_ids の最初に {target['id']} を入れる"))
                 picked = news_cands([c for c in again if c["total"] >= cfg["scoring"]["auto_post_min"] - 10])
         cands = picked
+    if slot.get("card"):
+        cands = []
     drafts = []
     tried_syms: set[str] = set()
     for _round in range(2):
         if _round == 1:
-            if drafts or slot["id"] in ("news", "newslong"):
+            if drafts or slot["id"] in ("news", "newslong") or slot.get("card"):
                 break
             # 1巡目の候補が全部だめだったら、主役を変えて編集をやり直す（11/14 10時 候補3件のうち2件が直近の銘柄、
             # 残り1件はSOXLとSOXXの比較で2回とも破棄され、週末の長文の枠を落とした）
@@ -1538,6 +1541,8 @@ CARD_NAMES = (("SP500", "S&P500の先物"), ("XYZ100", "ナスダック100の先
 
 
 def _card_title(slot: dict) -> str:
+    if slot.get("card_title"):
+        return str(slot["card_title"])
     sid = str(slot.get("id", ""))
     if sid.startswith("0730"):
         return "【けさの数字】"

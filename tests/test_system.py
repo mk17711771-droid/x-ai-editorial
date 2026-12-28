@@ -5661,3 +5661,33 @@ def test_after_us_open_not_written_as_before_open(monkeypatch):
     assert "取引時間中" not in pipeline.us_market_note(datetime(2026, 12, 28, 13, 50, tzinfo=timezone.utc))
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 28, 13, 50, tzinfo=timezone.utc))
     assert not any(msg in e for e in checks.check_text("現物が開く直前の22:50時点で建玉が減った。", "hl:x", "short"))
+
+
+def test_weekday_evening_card_slot_does_not_call_ai(wired, isolated, monkeypatch):
+    """12/29 3時〜試み: 平日18時台の『夕方の数字』は材料の数字だけで作る。編集長・執筆AIを呼ばない。"""
+    def boom(*a, **k):
+        raise AssertionError("AIを呼んだ")
+    monkeypatch.setattr(pipeline, "run_editor", boom)
+    monkeypatch.setattr(pipeline, "run_writer", boom)
+    made = []
+
+    def card(slot, key, seq, facts_by_id):
+        made.append(slot["id"])
+        d = {"id": f"{key}-{seq}", "slot_key": key, "slot_theme": slot["theme"], "status": "pending", "text": "【夕方の数字】x",
+             "template": "x", "style": "数字の並び", "format": "long", "topic_key": f"card:{slot['id']}", "facts": [], "fact_ids": [],
+             "sources": [], "needs_human": False, "total": 0,
+             "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0)}
+        store.save_draft(d)
+        return d
+    monkeypatch.setattr(pipeline, "numbers_card_draft", card)
+    drafts = pipeline.generate("1830", force=True)
+    assert made == ["1830"] and drafts[0]["style"] == "数字の並び"
+    assert pipeline._card_title(pipeline.pick_slot("1830")) == "【夕方の数字】"
+
+
+def test_worker_has_weekday_evening_window():
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    block = src.split("const POST_WINDOWS")[1].split("];")[0]
+    assert "start: 9 * 60 + 5, len: 50, weekday: true" in block
+    assert "if (w.weekday && (dow === 0 || dow === 6)) return false;" in src
