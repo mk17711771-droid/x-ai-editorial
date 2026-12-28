@@ -971,6 +971,12 @@ def us_market_note(now: datetime | None = None) -> str:
         why = US_HOLIDAY_NAMES.get(f"{last:%m-%d}") or "週末"
         out += (f"\n\n# 前夜の米国市場\n前夜（ニューヨークの{last:%-m/%-d}）は{why}で米国市場は休み（取引はなかった）。"
                 "「前夜の米国株市場は〜」とは書かない。前の取引日の終値と書くか、Hyperliquidで取引が続いている先物の数字で書く")
+    # 23時の枠の出し直しなどで、米国株の取引がもう始まっているとき（12/29 00:30「現物が開く直前」と書いた。開場は23:30）
+    from zoneinfo import ZoneInfo
+    ny = (now or now_utc()).astimezone(ZoneInfo("America/New_York"))
+    if not checks._us_closed(ny.date()) and (9, 30) <= (ny.hour, ny.minute) and ny.hour < 16:
+        out += ("\n\n# いまの米国市場\n米国株はいま取引時間中（ニューヨークの9:30に開場済み）。"
+                "「開場を前に・開く直前・寄り付きを控えて」とは書かず、取引が始まったあとの数字として書く")
     return out
 
 

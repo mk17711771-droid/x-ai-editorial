@@ -5647,3 +5647,17 @@ def test_generate_falls_back_to_numbers_card_when_all_drafts_fail(wired, isolate
     monkeypatch.setattr(pipeline, "numbers_card_draft", card)
     drafts = pipeline.generate()
     assert seen and drafts and drafts[0]["style"] == "数字の並び"
+
+
+def test_after_us_open_not_written_as_before_open(monkeypatch):
+    """12/29 00:30 23時の枠の出し直し「現物が開く直前の00:26時点で」「寄り付きの波乱を予感させる」（開場の56分後）。"""
+    from datetime import datetime, timezone
+    from aiedit import checks, common
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 28, 15, 30, tzinfo=timezone.utc))
+    msg = "すでに開いている"
+    for t in ("現物が開く直前の00:26時点でこれだけポジションが抜けた。", "この投げは、寄り付きの波乱を予感させるな。"):
+        assert any(msg in e for e in checks.check_text(t, "hl:x", "short")), t
+    assert "取引時間中" in pipeline.us_market_note(datetime(2026, 12, 28, 15, 30, tzinfo=timezone.utc))
+    assert "取引時間中" not in pipeline.us_market_note(datetime(2026, 12, 28, 13, 50, tzinfo=timezone.utc))
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 28, 13, 50, tzinfo=timezone.utc))
+    assert not any(msg in e for e in checks.check_text("現物が開く直前の22:50時点で建玉が減った。", "hl:x", "short"))
