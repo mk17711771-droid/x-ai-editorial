@@ -847,11 +847,24 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             break
     # 資金調達率の値は「資金調達率」と書く。「SOXL先物は年率+21.3%と高い」だと値動きの利回りに読める
     # （12/13 10:31。12月の126件のうち、名前のない「先物は年率◯%」が6件）。コスト・手数料として書くときは通す
+    # 12/28 夜の長文: 同じ銘柄の資金調達率を前の文で書いたあとの「A 年率◯%というショートの過熱を重く見る」や、
+    # 前の文で資金調達率を説明した直後の「対照的に◯は年率◯%。」まで破棄し、2回の実行で22案が落ちて20:47の枠が出なかった。
+    # → 同じ銘柄の資金調達率をこの投稿ですでに書いた値と、同じ段落の直前の文が資金調達率の文の値は通す
+    label = r"資金調達率|調達率|金利|FR|ファンディング|コスト|手数料|負担|払"
+    labeled: set[str] = set()
+    prev_labeled = False
     for sen in re.split(r"(?<=[。\n])", template):
-        if re.search(r"\{\{\s*f\d+\.funding_annual\s*\}\}", sen) and \
-                not re.search(r"資金調達率|調達率|金利|FR|ファンディング|コスト|手数料|負担|払", PLACEHOLDER.sub("◯", sen)):
+        if not sen.strip():
+            prev_labeled = False  # 空行で段落が変わる
+            continue
+        ids = set(re.findall(r"\{\{\s*(f\d+)\.funding_annual\s*\}\}", sen))
+        has_label = bool(re.search(label, PLACEHOLDER.sub("◯", sen)))
+        if ids and not has_label and not ids <= labeled and not prev_labeled:
             errors.append("資金調達率の値を「資金調達率」と書かずに置いている（「先物は年率◯%」は値動きに読める）。「資金調達率は年率◯%」と書く")
             break
+        if ids and has_label:
+            labeled |= ids
+        prev_labeled = has_label
     # 市場の見方（強気・警戒感・期待）が「広がっている・高まっている」は、報道の材料（速報の見出し）があるときだけ
     # （12/21 21:18 夜の長文「メモリセクターへの強気な見方が広がる中で」: 見方の材料はなく、数字は SKHX の先物だけ。
     #  12/14 22:40「市場全体の警戒感が高まっている」も SOXX・ARM の下げだけ）

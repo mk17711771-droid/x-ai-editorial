@@ -5542,3 +5542,18 @@ def test_note_footer_says_what_x_followers_get():
     from aiedit import note_article
     assert "毎日 朝・昼・夜に更新" in note_article.FOOTER and "https://x.com/satoshikun_666" in note_article.FOOTER
     assert "売買を勧めるものではありません" in note_article.FOOTER
+
+
+def test_funding_value_after_it_was_named_is_allowed():
+    """12/28 20:47 の長文が「資金調達率」と書かずに置いた、の判定で22案破棄されて出なかった。同じ銘柄の資金調達率を前に書いた値、
+    同じ段落の直前の文が資金調達率の文の値は通す。最初に名前なしで置く「先物は年率◯%」はこれまでどおり止める。"""
+    from aiedit import checks
+    facts = {"f7": {"kind": "hl", "fields": {"coin": "xyz:SP500", "funding_annual": "-29.1%"}},
+             "f9": {"kind": "hl", "fields": {"coin": "xyz:KORU", "funding_annual": "-412.0%"}}}
+    msg = "資金調達率の値を「資金調達率」と書かずに"
+    ok = "・KORU先物の資金調達率：年率{{f9.funding_annual}}\n\nA 年率{{f9.funding_annual}}というショートの過熱を重く見る"
+    assert not any(msg in e for e in checks.check_template(ok, facts))
+    ok2 = "S&P500先物の資金調達率は年率{{f7.funding_annual}}と、まだ落ち着いている。対照的にKORUは年率{{f9.funding_annual}}。"
+    assert not any(msg in e for e in checks.check_template(ok2, facts))
+    bad = "S&P500先物は落ち着いている。\n\nKORU先物は年率{{f9.funding_annual}}と高い。"
+    assert any(msg in e for e in checks.check_template(bad, facts))
