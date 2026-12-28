@@ -5486,3 +5486,19 @@ def test_other_symbol_name_right_before_value_rejected():
           "STRCとHOODの建玉の急増（{{f18.oi_change_pct}}と{{f20.oi_change_pct}}）"]
     for t in ok:
         assert checks.wrong_name_for_value_errors(t, facts) == [], t
+
+
+def test_chart_footer_shows_daily_routine():
+    """12/28 14時〜試み: 図の左下に、毎日何を出しているか（フォローする理由）を添える。出典の長い図には入れない。"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from datetime import datetime, timezone
+    from aiedit import charts
+    fig = plt.figure(figsize=(16, 9))
+    charts._footer(fig, "Hyperliquid", datetime(2026, 12, 28, 5, 0, tzinfo=timezone.utc))
+    assert any(t.get_text() == charts.FOOTER_TAGLINE for t in fig.texts)
+    fig2 = plt.figure(figsize=(16, 9))
+    charts._footer(fig2, "Hyperliquid公開ランキング・ポジション（個人は特定していません）", datetime(2026, 12, 28, 5, 0, tzinfo=timezone.utc))
+    assert not any(t.get_text() == charts.FOOTER_TAGLINE for t in fig2.texts)
+    plt.close("all")

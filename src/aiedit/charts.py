@@ -56,9 +56,16 @@ def _price(x: float) -> str:
     return f"${x:.6g}"
 
 
+# 12/28 14時〜試み（判定 1/11）: 図の左下に、このアカウントが毎日何を出しているか（フォローする理由）を一言添える。
+# 7日のプロフィールのクリック率 0.09%（6週間の基準 0.21%）。投稿の文はどの枠も試し中なので、全部の投稿に付く図で試す
+FOOTER_TAGLINE = "毎日 朝・昼・夜に、米国株と株式先物の数字"
+
+
 def _footer(fig, source: str, asof: datetime) -> None:
     handle = settings()["account"]["handle"]
     fig.text(0.04, 0.035, f"@{handle}", color=TEXT, fontsize=15, fontweight="bold")
+    if FOOTER_TAGLINE and len(source) <= 20:  # 出典の長い図（上位トレーダーの集計）は右下の文字と重なるので入れない
+        fig.text(0.19, 0.035, FOOTER_TAGLINE, color=MUTED, fontsize=12)
     d = asof.astimezone(JST)
     fig.text(0.96, 0.035, f"データ: {source}  ・  {d:%Y/%m/%d}({WEEKDAYS_JA[d.weekday()]}) {d:%H:%M} 日本時間",
              color=MUTED, fontsize=12, ha="right")
