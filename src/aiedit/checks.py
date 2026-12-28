@@ -1642,6 +1642,60 @@ NAME_ALIASES = {"SP500": ["S&P", "SP500"], "SPY": ["S&P", "SPY"], "XYZ100": ["�
 NON_VALUE_FIELDS = {"symbol", "coin", "asof", "asof_short", "name", "headline", "source"}
 
 
+SAME_INDEX = [{"XYZ100", "QQQ", "TQQQ", "SQQQ", "NDX"}, {"SP500", "SPY", "UPRO", "SPXL", "SPXU"}, {"SOXX", "SOXL", "SOXS"}]
+GENERIC_NAMES = {"半導体", "S&P", "ナスダック"}
+
+
+def wrong_name_for_value_errors(template: str, facts: dict, gap: int = 30) -> list[str]:
+    """数字の直前（同じ文の30字以内）に、別の銘柄の名前を主語として書かない
+    （12/28 12:15「ナスダック100の先物は、なぜ資金調達率が年率{{f6.funding_annual}}」: f6 はサムスン電子（SMSN）の -959.6%。削除）。
+    間に別の数字・その数字の銘柄の名前・比べる言葉（より・比べ・一方・中で・決算 など）があるときは対象外。"""
+    def sym_of(fid: str) -> str:
+        fl = (facts.get(fid) or {}).get("fields") or {}
+        return str(fl.get("coin") or fl.get("symbol") or "").split(":")[-1].upper()
+    names: dict[str, set] = {}
+    for sym, al in NAME_ALIASES.items():
+        for a in al:
+            if a not in GENERIC_NAMES:
+                names.setdefault(a.upper(), set()).add(sym)
+    for ln in read_list("ticker_ja.txt"):
+        parts = ln.split("\t")
+        if len(parts) >= 2 and parts[1].strip():
+            names.setdefault(parts[1].strip().upper(), set()).add(parts[0].strip().upper())
+            names.setdefault(parts[0].strip().upper(), set()).add(parts[0].strip().upper())
+
+    def related(sym: str, syms: set) -> bool:
+        if sym in syms or any(LEVERAGED.get(sym) == x or LEVERAGED.get(x) == sym for x in syms):
+            return True
+        return any(sym in g and syms & g for g in SAME_INDEX)
+    for sent in re.split(r"[。\n？?！!]", template):
+        for m in PLACEHOLDER.finditer(sent):
+            fid, field = m.group(1), m.group(2)
+            sym = sym_of(fid)
+            if not re.search(r"change|price|funding|oi|volume|close", field) or not sym or \
+                    (facts.get(fid) or {}).get("kind") not in ("hl", "stock"):
+                continue
+            before = PLACEHOLDER.sub(lambda x: sym_of(x.group(1)) if x.group(2) in ("symbol", "coin") else "◯",
+                                     sent[:m.start()]).upper()[-gap:]
+            spans = []
+            for n, syms in names.items():
+                pat = re.escape(n) if not re.fullmatch(r"[A-Z0-9&]+", n) else rf"(?<![A-Z0-9]){re.escape(n)}(?![A-Z0-9])"
+                spans += [(mm.start(), mm.end(), n, syms) for mm in re.finditer(pat, before)]
+            if not spans:
+                continue
+            last = max(spans, key=lambda x: x[1])
+            syms = set().union(*[x[3] for x in spans if x[0] < last[1] and x[1] > last[0]])  # 重なる名前（ナスダック／ナスダック100）はまとめる
+            between = before[last[1]:]
+            own = [n for n, ss in names.items() if sym in ss] + [sym]
+            # 「STRCとHOODの建玉（{{STRC}}と{{HOOD}}）」のように、数字の銘柄の名前も前にあれば並べた書き方なので通す
+            if related(sym, syms) or "◯" in between or any(re.search(rf"(?<![A-Z0-9]){re.escape(n)}(?![A-Z0-9])", before) for n in own) or \
+                    re.search(r"決算|発表|ニュース|報道|比べ|より|に対し|に続|と同じ|上回|下回|並ん|一方|対して|追随|連動|つられ|中で|など", between):
+                continue
+            return [f"{last[2]}の名前のすぐ後に、別の銘柄（{sym}）の数字を置いている（{last[2]}の数字に読める）。"
+                    f"数字の前には、その数字の銘柄（{sym}）の名前を書く"]
+    return []
+
+
 def unnamed_other_symbol_errors(template: str, facts: dict) -> list[str]:
     """主役ではない銘柄の数字を、その銘柄の名前を書かずに文の中で使っている
     （12/25 12:31「株式先物市場（HIP-3）において資金調達率が年率{{f37}}」: f37 は ANT（アンソロピックの上場前の先物）なのに名前を伏せ、

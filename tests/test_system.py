@@ -5471,3 +5471,18 @@ def test_stale_or_regular_slot_cannot_say_breaking(monkeypatch):
     assert pipeline.stale_breaking_errors({"id": "news"}, t, "news:y", now) == []
     assert pipeline.stale_breaking_errors({"id": "1000"}, t, "news:y", now)  # 通常の枠では書かない
     assert pipeline.stale_breaking_errors({"id": "1000"}, "速報で伝えた件のその後。", "hl:x", now) == []
+
+
+def test_other_symbol_name_right_before_value_rejected():
+    """12/28 12:15「ナスダック100の先物は、なぜ資金調達率が年率{{f6.funding_annual}}」: f6 はサムスン電子（SMSN）の -959.6%。"""
+    facts = {"f6": {"kind": "hl", "fields": {"symbol": "SMSN"}}, "f3": {"kind": "hl", "fields": {"symbol": "XYZ100"}},
+             "f4": {"kind": "stock", "fields": {"symbol": "QQQ"}}, "f18": {"kind": "hl", "fields": {"symbol": "STRC"}},
+             "f20": {"kind": "hl", "fields": {"symbol": "HOOD"}}}
+    bad = "ナスダック100の先物は、なぜ資金調達率が年率{{f6.funding_annual}}という異常なショート過熱なのか？"
+    assert any("SMSN" in e for e in checks.wrong_name_for_value_errors(bad, facts))
+    ok = ["サムスン電子先物（${{f6.symbol}}）の資金調達率は年率{{f6.funding_annual}}。",
+          "ナスダック100が{{f4.change_pct}}と買われる中で、",  # QQQ もナスダック100
+          "ナスダック100の先物は{{f3.change_pct}}、それに比べサムスン電子は{{f6.change_pct}}。",
+          "STRCとHOODの建玉の急増（{{f18.oi_change_pct}}と{{f20.oi_change_pct}}）"]
+    for t in ok:
+        assert checks.wrong_name_for_value_errors(t, facts) == [], t
