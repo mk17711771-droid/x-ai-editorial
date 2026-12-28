@@ -5454,3 +5454,20 @@ def test_open_interest_not_written_as_one_side():
     assert any("両方の合計" in e for e in checks.check_template(t, {}))
     assert any("両方の合計" in e for e in checks.check_template("{{f1.oi}}もの売りポジションが残っている。", {}))
     assert not any("両方の合計" in e for e in checks.check_template("資金調達率がマイナスで、売りの側が手数料を払っている。", {}))
+
+
+def test_stale_or_regular_slot_cannot_say_breaking(monkeypatch):
+    """12/28 10:31 平日10時の通常の枠が、9時間前に出た話題を【速報】で出した。"""
+    from datetime import datetime, timezone
+    from aiedit import pipeline, store
+    facts = [{"key": "news:x-bill", "asof": "2026-12-28T00:39:00+00:00", "first_reported_at": "2026-12-27T16:29:00Z"}]
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: facts if name == "news_facts.json" else default)
+    now = datetime(2026, 12, 28, 1, 31, tzinfo=timezone.utc)
+    t = "【速報】{{f1.headline}}\\n\\n法案は成立する見通し。"
+    assert pipeline.stale_breaking_errors({"id": "1000"}, t, "news:x-bill", now)
+    assert pipeline.stale_breaking_errors({"id": "news"}, t, "news:x-bill", now)  # 9時間前 → 速報枠でも不可
+    fresh = [{"key": "news:y", "asof": "2026-12-28T01:00:00+00:00", "first_reported_at": "2026-12-28T00:50:00Z"}]
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: fresh if name == "news_facts.json" else default)
+    assert pipeline.stale_breaking_errors({"id": "news"}, t, "news:y", now) == []
+    assert pipeline.stale_breaking_errors({"id": "1000"}, t, "news:y", now)  # 通常の枠では書かない
+    assert pipeline.stale_breaking_errors({"id": "1000"}, "速報で伝えた件のその後。", "hl:x", now) == []

@@ -1048,6 +1048,20 @@ def recent_funding(hours: float = 12, gap_minutes: float = 45) -> dict[str, floa
     return {c: v for c, (_, v) in best.items()}
 
 
+def stale_breaking_errors(slot: dict, template: str, topic_key: str, now: datetime | None = None) -> list[str]:
+    """「【速報】」と書けるのは、速報枠（news）で、最初の報道から3時間以内の話題だけ。
+    12/28 10:31 平日10時の通常の枠が、9時間前（AP 1:29）に出た「トランプ大統領が半導体の輸出規制法案に署名しない」を
+    【速報】で出した（点検が通常の枠の材料（context）として入れた話題。管理者の定義: 速報＝ネットにいち早く出た情報）。削除"""
+    if not re.search(r"【速報】|^\s*速報[:：\s]|^\s*\[速報\]", template, re.M):
+        return []
+    fresh = str(topic_key).startswith("news:") and \
+        (now or now_utc()) - _story_first_seen(str(topic_key)) <= timedelta(hours=NEWS_FRESH_HOURS)
+    if str(slot.get("id", "")).startswith("news") and fresh:
+        return []
+    return ["「速報」と書けるのは、速報枠で、ネットに最初に出てから3時間以内の話題だけ。この話題は速報ではないので「【速報】」を付けず、"
+            "「◯◯が〜と表明した」のように出来事を書き、このアカウントの実データの数字を添える"]
+
+
 def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_id: dict[str, dict],
                 topic_key: str, fmt: str, feedback: list[str]) -> dict | None:
     out = llm.generate_json(system, user)
@@ -1087,6 +1101,8 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
             unverified = [fid for fid, _ in checks.PLACEHOLDER.findall(tmpl) if (usable.get(fid) or {}).get("confidence") == "headline"]
             if unverified:
                 errors = ["裏取りしていない報道の見出しを本文に使っている（全自動では出せない）。見出しは使わず、数字の材料だけで書く"]
+        if not errors:
+            errors = stale_breaking_errors(slot, tmpl, topic_key)
         if not errors and str(topic_key).startswith("news:"):
             errors = checks.news_fact_missing(tmpl, usable) or checks.news_unrelated_market(tmpl, usable)
             # 速報に添える市場の数字が、直近12時間に投稿した切り口と同じなら使わない（12/1 10:23 と 13:52 で $SOXL の建玉-52%・-53% を2回）
