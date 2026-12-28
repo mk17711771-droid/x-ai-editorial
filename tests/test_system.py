@@ -5510,3 +5510,28 @@ def test_worker_watches_market_wide_shocks():
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
     block = src.split("const NEWS_QUERIES")[1].split("];")[0]
     assert "stock futures" in block and "攻撃" in block and "Mt. Gox" in block and "マウントゴックス" in block
+
+
+def test_same_day_event_posted_manually_is_not_posted_again(monkeypatch, isolated):
+    """12/28 18:15 に定期点検で出した「米軍がキューバを攻撃」を、19:12 に見張りが別の story_key で2件目の速報にした
+    （固有の語が「キューバ」1つしか重ならなかった）。同じ日の同じ固有の語＋同じ種類の出来事は同じ出来事。"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-28T10:07:00+00:00")
+    assert news_watch.same_event_today("【速報】米軍がキューバを軍事攻撃 ビットコインは4万8000ドル割れ", "米軍がキューバを攻撃、トランプ大統領が表明")
+    assert not news_watch.same_event_today("米軍がキューバを攻撃", "キューバの大統領が会見")
+    store.write_json("news_facts.json", [{"key": "news:us-strike-cuba-20261228", "kind": "news", "status": "posted",
+                                          "asof": "2026-12-28T09:12:10+00:00", "first_reported_at": "2026-12-28T07:15:00Z",
+                                          "summary": "トランプ大統領は、米軍がキューバに対して精密攻撃を行ったと表明した。",
+                                          "fields": {"headline": "米軍がキューバを攻撃、トランプ大統領が表明"}}])
+    sent = []
+    monkeypatch.setattr(news_watch, "_dispatch_news_slot", lambda: sent.append(1) or True)
+    monkeypatch.setattr(news_watch, "official_posts", lambda: [])
+    monkeypatch.setattr(news_watch, "_corroborate", lambda items: items)
+    monkeypatch.setattr(llm, "generate_json", lambda s, u, **k: {"stories": [
+        {"story_key": "us-strike-cuba", "headline": "【速報】米軍がキューバを軍事攻撃 ビットコインは4万8000ドル割れ",
+         "summary_ja": "米軍がキューバを攻撃し、ビットコインが下落した。", "importance": 5, "buzz_fit": 6, "official": False,
+         "first_reported_at": "2026-12-28T07:54:30Z", "sources": ["WSJ", "Reuters"], "fields": {"what": "攻撃"}}]})
+    news_watch.run({"items": [{"title": "US strikes Cuba", "source": "WSJ", "published": "Mon, 28 Dec 2026 07:54:30 GMT"},
+                              {"title": "Trump says US struck Cuba", "source": "Reuters", "published": "Mon, 28 Dec 2026 08:50:00 GMT"}]})
+    assert sent == []
+    assert [f["key"] for f in store.read_json("news_facts.json")] == ["news:us-strike-cuba-20261228"]

@@ -297,6 +297,17 @@ def same_event(a: str, b: str) -> bool:
     return len(_tokens(a) & _tokens(b)) >= 2 or same_move(a, b)
 
 
+# 出来事の種類を表す漢字の語。固有の語（TOKEN）はカタカナ・英字だけなので「米軍がキューバを攻撃」と
+# 「米軍がキューバを軍事攻撃 ビットコインは4万8000ドル割れ」で重なる語が「キューバ」の1つしかなく、
+# 12/28 19:12 に同じ出来事を2件目の速報として出した（18:15 に定期点検で出した話題と story_key が違った）
+EVENT_KIND = re.compile(r"攻撃|空爆|侵攻|爆撃|停戦|ハッキング|不正流出|流出|出金停止|破綻|起訴|訴追|提訴|買収|署名|可決|拒否権|制裁|利上げ|利下げ")
+
+
+def same_event_today(a: str, b: str) -> bool:
+    """同じ日（24時間以内）の、同じ固有の語1つ＋同じ種類の出来事（攻撃・流出・起訴など）は同じ出来事。"""
+    return bool(_tokens(a) & _tokens(b)) and bool(set(EVENT_KIND.findall(a or "")) & set(EVENT_KIND.findall(b or "")))
+
+
 MOVE = re.compile(r"([ァ-ヶー]{3,}|[A-Za-z][A-Za-z0-9.&]{1,}|[一-龥]{2,})\s*[がは]?\s*([0-9]+\.[0-9]+)\s*[%％]")
 
 
@@ -857,6 +868,8 @@ def run(payload: dict | None = None) -> dict:
                          and (similarity(s.get("headline", ""), f["fields"].get("headline", "")) >= 0.3
                               or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
                                   and same_forecast(s.get("headline", ""), f"{f['fields'].get('headline', '')} {f.get('summary', '')}"))
+                              or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(hours=24)
+                                  and same_event_today(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}"))
                               or (now_utc() - datetime.fromisoformat(f["asof"]) < timedelta(days=SAME_EVENT_DAYS)
                                   and same_event(text, f"{f['fields'].get('headline', '')} {f.get('summary', '')}")
                                   and not (now_utc() - datetime.fromisoformat(f["asof"]) > timedelta(hours=24)
@@ -867,6 +880,7 @@ def run(payload: dict | None = None) -> dict:
                              and now_utc() - datetime.fromisoformat(h["at"]) < timedelta(days=SAME_EVENT_DAYS)
                              # 12/14: 20分後の見張りが、同じ見出しの話題を別の名前（-expansion-2027 と -launch-2027）で2回数えた → 見出しの近さでもそろえる
                              and (similarity(s.get("headline", ""), h["headline"]) >= 0.6 or same_forecast(s.get("headline", ""), h["headline"])
+                                  or (now_utc() - datetime.fromisoformat(h["at"]) < timedelta(hours=24) and same_event_today(text, h["headline"]))
                                   or (same_event(text, h["headline"])
                                       and not (now_utc() - datetime.fromisoformat(h["at"]) > timedelta(hours=24)
                                                and different_actor(text, h["headline"]))))), None)
