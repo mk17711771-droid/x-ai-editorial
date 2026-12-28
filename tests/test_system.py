@@ -5535,3 +5535,10 @@ def test_same_day_event_posted_manually_is_not_posted_again(monkeypatch, isolate
                               {"title": "Trump says US struck Cuba", "source": "Reuters", "published": "Mon, 28 Dec 2026 08:50:00 GMT"}]})
     assert sent == []
     assert [f["key"] for f in store.read_json("news_facts.json")] == ["news:us-strike-cuba-20261228"]
+
+
+def test_note_footer_says_what_x_followers_get():
+    """12/28 21時〜試み: noteの末尾のXへの案内は、フォローすると何が届くか（記事の数字を毎日 朝・昼・夜に更新）を書く。"""
+    from aiedit import note_article
+    assert "毎日 朝・昼・夜に更新" in note_article.FOOTER and "https://x.com/satoshikun_666" in note_article.FOOTER
+    assert "売買を勧めるものではありません" in note_article.FOOTER
