@@ -5413,3 +5413,12 @@ def test_numbers_do_not_precisely_reflect_psychology():
     t = "週末の手数料の偏りは、オンチェーン参加者の心理を正確に反映している。"
     assert any("心理" in e for e in checks.check_template(t, {}))
     assert not any("心理" in e for e in checks.check_template("週末の手数料の偏りは、参加者の心理とも読める。", {}))
+
+
+def test_morning_numbers_slot_accepts_350_char_long_post():
+    """12/28 朝『けさの数字』: 357〜416字の案が「短すぎる」だけで破棄され、枠が落ちた。"""
+    from aiedit.common import settings
+    from aiedit.pipeline import slot_length_ok
+    slot = next(s for s in settings()["slots"] if s["id"] == "0730")
+    assert slot_length_ok(slot, ["短すぎる（357文字）"]) == []
+    assert slot_length_ok(slot, ["短すぎる（300文字）"]) == ["短すぎる（300文字）"]
