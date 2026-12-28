@@ -1,34 +1,53 @@
 [
   {
     "fact_ids": [
-      "f22"
+      "f12",
+      "f2"
     ],
-    "topic_key": "hl:xyz:SOXL:hip3_top",
-    "angle": "🇺🇸今日の米国株の開場を前に、半導体ブル型の$SOXL先物はなぜ24時間で-1.28%？",
+    "topic_key": "hl:xyz:SOXS:funding_extreme",
+    "angle": "🇺🇸から始め、今夜の米国株開場を前に半導体ベア3倍先物（SOXS）で資金調達率が年率-345.3%まで極端にマイナス化している異変を問う切り口。本文でBTCの動きも一言添える。",
     "scores": {
-      "novelty": 18,
-      "interest": 20,
+      "novelty": 17,
+      "interest": 18,
       "evidence": 20,
-      "utility": 18,
-      "insight": 18
+      "utility": 17,
+      "insight": 17
     },
-    "total": 94,
-    "reason": "一番通じる主役SOXLの疑問の形から入り、価格と資金調達率の数字を端的に示しているため。"
+    "total": 89,
+    "reason": "SOXLが直近主役で使えない中、対となる半導体ベア先物SOXSの資金調達率-345.3%という極端なショート過熱の数値を扱い、開場前の半導体需給の歪みを明確に提示できる。"
   },
   {
     "fact_ids": [
-      "f18"
+      "f16",
+      "f4"
     ],
-    "topic_key": "hl:xyz:XYZ100:volume_top",
-    "angle": "🇺🇸今夜の米国株の開場を前に、ナスダック100先物（$XYZ100）はなぜ24時間で-0.34%？",
+    "topic_key": "hl:xyz:META:oi_change",
+    "angle": "🇺🇸から始め、開場前にメガキャップ株メタ（META）先物の価格が横ばい（-0.19%）にもかかわらず建玉が-20.4%急減した謎を問う切り口。本文でXYZ100の数字も補足。",
     "scores": {
-      "novelty": 17,
-      "interest": 19,
+      "novelty": 16,
+      "interest": 17,
       "evidence": 20,
-      "utility": 18,
+      "utility": 16,
       "insight": 17
     },
-    "total": 91,
-    "reason": "指数先物を主役に置き、今夜の開場に向けた価格と建玉の状況を数字で分かりやすく提示しているため。"
+    "total": 86,
+    "reason": "知名度の高い米国主要株METAの建玉2桁急減という見落とされやすい異変を捉え、開場前のポジション調整の動きを具体的に解説できる。"
+  },
+  {
+    "fact_ids": [
+      "f13",
+      "f2"
+    ],
+    "topic_key": "hl:xyz:COIN:oi_change",
+    "angle": "🇺🇸から始め、今夜の開場前にコインベース（COIN）先物の建玉が24時間で-44.9%も激減している歪みを問う切り口。",
+    "scores": {
+      "novelty": 15,
+      "interest": 18,
+      "evidence": 20,
+      "utility": 16,
+      "insight": 16
+    },
+    "total": 85,
+    "reason": "暗号資産市場の調整と連動するCOIN先物の建玉約半減という大きな変化を提示でき、読者の関心と開場前の備えに直結する。"
   }
 ]

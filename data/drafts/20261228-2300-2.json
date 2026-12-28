@@ -1,0 +1,122 @@
+{
+  "id": "20261228-2300-2",
+  "slot_key": "20261228-2300",
+  "slot_theme": "23:13 今夜の米国株（日本時間23:30開場。米国の夏時間 2027/3/14〜は22:30）につながるHyperliquidの数字: 米国株・指数の先物（HIP-3）を主役に、数字1つで今夜の入り方を言い切る。指数先物（ナスダック100・S&P500）や $SOXL を優先するが、直近に主役にした銘柄なら使わず、ほかの大きな名前（NVDA・TSLA・MU など）の先物にする。主役は米国に上場している名前だけ（キオクシア・SKハイニックス・サムスン電子などアジアの銘柄は今夜の米国株の主役にしない。12/14 23:19 削除）。1行目は🇺🇸から始め、「今夜の米国株」など読み手の今夜につながる言葉で入る（🇺🇸はタイムラインで米国株の話と一目でわかる目印。12/25〜試み。絵文字は1行目の頭の🇺🇸だけにする）。開場の前か後かは材料の時点で判断し、時点と食い違う書き方をしない。先物の24時間の騰落率を「開場して・寄り付きから」の動きとして書かない。米国の休場日（クリスマス・元日など）は「今夜の米国株」と書かず、1行目を「🇺🇸今日の米国株は休場。でもSOXLの先物は24時間で（材料の騰落率）」のように、休場の一言と、一番通じる名前と数字1つを同じ1行目に入れる（12/25 23:06 例の「でもHyperliquidの先物は動いてる」は1行目に名前と数字がなく、26案が破棄された）",
+  "status": "posted",
+  "created_at": "2026-12-28T15:29:47.895227+00:00",
+  "text": "🇺🇸今夜の米国株、コインベース（$COIN）の先物の建玉が-44.9%と激減。\n\n現物が開く直前の00:26時点でこれだけポジションが抜けるのは、週末の期待が剥落したのかも。\nロング（上がると見る人）が手数料を払う環境でこの投げは、寄り付きの波乱を予感させるな。",
+  "template": "🇺🇸今夜の米国株、コインベース（${{f13.symbol}}）の先物の建玉が{{f13.oi_change_pct}}と激減。\n\n現物が開く直前の{{f13.asof_short}}でこれだけポジションが抜けるのは、週末の期待が剥落したのかも。\nロング（上がると見る人）が手数料を払う環境でこの投げは、寄り付きの波乱を予感させるな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "hl:xyz:COIN:oi_change",
+  "angle": "🇺🇸から始め、今夜の開場前にコインベース（COIN）先物の建玉が24時間で-44.9%も激減している歪みを問う切り口。",
+  "scores": {
+    "novelty": 15,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f13",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:COIN:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化-44.9%: COIN（HIP-3株式等先物） 24時間騰落率-2.32%, 価格98.161, 建玉14092970USD, 24時間出来高28918282USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$98.16",
+        "change_pct": "-2.32%",
+        "oi": "約1,409万ドル",
+        "volume": "約2,892万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/29(火) 00:26時点",
+        "asof_short": "00:26時点",
+        "oi_change_pct": "-44.9%"
+      },
+      "raw": {
+        "mark": 98.161,
+        "change_pct": -2.318,
+        "oi_usd": 14092970,
+        "vol_usd": 28918282,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -44.94
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-28T15:26:27.819450+00:00",
+      "confidence": "confirmed",
+      "id": "f13"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-2.63%, 価格48627.6, 建玉2457217236USD, 24時間出来高2985962146USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$48,628",
+        "change_pct": "-2.63%",
+        "oi": "約24.6億ドル",
+        "volume": "約29.9億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/29(火) 00:26時点",
+        "asof_short": "00:26時点",
+        "oi_change_pct": "-2.1%"
+      },
+      "raw": {
+        "mark": 48627.6,
+        "change_pct": -2.632,
+        "oi_usd": 2457217236,
+        "vol_usd": 2985962146,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": -2.06
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-28T15:26:27.818941+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2137571927958991091",
+  "posted_at": "2026-12-28T15:30:36.686764+00:00"
+}
