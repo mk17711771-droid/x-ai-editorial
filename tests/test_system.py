@@ -5446,3 +5446,11 @@ def test_last_night_us_market_on_closed_night(monkeypatch):
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 29, 0, 24, tzinfo=timezone.utc))  # 火曜 9:24 JST・NY 月曜
     assert not any("前夜（" in e for e in checks.check_text(t, "hl:xyz:SOXL:hip3_top"))
     assert "前夜の米国市場" not in pipeline.us_market_note()
+
+
+def test_open_interest_not_written_as_one_side():
+    """12/28 09:33: 建玉 約5.7億ドルのあとに「休場中にこれだけの売りポジションがコストを払って維持されている」。建玉は両側の合計。"""
+    t = "建玉は{{f1.oi}}まで積み上がっている。休場中にこれだけの売りポジションがコストを払って維持されている。"
+    assert any("両方の合計" in e for e in checks.check_template(t, {}))
+    assert any("両方の合計" in e for e in checks.check_template("{{f1.oi}}もの売りポジションが残っている。", {}))
+    assert not any("両方の合計" in e for e in checks.check_template("資金調達率がマイナスで、売りの側が手数料を払っている。", {}))
