@@ -5502,3 +5502,11 @@ def test_chart_footer_shows_daily_routine():
     charts._footer(fig2, "Hyperliquid公開ランキング・ポジション（個人は特定していません）", datetime(2026, 12, 28, 5, 0, tzinfo=timezone.utc))
     assert not any(t.get_text() == charts.FOOTER_TAGLINE for t in fig2.texts)
     plt.close("all")
+
+
+def test_worker_watches_market_wide_shocks():
+    # 12/28 米軍のキューバ攻撃（16:15）とマウントゴックスのBTC移動（14:27）を、検索語がなく拾えなかった反省
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    block = src.split("const NEWS_QUERIES")[1].split("];")[0]
+    assert "stock futures" in block and "攻撃" in block and "Mt. Gox" in block and "マウントゴックス" in block

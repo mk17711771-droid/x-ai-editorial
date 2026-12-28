@@ -223,6 +223,10 @@ const NEWS_QUERIES = [
   // 一番通じる名前（エヌビディア・半導体）を動かす政策・格付けの出来事。12/22 下院の半導体輸出規制法案の可決（04:15）と
   // S&Pのエヌビディア格下げ（12/23 02:12）を拾えず、HL上のNVDA -6.20%（12/22 16:49）の理由を書けなかった
   ["(Nvidia OR TSMC OR semiconductor OR chip) (\"export controls\" OR \"export ban\" OR downgrade OR \"credit rating\" OR sanctions OR \"passes bill\")", "en"],
+  // 市場全体を動かす出来事（軍事行動など）と、大口のビットコインの移動。12/28 16:15 の米軍のキューバ攻撃（米株先物・BTCが下落）と
+  // 14:27 のマウントゴックスの約16.6億ドル分のBTCの移動を、検索語がなく拾えなかった（点検で気づいたのは2時間後）
+  ["(\"stock futures\" OR \"Wall Street\" OR bitcoin) (strike OR attack OR invasion OR missile OR war OR \"Mt. Gox\")", "en"],
+  ["(米株先物 OR 株価 OR ビットコイン) (攻撃 OR 空爆 OR 軍事 OR マウントゴックス)", "ja"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
