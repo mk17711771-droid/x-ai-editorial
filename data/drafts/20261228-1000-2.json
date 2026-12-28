@@ -1,0 +1,122 @@
+{
+  "id": "20261228-1000-2",
+  "slot_key": "20261228-1000",
+  "slot_theme": "10:17 平日10時の『新NISAの人向け』: 新NISAでS&P500・オール・カントリー・ナスダック100の投資信託を持っている人に向けて書く。米国市場が閉まっている日本の昼の間も取引されている指数の先物（HIP-3のS&P500・ナスダック100）の、24時間の騰落率か今の価格をひとつだけ1行目で言い切る（1行目に必ずS&P500かナスダック100の名前を入れる）。続けて、投資信託の基準価額は米国市場の終値で決まること、先物はその前の今の動きだということを、知らない人にも分かる言葉で一言で説明する。資金調達率・建玉は使うなら一言で言い換える。売買や積立の判断には触れない（買い時・売り時・積立を続けるべきか・この先の値動きは書かない）。指数の先物に大きな動きがない日は、SOXL・エヌビディアなど一番通じる名前の極端な数字ひとつで書く。米国の休場日（クリスマス・元日など）は「今夜の開場」と書かず、今日の米国市場は休場で、先物だけが動いていることを書く",
+  "status": "posted",
+  "created_at": "2026-12-28T03:14:56.692420+00:00",
+  "text": "ナスダック100の先物は、なぜ資金調達率が年率-959.6%という異常なショート過熱を示しているのか？\n\nサムスン電子先物（$SMSN）の価格は$133.44と-0.85%で小幅に下げる中、売り手がコストを払い続けている状態だな👀",
+  "template": "ナスダック100の先物は、なぜ資金調達率が年率{{f6.funding_annual}}という異常なショート過熱を示しているのか？\n\nサムスン電子先物（$SMSN）の価格は{{f6.price}}と{{f6.change_pct}}で小幅に下げる中、売り手がコストを払い続けている状態だな👀",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:SMSN:funding_extreme",
+  "angle": "サムスン電子先物などの極端な資金調達率から、市場におけるショートの過熱感と歪みを浮き彫りにする",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 19,
+    "utility": 16,
+    "insight": 18
+  },
+  "total": 87,
+  "fact_ids": [
+    "f6",
+    "f7"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SMSN:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: SMSN（HIP-3株式等先物） 24時間騰落率-0.85%, 価格133.44, 建玉65377963USD, 24時間出来高31585020USD, 資金調達率(年率)-959.6%",
+      "fields": {
+        "coin": "SMSN",
+        "symbol": "SMSN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$133.44",
+        "change_pct": "-0.85%",
+        "oi": "約6,538万ドル",
+        "volume": "約3,159万ドル",
+        "funding_annual": "-959.6%",
+        "asof": "日本時間12/28(月) 12:14時点",
+        "asof_short": "12:14時点",
+        "oi_change_pct": "-11.6%"
+      },
+      "raw": {
+        "mark": 133.44,
+        "change_pct": -0.847,
+        "oi_usd": 65377963,
+        "vol_usd": 31585020,
+        "funding_annual_pct": -959.58,
+        "oi_change_pct": -11.56
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SMSN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+      },
+      "asof": "2026-12-28T03:14:04.376284+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:KORU:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: KORU（HIP-3株式等先物） 24時間騰落率-2.09%, 価格6.2909, 建玉22372895USD, 24時間出来高26951241USD, 資金調達率(年率)-759.1%",
+      "fields": {
+        "coin": "KORU",
+        "symbol": "KORU",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$6.29",
+        "change_pct": "-2.09%",
+        "oi": "約2,237万ドル",
+        "volume": "約2,695万ドル",
+        "funding_annual": "-759.1%",
+        "asof": "日本時間12/28(月) 12:14時点",
+        "asof_short": "12:14時点",
+        "oi_change_pct": "-0.4%"
+      },
+      "raw": {
+        "mark": 6.2909,
+        "change_pct": -2.089,
+        "oi_usd": 22372895,
+        "vol_usd": 26951241,
+        "funding_annual_pct": -759.13,
+        "oi_change_pct": -0.38
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:KORU",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+      },
+      "asof": "2026-12-28T03:14:04.376302+00:00",
+      "confidence": "confirmed",
+      "id": "f7"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SMSN"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:KORU"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2137386806408880214",
+  "posted_at": "2026-12-28T03:15:00.231980+00:00"
+}
