@@ -5557,3 +5557,28 @@ def test_funding_value_after_it_was_named_is_allowed():
     assert not any(msg in e for e in checks.check_template(ok2, facts))
     bad = "S&P500先物は落ち着いている。\n\nKORU先物は年率{{f9.funding_annual}}と高い。"
     assert any(msg in e for e in checks.check_template(bad, facts))
+
+
+def test_old_fund_closure_story_is_not_breaking(monkeypatch):
+    """12/28 21:20: 12/23 に発表済みの「21SharesがDOGE・SUI・HYPEのレバレッジETFを清算」を速報で出した。
+    story_key の liquidate を値動きの語として英語の照合を飛ばし、日本語の照合は毎回ちがう3語で検索していた。"""
+    from aiedit import news_watch
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-28T12:15:00+00:00")
+    calls = []
+
+    def items(q, window, lang="ja"):
+        calls.append((q, lang))
+        if lang == "en" and "21shares" in q.lower() or "shares" in q.lower():
+            return [{"title": "21Shares to Shut Down Dogecoin, Sui and Hyperliquid ETFs in January 2027",
+                     "published": "Thu, 24 Dec 2026 06:45:00 GMT"}]
+        return []
+    monkeypatch.setattr(news_watch.sources, "news_items", items)
+    story = {"story_key": "21shares-liquidate-leveraged-etfs-doge-sui-hype",
+             "headline": "21Shares、Dogecoin・Sui・Hyperliquidの2倍レバレッジETFを清算へ",
+             "summary_ja": "運用会社の21Sharesが、2倍レバレッジETFの清算手続きに入ることを発表した。"}
+    assert news_watch._reported_earlier(story)
+    assert calls[0][0].split()[:3] == ["shares", "dogecoin", "sui"]
+    calls.clear()
+    assert news_watch._reported_earlier_en(story)
+    # 値動きの清算（liquidations）は、これまでどおり英語の照合をしない
+    assert not news_watch._reported_earlier_en({"story_key": "hyperliquid-btc-liquidations-record-high"})

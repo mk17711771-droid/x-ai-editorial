@@ -445,7 +445,9 @@ def _hours_since(iso: str | None) -> float:
 def _reported_earlier(story: dict) -> bool:
     """同じ出来事を報じた記事が、直近30日のうち3時間より前に出ていれば True。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
-    words = [w for w in _tokens(text) if not re.match(r"^\d", w)][:3]
+    # 見出しに出てくる順にとる（12/28 まで集合の順番で、毎回ちがう3語で検索していた）
+    common = _tokens(text)
+    words = list(dict.fromkeys(t.lower() for t in TOKEN.findall(text) if t.lower() in common and not re.match(r"^\d", t)))[:3]
     if len(words) >= 2:
         for lang in ("en", "ja"):
             for it in sources.news_items(" ".join(words), "when:30d", lang=lang):
@@ -460,6 +462,7 @@ EN_COMMON = {"the", "and", "for", "with", "new", "says", "lists", "listing", "la
              "token", "tokens", "trading", "futures", "price", "etf", "report", "study", "research", "announces", "us", "japan"}
 # 値動き・記録の話題は、前にも似た見出しがあって当然なので英語の照合をしない（新しい記録・新しい急落は新しい出来事）
 EN_MOVE = re.compile(r"record|ath|high|low|fall|drop|surge|rise|plunge|jump|crash|soar|tumble|rall|liquidat", re.I)
+FUND_CLOSE = re.compile(r"etfs?\b|fund|clos|shut|delist|wind-?down", re.I)
 
 
 def _reported_earlier_en(story: dict) -> bool:
@@ -467,9 +470,12 @@ def _reported_earlier_en(story: dict) -> bool:
     12/11 12:54「【速報】グーグル、ビットコイン量子解読の論文を発表 ―― 所要時間は21秒」: 論文は12/8に公表され、英語では12/9から
     多くの報道があった（日本語の記事だけが当日に出た）。日本語の語で英語の報道を探していたので見つけられず、3日前の話を速報にした。"""
     key = str(story.get("story_key", "")).lower()
-    words = [w for w in re.split(r"[-_\s]+", key) if len(w) >= 3 and not re.match(r"^\d", w)]
+    # 数字で始まる社名（21shares）は目印にする。数字だけ・数字＋単位（100k・25bp）は外す
+    words = [w for w in re.split(r"[-_\s]+", key) if len(w) >= 3 and not re.fullmatch(r"\d+[a-z]{0,2}", w)]
     rare = [w for w in words if w not in EN_COMMON]
-    if len(words) < 3 or not rare or EN_MOVE.search(key):
+    # 「liquidate」は値動き（清算）だけでなく、ファンド・ETFの清算（閉鎖）にも使う。12/28 21:20 に 12/23 発表の
+    # 「21SharesがDOGE・SUI・HYPEのレバレッジETFを清算」を速報で出した（story_key の liquidate で英語の照合を飛ばしていた）
+    if len(words) < 3 or not rare or (EN_MOVE.search(key) and not FUND_CLOSE.search(key)):
         return False
     query = " ".join(([rare[0]] + [w for w in words if w != rare[0]])[:3])
     # 12/14: 30日だけでは、6週間前の出来事の焼き直し（10/29 バイナンスのハックでテザーが15.6億ドル分を凍結 → 12/14 に Pluang・TokenPost が
