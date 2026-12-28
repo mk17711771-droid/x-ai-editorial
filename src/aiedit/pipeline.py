@@ -1611,7 +1611,10 @@ def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dic
         store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
                                                        "style": "数字の並び", "errors": errors, "length": len(text), "text": text[:1500]})
         return None
-    log.info("AIの原稿が全案破棄されたため、数字の並びを出します")
+    if slot.get("card"):
+        log.info("材料の数字だけで定番『%s』を作りました", str(slot.get("card_title", "")).strip("【】"))
+    else:
+        log.info("AIの原稿が全案破棄されたため、数字の並びを出します")
     draft = {"id": f"{key}-{seq}", "slot_key": key, "slot_theme": f"{slot['time']} {slot['theme']}", "status": "pending",
              "created_at": now_utc().isoformat(), "text": text, "template": tmpl, "style": "数字の並び", "format": "long",
              "topic_key": topic_key, "angle": "", "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0), "total": 0, "fact_ids": list(usable),
