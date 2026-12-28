@@ -5422,3 +5422,27 @@ def test_morning_numbers_slot_accepts_350_char_long_post():
     slot = next(s for s in settings()["slots"] if s["id"] == "0730")
     assert slot_length_ok(slot, ["短すぎる（357文字）"]) == []
     assert slot_length_ok(slot, ["短すぎる（300文字）"]) == ["短すぎる（300文字）"]
+
+
+def test_political_report_not_in_materials_rejected():
+    """12/28 09:24『けさの数字』「大統領による規制案の署名拒否という報道が駆け巡り」: 材料はSOXLの数字2つだけ（実際の報道は逆）。"""
+    facts = {"f1": {"key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "summary": "SOXL 24時間騰落率+0.10%", "fields": {"symbol": "SOXL"}}}
+    t = "前夜は半導体を中心に解釈が分かれた。大統領による規制案の署名拒否という報道が駆け巡り、思惑が交錯している。"
+    assert any("政治・情勢" in e for e in checks.check_template(t, facts))
+    assert any("報道" in e for e in checks.check_template("規制の報道が駆け巡り、思惑が交錯している。", facts))
+    news = dict(facts, f2={"key": "news:chip-bill", "kind": "hl", "summary": "大統領が半導体の輸出規制法案に署名する考えを示した", "fields": {}})
+    assert not any("政治・情勢" in e or "報道に触れず" in e for e in checks.check_template("大統領が法案に署名するとの報道が出た。", news))
+
+
+def test_last_night_us_market_on_closed_night(monkeypatch):
+    """12/28 月曜 09:24「前夜の米国株市場は…横ばいでの着地となった」: 前夜（ニューヨークの日曜）は休み。"""
+    from datetime import datetime, timezone
+    from aiedit import common, pipeline
+    t = "前夜の米国株市場は、半導体を中心に横ばいでの着地となった。"
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 28, 0, 24, tzinfo=timezone.utc))  # 月曜 9:24 JST・NY 日曜19:24
+    assert any("前夜" in e for e in checks.check_text(t, "hl:xyz:SOXL:hip3_top"))
+    assert not any("前夜（" in e for e in checks.check_text("前夜は日曜で米国市場は休みだった。", "hl:xyz:SOXL:hip3_top"))
+    assert "前夜の米国市場" in pipeline.us_market_note()
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 29, 0, 24, tzinfo=timezone.utc))  # 火曜 9:24 JST・NY 月曜
+    assert not any("前夜（" in e for e in checks.check_text(t, "hl:xyz:SOXL:hip3_top"))
+    assert "前夜の米国市場" not in pipeline.us_market_note()

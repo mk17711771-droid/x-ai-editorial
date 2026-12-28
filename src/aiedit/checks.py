@@ -948,6 +948,15 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         if word not in facts_text:
             errors.append(f"材料にない出来事（{word}）を値動きの原因として書いている。原因は材料のニュース・予定にある出来事だけ。なければ原因を書かず数字で書く")
             break
+    # 材料にない政治・国際情勢・報道の話を書かない（値動きの原因の形でなくても）
+    # （12/28 09:24『けさの数字』「大統領による規制案の署名拒否という報道が駆け巡り」: 材料はSOXLの数字2つだけで、
+    #  実際の報道は「大統領は署名すると発言」と逆だった。原因の形（〜を受け）でなかったので上のチェックを抜けた。削除）
+    m = re.search(r"(大統領|政権|法案|議会|署名|拒否権|選挙|関税|輸出規制|制裁|中東|イラン|イスラエル|ウクライナ|ロシア|北朝鮮|戦争|紛争)", plain0)
+    if m and m.group(1) not in facts_text:
+        errors.append(f"材料にない政治・情勢の話（{m.group(1)}）を書いている。材料のニュース・予定にない出来事は書かず、数字で書く")
+    elif re.search(r"(という|との)報道|報道が|報じられ|が報じ|ニュースが(駆け|流れ|伝わ)", plain0) and \
+            not any(str(f.get("key", "")).startswith("news:") or f.get("kind") == "news" for f in facts.values()):
+        errors.append("材料にない報道・ニュースに触れている（材料にニュースがない）。報道には触れず、数字で書く")
     # 「明らかに〜の証拠」: 建玉と価格の組み合わせからは、誰が売ったか・先行したかまでは言い切れない
     # （12/22 23:01「価格が-5.02%と沈む中で建玉が約1,611万ドルまで膨らむのは、明らかに売りが先行してる証拠だな」）
     if re.search(r"(明らかに|間違いなく|確実に|はっきりと)[^。\n]{0,40}(証拠|表れ|裏付け|物語っ)", plain0):
@@ -1177,6 +1186,15 @@ def us_session_dates(now=None):
     from .common import now_utc as _now
     ny = (now or _now()).astimezone(ZoneInfo("America/New_York"))
     return ny.date(), (ny + timedelta(days=1)).date() if ny.hour >= 16 else ny.date()
+
+
+def last_us_session_night(now=None):
+    """日本から見た「前夜の米国市場」のニューヨークの日付（ニューヨークの16時より前なら前日）。"""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    from .common import now_utc as _now
+    ny = (now or _now()).astimezone(ZoneInfo("America/New_York"))
+    return ny.date() if ny.hour >= 16 else (ny - timedelta(days=1)).date()
 
 
 def _us_closed(d) -> bool:
@@ -1803,6 +1821,14 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         today_ny, tonight = us_session_dates()
         if not _us_closed(today_ny) and not _us_closed(tonight):
             errors.append("米国市場は休場ではない（平日の取引開始前・取引後）。「休場」と書かない")
+    # 前夜に米国市場が開いていない日（日曜・月曜の朝、祝日の翌朝）に「前夜の米国株市場は〜」と書かない
+    # （12/28 月曜 09:24『けさの数字』「前夜の米国株市場は…横ばいでの着地となった」: 前夜は日曜で米国市場は休み）
+    if re.search(r"(前夜|昨夜|昨晩|夜間)の(米国|NY|ニューヨーク)(株)?(市場|株式市場|株)", text) and \
+            not re.search(r"休場|休み|閉まって|開いていない|取引がない", text):
+        last = last_us_session_night()
+        if _us_closed(last):
+            errors.append(f"前夜（ニューヨークの{last:%-m/%-d}）は米国市場が休み。「前夜の米国株市場」の動きは書かない。"
+                          "金曜の終値と書くか、Hyperliquidで取引が続いている先物の数字で書く")
     # 米国の休場日（クリスマス・元日など）に「今夜の米国株が開く」と書かない（12/25 は休場。23時台の枠の決まり文句「今夜の米国株」）
     # 12/25 10:25「今夜の開場に向けた市場の雰囲気」が抜けた（言い回しを列挙すると漏れる）→「開場・寄り付き・取引開始・オープン」を広く見る
     if re.search(r"今夜の米国|開場|寄り付|取引開始|オープン|今夜の取引|今夜の市場", text) and not re.search(r"休場|休み|閉まって", text):

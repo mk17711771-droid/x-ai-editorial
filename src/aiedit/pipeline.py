@@ -961,10 +961,17 @@ def us_market_note(now: datetime | None = None) -> str:
     """今夜の米国市場が祝日で休場なら、執筆AIにそう伝える（12/25 10:25 休場日なのに「今夜の開場」と書いた。執筆AIは休場を知らなかった）。"""
     tonight = checks.us_session_dates(now)[1]
     name = US_HOLIDAY_NAMES.get(f"{tonight:%m-%d}")
-    if not name:
-        return ""
-    return (f"\n\n# 今夜の米国市場\n{tonight:%-m/%-d}は{name}で米国市場は休場（今夜の取引・開場はない）。"
-            "「今夜の開場・寄り付き」とは書かず、休場であることと、Hyperliquidで取引が続いている先物の数字で書く")
+    out = ""
+    if name:
+        out = (f"\n\n# 今夜の米国市場\n{tonight:%-m/%-d}は{name}で米国市場は休場（今夜の取引・開場はない）。"
+               "「今夜の開場・寄り付き」とは書かず、休場であることと、Hyperliquidで取引が続いている先物の数字で書く")
+    # 12/28 月曜の朝『けさの数字』が、休みだった前夜（日曜）の「米国株市場は横ばいで着地」を作り話で書いた
+    last = checks.last_us_session_night(now)
+    if checks._us_closed(last):
+        why = US_HOLIDAY_NAMES.get(f"{last:%m-%d}") or "週末"
+        out += (f"\n\n# 前夜の米国市場\n前夜（ニューヨークの{last:%-m/%-d}）は{why}で米国市場は休み（取引はなかった）。"
+                "「前夜の米国株市場は〜」とは書かない。前の取引日の終値と書くか、Hyperliquidで取引が続いている先物の数字で書く")
+    return out
 
 
 def run_writer(slot: dict, cand: dict, facts_by_id: dict[str, dict]) -> dict | None:
