@@ -1482,7 +1482,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         drafts = _write_drafts(short_fallback_slot(slot), cands, key, seq, facts_by_id, recent_topics, skip, set(), cfg)
     if not drafts and slot["id"] not in ("news", "newslong"):
         # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
-        card = numbers_card_draft(slot, key, seq, facts_by_id)
+        # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
+        card = month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id)
         if card:
             drafts = [card]
 
@@ -1594,13 +1595,75 @@ def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     return "\n".join(lines), {f["id"]: f for _, _, f in picked}
 
 
+# 12/29 6時〜試み（判定 1/2）: 月の最初の平日の『夕方の数字』は、終わった月の米国の大型株の成績表にする（1回目は 1/1 の『12月の成績表』）。
+# 年末年始は振り返りが読まれる時期。数字は記録した終値（stock_closes.json）から機械で出し、文はAIに書かせない
+MONTH_INDEX = (("SPY", "S&P500（SPY）"), ("QQQ", "ナスダック100（QQQ）"), ("SOXX", "半導体株（SOXX）"))
+
+
+def first_weekday_of_month(d) -> bool:
+    return d.weekday() < 5 and all((d - timedelta(days=k)).weekday() >= 5 for k in range(1, d.day))
+
+
+def month_card(facts: list[dict]) -> tuple[str, dict] | None:
+    names = {}
+    for ln in checks.read_list("ticker_ja.txt"):
+        if "\t" in ln:
+            a, b = ln.split("\t", 1)
+            names[a.strip()] = b.strip()
+    idx_syms = {s_ for s_, _ in MONTH_INDEX}
+    stocks = [f for f in facts if f["fields"]["symbol"] not in idx_syms]
+    for f in stocks:
+        names.setdefault(f["fields"]["symbol"], f["fields"]["symbol"])  # 社名の対応がない銘柄（AMD・ASML など）はティッカーのまま
+    idx = {f["fields"]["symbol"]: f for f in facts if f["fields"]["symbol"] in idx_syms}
+    if len(stocks) < 8:
+        return None
+    facts = [{**f, "id": f"f{900 + i}"} for i, f in enumerate(stocks + list(idx.values()), 1)]
+    by_sym = {f["fields"]["symbol"]: f for f in facts}
+    top = [by_sym[f["fields"]["symbol"]] for f in stocks[:5]]
+    bottom = [by_sym[f["fields"]["symbol"]] for f in stocks[-3:][::-1]]
+    t0, b0 = top[0], bottom[0]
+    lab = lambda f: (f"{names[f['fields']['symbol']]}（{f['fields']['symbol']}）"  # noqa: E731
+                     if names[f["fields"]["symbol"]] != f["fields"]["symbol"] else f["fields"]["symbol"])
+    up = t0["raw"]["month_change_pct"] > 0
+    lines = [f"【{{{{{t0['id']}.month}}}}の成績表】米国の大型株で、{{{{{t0['id']}.month}}}}に"
+             f"{'いちばん上げた' if up else 'いちばん強かった'}のは"
+             f"{names[t0['fields']['symbol']] + '（' if names[t0['fields']['symbol']] != t0['fields']['symbol'] else ''}"
+             f"${{{{{t0['id']}.symbol}}}}{'）' if names[t0['fields']['symbol']] != t0['fields']['symbol'] else ''}の{{{{{t0['id']}.month_change_pct}}}}。",
+             "", f"{{{{{t0['id']}.month}}}}の値動き（{{{{{t0['id']}.period}}}}）", "", "▼上位"]
+    lines += [f"・{lab(f)}：{{{{{f['id']}.month_change_pct}}}}" for f in top]
+    lines += ["", "▼下位（騰落率の低い順）"]
+    lines += [f"・{lab(f)}：{{{{{f['id']}.month_change_pct}}}}" for f in bottom]
+    have_idx = [(label, by_sym[s_]) for s_, label in MONTH_INDEX if s_ in by_sym]
+    if have_idx:
+        lines += ["", "指数は、" + "・".join(f"{label} {{{{{f['id']}.month_change_pct}}}}" for label, f in have_idx) + "。"]
+    lines += ["", f"同じ大型株でも、上位の{names[t0['fields']['symbol']]}と下位の{names[b0['fields']['symbol']]}で、"
+              f"ひと月の値動きはここまで分かれた。個人的には、{names[b0['fields']['symbol']]}が次の月にどう動くかが気になる。",
+              "毎月の最初の平日の夕方に、終わった月の成績表をこの形で出していく。"]
+    return "\n".join(lines), {f["id"]: f for f in facts}
+
+
+def month_card_draft(slot: dict, key: str, seq: int, today=None) -> dict | None:
+    today = today or now_jst().date()
+    if not slot.get("card") or not first_weekday_of_month(today):
+        return None
+    built = month_card(collect_stocks.month_change_facts(today))
+    if not built:
+        log.info("終わった月の終値がそろわないため、成績表は作りません（いつもの夕方の数字にします）")
+        return None
+    return _card_draft({**slot, "card_title": "【成績表】"}, key, seq, built, "month", "成績表")
+
+
 def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
     built = numbers_card(slot, facts_by_id)
     if not built:
         log.info("数字の並びに使える材料（S&P500・ナスダック100・SOXL・BTCのうち3つ）がそろわないため作りません")
         return None
+    return _card_draft(slot, key, seq, built, slot["id"], "数字の並び")
+
+
+def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: str, style: str) -> dict | None:
     tmpl, usable = built
-    topic_key = f"card:{slot['id']}"
+    topic_key = f"card:{kind}"
     errors = checks.check_template(tmpl, usable)
     text = checks.render(tmpl, usable) if not errors else tmpl
     if not errors:
@@ -1609,14 +1672,14 @@ def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dic
     if errors:
         log.info("数字の並びも基準を満たさないため出しません: %s", errors[:3])
         store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
-                                                       "style": "数字の並び", "errors": errors, "length": len(text), "text": text[:1500]})
+                                                       "style": style, "errors": errors, "length": len(text), "text": text[:1500]})
         return None
     if slot.get("card"):
         log.info("材料の数字だけで定番『%s』を作りました", str(slot.get("card_title", "")).strip("【】"))
     else:
         log.info("AIの原稿が全案破棄されたため、数字の並びを出します")
     draft = {"id": f"{key}-{seq}", "slot_key": key, "slot_theme": f"{slot['time']} {slot['theme']}", "status": "pending",
-             "created_at": now_utc().isoformat(), "text": text, "template": tmpl, "style": "数字の並び", "format": "long",
+             "created_at": now_utc().isoformat(), "text": text, "template": tmpl, "style": style, "format": "long",
              "topic_key": topic_key, "angle": "", "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0), "total": 0, "fact_ids": list(usable),
              "facts": list(usable.values()), "sources": [f["source"] for f in usable.values()], "needs_human": False,
              "model": "none"}

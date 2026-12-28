@@ -451,7 +451,7 @@ def add_close_asof(template: str, facts: dict[str, dict]) -> str:
     for fid in dict.fromkeys(ids):
         f = facts.get(fid) or {}
         asof = str((f.get("fields") or {}).get("asof", ""))
-        if f.get("kind") != "stock" or "終値" not in asof or f.get("category") == "week_change":
+        if f.get("kind") != "stock" or "終値" not in asof or f.get("category") in ("week_change", "month_change"):
             continue
         if f"{{{{{fid}.asof}}}}" in template or asof in template:
             continue
@@ -1363,7 +1363,7 @@ def _stale_close_facts(template: str, facts: dict[str, dict], min_days: int = 2)
             continue
         if close > today:
             close = close.replace(year=close.year - 1)
-        if (today - close).days >= min_days and f.get("category") != "week_change":  # 週の振り返りは期間を書く前提
+        if (today - close).days >= min_days and f.get("category") not in ("week_change", "month_change"):  # 週の振り返りは期間を書く前提
             out[str(f["fields"].get("symbol", fid))] = fid
     return out
 
@@ -1406,7 +1406,7 @@ def fix_stock_24h(template: str, facts: dict[str, dict]) -> str:
     for sentence in re.split(r"(?<=[。\n！？!?])", template):
         fields = PLACEHOLDER.findall(sentence)
         stock = any(fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "stock"
-                    and (facts.get(fid) or {}).get("category") != "week_change" for fid, fld in fields)
+                    and (facts.get(fid) or {}).get("category") not in ("week_change", "month_change") for fid, fld in fields)
         hl = any((facts.get(fid) or {}).get("kind") == "hl" for fid, _ in fields)
         if stock and not hl:
             sentence = re.sub(r"24時間(?:で|の間に|のうちに)", "前日比で", sentence).replace("24時間騰落率", "前日比")
@@ -1473,7 +1473,7 @@ def earnings_after_close_cause(template: str, facts: dict[str, dict]) -> list[st
     for fid, fld in PLACEHOLDER.findall(template):
         f = facts.get(fid) or {}
         m = re.search(r"米国(\d{1,2})/(\d{1,2})", str((f.get("fields") or {}).get("asof", "")))
-        if fld == "change_pct" and f.get("kind") == "stock" and m and f.get("category") != "week_change":
+        if fld == "change_pct" and f.get("kind") == "stock" and m and f.get("category") not in ("week_change", "month_change"):
             try:
                 d = today.replace(month=int(m.group(1)), day=int(m.group(2)), hour=0, minute=0, second=0, microsecond=0)
             except ValueError:
@@ -1530,7 +1530,7 @@ def close_vs_24h_contrast(template: str, facts: dict[str, dict]) -> list[str]:
     for sentence in re.split(r"[。\n！？!?]", template):
         fields = PLACEHOLDER.findall(sentence)
         stock = {fid for fid, fld in fields if fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "stock"
-                 and (facts.get(fid) or {}).get("category") != "week_change"}
+                 and (facts.get(fid) or {}).get("category") not in ("week_change", "month_change")}
         hl = {fid for fid, fld in fields if fld == "change_pct" and (facts.get(fid) or {}).get("kind") == "hl"}
         if stock and hl and any(w in PLACEHOLDER.sub("", sentence) for w in CLOSE_VS_24H_WORDS):
             errors.append("米国株の前日終値比と先物の24時間騰落率を同じ文で比べている（期間が違うので強弱・乖離は言えない。"

@@ -5680,6 +5680,7 @@ def test_weekday_evening_card_slot_does_not_call_ai(wired, isolated, monkeypatch
         store.save_draft(d)
         return d
     monkeypatch.setattr(pipeline, "numbers_card_draft", card)
+    monkeypatch.setattr(pipeline, "month_card_draft", lambda *a, **k: None)
     drafts = pipeline.generate("1830", force=True)
     assert made == ["1830"] and drafts[0]["style"] == "数字の並び"
     assert pipeline._card_title(pipeline.pick_slot("1830")) == "【夕方の数字】"
@@ -5691,3 +5692,26 @@ def test_worker_has_weekday_evening_window():
     block = src.split("const POST_WINDOWS")[1].split("];")[0]
     assert "start: 9 * 60 + 5, len: 50, weekday: true" in block
     assert "if (w.weekday && (dow === 0 || dow === 6)) return false;" in src
+
+
+def test_month_scorecard_uses_recorded_month_end_closes(isolated):
+    """12/29 6時〜試み: 月の最初の平日の夕方は、終わった月の成績表。前の前の月と前の月の最後の終値（記録）だけで作る。"""
+    from datetime import date
+    from aiedit import collect_stocks, checks
+    syms = ["NVDA", "AVGO", "AMD", "TSLA", "META", "MSFT", "AAPL", "AMZN", "GOOGL", "PLTR", "SPY", "QQQ"]
+    closes = {s_: {"2026-11-27": 90.0, "2026-11-30": 100.0, "2026-12-15": 105.0, "2026-12-31": 100.0 + i * 3}
+              for i, s_ in enumerate(syms)}
+    store.write_json("stock_closes.json", closes)
+    assert pipeline.first_weekday_of_month(date(2027, 1, 1)) and not pipeline.first_weekday_of_month(date(2026, 12, 29))
+    facts = collect_stocks.month_change_facts(date(2027, 1, 1))
+    assert facts[0]["fields"]["symbol"] == "QQQ" and facts[0]["fields"]["period"] == "11/30→12/31の終値"
+    tmpl, usable = pipeline.month_card(facts)
+    assert checks.check_template(tmpl, usable) == []
+    text = checks.render(tmpl, usable)
+    assert text.startswith("【12月の成績表】米国の大型株で、12月にいちばん上げたのはパランティア（$PLTR）の+27.00%。")
+    assert text.count("$") == 1 and "・エヌビディア（NVDA）：+0.00%" in text and "ナスダック100（QQQ）" in text and "+33.00%" in text
+    assert "・AMD：+6.00%" in text.split("▼下位")[1]  # 社名の対応がない銘柄もティッカーのまま入る
+    # 月末の終値が記録されていなければ作らない（12/31 の記録がない）
+    store.write_json("stock_closes.json", {s_: {k: v for k, v in d.items() if k != "2026-12-31"} for s_, d in closes.items()})
+    assert collect_stocks.month_change_facts(date(2027, 1, 1)) == []
+    assert pipeline.month_card_draft(pipeline.pick_slot("1830"), "20270101-1830", 1, today=date(2027, 1, 1)) is None

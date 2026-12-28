@@ -124,6 +124,44 @@ def week_change_facts() -> list[dict]:
     return sorted(out, key=lambda f: abs(f["raw"]["week_change_pct"]), reverse=True)[:8]
 
 
+def last_trading_day(year: int, month: int):
+    """その月の最後の取引日（土日と休場日を除く）。"""
+    from datetime import date
+    from .checks import US_HOLIDAYS
+    d = (date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)) - timedelta(days=1)
+    while d.weekday() >= 5 or f"{d:%m-%d}" in US_HOLIDAYS:
+        d -= timedelta(days=1)
+    return d
+
+
+def month_change_facts(today) -> list[dict]:
+    """終わった月（today の前の月）の騰落率: 前の前の月の最後の終値 → 前の月の最後の終値。
+    両方の終値を記録してある銘柄だけ（記録が欠けた・分割で比べられない銘柄は出さない）。騰落率の高い順。
+    月の最初の平日の『◯月の成績表』（12/29〜試み）に使う。"""
+    prev_end = today.replace(day=1) - timedelta(days=1)
+    y, m = prev_end.year, prev_end.month
+    last_day = last_trading_day(y, m).isoformat()
+    base_day = last_trading_day(y - 1, 12).isoformat() if m == 1 else last_trading_day(y, m - 1).isoformat()
+    closes = store.read_json("stock_closes.json", {})
+    out = []
+    for sym, by_day in closes.items():
+        by_day = after_last_break(by_day)
+        if last_day not in by_day or base_day not in by_day:
+            continue
+        ch = (by_day[last_day] / by_day[base_day] - 1) * 100
+        out.append({
+            "key": f"stock:{sym}:month_change", "kind": "stock", "category": "month_change",
+            "summary": f"{sym} {m}月の値動き{ch:+.2f}%（{_md(base_day)}→{_md(last_day)}の終値）",
+            "fields": {"symbol": sym, "month_change_pct": fmt.pct(ch), "price": fmt.usd_price(by_day[last_day]),
+                       "month": f"{m}月", "period": f"{_md(base_day)}→{_md(last_day)}の終値",
+                       "asof": f"米国{_md(last_day)}終値", "basis": "前の月の最後の終値比"},
+            "raw": {"month_change_pct": round(ch, 3)}, "refresh": None,
+            "source": {"name": SOURCE_NAME, "url": f"https://finance.yahoo.com/quote/{sym}"},
+            "asof": now_utc().isoformat(), "confidence": "confirmed",
+        })
+    return sorted(out, key=lambda f: f["raw"]["month_change_pct"], reverse=True)
+
+
 def _md(d: str) -> str:
     dt = datetime.strptime(d, "%Y-%m-%d")
     return f"{dt.month}/{dt.day}"

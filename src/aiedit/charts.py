@@ -180,9 +180,10 @@ def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) ->
     return _to_png(fig)
 
 
-def stock_change_chart(facts: list[dict], highlight: set[str] | None = None, weekly: bool = False) -> bytes:
-    """監視銘柄の前日比（weekly=True なら1週間の値動き）を並べた横棒グラフ。投稿で取り上げた銘柄を強調する。"""
-    cats, key = (("week_change",), "week_change_pct") if weekly else (("quote", "big_move"), "change_pct")
+def stock_change_chart(facts: list[dict], highlight: set[str] | None = None, weekly: bool = False, monthly: bool = False) -> bytes:
+    """監視銘柄の前日比（weekly=True なら1週間・monthly=True なら終わった月の値動き）を並べた横棒グラフ。投稿で取り上げた銘柄を強調する。"""
+    cats, key = (("week_change",), "week_change_pct") if weekly else (("month_change",), "month_change_pct") if monthly \
+        else (("quote", "big_move"), "change_pct")
     quotes = sorted((f for f in facts if f["kind"] == "stock" and f["category"] in cats and key in f.get("raw", {})),
                     key=lambda f: f["raw"][key])
     highlight = highlight or set()
@@ -192,7 +193,11 @@ def stock_change_chart(facts: list[dict], highlight: set[str] | None = None, wee
     fig = plt.figure(figsize=(16, 9), facecolor=BG)
     label = quotes[-1]["fields"]["asof"] if quotes else ""
     session = label.replace("米国", "米国時間 ") if "終値" in label else "取引時間中"
-    if weekly:
+    if monthly:
+        f0 = quotes[-1]["fields"] if quotes else {}
+        fig.text(0.04, 0.9, f"米国株ウォッチリスト  ・  {f0.get('month', '')}の値動き", color=TEXT, fontsize=30, fontweight="bold")
+        fig.text(0.04, 0.852, f"前の月の最後の終値からの騰落率  ・  {f0.get('period', '')}", color=MUTED, fontsize=16)
+    elif weekly:
         period = quotes[-1]["fields"].get("period", "") if quotes else ""
         fig.text(0.04, 0.9, "米国株ウォッチリスト  ・  1週間の値動き", color=TEXT, fontsize=30, fontweight="bold")
         fig.text(0.04, 0.852, f"5取引日前の終値からの騰落率  ・  {period}", color=MUTED, fontsize=16)
@@ -364,6 +369,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     main = next((f for f in draft["facts"] if f.get("refresh")), None)
     if not main:
         # 週の振り返り（米国株の1週間の値動き）は refresh がないので図なしになっていた（11/8 12:16 ARMの長文）
+        monthly = [f for f in draft["facts"] if f.get("category") == "month_change" and f["kind"] == "stock"]
+        if monthly:
+            return stock_change_chart(monthly, monthly=True)  # 月の最初の平日の『◯月の成績表』（12/29〜試み）
         weekly = {f["fields"]["symbol"] for f in draft["facts"] if f.get("category") == "week_change" and f["kind"] == "stock"}
         if weekly and all_facts:
             return stock_change_chart(all_facts, highlight=weekly, weekly=True)
