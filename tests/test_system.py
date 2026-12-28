@@ -5592,3 +5592,58 @@ def test_short_fallback_drops_long_headings_from_theme():
     short = pipeline.short_fallback_slot(slot)
     assert short["format"] == "short" and "【" not in short["theme"] and "長文" not in short["theme"].split("（短文")[0]
     assert short["id"] == "2030" and short["time"] == slot["time"]
+
+
+def test_watch_points_about_future_oi_are_not_growth_claims():
+    """12/29: 「① 24時間出来高◯の水準から新規の売りが増えるか」のような、これから見る点まで「変化の材料なしに増えた」で破棄していた。
+    起きた変化として「建玉が膨らんでいる」と書くのは、これまでどおり変化の材料がなければ止める。"""
+    from aiedit import checks
+    facts = {"f16": {"kind": "hl", "fields": {"coin": "xyz:NVDA", "funding_annual": "-30.0%", "volume": "$5.0M", "oi": "$20M"}}}
+    msg = "変化を示す材料（〜の24時間変化など）を使っていない"
+    ok = ("エヌビディアの先物の資金調達率が年率{{f16.funding_annual}}まで沈んでる。\n\n【次に見るポイント】\n"
+          "① 24時間出来高{{f16.volume}}の水準から新規の売りが増えるか\n② 週明けの現物市場がどう反応するか")
+    assert not any(msg in e for e in checks.check_template(ok, facts))
+    bad = "エヌビディアの先物の建玉が{{f16.oi}}まで膨らんでいる。資金調達率は年率{{f16.funding_annual}}。"
+    assert any(msg in e for e in checks.check_template(bad, facts))
+
+
+def _card_fact(fid, coin, change, funding, market="HIP-3（株式・指数）"):
+    return {"id": fid, "kind": "hl", "category": "hip3_top", "source": {"name": "Hyperliquid", "url": ""},
+            "asof": "2026-12-28T14:00:00+00:00",
+            "fields": {"coin": coin, "symbol": coin.split(":")[-1], "change_pct": change, "funding_annual": funding,
+                       "asof_short": "23:00時点", "market": market, "venue": "Hyperliquid"},
+            "raw": {"change_pct": float(change.rstrip("%"))}}
+
+
+def test_numbers_card_is_built_only_from_material_numbers():
+    """12/29〜試み: AIの原稿が全案破棄された枠（12/28 20:47・23:13）は、材料の数字だけの「数字の並び」を出す。"""
+    from aiedit import checks
+    from aiedit.common import settings
+    facts = {"f1": _card_fact("f1", "xyz:SP500", "-0.12%", "-29.1%"), "f2": _card_fact("f2", "xyz:XYZ100", "-0.25%", "+5.5%"),
+             "f3": _card_fact("f3", "xyz:SOXL", "-2.78%", "+40.1%"), "f4": _card_fact("f4", "BTC", "+1.34%", "+11.0%", market="暗号資産")}
+    slot = next(s for s in settings()["slots"] if s["id"] == "2300")
+    tmpl, used = pipeline.numbers_card(slot, facts)
+    assert tmpl.startswith("【今夜の数字】") and set(used) == {"f1", "f2", "f3", "f4"}
+    assert checks.check_template(tmpl, used) == []
+    text = checks.render(tmpl, used)
+    assert text.count("$") == 1 and "（ショートが払う側）" in text and "（ロングが払う側）" in text and "（ほぼ釣り合い）" in text
+
+    assert pipeline.slot_length_ok({**slot, "min_chars": 200}, checks.check_text(text, "card:2300", "long")) == []
+    assert pipeline.numbers_card(slot, {"f1": facts["f1"], "f4": facts["f4"]}) is None  # 3つそろわなければ作らない
+
+
+def test_generate_falls_back_to_numbers_card_when_all_drafts_fail(wired, isolated, monkeypatch):
+    monkeypatch.setattr(pipeline, "_write_drafts", lambda *a, **k: [])
+    seen = []
+
+    def card(slot, key, seq, facts_by_id):
+        seen.append(slot["id"])
+        d = {"id": f"{key}-{seq}", "slot_key": key, "slot_theme": slot["theme"], "status": "pending", "text": "【いまの数字】x", "template": "x",
+             "style": "数字の並び", "format": "long", "topic_key": f"card:{slot['id']}", "facts": [], "fact_ids": [],
+             "sources": [], "needs_human": False, "total": 0,
+             "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0)}
+        store.save_draft(d)
+        return d
+    monkeypatch.setattr(pipeline, "numbers_card_draft", card)
+    drafts = pipeline.generate()
+    assert seen and drafts and drafts[0]["style"] == "数字の並び"

@@ -1471,6 +1471,11 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # （11/20 朝 長文の案がすべて「過去の長文と類似」「SOXXと指数の比較」で破棄され、朝の枠が空いた）
         log.info("長文の案がすべて破棄されたため、短文で書き直します")
         drafts = _write_drafts(short_fallback_slot(slot), cands, key, seq, facts_by_id, recent_topics, skip, set(), cfg)
+    if not drafts and slot["id"] not in ("news", "newslong"):
+        # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
+        card = numbers_card_draft(slot, key, seq, facts_by_id)
+        if card:
+            drafts = [card]
 
     if os.environ.get("DRY_RUN"):
         # 試し書き: 下書きを保存するだけで、投稿もLINE通知もしない
@@ -1518,6 +1523,91 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
 
 
 SLOT_RETRY_DELAY_SECONDS = 10 * 60
+
+
+# 12/29〜試み（判定 1/11）: AIの原稿が全案破棄された枠は、材料の数字だけで作る「数字の並び」を出す。
+# 12/28 夜は 20:47・23:13 の2枠が、Gemini の混雑で予備の軽いモデルの原稿がすべてチェックで破棄されて空いた。
+# 同ジャンルで伸びている投稿（フォロワー10万人・1.4万人）は、毎日同じ形で指数の数字を並べる定番。文はAIに書かせず、数字は材料の差し込みだけ
+CARD_NAMES = (("SP500", "S&P500の先物"), ("XYZ100", "ナスダック100の先物"), ("SOXL", "半導体ブル3倍（SOXL）の先物"), ("BTC", "ビットコイン"))
+
+
+def _card_title(slot: dict) -> str:
+    sid = str(slot.get("id", ""))
+    if sid.startswith("0730"):
+        return "【けさの数字】"
+    if sid.startswith(("2030", "2300")):
+        return "【今夜の数字】"
+    return "【いまの数字】"
+
+
+def _card_side(fact: dict) -> str:
+    """資金調達率の向き（材料の値から機械で決める。基準値の近くは釣り合い）。"""
+    try:
+        v = float(str((fact.get("fields") or {}).get("funding_annual", "")).replace("%", "").replace("+", "").replace("年率", ""))
+    except ValueError:
+        return ""
+    if v < 0:
+        return "ショートが払う側"
+    if v > checks.funding_baseline(fact) + 5:
+        return "ロングが払う側"
+    return "ほぼ釣り合い"
+
+
+def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    picked = []
+    for name, label in CARD_NAMES:
+        f = next((f for f in facts_by_id.values() if f.get("kind") == "hl"
+                  and str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").split(":")[-1] == name
+                  and (f.get("fields") or {}).get("change_pct") and (f.get("fields") or {}).get("funding_annual")), None)
+        if f and _card_side(f):
+            picked.append((name, label, f))
+    if len(picked) < 3:
+        return None
+    name0, label0, f0 = picked[0]
+    i0 = f0["id"]
+    lines = [f"{_card_title(slot)}{label0}（${{{{{i0}.symbol}}}}）は24時間で{{{{{i0}.change_pct}}}}。",
+             "", f"Hyperliquidで24時間動く先物を並べると（日本時間{{{{{i0}.asof_short}}}}）", ""]
+    for _, label, f in picked:
+        lines.append(f"・{label}：{{{{{f['id']}.change_pct}}}}／資金調達率 年率{{{{{f['id']}.funding_annual}}}}（{_card_side(f)}）")
+    # 中の人の見方の1文（長文の決まり）: 資金調達率が基準からいちばん離れている名前に注目する（この先の値動きは書かない）
+    def gap(f: dict) -> float:
+        try:
+            v = float(str(f["fields"]["funding_annual"]).replace("%", "").replace("+", "").replace("年率", ""))
+        except (KeyError, ValueError):
+            return 0.0
+        return abs(v - checks.funding_baseline(f))
+    watch = max(picked, key=lambda p: gap(p[2]))[1]
+    lines += ["", "資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。"
+              "マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。",
+              f"個人的には、{watch}の資金調達率がこの先どちらに傾くかが気になる。"]
+    return "\n".join(lines), {f["id"]: f for _, _, f in picked}
+
+
+def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
+    built = numbers_card(slot, facts_by_id)
+    if not built:
+        log.info("数字の並びに使える材料（S&P500・ナスダック100・SOXL・BTCのうち3つ）がそろわないため作りません")
+        return None
+    tmpl, usable = built
+    topic_key = f"card:{slot['id']}"
+    errors = checks.check_template(tmpl, usable)
+    text = checks.render(tmpl, usable) if not errors else tmpl
+    if not errors:
+        errors = (us_open_lead_errors(slot, topic_key, text)
+                  or slot_length_ok({**slot, "min_chars": 200}, checks.check_text(text, topic_key, "long")))
+    if errors:
+        log.info("数字の並びも基準を満たさないため出しません: %s", errors[:3])
+        store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
+                                                       "style": "数字の並び", "errors": errors, "length": len(text), "text": text[:1500]})
+        return None
+    log.info("AIの原稿が全案破棄されたため、数字の並びを出します")
+    draft = {"id": f"{key}-{seq}", "slot_key": key, "slot_theme": f"{slot['time']} {slot['theme']}", "status": "pending",
+             "created_at": now_utc().isoformat(), "text": text, "template": tmpl, "style": "数字の並び", "format": "long",
+             "topic_key": topic_key, "angle": "", "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0), "total": 0, "fact_ids": list(usable),
+             "facts": list(usable.values()), "sources": [f["source"] for f in usable.values()], "needs_human": False,
+             "model": "none"}
+    store.save_draft(draft)
+    return draft
 
 
 def short_fallback_slot(slot: dict) -> dict:
