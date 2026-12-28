@@ -5425,7 +5425,7 @@ def test_morning_numbers_slot_accepts_350_char_long_post():
 
 
 def test_political_report_not_in_materials_rejected():
-    """12/28 09:24『けさの数字』「大統領による規制案の署名拒否という報道が駆け巡り」: 材料はSOXLの数字2つだけ（実際の報道は逆）。"""
+    """12/28 09:24『けさの数字』「大統領による規制案の署名拒否という報道が駆け巡り」: 材料はSOXLの数字2つだけ（報道は裏取りした材料に入っていなかった）。"""
     facts = {"f1": {"key": "hl:xyz:SOXL:hip3_top", "kind": "hl", "summary": "SOXL 24時間騰落率+0.10%", "fields": {"symbol": "SOXL"}}}
     t = "前夜は半導体を中心に解釈が分かれた。大統領による規制案の署名拒否という報道が駆け巡り、思惑が交錯している。"
     assert any("政治・情勢" in e for e in checks.check_template(t, facts))
