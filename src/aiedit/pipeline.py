@@ -1470,7 +1470,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 長文が全案破棄されたら、同じ候補で短文を書いて枠を落とさない
         # （11/20 朝 長文の案がすべて「過去の長文と類似」「SOXXと指数の比較」で破棄され、朝の枠が空いた）
         log.info("長文の案がすべて破棄されたため、短文で書き直します")
-        drafts = _write_drafts({**slot, "format": "short"}, cands, key, seq, facts_by_id, recent_topics, skip, set(), cfg)
+        drafts = _write_drafts(short_fallback_slot(slot), cands, key, seq, facts_by_id, recent_topics, skip, set(), cfg)
 
     if os.environ.get("DRY_RUN"):
         # 試し書き: 下書きを保存するだけで、投稿もLINE通知もしない
@@ -1518,6 +1518,17 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
 
 
 SLOT_RETRY_DELAY_SECONDS = 10 * 60
+
+
+def short_fallback_slot(slot: dict) -> dict:
+    """長文が全案破棄されたときの短文の書き直し用の枠。枠のテーマから長文の見出しの指示（【次に見るポイント】【あなたはどっち？】など）を外す。
+    12/28 20:47 の枠: 短文で書き直しても、テーマに残った長文の見出しの指示どおりに【いま起きてること】などを並べ、
+    「短文に長文の見出し」で5案が破棄されて枠が出なかった。"""
+    theme = str(slot.get("theme") or "")
+    head = re.split(r"[。]", theme, maxsplit=1)[0]
+    head = re.sub(r"（長文）|\(長文\)", "", head).strip()
+    return {**slot, "format": "short",
+            "theme": f"{head}（短文: 見出しや2択は使わず、2〜3段落で書く）"}
 
 
 def schedule_slot_retry(slot: dict, key: str, now: datetime | None = None) -> bool:

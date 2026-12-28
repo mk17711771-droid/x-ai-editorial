@@ -5582,3 +5582,13 @@ def test_old_fund_closure_story_is_not_breaking(monkeypatch):
     assert news_watch._reported_earlier_en(story)
     # 値動きの清算（liquidations）は、これまでどおり英語の照合をしない
     assert not news_watch._reported_earlier_en({"story_key": "hyperliquid-btc-liquidations-record-high"})
+
+
+def test_short_fallback_drops_long_headings_from_theme():
+    """12/28 20:47: 長文が全案破棄されたあとの短文の書き直しで、枠のテーマに残った【次に見るポイント】【あなたはどっち？】の指示どおりに
+    見出しを並べ、「短文に長文の見出し」で破棄されて枠が出なかった。"""
+    from aiedit.common import settings
+    slot = next(s for s in settings()["slots"] if s["id"] == "2030")
+    short = pipeline.short_fallback_slot(slot)
+    assert short["format"] == "short" and "【" not in short["theme"] and "長文" not in short["theme"].split("（短文")[0]
+    assert short["id"] == "2030" and short["time"] == slot["time"]
