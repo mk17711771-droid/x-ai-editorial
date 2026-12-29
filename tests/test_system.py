@@ -5715,3 +5715,21 @@ def test_month_scorecard_uses_recorded_month_end_closes(isolated):
     store.write_json("stock_closes.json", {s_: {k: v for k, v in d.items() if k != "2026-12-31"} for s_, d in closes.items()})
     assert collect_stocks.month_change_facts(date(2027, 1, 1)) == []
     assert pipeline.month_card_draft(pipeline.pick_slot("1830"), "20270101-1830", 1, today=date(2027, 1, 1)) is None
+
+
+def test_no_news_claims_and_weekday_week_start_are_rejected(monkeypatch):
+    """12/29（火）07:26『けさの数字』: キューバ攻撃の夜に「特筆すべきニュースや経済指標の発表がない中で」・火曜に「週明けの相場を占う」。削除"""
+    from aiedit import checks
+    f = {"f1": {"id": "f1", "kind": "stock", "category": "quote", "fields": {"symbol": "SOXX", "change_pct": "+0.60%", "asof": "米国12/28終値"}}}
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-28T22:26:00+00:00")  # 火曜 07:26 JST
+    errs = checks.check_template("半導体株は{{f1.change_pct}}。特筆すべきニュースや経済指標の発表がない中で、小動きだった。", f)
+    assert any("ニュース・発表・材料がない" in e for e in errs)
+    errs = checks.check_template("半導体株は{{f1.change_pct}}。大きな材料が欠如する中で慎重だった。", f)
+    assert any("ニュース・発表・材料がない" in e for e in errs)
+    errs = checks.check_template("半導体株は{{f1.change_pct}}。休暇を前にした市場参加者の減少で取引高が抑制された。", f)
+    assert any("出来高・参加者の材料がない" in e for e in errs)
+    assert any("週明け" in e for e in checks.check_template("半導体株は{{f1.change_pct}}。週明けの相場を占う材料になる。", f))
+    # 正しい使い方は止めない
+    assert not any("ニュース・発表" in e or "週明け" in e for e in checks.check_template("特筆すべきは半導体株の{{f1.change_pct}}。週明けから上げが続く。", f))
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-26T22:26:00+00:00")  # 日曜 07:26 JST
+    assert not any("週明け" in e for e in checks.check_template("半導体株は{{f1.change_pct}}。週明けの開場を前に見ておきたい。", f))
