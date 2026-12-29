@@ -1,0 +1,77 @@
+{
+  "id": "20261229-1000-1",
+  "slot_key": "20261229-1000",
+  "slot_theme": "10:17 平日10時の『新NISAの人向け』: 新NISAでS&P500・オール・カントリー・ナスダック100の投資信託を持っている人に向けて書く。米国市場が閉まっている日本の昼の間も取引されている指数の先物（HIP-3のS&P500・ナスダック100）の、24時間の騰落率か今の価格をひとつだけ1行目で言い切る（1行目に必ずS&P500かナスダック100の名前を入れる）。続けて、投資信託の基準価額は米国市場の終値で決まること、先物はその前の今の動きだということを、知らない人にも分かる言葉で一言で説明する。資金調達率・建玉は使うなら一言で言い換える。売買や積立の判断には触れない（買い時・売り時・積立を続けるべきか・この先の値動きは書かない）。指数の先物に大きな動きがない日は、SOXL・エヌビディアなど一番通じる名前の極端な数字ひとつで書く。米国の休場日（クリスマス・元日など）は「今夜の開場」と書かず、今日の米国市場は休場で、先物だけが動いていることを書く",
+  "status": "posted",
+  "created_at": "2026-12-29T01:46:46.267524+00:00",
+  "text": "S&P500の先物はなぜ24時間で+0.04%？\n\n新NISAの投資信託でS&P500やオルカンを持つ人に向けて、日本の昼の間も動いている指数の先物の数字を伝える。\n\n投資信託の基準価額は米国市場の終値で決まるけど、HyperliquidのHIP-3先物はその前の今の動きを24時間いつでも映し出している。",
+  "template": "S&P500の先物はなぜ24時間で{{f3.change_pct}}？\n\n新NISAの投資信託でS&P500やオルカンを持つ人に向けて、日本の昼の間も動いている指数の先物の数字を伝える。\n\n投資信託の基準価額は米国市場の終値で決まるけど、HyperliquidのHIP-3先物はその前の今の動きを24時間いつでも映し出している。今の{{f3.symbol}}の価格は{{f3.price}}で、24時間出来高は{{f3.volume}}。\n\n個人的には、祝日や昼の間にこれだけの流動性が動いているのが面白いな👀\n\n${{f3.symbol}}",
+  "style": "つぶやき解説型",
+  "format": "short",
+  "topic_key": "hl:xyz:SP500:volume_top",
+  "angle": "S&P500先物はなぜ24時間で+0.04%？新NISAの投資信託でS&P500やオルカンを持つ人に向けて、日本の昼の間に動いている先物の数字を伝える。",
+  "scores": {
+    "novelty": 15,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 16
+  },
+  "total": 86,
+  "fact_ids": [
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: SP500（HIP-3株式等先物） 24時間騰落率+0.04%, 価格7405.2, 建玉574670016USD, 24時間出来高334735007USD, 資金調達率(年率)-9.1%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,405",
+        "change_pct": "+0.04%",
+        "oi": "約5.7億ドル",
+        "volume": "約3.3億ドル",
+        "funding_annual": "-9.1%",
+        "asof": "日本時間12/29(火) 10:46時点",
+        "asof_short": "10:46時点",
+        "oi_change_pct": "+1.4%"
+      },
+      "raw": {
+        "mark": 7405.2,
+        "change_pct": 0.042,
+        "oi_usd": 574670016,
+        "vol_usd": 334735007,
+        "funding_annual_pct": -9.13,
+        "oi_change_pct": 1.4
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-29T01:46:38.386444+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2137727128443449360",
+  "posted_at": "2026-12-29T01:47:19.382382+00:00"
+}
