@@ -2,19 +2,52 @@
   {
     "fact_ids": [
       "f2",
-      "f3",
-      "f40"
+      "f44"
     ],
     "topic_key": "stock:QQQ:quote",
-    "angle": "【けさの数字】ナスダック100の終値と、年末年始の薄商いにおける主要指数先物の動向をまとめる形",
+    "angle": "【けさの数字】ナスダック100の終値と、SOXL先物の動きを伝える毎朝の定番フォーマット。",
     "scores": {
       "novelty": 16,
       "interest": 19,
-      "evidence": 20,
+      "evidence": 19,
       "utility": 18,
-      "insight": 18
+      "insight": 17
     },
-    "total": 91,
-    "reason": "一番通じるナスダック100の終値と先物データを組み合わせ、毎朝の定番フォーマットに沿って明確に伝えているため。"
+    "total": 89,
+    "reason": "一番通じる指数の終値と極端な資金調達率の先物を組み合わせた、読まれる定番の朝の長文。"
+  },
+  {
+    "fact_ids": [
+      "f4",
+      "f44"
+    ],
+    "topic_key": "stock:NVDA:quote",
+    "angle": "【1分でわかる】エヌビディアの終値と、半導体ブル3倍先物の需給を分かりやすく解説する昼の定番。",
+    "scores": {
+      "novelty": 16,
+      "interest": 18,
+      "evidence": 19,
+      "utility": 17,
+      "insight": 17
+    },
+    "total": 87,
+    "reason": "市場の主役であるエヌビディアの現物とHIP-3先物を組み合わせ、専門用語を噛み砕いて伝える構成。"
+  },
+  {
+    "fact_ids": [
+      "f1",
+      "f40"
+    ],
+    "topic_key": "stock:SPY:quote",
+    "angle": "【けさの数字】S&P500の終値と、HIP-3先物市場の動向を整理して伝える朝の長文。",
+    "scores": {
+      "novelty": 15,
+      "interest": 18,
+      "evidence": 19,
+      "utility": 17,
+      "insight": 16
+    },
+    "total": 85,
+    "reason": "S&P500の安定した指標データをベースに、市場全体の流れと先物の数値を端的にまとめた構成。"
   }
 ]
