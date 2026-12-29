@@ -5767,6 +5767,7 @@ def test_slot_instruction_about_audience_is_not_written_in_post():
     f = {"f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SP500", "change_pct": "+0.04%"}}}
     bad = "S&P500の先物は24時間で{{f1.change_pct}}。新NISAの投資信託でS&P500を持つ人に向けて、日本の昼の間も動いている先物の数字を伝える。"
     assert any("枠の指示" in e for e in checks.check_template(bad, f))
+    assert any("枠の指示" in e for e in checks.check_template("S&P500の先物は{{f1.change_pct}}。\n\n新NISAの投資信託でS&P500やオルカンを持つ人向け。", f))
     ok = "S&P500の先物は24時間で{{f1.change_pct}}。新NISAでS&P500を持ってるなら、昼の間の動きはここで見られる。"
     assert not any("枠の指示" in e for e in checks.check_template(ok, f))
 
