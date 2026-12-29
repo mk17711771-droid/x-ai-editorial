@@ -112,10 +112,25 @@ COMMODITIES = {"NATGAS", "GOLD", "SILVER", "BRENTOIL", "CL", "WTI", "OIL", "COPP
                "WHEAT", "SOYBEAN", "DIESEL", "URANIUM", "COCOA", "COFFEE", "SUGAR", "GASOLINE", "XAU", "XAG"}
 
 
+# HIP-3の為替の先物（trade[XYZ]）。xyz:JPY の価格は「1ドル＝◯円」（12/8 の材料で $160.28 と書かれ、株式先物と表示されていた）
+FX = {"JPY", "EUR", "GBP"}
+
+
 def _market_label(m: dict) -> str:
     if not m["dex"]:
         return "無期限先物"
+    if display_name(m).upper() in FX:
+        return "為替の先物（HIP-3）"
     return "商品先物（HIP-3）" if display_name(m).upper() in COMMODITIES else "株式先物（HIP-3）"
+
+
+def yen_side(change_pct: float) -> str:
+    """ドル円（1ドル＝◯円）の24時間の変化の向き。上がる＝円安（同じ1ドルに、より多くの円）。"""
+    if change_pct >= 0.05:
+        return "円安"
+    if change_pct <= -0.05:
+        return "円高"
+    return "ほぼ横ばい"
 
 
 def _fact(m: dict, category: str, summary: str, extra_fields: dict | None = None, extra_raw: dict | None = None) -> dict:
@@ -133,6 +148,9 @@ def _fact(m: dict, category: str, summary: str, extra_fields: dict | None = None
         "asof": f"日本時間{fmt_jst(asof)}時点",
         "asof_short": f"{asof.astimezone(JST):%H:%M}時点",
     }
+    if display_name(m).upper() == "JPY":
+        fields.update({"name": "ドル円", "price": f"1ドル＝{m['mark']:.2f}円", "rate": f"1ドル＝{m['mark']:.2f}円",
+                       "yen_side": yen_side(m["change_pct"])})
     fields.update(extra_fields or {})
     raw = {
         "mark": m["mark"],
@@ -256,6 +274,10 @@ def collect(must: set[str] | None = None) -> list[dict]:
         if display_name(m).upper() in top:
             add(m, "hip3_top", "HIP-3市場（株式先物など）の一番通じる銘柄: " + desc(m))
 
+    # ドル円（xyz:JPY）は順位に関係なく材料に入れる。新NISAの投資信託の円での値動きは S&P500 とドル円の両方で決まる（12/29〜試み）
+    for m in sorted((m for m in markets if m["dex"] and display_name(m).upper() == "JPY" and m["vol_usd"] >= NEW_MARKET_VOL_USD),
+                    key=lambda m: m["oi_usd"], reverse=True)[:1]:
+        add(m, "fx", f"ドル円（為替の先物）: 1ドル＝{m['mark']:.2f}円, 24時間で{m['change_pct']:+.2f}%（{yen_side(m['change_pct'])}）")
     # 『あの数字のその後』の銘柄（先週の投稿の主役）は、週末で出来高が基準に届かなくても今の数字を入れる。
     # 取引がほとんどない市場（NEW_MARKET_VOL_USD 未満）は入れない
     have = {display_name(m).upper() for m in liquid if any(f["key"].startswith(f"hl:{m['coin']}:") for f in facts)}

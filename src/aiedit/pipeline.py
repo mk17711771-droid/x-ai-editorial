@@ -1434,6 +1434,11 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         cands = [{**c, "fact_ids": list(c.get("fact_ids") or []) + [pt[0]["id"]]}
                  if _cand_symbol(c, facts_by_id).upper() == pt[0]["fields"]["symbol"] and pt[0]["id"] not in (c.get("fact_ids") or [])
                  else c for c in cands]
+    fx = next((f for f in facts_by_id.values() if f.get("category") == "fx"), None)
+    if slot.get("fx") and fx:
+        # 平日10時『新NISAの人向け』: どの候補にもドル円の材料を添える（執筆AIは候補の材料しか見ない。12/29 12時〜試み）
+        cands = [{**c, "fact_ids": list(c.get("fact_ids") or []) + [fx["id"]]} if fx["id"] not in (c.get("fact_ids") or []) else c
+                 for c in cands]
     # 書く順番を記録する（主役の順番の試みを、あとで実際の候補と照らして確かめるため。12/9）
     log.info("書く順番: %s", " > ".join(f"{_cand_symbol(c, facts_by_id) or '-'}({c.get('total')})" for c in cands[:6]))
     if slot["id"] in ("news", "newslong"):

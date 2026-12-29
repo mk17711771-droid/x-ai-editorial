@@ -5759,3 +5759,28 @@ def test_empty_value_row_and_unlisted_event_are_rejected():
     ev = {**f, "f9": {"id": "f9", "key": "event:week_ahead:20261231", "kind": "hl", "category": "week_ahead", "fields": {"what": "FOMC議事要旨"}}}
     assert not any("予定の材料がない" in e for e in checks.check_template("ナスダック100は{{f2.change_pct}}。{{f9.what}}の発表を前に慎重。", ev))
     assert not any("数字の行に値がない" in e for e in checks.check_template("ナスダック100：{{f2.change_pct}}\n", f))
+
+
+def test_slot_instruction_about_audience_is_not_written_in_post():
+    """12/29 10:47『新NISAの人向け』: 「…を持つ人に向けて、日本の昼の間も動いている指数の先物の数字を伝える。」が本文に出た。"""
+    from aiedit import checks
+    f = {"f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SP500", "change_pct": "+0.04%"}}}
+    bad = "S&P500の先物は24時間で{{f1.change_pct}}。新NISAの投資信託でS&P500を持つ人に向けて、日本の昼の間も動いている先物の数字を伝える。"
+    assert any("枠の指示" in e for e in checks.check_template(bad, f))
+    ok = "S&P500の先物は24時間で{{f1.change_pct}}。新NISAでS&P500を持ってるなら、昼の間の動きはここで見られる。"
+    assert not any("枠の指示" in e for e in checks.check_template(ok, f))
+
+
+def test_usd_jpy_future_is_labelled_as_fx_with_yen_side():
+    """12/29 12時〜試み: trade[XYZ] の xyz:JPY は「1ドル＝◯円」の為替の先物（12/8 の材料は $160.28・株式先物と表示）。
+    平日10時『新NISAの人向け』は、どの候補にもドル円を添える。円高・円安は数字の向きから機械で決める。"""
+    from aiedit import collect_hyperliquid as c, checks
+    m = {"coin": "xyz:JPY", "dex": "xyz", "mark": 160.28, "change_pct": -0.34, "oi_usd": 3.1e7, "vol_usd": 1.0e7, "funding_annual_pct": -4.6}
+    f = c._fact(m, "fx", "ドル円")
+    assert f["fields"]["market"] == "為替の先物（HIP-3）" and f["fields"]["rate"] == "1ドル＝160.28円" and f["fields"]["yen_side"] == "円高"
+    assert c.yen_side(0.4) == "円安" and c.yen_side(0.01) == "ほぼ横ばい"
+    f["id"] = "f9"
+    sp = {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "SP500", "symbol": "SP500", "change_pct": "+0.04%"}}
+    t = "S&P500の先物は24時間で{{f1.change_pct}}。ドル円は{{f9.rate}}で、24時間で{{f9.change_pct}}の{{f9.yen_side}}。"
+    assert checks.check_template(t, {"f1": sp, "f9": f}) == []
+    assert pipeline.pick_slot("1000").get("fx") is True

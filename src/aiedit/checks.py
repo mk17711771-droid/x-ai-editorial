@@ -991,6 +991,10 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
             not any(f.get("category") in ("week_ahead", "event", "events") or str(f.get("key", "")).startswith(("event:", "news:"))
                     for f in facts.values()):
         errors.append("予定の材料がないのに「指標・発表を前に（控えて）」と書いている。材料の予定だけを書く")
+    # 枠の指示（誰に向けて書くか）を本文に書かない（12/29 10:47『新NISAの人向け』「新NISAの投資信託で…を持つ人に向けて、
+    #  日本の昼の間も動いている指数の先物の数字を伝える。」: 指示の言い換えが本文に出て、自動投稿っぽく見えた）
+    if re.search(r"(人|方|読者|皆さん|みなさん|層)(に向けて|向けに)[^。\n]{0,50}(伝える|伝えます|届ける|書く|まとめる|紹介する|解説する|お届け)[。\n]", plain0):
+        errors.append("「〜の人に向けて、…を伝える」と、枠の指示（誰に向けて書くか）を本文に書いている。読み手に直接話しかける（例: 新NISAでS&P500を持ってるなら）")
     # 長文もくだけた語り口で（12/29〜試み・判定 1/12）。レポート調の言い回しが2つ以上なら書き直す
     # （6週間: くだけた短文のプロフィールのクリック 1000表示あたり2.27件・レポート調の長文 1.14件。12/26〜28 の12投稿はクリック0件）
     rep = REPORT_TONE.findall(plain0)
@@ -1682,7 +1686,8 @@ NAME_GROUPS = [r"S&P|SP500|SPY", r"ナスダック|XYZ100|QQQ", r"SOXL", r"SOXS"
 
 NAME_ALIASES = {"SP500": ["S&P", "SP500"], "SPY": ["S&P", "SPY"], "XYZ100": ["ナスダック", "XYZ100"], "QQQ": ["ナスダック", "QQQ"],
                 "SOXX": ["半導体", "SOXX"], "BTC": ["ビットコイン", "BTC"], "ETH": ["イーサ", "ETH"],
-                "ANT": ["アンソロピック", "Anthropic", "ANT"], "OAI": ["オープンAI", "OpenAI", "OAI"], "SPCX": ["スペースX", "SpaceX", "SPCX"]}
+                "ANT": ["アンソロピック", "Anthropic", "ANT"], "OAI": ["オープンAI", "OpenAI", "OAI"], "SPCX": ["スペースX", "SpaceX", "SPCX"],
+                "JPY": ["ドル円", "円", "JPY"]}
 NON_VALUE_FIELDS = {"symbol", "coin", "asof", "asof_short", "name", "headline", "source"}
 
 
