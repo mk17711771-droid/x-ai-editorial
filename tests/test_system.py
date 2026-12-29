@@ -5888,3 +5888,16 @@ def test_weekday_evening_long_slot_is_three_numbers_series():
     assert checks.weak_lead_errors(t, "hl:xyz:SP500:hip3_top") == []
     t2 = "【今夜の米国株は休場。それでも見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。"
     assert checks.weak_lead_errors(t2, "hl:xyz:SP500:hip3_top") == []
+
+
+def test_several_new_markets_at_once_are_not_single_listing():
+    """12/29 05:08・05:16: trade[XYZ] が非上場企業の無期限先物をまとめて上場（COGNITION・REVOLUT・PERP・SSI・CRUSOE・THINK）。
+    オンチェーンで報道の11時間前に見つけたのに、名前が「」で並んだ見出しを「1銘柄の上場」として出さなかった。"""
+    from aiedit import news_watch as nw
+    for h in ("Hyperliquid、新市場「xyz:CRUSOE」「xyz:SSI」「xyz:THINK」「xyz:PERP」の無期限先物を上場",
+              "Hyperliquid、新市場「xyz:REVOLUT」「xyz:COGNITION」の無期限先物を上場"):
+        assert nw.single_hl_listing({"headline": h, "summary_ja": "", "importance": 4}) is False
+    assert nw.single_hl_listing({"headline": "Hyperliquid、新市場「xyz:AMD」の無期限先物を上場", "summary_ja": "", "importance": 4}) is True
+    # Worker も、同じ回に増えた2つ以上の市場を1件にまとめて送る
+    src = open("worker/src/index.js", encoding="utf-8").read()
+    assert "銘柄まとめて取引できるようになった" in src

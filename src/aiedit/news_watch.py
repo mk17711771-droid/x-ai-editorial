@@ -762,7 +762,12 @@ def single_hl_listing(story: dict) -> bool:
         return False
     if not LISTING_WORDS.search(head) or not re.search(r"hyperliquid|ハイパーリキッド|hip-3|trade\[?xyz\]?|tradexyz", text, re.I):
         return False
-    # 複数の市場（「7銘柄」「STXとCOHR」「・」で並べた名前）は対象外
+    # 複数の市場（「7銘柄」「STXとCOHR」「・」で並べた名前）は対象外。
+    # 「新市場「xyz:CRUSOE」「xyz:SSI」「xyz:THINK」「xyz:PERP」」のように市場の名前が2つ以上あるときも（12/29 05:08・05:16
+    #  trade[XYZ] の非上場企業6社を報道の11時間前にオンチェーンで見つけたのに「1銘柄の上場」として出さなかった）
+    markets = {m.upper() for m in re.findall(r"\b[a-z]{2,6}:([A-Za-z0-9]+)", head)}  # HIP-3 の市場名（xyz:・io:・para: など）
+    if len(markets) >= 2:
+        return False
     if re.search(r"[2-9２-９]\s*(銘柄|市場|種類)|[0-9]{2,}\s*(銘柄|市場)|[A-Za-z0-9]+\s*(・|と|、|and|&)\s*[A-Za-z0-9]+[^。]{0,6}(の)?(無期限|先物|perp)", head):
         return False
     return True

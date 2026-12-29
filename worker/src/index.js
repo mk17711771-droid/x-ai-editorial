@@ -583,7 +583,13 @@ async function newsWatch(env, t, dry = false) {
                     detail: `いまの価格 $${b.price}・これまでの${LEVEL_DAYS}日間の${b.dir === "down" ? "安値" : "高値"} $${b.prev}（日足・Hyperliquid）`,
                     source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
   }
-  if (listing && listing.added) {
+  if (listing && listing.added && listing.added.length >= 2) {
+    // 同じ回に2つ以上の市場が増えたら1件にまとめる（複数の市場の上場は速報の対象。1件ずつだと「1銘柄の上場」として外れていた。
+    // 12/29 05:08・05:16 trade[XYZ] の非上場企業6社〔COGNITION・REVOLUT・PERP・SSI・CRUSOE など〕を、報道の11時間前に見つけていたのに出せなかった）
+    const names = listing.added.slice(0, 8).map((n) => `「${n}」`).join("・");
+    items.unshift({ title: `Hyperliquid上で新しい市場が${listing.added.length}銘柄まとめて取引できるようになった（${names}・オンチェーンで確認）`,
+                    source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
+  } else if (listing && listing.added) {
     for (const n of listing.added.slice(0, 5)) {
       items.unshift({ title: `Hyperliquid上で新しい市場「${n}」が取引できるようになった（オンチェーンで確認）`,
                       source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
