@@ -1,0 +1,927 @@
+{
+  "at": "2026-12-29T18:36:15.666074+00:00",
+  "traders": 37,
+  "with_positions": 29,
+  "coins": [
+    {
+      "coin": "BTC",
+      "long_n": 2,
+      "short_n": 14,
+      "hedge_n": 5,
+      "long_usd": 621787.0,
+      "short_usd": 6714153.447569999,
+      "hedge_usd": 3221090.62812,
+      "pos_n": 16,
+      "avg_leverage": 21.8,
+      "net_usd": -6092366.447569999
+    },
+    {
+      "coin": "ETH",
+      "long_n": 1,
+      "short_n": 10,
+      "hedge_n": 0,
+      "long_usd": 25304.3687,
+      "short_usd": 5619694.1656639995,
+      "hedge_usd": 0.0,
+      "pos_n": 11,
+      "avg_leverage": 19.5,
+      "net_usd": -5594389.796963999
+    },
+    {
+      "coin": "SOL",
+      "long_n": 0,
+      "short_n": 7,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 4965421.44966,
+      "hedge_usd": 0.0,
+      "pos_n": 7,
+      "avg_leverage": 17.9,
+      "net_usd": -4965421.44966
+    },
+    {
+      "coin": "HYPE",
+      "long_n": 1,
+      "short_n": 3,
+      "hedge_n": 1,
+      "long_usd": 478311.9642,
+      "short_usd": 257460.35724,
+      "hedge_usd": 31484.22248,
+      "pos_n": 4,
+      "avg_leverage": 7.2,
+      "net_usd": 220851.60695999998
+    },
+    {
+      "coin": "STRK",
+      "long_n": 1,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 219150.165168,
+      "short_usd": 57959.5,
+      "hedge_usd": 0.0,
+      "pos_n": 2,
+      "avg_leverage": 3.5,
+      "net_usd": 161190.665168
+    },
+    {
+      "coin": "PAXG",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 824134.794,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 10.0,
+      "net_usd": -824134.794
+    },
+    {
+      "coin": "ZEC",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 266288.975,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 5.0,
+      "net_usd": -266288.975
+    },
+    {
+      "coin": "WLFI",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 61460.0,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 5.0,
+      "net_usd": -61460.0
+    },
+    {
+      "coin": "XRP",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 35641.545,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 20.0,
+      "net_usd": -35641.545
+    },
+    {
+      "coin": "SUI",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 29766.01424,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 10.0,
+      "net_usd": -29766.01424
+    },
+    {
+      "coin": "DOGE",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 27277.7501,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 10.0,
+      "net_usd": -27277.7501
+    },
+    {
+      "coin": "LTC",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 15481.98034,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 10.0,
+      "net_usd": -15481.98034
+    },
+    {
+      "coin": "BNB",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 11526.3906,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 5.0,
+      "net_usd": -11526.3906
+    },
+    {
+      "coin": "AERO",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 11339.4,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 3.0,
+      "net_usd": -11339.4
+    },
+    {
+      "coin": "MON",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 9508.660842,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 5.0,
+      "net_usd": -9508.660842
+    },
+    {
+      "coin": "CC",
+      "long_n": 0,
+      "short_n": 1,
+      "hedge_n": 0,
+      "long_usd": 0.0,
+      "short_usd": 5345.768864,
+      "hedge_usd": 0.0,
+      "pos_n": 1,
+      "avg_leverage": 3.0,
+      "net_usd": -5345.768864
+    }
+  ],
+  "positions": {
+    "enc:xGkjeR_aCDZ_mpifgZJMbQFmX98yH6ueQrSkBzfJglkXdA90wffdT9nQHCkhYPySSmyz2-vmIrLruQ==": [
+      [
+        "ETH",
+        "short",
+        4265900,
+        399902
+      ]
+    ],
+    "enc:-hMXPnqR0Z1AN9vSQhianMNRzIuCm75MV-qWtnZom3V_PaedDiCau6Q5812RtZMiNgW2XVbNVqiiig==": [
+      [
+        "BTC",
+        "short",
+        783748,
+        193116
+      ],
+      [
+        "ETH",
+        "short",
+        546044,
+        91034
+      ],
+      [
+        "SOL",
+        "short",
+        3187078,
+        1223547
+      ]
+    ],
+    "enc:axxAhYqYEzJW-_GdS0SlNV9VVuHGOqjt43fuHkCTQhUpA_ccBqqjrC2kPDgIC9eFjPO6VF22FHtbHg==": [
+      [
+        "WLFI",
+        "short",
+        61460,
+        76595
+      ]
+    ],
+    "enc:ePCUO6PKl-CME3NU1sAFdd1ZRqrAl8rY9ZoFFBjkAUXZIYCIPNzs0mLOyXSfLtft-KU2ufXyn3ia3w==": [
+      [
+        "HYPE",
+        "short",
+        103591,
+        -860
+      ]
+    ],
+    "enc:AvQ9CA48-twX845kbDm7hODWim0oqToEO4yDPYP9n2kpm9EIZD5-GY6qhLQp8b54Et2g0RUvsCxxQg==": [
+      [
+        "BTC",
+        "short",
+        353893,
+        83707
+      ],
+      [
+        "ETH",
+        "short",
+        155517,
+        17842
+      ],
+      [
+        "SOL",
+        "short",
+        1058682,
+        338454
+      ]
+    ],
+    "enc:FYMsEY5S_9663KAxw8EkteTZNX2jcSWbEdL7M1NQsUwsHQzF6HLMJ5bNKGDLGMYBciz__IcGRxIMmw==": [
+      [
+        "BTC",
+        "short",
+        765440,
+        474191
+      ],
+      [
+        "ETH",
+        "short",
+        183670,
+        46183
+      ],
+      [
+        "SOL",
+        "short",
+        141202,
+        31825
+      ],
+      [
+        "BNB",
+        "short",
+        11526,
+        3437
+      ]
+    ],
+    "enc:jqDGNC-D1E0sFVjmCqwSOihfL8fqvqa4XnVWQ9T9j_7RF8xW7jAnC_J5r7IzY8S26UgmrVqD03tA4A==": [],
+    "enc:kCZ10Z4KRTKIq-ZjL7IaN6j0f9YeqirUc3DL2qd9zKIvrZkMKSufVO6DPe2QLygenc4U9mH_nEPTug==": [
+      [
+        "BTC",
+        "short",
+        9568,
+        353
+      ],
+      [
+        "SOL",
+        "short",
+        451807,
+        276090
+      ],
+      [
+        "PAXG",
+        "short",
+        824135,
+        113482
+      ],
+      [
+        "MON",
+        "short",
+        9509,
+        6311
+      ]
+    ],
+    "enc:PlNpSKQMR9yLegZDONsZU5-e4m-iYO8G46ibsi68Zm4ygMC8ajET2ZwE7fq6P9A6t0FkvO8yxsFhRA==": [
+      [
+        "BTC",
+        "short",
+        404245,
+        281314
+      ],
+      [
+        "ETH",
+        "short",
+        153050,
+        86569
+      ],
+      [
+        "SOL",
+        "short",
+        3364,
+        635
+      ],
+      [
+        "LTC",
+        "short",
+        15482,
+        516
+      ],
+      [
+        "LINK",
+        "short",
+        3768,
+        730
+      ],
+      [
+        "STX",
+        "short",
+        1511,
+        1889
+      ],
+      [
+        "XRP",
+        "short",
+        35642,
+        18447
+      ],
+      [
+        "HBAR",
+        "short",
+        738,
+        1242
+      ],
+      [
+        "RENDER",
+        "short",
+        1050,
+        1214
+      ],
+      [
+        "ALGO",
+        "short",
+        2065,
+        -65
+      ],
+      [
+        "CC",
+        "short",
+        5346,
+        -295
+      ]
+    ],
+    "enc:IQ-bN4QbSM7qBIhIs7-n8YXmEaIoC1EF73Ws9vpU18wWTUdBqAD9dMCqOOH5dcr9vrROiOGSlkMPjA==": [
+      [
+        "BTC",
+        "short",
+        2106561,
+        146422
+      ],
+      [
+        "ETH",
+        "short",
+        81192,
+        46531
+      ]
+    ],
+    "enc:KmCs6XK74jQ3SC_vVi1LytzUPLg9YTzT0lCRjhwwp3mRrjCqkSYdN8qFvWB12jMsPWpBi1k5nCAmCw==": [],
+    "enc:9yvn8E_l_XHWQd_UCvofAhS7NIWMHbUSUfcFRq_1z863gXQgT4kuw8oJOv9frlD3Lc6JSE2tey83kw==": [],
+    "enc:7UzZL80xqV_OvUDq7YZPsBMzh4CFDgqfIEDxfFOjC8T8jsj2XSJttcSBwlrnrLADMbKCOA41sg6bng==": [
+      [
+        "BTC",
+        "long",
+        478300,
+        50963
+      ]
+    ],
+    "enc:QDQ3b4FuSq5UVtAZNo4s2-kyzM_NVJr3vHRvy0riO1x8FHEmY7ZsOQVRMN01jgqXU8hKmXn12csmUA==": [
+      [
+        "BTC",
+        "short",
+        348121,
+        168508
+      ],
+      [
+        "ETH",
+        "short",
+        40005,
+        -5
+      ],
+      [
+        "HYPE",
+        "short",
+        31484,
+        -1484
+      ],
+      [
+        "PAXG",
+        "long",
+        3531,
+        -1
+      ]
+    ],
+    "enc:tfrny-eV9YnFZv5SSsMbSIGOD4SvLwHz_hveMkIyfznGndhvZnjw46LVpiaWNKqkGFAFhDbbI6_WeQ==": [],
+    "enc:TcvFDW8ERrmUzmIZx9GAYShtGjQtvPjuazBbdbn6cCnAYBrbK-BcOGQW3qu433geWvUiWaqVCsdtCw==": [
+      [
+        "BTC",
+        "long",
+        143487,
+        7386
+      ],
+      [
+        "AERO",
+        "short",
+        11339,
+        9218
+      ]
+    ],
+    "enc:h9UX8kqC_YLlEluToYF-ElBRMsogwBPUZfRNGsY2If8oVs0vwzlpbgqF0W77HtpIg0sTsU-8sC7-KA==": [
+      [
+        "BTC",
+        "short",
+        272525,
+        5345
+      ],
+      [
+        "ZEC",
+        "short",
+        266289,
+        -2999
+      ]
+    ],
+    "enc:sAbGB8XZ_POTtHYQC9rq2wrfXtWF8fn6AH2b4RL-Ubf5-ZFw2WlbSnYFt3vYddfxtz_ixV-NfXCvXw==": [
+      [
+        "BTC",
+        "short",
+        184112,
+        62375
+      ],
+      [
+        "ETH",
+        "short",
+        31531,
+        18128
+      ],
+      [
+        "SOL",
+        "short",
+        36612,
+        22436
+      ],
+      [
+        "DOGE",
+        "short",
+        3976,
+        12101
+      ],
+      [
+        "XRP",
+        "short",
+        4320,
+        4976
+      ]
+    ],
+    "enc:y72iK-OMnM4icX_32OiK57ACj4yjY1q3EF79yoTrKSP7iptm0492_CBXOdmZS0TE_hkrSXHAFppizg==": [
+      [
+        "BTC",
+        "short",
+        131851,
+        65796
+      ],
+      [
+        "HYPE",
+        "short",
+        88588,
+        31325
+      ]
+    ],
+    "enc:3qni9irEgfZ4t7PsVvAPVdxfHaw4zzj1rjyRy1zPhTkVzp4L2UiWhw2beANAqVjCLCGN1qz5TPHSGg==": [
+      [
+        "BTC",
+        "short",
+        411329,
+        153441
+      ]
+    ],
+    "enc:LICsXHrkS-onjPj13mxQVkAeDI0h5yiCAcLucJAEDl159nBz_kj4u0YL6GeZPP_uGECV3IJMWcsCIA==": [
+      [
+        "BTC",
+        "short",
+        573948,
+        19452
+      ]
+    ],
+    "enc:GioVXKihOl7hcxPLozLBtNk8dBzTuHJQ9rzg1OCsRRi2QHCCfdKLjhpuRrkNPj6XsCUuaenUA0mwNw==": [
+      [
+        "ZEC",
+        "long",
+        8,
+        1
+      ]
+    ],
+    "enc:SlTkRAMF-SmO7eyJ5aAy1iDt322CRQqrVcMLyJy74b0qiEvFIDuETojBKrF-UyXDXryWywnJQ7AJDA==": [
+      [
+        "STRK",
+        "long",
+        219150,
+        36523
+      ]
+    ],
+    "enc:L1HmN9dlM1jU7wp9M36d7mP3UqDZkrp3zMiLtpOY3Jt-H9YLo1dqleRocfdEIrVmDmiVui-Anrhg_Q==": [],
+    "enc:x5WCUrUMFuQdRhsE3SXfvvVGcJuH8l1-BbEx866YDTAYidV_1TR51ly5wFyLQHB_hr3ZXYQJwUntZA==": [
+      [
+        "BTC",
+        "short",
+        90081,
+        -1046
+      ],
+      [
+        "ETH",
+        "long",
+        25304,
+        -907
+      ],
+      [
+        "DYDX",
+        "short",
+        459,
+        681
+      ],
+      [
+        "AVAX",
+        "short",
+        462,
+        239
+      ],
+      [
+        "LTC",
+        "short",
+        467,
+        83
+      ],
+      [
+        "INJ",
+        "short",
+        498,
+        78
+      ],
+      [
+        "SUI",
+        "short",
+        422,
+        632
+      ],
+      [
+        "kPEPE",
+        "short",
+        489,
+        86
+      ],
+      [
+        "CRV",
+        "short",
+        479,
+        541
+      ],
+      [
+        "GMX",
+        "short",
+        429,
+        141
+      ],
+      [
+        "SNX",
+        "short",
+        606,
+        798
+      ],
+      [
+        "XRP",
+        "short",
+        460,
+        426
+      ],
+      [
+        "TRX",
+        "short",
+        548,
+        52
+      ],
+      [
+        "DOT",
+        "short",
+        459,
+        191
+      ],
+      [
+        "ADA",
+        "short",
+        468,
+        631
+      ],
+      [
+        "NEAR",
+        "short",
+        484,
+        23
+      ],
+      [
+        "ORDI",
+        "short",
+        511,
+        242
+      ],
+      [
+        "ZEN",
+        "short",
+        479,
+        370
+      ],
+      [
+        "FIL",
+        "short",
+        465,
+        35
+      ],
+      [
+        "TAO",
+        "short",
+        608,
+        219
+      ],
+      [
+        "AR",
+        "short",
+        467,
+        156
+      ],
+      [
+        "ENA",
+        "short",
+        558,
+        20
+      ],
+      [
+        "EIGEN",
+        "short",
+        460,
+        1041
+      ],
+      [
+        "HMSTR",
+        "short",
+        482,
+        498
+      ],
+      [
+        "GRASS",
+        "short",
+        663,
+        -22
+      ],
+      [
+        "XLM",
+        "short",
+        497,
+        437
+      ],
+      [
+        "ALGO",
+        "short",
+        508,
+        -59
+      ],
+      [
+        "VIRTUAL",
+        "short",
+        570,
+        326
+      ],
+      [
+        "PENGU",
+        "short",
+        500,
+        652
+      ],
+      [
+        "FARTCOIN",
+        "short",
+        531,
+        319
+      ],
+      [
+        "GRIFFAIN",
+        "short",
+        499,
+        166
+      ],
+      [
+        "VVV",
+        "short",
+        752,
+        -404
+      ],
+      [
+        "KAITO",
+        "short",
+        493,
+        7
+      ],
+      [
+        "INIT",
+        "long",
+        1857,
+        857
+      ],
+      [
+        "PUMP",
+        "short",
+        688,
+        -227
+      ],
+      [
+        "XPL",
+        "short",
+        468,
+        432
+      ],
+      [
+        "ASTER",
+        "short",
+        488,
+        415
+      ],
+      [
+        "MON",
+        "short",
+        628,
+        -178
+      ],
+      [
+        "ICP",
+        "short",
+        415,
+        35
+      ],
+      [
+        "CHIP",
+        "short",
+        535,
+        215
+      ],
+      [
+        "GRAM",
+        "short",
+        402,
+        48
+      ],
+      [
+        "CASHCAT",
+        "short",
+        505,
+        318
+      ],
+      [
+        "PONS",
+        "short",
+        492,
+        354
+      ],
+      [
+        "USELESS",
+        "short",
+        475,
+        25
+      ]
+    ],
+    "enc:2yngO8lZDNDhq6YxDiFX9WLp-NUHteVPjcg3aNnN1jVutSCTKWwAN_GTS8QjmwpfnuxLF03d1S2ahA==": [
+      [
+        "BTC",
+        "short",
+        155526,
+        91385
+      ],
+      [
+        "HYPE",
+        "short",
+        65281,
+        2552
+      ]
+    ],
+    "enc:UVUjZwV7VCR0RPzsP7aiGSs3CU_WFjSyNhhcY5hTZfiRqDJv3t9EicCYjwkyWpIo40jaXSgblOsnNw==": [],
+    "enc:yvGjizn8aawlE87wN0OEPZ-3vkpNrwJsBpg-lsMHTmRnAdPig9UPOZ7ZsKCtbXe--XnAmuike4YQPw==": [
+      [
+        "BTC",
+        "short",
+        101609,
+        55316
+      ],
+      [
+        "SOL",
+        "short",
+        35913,
+        14434
+      ],
+      [
+        "DOGE",
+        "short",
+        27278,
+        10743
+      ],
+      [
+        "SUI",
+        "short",
+        29766,
+        10905
+      ]
+    ],
+    "enc:wyP2Cx4SbtFJLNp9ThP8RWj4Zxm6jmOa5y9Pt13_9CXSSop7WIDtVqxGq4msljNK5velvbXUG9yIZA==": [],
+    "enc:N818VPf8fpH4fh2xt9I37QnkSzg0L8AnM10kxTyKin2iP0HceIXDt-6YUIi2codE7rnY2qn1aKvitQ==": [
+      [
+        "BTC",
+        "short",
+        308587,
+        -151
+      ]
+    ],
+    "enc:XnQienHExc1234vI_0unDtUHcGD0wPclmq9KxnvNBXvhQDgd6vpt8FoQlxqCwXcNNtNwgRwaD6tLZA==": [
+      [
+        "ETH",
+        "short",
+        21998,
+        502
+      ]
+    ],
+    "enc:7oA4109gVnzp6H52FCnb2JLqS7Kiy28bQwzMjGm7ySxSzaRCgJ3bPSlwpHa90TSIe7v6kVkVMVvATg==": [
+      [
+        "STRK",
+        "short",
+        57960,
+        -10468
+      ]
+    ],
+    "enc:4AwIJe6LULHXkU0JU2yoZhKEMbDXEfKXfv30jN1gk9-od1r3ONy70in81wuwkSrv4KZyvb8G0vEP2Q==": [
+      [
+        "BTC",
+        "short",
+        440119,
+        24302
+      ],
+      [
+        "ETH",
+        "short",
+        140788,
+        -2566
+      ],
+      [
+        "SOL",
+        "short",
+        54128,
+        2895
+      ],
+      [
+        "HYPE",
+        "long",
+        478312,
+        4378
+      ]
+    ],
+    "enc:_vKUwusjvtI6d2AmpDMn3qSoKpsyq0_FG8iP83IQHT8z3wYlCvSnfWHLpCpStUsrR9xvoeODSm4how==": [],
+    "enc:2ETgcUxSuMcyg5PmC3U5bzmTVCoy8FAdBs7rJrvfEAteSzqjoEXG6NV40DzFDHzAjrlI7uLivHl5cQ==": [
+      [
+        "BTC",
+        "short",
+        2350464,
+        547670
+      ]
+    ],
+    "enc:ad9-e3i7acOHPPGTlKBKZBEyuborpwM65Mdw6zEkGcXSjBgVQ51YfSp5A3P9HwSn8JN2-X9vCuyejw==": [
+      [
+        "ETH",
+        "short",
+        4103,
+        150
+      ]
+    ],
+    "enc:yjikz9YS5tbxCuRmF8sg22sr5wnt7vabAFPkRDQF57ppZqOKyATYp8xdQK8lMT0Dn6JOFLgb1bz5Kw==": [
+      [
+        "BTC",
+        "short",
+        143517,
+        1443
+      ]
+    ]
+  }
+}
