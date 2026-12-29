@@ -5746,3 +5746,16 @@ def test_long_posts_in_report_tone_are_rewritten():
     assert not any("レポート調" in e for e in checks.check_template(talk, f))
     note = "資金調達率は年率{{f1.funding_annual}}です。これは売り手が手数料を負担していることを意味しています。偏りを示唆しています。"
     assert not any("レポート調" in e for e in checks.check_template(note, f))
+
+
+def test_empty_value_row_and_unlisted_event_are_rejected():
+    """12/29 09:16『けさの数字』: 「BTC：非表示」（材料にBTCがない）・予定の材料がないのに「経済指標の発表を前に」。削除"""
+    from aiedit import checks
+    f = {"f2": {"id": "f2", "kind": "stock", "category": "quote", "fields": {"symbol": "QQQ", "change_pct": "-0.32%", "asof": "米国12/28終値"}}}
+    errs = checks.check_template("【前夜の数字】\nナスダック100：{{f2.change_pct}}\nBTC：非表示\n", f)
+    assert any("数字の行に値がない" in e for e in errs)
+    errs = checks.check_template("ナスダック100は{{f2.change_pct}}。大きな経済指標の発表を前に慎重な姿勢。", f)
+    assert any("予定の材料がない" in e for e in errs)
+    ev = {**f, "f9": {"id": "f9", "key": "event:week_ahead:20261231", "kind": "hl", "category": "week_ahead", "fields": {"what": "FOMC議事要旨"}}}
+    assert not any("予定の材料がない" in e for e in checks.check_template("ナスダック100は{{f2.change_pct}}。{{f9.what}}の発表を前に慎重。", ev))
+    assert not any("数字の行に値がない" in e for e in checks.check_template("ナスダック100：{{f2.change_pct}}\n", f))
