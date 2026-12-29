@@ -1,0 +1,104 @@
+{
+  "id": "20261230-news0523-1",
+  "slot_key": "20261230-news0523",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-29T20:25:33.442529+00:00",
+  "text": "これ、株式Perp市場の根幹を揺るがすニュースじゃん。\n\n米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響、HYPE7%急落。\n\n当事者の$COINも05:23時点で-2.15%と下げてる。\n規制の壁にぶつかった感じで、需給の歪みがしばらく続きそうだな。",
+  "template": "これ、株式Perp市場の根幹を揺るがすニュースじゃん。\n\n{{f1.headline}}。\n\n当事者の${{f28.coin}}も{{f28.asof_short}}で{{f28.change_pct}}と下げてる。\n規制の壁にぶつかった感じで、需給の歪みがしばらく続きそうだな。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "news:cftc-stock-perps-judge-ruling",
+  "angle": "米裁判所がCFTCの株式無期限先物承認を権限逸脱と判決した重大ニュースを速報。規制リスク懸念でHYPEが-5.33%急落し、当事者市場のCOIN先物も反応する異変を追う。",
+  "scores": {
+    "novelty": 20,
+    "interest": 19,
+    "evidence": 18,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 93,
+  "fact_ids": [
+    "f1",
+    "f28"
+  ],
+  "facts": [
+    {
+      "key": "news:cftc-stock-perps-judge-ruling",
+      "kind": "hl",
+      "asof": "2026-12-29T20:18:38.700447+00:00",
+      "expires_at": "2026-12-31T08:18:38.700459+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-29T19:55:00Z",
+      "summary": "米国の裁判所が、商品先物取引委員会（CFTC）による株式無期限先物（ストックパープ）の承認は権限を逸脱しているとの判断を下しました。これによりKalshiやコインベースなどによる株式無期限先物の提供に一時的な差し止め命令が出されています。この規制リスクへの懸念からHyperliquid関連のHYPEトークンは7%急落しました。株式Perpやトークン化株式を巡る規制動向に大きな影響を与える重要な司法判断となります。",
+      "fields": {
+        "headline": "米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響、HYPE7%急落",
+        "what": "米裁判所がCFTCの株式無期限先物承認は権限逸脱と判断し、Kalshiやコインベース等の提供に差し止め命令を下した",
+        "status": "司法判断・差し止め命令",
+        "who": "CFTC、Kalshi、コインベース、Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+        "url": "https://decrypt.co/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:COIN:news_party",
+      "kind": "hl",
+      "category": "news_party",
+      "summary": "速報の当事者の市場: COIN（HIP-3株式等先物） 24時間騰落率-2.15%（発表前の値動きも含む）, 価格96.331, 建玉10813085USD, 24時間出来高16487320USD",
+      "fields": {
+        "coin": "COIN",
+        "symbol": "COIN",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$96.33",
+        "change_pct": "-2.15%",
+        "oi": "約1,081万ドル",
+        "volume": "約1,649万ドル",
+        "funding_annual": "+11.1%",
+        "asof": "日本時間12/30(水) 05:23時点",
+        "asof_short": "05:23時点"
+      },
+      "raw": {
+        "mark": 96.331,
+        "change_pct": -2.147,
+        "oi_usd": 10813085,
+        "vol_usd": 16487320,
+        "funding_annual_pct": 11.11
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:COIN",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+      },
+      "asof": "2026-12-29T20:23:50.951443+00:00",
+      "confidence": "confirmed",
+      "id": "f28"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+      "url": "https://decrypt.co/"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:COIN"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2138008550446342276",
+  "posted_at": "2026-12-29T20:25:35.587236+00:00"
+}
