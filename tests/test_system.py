@@ -5927,3 +5927,11 @@ def test_pending_unverified_stories_are_given_to_triage(isolated, monkeypatch):
     s = {"story_key": "us-court-halts-stock-perpetuals", "sources": ["The Block"], "headline": "米裁判所、株式Perpを差し止め"}
     nw.accumulate_sources(s, store.read_json("news/stories.json")["us-court-halts-stock-perpetuals"])
     assert set(s["sources"]) == {"bloomingbit", "The Block"}
+
+
+def test_note_theme_override_for_big_event_day(monkeypatch):
+    """12/30（水）の記事は、前夜の「米裁判所が株式Perpを差し止め」を入口にした検索される疑問の記事にする（その日だけ）。"""
+    from aiedit import note_article
+    assert "株式Perp" in note_article.THEME_OVERRIDES["2026-12-30"]
+    import inspect
+    assert "THEME_OVERRIDES.get" in inspect.getsource(note_article.write)

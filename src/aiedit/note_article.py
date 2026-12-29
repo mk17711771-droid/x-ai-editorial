@@ -39,6 +39,18 @@ THEMES = {
 }
 
 
+# その日だけのテーマ（大きな出来事の翌朝など）。曜日の試みの判定からは外す
+THEME_OVERRIDES = {
+    # 12/29 UTC 米連邦地裁がCFTCの株式Perp（個別株の無期限先物）の承認を差し止め（Kalshi・コインベース・Bitnomial）。HYPE 7%急落。
+    # このアカウントの専門そのものの出来事で、「株式Perpとは？」「Hyperliquidはどうなる？」と検索される。水曜の試み（判定 1/14）からは外す
+    "2026-12-30": "今週いちばんの出来事「米裁判所が株式無期限先物（株式Perp）の承認を差し止め」を入口に、まだこのアカウントを知らない人が検索しそうな疑問"
+                  "（株式Perpとは？なぜ差し止めになった？Hyperliquidの株式先物はどうなっている？）を1つ選び、タイトルと最初の大見出しに入れて、"
+                  "材料にある報道の事実（日付つき）と、今週の実データ（HYPE・コインベース（COIN）の値動き、HIP-3株式先物の価格・建玉・資金調達率）で答える。"
+                  "報道にない見通し（この先どうなるか・米国で使えるようになるか）は書かない。差し止めの対象（Kalshi・コインベース・Bitnomial）とHyperliquidを取り違えない。"
+                  "売買の判断は書かない",
+}
+
+
 def _week_change_facts() -> list[dict]:
     """上位トレーダーの保有の、約1週間前からの変化。"""
     now = now_utc()
@@ -165,7 +177,7 @@ def write(theme: str | None = None) -> dict | None:
         log.info("今日の記事は作成済みです（予備の起動）")
         return None
     weekday = today.weekday()
-    theme = theme or THEMES.get(weekday) or THEMES[5]
+    theme = theme or THEME_OVERRIDES.get(f"{today:%Y-%m-%d}") or THEMES.get(weekday) or THEMES[5]
     facts = collect_facts()
     by_id = {f["id"]: f for f in facts}
     min_chars, max_chars = 2000, 4500
