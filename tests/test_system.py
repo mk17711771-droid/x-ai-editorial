@@ -5818,8 +5818,13 @@ def test_stock_close_called_futures_and_unsupported_funding_claims(monkeypatch):
 
 def test_numbers_card_is_not_stopped_as_too_short_at_publish():
     """12/29 18:19『夕方の数字』の1本目（397字）が、作るときは通ったのに投稿直前の確認で「短すぎる」（長文は450字から）で止まった。"""
-    import json
-    d = json.load(open("data/drafts/20261229-1830-3.json", encoding="utf-8"))
+    rows = "\n".join(f"・{n}の先物：+0.27%／資金調達率 年率-3.6%（ショートが払う側）" for n in ("S&P500", "ナスダック100", "半導体ブル3倍（SOXL）"))
+    text = ("【夕方の数字】S&P500の先物（$SP500）は24時間で+0.27%。\n\nHyperliquidで24時間動く先物を並べると（日本時間18:19時点）\n\n"
+            + rows + "\n・ビットコイン：+1.18%／資金調達率 年率+11.0%（ほぼ釣り合い）\n・ドル円：1ドル＝162.62円（24時間で-0.09%・円高）\n\n"
+            "資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。\n"
+            "個人的には、S&P500の先物の資金調達率がこの先どちらに傾くかが気になる。")
+    assert 300 < len(text) < 450
+    d = {"id": "20261229-1830-3", "slot_key": "20261229-1830", "topic_key": "card:1830", "format": "long", "text": text}
     assert not any("短すぎる" in e for e in pipeline.publish_text_problems(d))
     # 枠の min_chars（0730 は350字）も投稿直前に効く。長文の普通の原稿は450字未満で止まる
     assert not any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-0730", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
