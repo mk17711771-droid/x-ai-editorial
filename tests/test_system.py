@@ -5883,3 +5883,8 @@ def test_weekday_evening_long_slot_is_three_numbers_series():
     assert "【今夜の米国株で見る3つの数字】" in slot["theme"] and "あなたはどっち" not in slot["theme"]
     short = pipeline.short_fallback_slot(slot)
     assert "【" not in short["theme"]
+    # 見出しだけの1行目は、次の行（①の行）の主役で見る（12/30 3時の試し書きで、見出しが14字のため全案が「1行目の主役」で破棄された）
+    t = "【今夜の米国株で見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。\n② SOXLの先物は+8.8%。"
+    assert checks.weak_lead_errors(t, "hl:xyz:SP500:hip3_top") == []
+    t2 = "【今夜の米国株は休場。それでも見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。"
+    assert checks.weak_lead_errors(t2, "hl:xyz:SP500:hip3_top") == []

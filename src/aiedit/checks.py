@@ -1693,7 +1693,8 @@ def lead_line(text: str) -> str:
     lines = [ln for ln in text.split("\n") if ln.strip()]
     if not lines:
         return ""
-    head = re.sub(r"^【[^】]{1,12}】", "", lines[0]).strip()
+    # 見出しは24字まで（12/30〜『今夜の米国株で見る3つの数字』14字・休場の日の見出し21字。12字までだと見出しが1行目と見なされ全案破棄）
+    head = re.sub(r"^【[^】]{1,24}】", "", lines[0]).strip()
     return head if head or len(lines) < 2 else lines[1]
 
 
