@@ -5829,3 +5829,21 @@ def test_numbers_card_is_not_stopped_as_too_short_at_publish():
     # 枠の min_chars（0730 は350字）も投稿直前に効く。長文の普通の原稿は450字未満で止まる
     assert not any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-0730", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
     assert any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-2030", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
+
+
+def test_schedule_fact_does_not_license_record_words_and_high_needs_period():
+    """12/29 21:31: FOMC議事録の予定（説明に「何が話し合われたかの記録」）を添えた長文が「かつてないほどのマイナス」で通り、
+    「10/28以降で最も高い終値」を「最高値圏を更新」と書いた。削除"""
+    from aiedit import checks
+    ev = {"id": "f1", "kind": "hl", "category": "breaking_news", "key": "event:fomc-minutes",
+          "summary": "米FOMCの議事録の公開が日本時間12/31(木)午前4時に予定されている（会合で何が話し合われたかの記録）。結果はまだ出ていない。",
+          "fields": {"headline": "米FOMCの議事録の公開は日本時間12/31(木)午前4時"}}
+    hl = {"id": "f44", "kind": "hl", "category": "hip3_top", "fields": {"coin": "SKHX", "funding_annual": "-198.3%"}}
+    st = {"id": "f38", "kind": "stock", "category": "streak", "summary": "【記録】AVGO 10/28以降で最も高い終値",
+          "fields": {"symbol": "AVGO", "range_note": "10/28以降で最も高い終値", "asof": "米国12/28(月)終値"}}
+    facts = {"f1": ev, "f44": hl, "f38": st}
+    errs = checks.check_template("{{f1.headline}}。SKHXの資金調達率は年率{{f44.funding_annual}}というかつてないほどのマイナス。", facts)
+    assert any("記録的・歴史的" in e for e in errs)
+    errs = checks.check_template("$AVGOが最高値圏を更新（{{f38.asof}}）。", facts)
+    assert any("最高値・高値を更新" in e for e in errs)
+    assert not any("最高値・高値を更新" in e for e in checks.check_template("$AVGOは{{f38.range_note}}（{{f38.asof}}）で、10/28以降の高値を更新。", facts))

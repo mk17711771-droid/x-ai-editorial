@@ -612,11 +612,23 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         used = [facts[f] for f, _ in PLACEHOLDER.findall(template) if f in facts]
         # 速報の材料は、その出来事自体が記録のとき（見出し・説明に記録・最高・最大・〜ぶり）だけ。速報を1つ添えただけで
         # ほかの銘柄の数字を「記録的」と書けてしまっていた（12/19 20:46 Anthropic 先物の上限の速報を添えて「TAOの建玉が記録的に増えている」）
-        rec = lambda f: re.search(r"記録|最高|最大|史上|ぶり|最安|最低", " ".join(  # noqa: E731
-            str(x) for x in (f.get("summary", ""), (f.get("fields") or {}).get("headline", ""), (f.get("fields") or {}).get("what", ""))))
+        # 予定の材料（「議事録＝会合で何が話し合われたかの記録」・結果はまだ出ていない）は記録の材料にならない
+        # （12/29 21:31 FOMC議事録の予定を添えて「資金調達率が年率-198.3%というかつてないほどのマイナス」が通った）
+        rec = lambda f: not re.search(r"予定されている|結果はまだ出ていない", str(f.get("summary", ""))) and re.search(  # noqa: E731
+            r"記録(?!。)|最高|最大|史上|ぶり|最安|最低", " ".join(str(x).replace("議事録", "") for x in (
+                f.get("summary", ""), (f.get("fields") or {}).get("headline", ""), (f.get("fields") or {}).get("what", ""))))
         # 記録の切り口（streak: ◯日続伸・◯/◯以来の高い終値）は期間つきの記録で、過去最高・史上最高の材料にはならない（12/25〜）
         if not any(f.get("category") in ("record", "ath") or (f.get("category") != "streak" and rec(f)) for f in used):
             errors.append("「記録的・歴史的・過去最高」と書いているが、記録を示す材料がない")
+    # 「最高値（圏）・高値を更新」は、期間（◯以降・◯以来・◯ぶり）を同じ文に書くか、過去最高値の材料があるときだけ
+    # （12/29 21:31「AVGOが最高値圏を更新して」: 材料は「10/28以降で最も高い終値」＝記録した終値の範囲での高値だった）
+    for sent in re.split(r"[。\n]", template):
+        bare = PLACEHOLDER.sub("", sent)
+        if re.search(r"最高値|高値(を|も)?更新|高値更新", bare) and not re.search(r"以降|以来|ぶり|range_note|high\}\}", sent):
+            used = [facts[f] for f, _ in PLACEHOLDER.findall(template) if f in facts]
+            if not any(f.get("category") in ("record", "ath") for f in used):
+                errors.append("「最高値・高値を更新」と書いているが、過去最高値の材料がない（記録した終値の範囲の高値なら「10/28以降で最も高い終値」のように期間を書く）")
+                break
     # 2日以上前の米国の終値（週明けの朝の金曜終値など）を、時点を書かずに「今日の動き」として使わない。
     # Hyperliquidの24時間の動きと対比するのも不可（11/9 08:10「現物が大きく買われる日に」がAMDの金曜+11.04%だった）
     stale = _stale_close_facts(template, facts)
