@@ -5405,7 +5405,7 @@ def test_three_numbers_slot_allows_shorter_long_post():
     assert slot.get("min_chars") == 300
     assert pipeline.slot_length_ok(slot, ["短すぎる（336文字）"]) == []
     assert pipeline.slot_length_ok(slot, ["短すぎる（250文字）", "x"]) == ["短すぎる（250文字）", "x"]
-    other = next(s for s in pipeline.settings()["slots"] if s["id"] == "2030")
+    other = next(s for s in pipeline.settings()["slots"] if s["id"] == "1000")
     assert pipeline.slot_length_ok(other, ["短すぎる（336文字）"]) == ["短すぎる（336文字）"]
 
 
@@ -5828,7 +5828,7 @@ def test_numbers_card_is_not_stopped_as_too_short_at_publish():
     assert not any("短すぎる" in e for e in pipeline.publish_text_problems(d))
     # 枠の min_chars（0730 は350字）も投稿直前に効く。長文の普通の原稿は450字未満で止まる
     assert not any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-0730", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
-    assert any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-2030", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
+    assert any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-1215", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
 
 
 def test_schedule_fact_does_not_license_record_words_and_high_needs_period():
@@ -5873,3 +5873,13 @@ def test_traders_card_is_second_fallback_for_evening_slots(monkeypatch):
     monkeypatch.setattr(pipeline, "month_card_draft", lambda *a, **k: None)
     d = pipeline.traders_card_draft(slot, "20261229-2030", 1, facts)
     assert d and d["topic_key"] == "card:traders"
+
+
+def test_weekday_evening_long_slot_is_three_numbers_series():
+    """12/30 3時〜試み（判定 1/13）: 平日20時台の長文を『今夜の米国株で見る3つの数字』に。12/25〜の見出しつきの並び
+    （けさの数字266・週明けに見る3つの数字208・夕方の数字191）が、問いの長文（115・67・97）より伸びた。2択は外した。"""
+    slot = pipeline.pick_slot("2030")
+    assert slot["kind"] == "hl" and slot.get("min_chars") == 300
+    assert "【今夜の米国株で見る3つの数字】" in slot["theme"] and "あなたはどっち" not in slot["theme"]
+    short = pipeline.short_fallback_slot(slot)
+    assert "【" not in short["theme"]
