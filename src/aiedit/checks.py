@@ -996,6 +996,21 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     if re.search(r"(人|方|読者|皆さん|みなさん|層)(に向けて|向けに)[^。\n]{0,50}(伝える|伝えます|届ける|書く|まとめる|紹介する|解説する|お届け)[。\n]", plain0) or \
             re.search(r"(人|方|読者|層)(向け|に向けて|へ)[。！\n]", plain0):
         errors.append("「〜の人に向けて、…を伝える」と、枠の指示（誰に向けて書くか）を本文に書いている。読み手に直接話しかける（例: 新NISAでS&P500を持ってるなら）")
+    # 米国株の終値（現物・kind=stock）の数字を「先物」と書かない（12/29 12:52「コインベース（$COIN）の先物が、価格-3.58%と大きく下落」:
+    #  材料は COIN・HOOD の米国12/28の終値だけで、先物の材料はなかった。削除）
+    for sent in re.split(r"[。\n]", template):
+        ids = {fid for fid, fld in PLACEHOLDER.findall(sent) if fld not in NON_VALUE_FIELDS}
+        bare = PLACEHOLDER.sub("", sent)
+        if "先物" in bare and ids and all((facts.get(i) or {}).get("kind") == "stock" for i in ids) and \
+                not re.search(r"現物|終値|米国市場|前日比|引け|株価", bare) and \
+                not any(fld == "asof" for _, fld in PLACEHOLDER.findall(sent)):
+            errors.append("米国株の終値（現物）の数字を「先物」の数字として書いている。終値は「米国◯/◯の終値で」と書き、先物と書くなら先物の材料を使う")
+            break
+    # 資金調達率・建玉の数字を使わずに、その「歪み・偏り」を書かない（同じ投稿「資金調達率や建玉に歪みが生まれてる」: 数字の材料がなかった）
+    used_fields = {fld for _, fld in PLACEHOLDER.findall(template)}
+    if re.search(r"(資金調達率|建玉)[^。\n]{0,40}(歪み|偏り|崩れ|過熱|異変|膨ら|積み上が)", plain0) and \
+            not used_fields & {"funding_annual", "oi", "oi_change_pct", "funding", "long_n", "short_n"}:
+        errors.append("資金調達率・建玉の数字を使わずに、その「歪み・偏り」を書いている。書くなら材料の数字（{{fN.funding_annual}} など）を使う")
     # 長文もくだけた語り口で（12/29〜試み・判定 1/12）。レポート調の言い回しが2つ以上なら書き直す
     # （6週間: くだけた短文のプロフィールのクリック 1000表示あたり2.27件・レポート調の長文 1.14件。12/26〜28 の12投稿はクリック0件）
     rep = REPORT_TONE.findall(plain0)
@@ -1003,7 +1018,8 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
         errors.append(f"レポート調の言い回し（{'・'.join(dict.fromkeys(rep))}）が多い。中の人が話す声（〜してる・〜っぽい・〜ってこと）に書き直す")
     # 火〜木曜に「週明け」をこれからの話として書かない（12/29（火）07:26「週明けの相場を占う上で」）。月曜の値動きを振り返る「週明けから」はよい
     from .common import now_jst as _now_jst
-    if _now_jst().weekday() in (1, 2, 3) and re.search(r"週明け[^。\n]{0,15}(占う|向け|見通し|行方|を前に|に備え|を控え|に注目)", plain0):
+    # 12/29（火）12:52「週明けの市場を意識して」も同じ（火〜木曜の「週明け」は「週明けから（月曜から）」だけ通す）
+    if _now_jst().weekday() in (1, 2, 3) and re.search(r"週明け(?!から)", plain0):
         errors.append("今日は火〜木曜なのに「週明け」をこれからの話として書いている（週明けは月曜。次の取引は「今夜の米国市場」と書く）")
     # 建玉は買いと売りの両方の合計（売りの建玉と同じ額の買いの建玉がある）。建玉の大きさを売り・買いの片側の量として書かない
     # （12/28 09:33『けさの数字』: 建玉 約5.7億ドルのあとに「休場中にこれだけの売りポジションがコストを払って維持されている」）

@@ -5799,3 +5799,18 @@ def test_numbers_card_adds_usd_jpy_row():
     tmpl, used = pipeline.numbers_card(pipeline.pick_slot("1830"), facts)
     assert "f9" in used and checks.check_template(tmpl, used) == []
     assert "・ドル円：1ドル＝162.68円（24時間で+0.42%・円安）" in checks.render(tmpl, used)
+
+
+def test_stock_close_called_futures_and_unsupported_funding_claims(monkeypatch):
+    """12/29（火）12:52『1分でわかる』: 材料は COIN・HOOD の米国の終値だけなのに「コインベース（$COIN）の先物が、価格-3.58%」、
+    資金調達率・建玉の数字なしに「歪みが生まれてる」、火曜に「週明けの市場を意識して」。削除"""
+    from aiedit import checks
+    monkeypatch.setenv("AIEDIT_NOW", "2026-12-29T03:52:00+00:00")
+    f = {"f20": {"id": "f20", "kind": "stock", "category": "big_move", "fields": {"symbol": "COIN", "change_pct": "-3.58%", "asof": "米国12/28終値"}}}
+    errs = checks.check_template("米国株の暗号資産関連銘柄である$COINの先物が、価格{{f20.change_pct}}と大きく下落してる。", f)
+    assert any("先物」の数字" in e for e in errs)
+    assert not any("先物」の数字" in e for e in checks.check_template("$COINの現物は{{f20.change_pct}}だけど、先物はまだ動いてない。", f))
+    errs = checks.check_template("$COINは前日比{{f20.change_pct}}。資金調達率や建玉に歪みが生まれてる。", f)
+    assert any("歪み・偏り」を書いている" in e for e in errs)
+    assert any("週明け" in e for e in checks.check_template("$COINは前日比{{f20.change_pct}}。週明けの市場を意識してる。", f))
+    assert not any("週明け" in e for e in checks.check_template("$COINは前日比{{f20.change_pct}}。週明けから下げが続く。", f))
