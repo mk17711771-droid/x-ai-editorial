@@ -4357,9 +4357,9 @@ def test_stock_move_is_not_money_flow_and_motive_is_not_proof():
     assert not any(motive in e for e in checks.check_template(ok2, facts))
 
 
-def test_funding_only_angle_ranked_after_oi_change_in_same_tier():
-    """12/22 9時 効果測定 11/22〜: 資金調達率の極端さだけの切り口は27件でプロフィールクリック1回（0.03%）。
-    建玉の変化は0.38%。同じ一番通じる主役の中では、資金調達率の切り口を後ろにする（大きな名前より後ろにはしない）。"""
+def test_funding_only_angle_is_no_longer_ranked_down():
+    """12/22 9時〜試みた「資金調達率の極端さだけの切り口を後ろにする」は、12/29 判定で効かなかったので外した
+    （12/22〜28 のプロフィールのクリック率 0.06%・前の週 0.12%）。点数の高い順に戻る。"""
     from aiedit import pipeline
     facts = {"s": {"kind": "hl", "fields": {"coin": "xyz:SOXL"}}, "x": {"kind": "hl", "fields": {"coin": "xyz:XYZ100"}},
              "k": {"kind": "hl", "fields": {"coin": "xyz:SKHX"}}}
@@ -4367,7 +4367,7 @@ def test_funding_only_angle_ranked_after_oi_change_in_same_tier():
              {"fact_ids": ["x"], "total": 80, "topic_key": "hl:xyz:XYZ100:oi_change"},
              {"fact_ids": ["k"], "total": 95, "topic_key": "hl:xyz:SKHX:oi_change"}]
     order = [c["topic_key"] for c in pipeline.rank_candidates(cands, facts, {"kind": "hl"})]
-    assert order.index("hl:xyz:XYZ100:oi_change") < order.index("hl:xyz:SOXL:funding_extreme")
+    assert order.index("hl:xyz:SOXL:funding_extreme") < order.index("hl:xyz:XYZ100:oi_change")
     # 一番通じる主役の資金調達率は、馴染みの薄い銘柄の建玉の変化より前のまま
     assert order.index("hl:xyz:SOXL:funding_extreme") < order.index("hl:xyz:SKHX:oi_change")
 
@@ -4463,7 +4463,8 @@ def test_mrbeast_principles_are_built_in(monkeypatch):
     assert lines.splitlines()[0].endswith("速報｜1行目B") and "funding_extreme｜1行目A" in lines and "消した" not in lines
     # 指示書
     read = lambda p: open(p, encoding="utf-8").read()
-    assert "2〜3行目までに必ず見せる" in read("prompts/writer_long.md") and "予想を外す数字" in read("prompts/writer_long.md")
+    # 長文の「途中で予想を外す数字」「小→大の並べ方」は 12/29 判定で外した（長文の中央値 142→133）。答えを先に見せるのは残す
+    assert "2〜3行目までに必ず見せる" in read("prompts/writer_long.md") and "予想を外す数字" not in read("prompts/writer_long.md")
     assert "予想を外す数字" in read("prompts/note_article.md") and "一番大きな差を見せて終える" in read("prompts/note_article.md")
     assert "見たことのない切り口" in read("prompts/editor.md") and "outlier" in read("prompts/trends.md")
     assert "outliers_30d" in read("prompts/learn.md") and "紫の牛" in read("config/buzz_patterns.md")
@@ -5733,3 +5734,15 @@ def test_no_news_claims_and_weekday_week_start_are_rejected(monkeypatch):
     assert not any("ニュース・発表" in e or "週明け" in e for e in checks.check_template("特筆すべきは半導体株の{{f1.change_pct}}。週明けから上げが続く。", f))
     monkeypatch.setenv("AIEDIT_NOW", "2026-12-26T22:26:00+00:00")  # 日曜 07:26 JST
     assert not any("週明け" in e for e in checks.check_template("半導体株は{{f1.change_pct}}。週明けの開場を前に見ておきたい。", f))
+
+
+def test_long_posts_in_report_tone_are_rewritten():
+    """12/29 9時〜試み: 長文もくだけた語り口。レポート調の言い回しが2つ以上なら書き直す（noteの です・ます の記事には当てない）。"""
+    from aiedit import checks
+    f = {"f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SP500", "funding_annual": "-34.3%"}}}
+    report = "資金調達率は年率{{f1.funding_annual}}。これはショートが手数料を負担していることを意味する。需給の偏りを示唆している。"
+    assert any("レポート調" in e for e in checks.check_template(report, f))
+    talk = "資金調達率は年率{{f1.funding_annual}}。ショートがお金を払ってでも持ち続けてるってこと。偏りがどこまで続くか気になるな。"
+    assert not any("レポート調" in e for e in checks.check_template(talk, f))
+    note = "資金調達率は年率{{f1.funding_annual}}です。これは売り手が手数料を負担していることを意味しています。偏りを示唆しています。"
+    assert not any("レポート調" in e for e in checks.check_template(note, f))

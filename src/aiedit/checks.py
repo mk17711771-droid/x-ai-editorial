@@ -982,6 +982,11 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     elif re.search(r"(市場)?参加者(の|が)(減|少な)|商い(が|は)?(薄|細|閑散)|閑散|(取引高|出来高|売買)(が|は)?[^。\n]{0,6}(抑制|限定|細|薄|減っ|減少|低調)", plain0) and \
             not any((f.get("kind") == "stock") and "volume" in (f.get("fields") or {}) for f in facts.values()):
         errors.append("現物の出来高・参加者の材料がないのに「商いが薄い・参加者が減った・取引高が抑制」と書いている。数字で分かることだけ書く")
+    # 長文もくだけた語り口で（12/29〜試み・判定 1/12）。レポート調の言い回しが2つ以上なら書き直す
+    # （6週間: くだけた短文のプロフィールのクリック 1000表示あたり2.27件・レポート調の長文 1.14件。12/26〜28 の12投稿はクリック0件）
+    rep = REPORT_TONE.findall(plain0)
+    if len(rep) >= 2 and not re.search(r"(です|ます)[。！？\n]", plain0):  # noteの記事（です・ます調）には当てない
+        errors.append(f"レポート調の言い回し（{'・'.join(dict.fromkeys(rep))}）が多い。中の人が話す声（〜してる・〜っぽい・〜ってこと）に書き直す")
     # 火〜木曜に「週明け」をこれからの話として書かない（12/29（火）07:26「週明けの相場を占う上で」）。月曜の値動きを振り返る「週明けから」はよい
     from .common import now_jst as _now_jst
     if _now_jst().weekday() in (1, 2, 3) and re.search(r"週明け[^。\n]{0,15}(占う|向け|見通し|行方|を前に|に備え|を控え|に注目)", plain0):
@@ -1209,6 +1214,7 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
 
 
 # 米国市場の休場日（月-日）。毎年見直す（2026: 感謝祭 11/26・クリスマス 12/25・元日 1/1 など）
+REPORT_TONE = re.compile(r"である(?=[。、\n」）])|であり|を?示唆して|を意味する|を意味して|と言える|といえる|が見て取れ|の域を出ない|を示している|と考えられる|ものと思われ|に他ならない")
 US_HOLIDAYS = {"01-01", "01-19", "02-16", "04-03", "05-25", "06-19", "07-03", "09-07", "11-26", "12-25"}
 
 
