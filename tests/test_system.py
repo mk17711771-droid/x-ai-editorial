@@ -5847,3 +5847,29 @@ def test_schedule_fact_does_not_license_record_words_and_high_needs_period():
     errs = checks.check_template("$AVGOが最高値圏を更新（{{f38.asof}}）。", facts)
     assert any("最高値・高値を更新" in e for e in errs)
     assert not any("最高値・高値を更新" in e for e in checks.check_template("$AVGOは{{f38.range_note}}（{{f38.asof}}）で、10/28以降の高値を更新。", facts))
+
+
+def test_traders_card_is_second_fallback_for_evening_slots(monkeypatch):
+    """12/29 20時半: AIの原稿が全案破棄され、数字の並びも18:24の『夕方の数字』と類似で出せず枠を落とした。
+    夜の枠の2つ目の予備は、上位トレーダーの集計の並び（人数だけ・個人やアドレスは出さない）。"""
+    from aiedit import checks
+    def sm(fid, coin, ln, sn):
+        tot = ln + sn
+        return {"id": fid, "kind": "hl", "category": "smart_money", "key": f"traders:{coin}:bias",
+                "source": {"name": "Hyperliquid公開ランキング・ポジション", "url": "https://app.hyperliquid.xyz/leaderboard"},
+                "fields": {"coin": coin, "top_n": "37人", "cohort": "安定上位トレーダー", "cohort_rule": "60日以上プラス・直近1週間に売買あり",
+                           "holders": f"{tot}人", "long_n": f"{ln}人", "short_n": f"{sn}人", "long_ratio": f"{ln / tot * 100:.0f}%",
+                           "asof": "日本時間12/29(火) 19:36時点", "venue": "Hyperliquid"}}
+    facts = {"f1": sm("f1", "BTC", 2, 13), "f2": sm("f2", "ETH", 1, 10), "f3": sm("f3", "HYPE", 1, 3)}
+    slot = pipeline.pick_slot("2030")
+    tmpl, used = pipeline.traders_card(slot, facts)
+    assert checks.check_template(tmpl, used) == []
+    text = checks.render(tmpl, used)
+    assert text.startswith("【上位トレーダーの構え】ビットコインを持っている安定上位トレーダー15人は、買い2人・売り13人。")
+    assert "0x" not in text
+    assert pipeline.publish_text_problems({"text": text, "topic_key": "card:traders", "format": "long", "slot_key": "20261229-2030"}) == []
+    # 生成の流れ: 数字の並びが出せないとき（夕方の数字と類似）に、上位トレーダーの並びに替わる
+    monkeypatch.setattr(pipeline, "numbers_card_draft", lambda *a, **k: None)
+    monkeypatch.setattr(pipeline, "month_card_draft", lambda *a, **k: None)
+    d = pipeline.traders_card_draft(slot, "20261229-2030", 1, facts)
+    assert d and d["topic_key"] == "card:traders"

@@ -1502,6 +1502,9 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
         card = month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id)
+        if not card and not slot.get("card"):
+            # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
+            card = traders_card_draft(slot, key, seq, facts_by_id)
         if card:
             drafts = [card]
 
@@ -1680,6 +1683,41 @@ def month_card_draft(slot: dict, key: str, seq: int, today=None) -> dict | None:
         log.info("終わった月の終値がそろわないため、成績表は作りません（いつもの夕方の数字にします）")
         return None
     return _card_draft({**slot, "card_title": "【成績表】"}, key, seq, built, "month", "成績表")
+
+
+TRADER_COIN_JA = {"BTC": "ビットコイン", "ETH": "イーサリアム", "SOL": "ソラナ", "HYPE": "HYPE"}
+
+
+def traders_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    """上位トレーダーの集計の並び（材料の数字だけ）。数字の並び（先物）が今日の『夕方の数字』と同じになる夜の枠の、2つ目の予備。
+    12/29 20時半: AIの原稿が全案破棄され、数字の並びも18:24の『夕方の数字』と類似（0.84）で出せず、やり直しも同じで枠を落とした。
+    集計は2時間ごとに新しくなるので、同じ日に出しても同じ数字にならない。個人・アドレスは出さない（人数の集計だけ）。"""
+    rows = [f for f in facts_by_id.values() if f.get("category") == "smart_money"
+            and str((f.get("fields") or {}).get("coin", "")) in TRADER_COIN_JA]
+    rows.sort(key=lambda f: list(TRADER_COIN_JA).index(f["fields"]["coin"]))
+    if len(rows) < 2:
+        return None
+    f0 = rows[0]
+    i0 = f0["id"]
+    name0 = TRADER_COIN_JA[f0["fields"]["coin"]]
+    lines = [f"【上位トレーダーの構え】{name0}を持っている{{{{{i0}.cohort}}}}{{{{{i0}.holders}}}}は、買い{{{{{i0}.long_n}}}}・売り{{{{{i0}.short_n}}}}。",
+             "",
+             f"Hyperliquidの公開ランキングから、条件（{{{{{i0}.cohort_rule}}}}）で選んだ{{{{{i0}.top_n}}}}の持ち方を並べると（{{{{{i0}.asof}}}}）",
+             ""]
+    for f in rows[:4]:
+        fid = f["id"]
+        lines.append(f"・{TRADER_COIN_JA[f['fields']['coin']]}：買い{{{{{fid}.long_n}}}}・売り{{{{{fid}.short_n}}}}（買いの割合{{{{{fid}.long_ratio}}}}）")
+    lines += ["", "買い＝上がると見て持っている人、売り＝下がると見て持っている人。ヘッジ（現物を持ったままの売り）は数えていない。",
+              f"個人的には、{name0}で上がると見る人がこの先増えてくるかが気になる。"]
+    return "\n".join(lines), {f["id"]: f for f in rows[:4]}
+
+
+def traders_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
+    built = traders_card(slot, facts_by_id)
+    if not built:
+        log.info("上位トレーダーの並びに使える材料（2銘柄以上）がないため作りません")
+        return None
+    return _card_draft(slot, key, seq, built, "traders", "上位トレーダーの並び")
 
 
 def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
