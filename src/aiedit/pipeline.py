@@ -1175,6 +1175,20 @@ def slot_length_ok(slot: dict, errors: list[str]) -> list[str]:
     return out
 
 
+def publish_text_problems(draft: dict) -> list[str]:
+    """投稿直前の文章の確認。作るときと同じく、枠ごとの最低字数（min_chars）と数字の並び（card:）の字数で「短すぎる」を外す。
+    12/29 18:19『夕方の数字』の1本目（397字・長文の最低450字）が、作るときは通ったのに投稿直前に「短すぎる」で止まり、投稿されなかった。"""
+    errors = checks.check_text(draft["text"], draft["topic_key"], draft.get("format", "short"))
+    slot_id = str(draft.get("slot_key", "")).split("-")[-1]
+    slot = next((s for s in settings()["slots"] if s["id"] == slot_id), None) or {}
+    if str(draft.get("topic_key", "")).startswith("card:"):
+        slot = {**slot, "min_chars": min(int(slot.get("min_chars") or CARD_MIN_CHARS), CARD_MIN_CHARS)}
+    return slot_length_ok(slot, errors)
+
+
+CARD_MIN_CHARS = 200  # 数字の並び（材料の数字だけ）は行の数で長さが決まる。長文の最低字数（450字）は求めない
+
+
 US_OPEN_LEAD = re.compile(r"今夜|開場|オープン|取引開始|寄り付き|開く前")
 
 
@@ -1493,8 +1507,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
 
     if os.environ.get("DRY_RUN"):
         # 試し書き: 下書きを保存するだけで、投稿もLINE通知もしない
+        # 投稿直前の文章の確認も同じものを通す（12/29 『夕方の数字』: 試し書きは通ったのに、本番は投稿直前の「短すぎる」で止まった）
         for d in drafts:
-            _close(d, "dry_run")
+            pre = publish_text_problems(d)
+            _close(d, "dry_run", **({"publish_problems": pre} if pre else {}))
+            if pre:
+                log.warning("試し書きの %s は投稿直前の確認で止まります: %s", d["id"], "／".join(pre))
         log.info("試し書きのため投稿しません（%d件）", len(drafts))
         return drafts
 
@@ -1679,7 +1697,7 @@ def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: s
     text = checks.render(tmpl, usable) if not errors else tmpl
     if not errors:
         errors = (us_open_lead_errors(slot, topic_key, text)
-                  or slot_length_ok({**slot, "min_chars": 200}, checks.check_text(text, topic_key, "long")))
+                  or slot_length_ok({**slot, "min_chars": CARD_MIN_CHARS}, checks.check_text(text, topic_key, "long")))
     if errors:
         log.info("数字の並びも基準を満たさないため出しません: %s", errors[:3])
         store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
@@ -1824,7 +1842,7 @@ def refresh_draft(draft: dict) -> dict | None:
     if checks.check_template(draft["template"], by_id):
         return None
     text = checks.render(draft["template"], by_id)
-    if checks.check_text(text, draft["topic_key"], draft.get("format", "short")):
+    if publish_text_problems({**draft, "text": text}):
         return None
     seq = 1
     while store.load_draft(f"{draft['slot_key']}-{seq}"):
@@ -1950,7 +1968,7 @@ def publish(draft_id: str, action: str, decided_by: str = "admin") -> str:
         line.notify("同じ枠ですでに投稿済みのため、この下書きは投稿しませんでした。")
         return "superseded"
 
-    text_problems = checks.check_text(draft["text"], draft["topic_key"], draft.get("format", "short"))
+    text_problems = publish_text_problems(draft)
     problems = text_problems + _recheck(draft)
     if problems:
         fresh = None if text_problems else refresh_draft(draft)

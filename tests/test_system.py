@@ -5814,3 +5814,13 @@ def test_stock_close_called_futures_and_unsupported_funding_claims(monkeypatch):
     assert any("歪み・偏り」を書いている" in e for e in errs)
     assert any("週明け" in e for e in checks.check_template("$COINは前日比{{f20.change_pct}}。週明けの市場を意識してる。", f))
     assert not any("週明け" in e for e in checks.check_template("$COINは前日比{{f20.change_pct}}。週明けから下げが続く。", f))
+
+
+def test_numbers_card_is_not_stopped_as_too_short_at_publish():
+    """12/29 18:19『夕方の数字』の1本目（397字）が、作るときは通ったのに投稿直前の確認で「短すぎる」（長文は450字から）で止まった。"""
+    import json
+    d = json.load(open("data/drafts/20261229-1830-3.json", encoding="utf-8"))
+    assert not any("短すぎる" in e for e in pipeline.publish_text_problems(d))
+    # 枠の min_chars（0730 は350字）も投稿直前に効く。長文の普通の原稿は450字未満で止まる
+    assert not any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-0730", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
+    assert any("短すぎる" in e for e in pipeline.publish_text_problems({**d, "slot_key": "20261229-2030", "topic_key": "stock:NVDA:big_move", "text": "あ" * 360}))
