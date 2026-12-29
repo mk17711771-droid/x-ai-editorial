@@ -198,12 +198,30 @@ def known_stories(days: int = KNOWN_STORY_DAYS, limit: int = 40) -> list[dict]:
     return list(out.values())[-limit:]
 
 
+def pending_stories() -> list[dict]:
+    """裏取り待ち（1社の報道だけで、まだ投稿していない）の話題。AIに渡して、同じ出来事の新しい報道を同じ story_key にまとめさせる。
+    12/29 18:45 UTC「米裁判所が株式Perpを差し止め」（重要度5）: 1社目を見つけたのに、次の見張りではAIが別の story_key
+    （story-d0b2bc41x・cftc-stock-perps-judge-ruling）を付け、The Block（18:54）・CoinDesk（19:11）と合わせて数えられず、
+    投稿が 20:25 まで遅れた。known_stories は投稿済みの話題だけで、裏取り待ちの話題をAIが知らなかった。"""
+    out = []
+    for k, v in (store.read_json("news/stories.json", {}) or {}).items():
+        if not v.get("notified") or v.get("posted_or_queued") or not v.get("sources"):
+            continue
+        try:
+            if _hours_since(v["at"]) > STORY_FRESH_HOURS:
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        out.append({"story_key": k, "headline": v.get("headline", ""), "first_seen_at": v["at"], "sources_so_far": v["sources"]})
+    return out[-10:]
+
+
 def triage(new: list[dict], context: list[dict], hype_1h: float | None, focus: dict | None = None) -> list[dict]:
     """AIで、重要なニュースかどうか・裏取りできているかを判定し、話題ごとにまとめる。
     focus（予定された発表）を渡すと、その結果の報道だけを1つの話題にまとめさせる。"""
     from .common import CONFIG_DIR
     payload = {"new_items": new, "related_items_last_24h": context[:60], "hype_1h_change_pct": hype_1h,
-               "known_stories": known_stories()}
+               "known_stories": known_stories(), "pending_stories": pending_stories()}
     rubric = (CONFIG_DIR / "buzz_patterns.md").read_text(encoding="utf-8")
     system = llm.prompt("news_triage") + "\n\n" + rubric
     if focus:

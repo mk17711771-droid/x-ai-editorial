@@ -5901,3 +5901,29 @@ def test_several_new_markets_at_once_are_not_single_listing():
     # Worker も、同じ回に増えた2つ以上の市場を1件にまとめて送る
     src = open("worker/src/index.js", encoding="utf-8").read()
     assert "銘柄まとめて取引できるようになった" in src
+
+
+def test_pending_unverified_stories_are_given_to_triage(isolated, monkeypatch):
+    """12/29 18:45 UTC 株式Perpの差し止め（重要度5）: 1社目の報道で裏取り待ちにしたのに、次の見張りでAIが別の story_key を付け、
+    2社目以降（The Block・CoinDesk）と合わせて数えられず、投稿が約1時間半遅れた。裏取り待ちの話題をAIに渡して同じ key にまとめさせる。"""
+    from aiedit import news_watch as nw, store
+    store.write_json("news/stories.json", {
+        "us-court-halts-stock-perpetuals": {"at": "2026-10-26T01:00:00+00:00", "notified": True,
+                                            "headline": "米裁判所、コインベース等の株無期限先物の停止を命令", "sources": ["bloomingbit"]},
+        "old-story": {"at": "2026-10-25T01:00:00+00:00", "notified": True, "headline": "古い話", "sources": ["x"]},
+        "posted": {"at": "2026-10-26T01:00:00+00:00", "notified": True, "posted_or_queued": True, "headline": "投稿済み", "sources": ["x"]}})
+    pend = nw.pending_stories()
+    assert [p["story_key"] for p in pend] == ["us-court-halts-stock-perpetuals"]
+    seen = {}
+    def fake(system, user, **k):
+        seen["payload"] = json.loads(user)
+        seen["system"] = system
+        return {"stories": []}
+    monkeypatch.setattr(nw.llm, "generate_json", fake)
+    nw.triage([{"title": "Judge halts CFTC approval of single-stock perpetual futures", "source": "The Block"}], [], None)
+    assert seen["payload"]["pending_stories"][0]["story_key"] == "us-court-halts-stock-perpetuals"
+    assert "pending_stories" in seen["system"]
+    # 前の見張りの報道と合わせて数える（同じ key なら2社になる）
+    s = {"story_key": "us-court-halts-stock-perpetuals", "sources": ["The Block"], "headline": "米裁判所、株式Perpを差し止め"}
+    nw.accumulate_sources(s, store.read_json("news/stories.json")["us-court-halts-stock-perpetuals"])
+    assert set(s["sources"]) == {"bloomingbit", "The Block"}
