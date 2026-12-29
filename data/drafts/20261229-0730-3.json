@@ -1,0 +1,106 @@
+{
+  "id": "20261229-0730-3",
+  "slot_key": "20261229-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形（短文: 見出しや2択は使わず、2〜3段落で書く）",
+  "status": "posted",
+  "created_at": "2026-12-29T00:23:17.559929+00:00",
+  "text": "【けさの数字】ナスダック100（$QQQ）の終値は$678.67（-0.32%）。\n\n・半導体指数（SOXX）：+0.60%の$142.61\n\n指数は微減だが、半導体株はプラス圏で引けた。\n\n毎朝このルーティンで前夜の米国株の動きを数字で整理している。",
+  "template": "【けさの数字】ナスダック100（$QQQ）の終値は{{f2.price}}（{{f2.change_pct}}）。\n\n・半導体指数（$SOXX）：{{f3.change_pct}}の{{f3.price}}\n\n指数は微減だが、半導体株はプラス圏で引けた。\n\n毎朝このルーティンで前夜の米国株の動きを数字で整理している。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "stock:QQQ:quote",
+  "angle": "ナスダック100の終値の数字を1行目に置き、指数と半導体株の前夜の動きを整理して伝えます。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 89,
+  "fact_ids": [
+    "f2",
+    "f3"
+  ],
+  "facts": [
+    {
+      "key": "stock:QQQ:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "QQQ 価格678.67, 前日比-0.32%, 前日終値680.84, 高値679.38, 安値672.19",
+      "fields": {
+        "symbol": "QQQ",
+        "price": "$678.67",
+        "change_pct": "-0.32%",
+        "prev_close": "$680.84",
+        "high": "$679.38",
+        "low": "$672.19",
+        "asof": "米国12/28終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 678.67,
+        "change_pct": -0.319,
+        "prev_close": 680.84
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "QQQ"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2026-12-29T00:21:58.585538+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格142.61, 前日比+0.60%, 前日終値141.76, 高値143.425, 安値138.8",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$142.61",
+        "change_pct": "+0.60%",
+        "prev_close": "$141.76",
+        "high": "$143.43",
+        "low": "$138.80",
+        "asof": "米国12/28終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 142.61,
+        "change_pct": 0.6,
+        "prev_close": 141.76
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-29T00:21:58.692758+00:00",
+      "confidence": "confirmed",
+      "id": "f3"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.1-flash-lite",
+  "has_image": true,
+  "tweet_id": "2137705991923765565",
+  "posted_at": "2026-12-29T00:23:20.041089+00:00"
+}
