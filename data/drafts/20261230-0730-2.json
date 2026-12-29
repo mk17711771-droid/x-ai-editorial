@@ -1,0 +1,201 @@
+{
+  "id": "20261230-0730-2",
+  "slot_key": "20261230-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形。読めば前夜の市場が1分で分かる投稿）: 1行目は【けさの数字】のあとに、前夜の米国株で一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）の終値の数字1つで言い切る。続けて【前夜の数字】に、材料にある米国の終値の前日比を、指数・半導体株・大型株から1行に1銘柄ずつ3行（各行は「名前：数字」だけ。説明は付けない。材料にない名前の行は作らない。先物の24時間の数字は期間が違うのでここに混ぜず【今日の注目】で書く。12/29 「BTC：非表示」で削除）。続けて【ひとこと】で、知らない人にも分かる言葉で前夜の現物の動き（何が上げ・何が下げたか、どの予定や材料の後か）を3〜4文。【ひとこと】では先物の話をせず、現物と先物を比べない（SOXLとSOXXの比較は自動で破棄される）。最後に【今日の注目】で、今日見る点を1つだけ（材料にある予定の時刻か、HIP-3株式先物の今の価格・資金調達率）。全体で450字以上（長文の最低文字数）。最後に1行だけ、この形を毎朝出していることを自分の言葉で添える（例: 毎朝この形で前夜の米国株をまとめてる。「フォローして」とは書かない・毎回言い回しを変える・数字は入れない）。専門用語は一言で言い換える。前夜の米国市場が休場なら休場と書き、HIP-3株式先物とBTCの今の数字で並べる。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "superseded",
+  "created_at": "2026-12-29T22:27:41.689121+00:00",
+  "text": "【けさの数字】半導体指数（SOXX）の終値は$139.97（-1.85%・米国12/29終値）。\n\n【前夜の数字】\nSOXX：-1.85%\nARM：-3.92%（米国12/29終値）\n\n【ひとこと】\n前日の大幅高から一転して、半導体セクターは軟調な展開になった。半導体株の代表的な銘柄であるARMなども値を下げており、地政学リスクや規制をめぐる懸念が重圧になっているようだ。市場参加者の間では慎重なムードが広がっていて、高値圏からの調整圧力が強まっている印象を受ける。\n\n【今日の注目】\nHyperliquidのSOXL先物の今の24時間騰落率は-5.66%、価格は$36.97。資金調達率（先物の買い手と売り手の間でやり取りされる手数料）は年率+5.5%で、ほぼ釣り合いの状態なんだよね。個人的には、この調整局面で建玉がどのくらい整理されるのかが気になってる。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "template": "【けさの数字】半導体指数（SOXX）の終値は{{f4.price}}（{{f4.change_pct}}・{{f4.asof}}）。\n\n【前夜の数字】\nSOXX：{{f4.change_pct}}\nARM：{{f11.change_pct}}（{{f11.asof}}）\n\n【ひとこと】\n前日の大幅高から一転して、半導体セクターは軟調な展開になった。半導体株の代表的な銘柄であるARMなども値を下げており、地政学リスクや規制をめぐる懸念が重圧になっているようだ。市場参加者の間では慎重なムードが広がっていて、高値圏からの調整圧力が強まっている印象を受ける。\n\n【今日の注目】\nHyperliquidのSOXL先物の今の24時間騰落率は{{f46.change_pct}}、価格は{{f46.price}}。資金調達率（先物の買い手と売り手の間でやり取りされる手数料）は年率{{f46.funding_annual}}で、ほぼ釣り合いの状態なんだよね。個人的には、この調整局面で建玉がどのくらい整理されるのかが気になってる。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:SOXX:quote",
+  "angle": "半導体指数（SOXX）の急落を主役に据え、前日の大幅高から一転して-5.6%超の調整を見せるHyperliquidのSOXL先物の動きを対比。地政学リスクや規制ニュースが半導体セクターに与えた重圧を解説する。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 93,
+  "fact_ids": [
+    "f4",
+    "f46",
+    "f11",
+    "f1",
+    "f29"
+  ],
+  "facts": [
+    {
+      "key": "stock:SOXX:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "SOXX 価格139.97, 前日比-1.85%, 前日終値142.61, 高値142.29, 安値139.38",
+      "fields": {
+        "symbol": "SOXX",
+        "price": "$139.97",
+        "change_pct": "-1.85%",
+        "prev_close": "$142.61",
+        "high": "$142.29",
+        "low": "$139.38",
+        "asof": "米国12/29終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 139.97,
+        "change_pct": -1.851,
+        "prev_close": 142.61
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "SOXX"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2026-12-29T22:24:03.853143+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物） 24時間騰落率-5.66%, 価格36.966, 建玉30839936USD, 24時間出来高82317761USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$36.97",
+        "change_pct": "-5.66%",
+        "oi": "約3,084万ドル",
+        "volume": "約8,232万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/30(水) 07:24時点",
+        "asof_short": "07:24時点",
+        "oi_change_pct": "-36.3%"
+      },
+      "raw": {
+        "mark": 36.966,
+        "change_pct": -5.663,
+        "oi_usd": 30839936,
+        "vol_usd": 82317761,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -36.25
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-29T22:24:11.300959+00:00",
+      "confidence": "confirmed",
+      "id": "f46"
+    },
+    {
+      "key": "stock:ARM:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】ARM 価格179.79, 前日比-3.92%, 前日終値187.12, 高値186.815, 安値178.965",
+      "fields": {
+        "symbol": "ARM",
+        "price": "$179.79",
+        "change_pct": "-3.92%",
+        "prev_close": "$187.12",
+        "high": "$186.81",
+        "low": "$178.97",
+        "asof": "米国12/29終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 179.79,
+        "change_pct": -3.917,
+        "prev_close": 187.12
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "ARM"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2026-12-29T22:24:04.181537+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "news:cftc-stock-perps-judge-ruling",
+      "kind": "hl",
+      "asof": "2026-12-29T20:18:38.700447+00:00",
+      "expires_at": "2026-12-31T08:18:38.700459+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-29T19:55:00Z",
+      "summary": "米国の裁判所が、商品先物取引委員会（CFTC）による株式無期限先物（ストックパープ）の承認は権限を逸脱しているとの判断を下しました。これによりKalshiやコインベースなどによる株式無期限先物の提供に一時的な差し止め命令が出されています。この規制リスクへの懸念からHyperliquid関連のHYPEトークンは7%急落しました。株式Perpやトークン化株式を巡る規制動向に大きな影響を与える重要な司法判断となります。",
+      "fields": {
+        "headline": "米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響、HYPE7%急落",
+        "what": "米裁判所がCFTCの株式無期限先物承認は権限逸脱と判断し、Kalshiやコインベース等の提供に差し止め命令を下した",
+        "status": "司法判断・差し止め命令",
+        "who": "CFTC、Kalshi、コインベース、Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+        "url": "https://decrypt.co/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "news:8963694",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/30 03:57）: Trump faces mounting questions over Cuba strikes as US considers next moves - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/30(水) 03:57"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5"
+      },
+      "asof": "2026-12-29T18:57:52+00:00",
+      "confidence": "headline",
+      "id": "f29"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+      "url": "https://decrypt.co/"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest"
+}

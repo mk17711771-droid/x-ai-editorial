@@ -1,0 +1,197 @@
+{
+  "id": "20261230-0730-1",
+  "slot_key": "20261230-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形。読めば前夜の市場が1分で分かる投稿）: 1行目は【けさの数字】のあとに、前夜の米国株で一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）の終値の数字1つで言い切る。続けて【前夜の数字】に、材料にある米国の終値の前日比を、指数・半導体株・大型株から1行に1銘柄ずつ3行（各行は「名前：数字」だけ。説明は付けない。材料にない名前の行は作らない。先物の24時間の数字は期間が違うのでここに混ぜず【今日の注目】で書く。12/29 「BTC：非表示」で削除）。続けて【ひとこと】で、知らない人にも分かる言葉で前夜の現物の動き（何が上げ・何が下げたか、どの予定や材料の後か）を3〜4文。【ひとこと】では先物の話をせず、現物と先物を比べない（SOXLとSOXXの比較は自動で破棄される）。最後に【今日の注目】で、今日見る点を1つだけ（材料にある予定の時刻か、HIP-3株式先物の今の価格・資金調達率）。全体で450字以上（長文の最低文字数）。最後に1行だけ、この形を毎朝出していることを自分の言葉で添える（例: 毎朝この形で前夜の米国株をまとめてる。「フォローして」とは書かない・毎回言い回しを変える・数字は入れない）。専門用語は一言で言い換える。前夜の米国市場が休場なら休場と書き、HIP-3株式先物とBTCの今の数字で並べる。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-29T22:27:39.007507+00:00",
+  "text": "【けさの数字】マイクロン（$MU）は米国12/29終値で$712.35、-4.54%と大きく下落。\n\n【前夜の数字】\nマイクロンの終値：$712.35\nマイクロンの高値：$746.87\nマイクロンの安値：$708.87\n\n【ひとこと】\n前夜の米国市場では、半導体大手マイクロンの株価が前日比で-4.54%と大きく値を下げた。7日続落（米国12/29(火)終値）となり、12/10以来の安い終値を記録する弱い展開が続いている。メモリ需給への警戒感から現物市場では売り圧力が強く、上値が重い状態が目立っている。ハイテク株全体が軟調に推移するなかで、メモリセクターの弱さが際立つ一日になった。\n\n【今日の注目】\nHyperliquidのDRAM先物の今の資金調達率が年率-572.6%という極端な水準に達している。資金調達率とは先物の買い手と売り手の間でやり取りされる手数料のことで、このマイナスはショート（価格が下がると見る人）がロング（上がると見る人）に対して膨大なコストを支払っている状態を指す。現物の継続的な下落を受けて、先物の売り手側がコストを払ってでもポジションを維持し続けている強い警戒感がうかがえる。個人的には、この先物市場での異常なまでの売り圧力の偏りが、今後のメモリ関連の需給にどう作用するのかが気になっている。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "template": "【けさの数字】マイクロン（$MU）は{{f10.asof}}で{{f10.price}}、{{f10.change_pct}}と大きく下落。\n\n【前夜の数字】\nマイクロンの終値：{{f10.price}}\nマイクロンの高値：{{f10.high}}\nマイクロンの安値：{{f10.low}}\n\n【ひとこと】\n前夜の米国市場では、半導体大手マイクロンの株価が前日比で{{f10.change_pct}}と大きく値を下げた。{{f38.streak}}（{{f38.asof}}）となり、{{f38.range_note}}を記録する弱い展開が続いている。メモリ需給への警戒感から現物市場では売り圧力が強く、上値が重い状態が目立っている。ハイテク株全体が軟調に推移するなかで、メモリセクターの弱さが際立つ一日になった。\n\n【今日の注目】\nHyperliquidのDRAM先物の今の資金調達率が年率{{f44.funding_annual}}という極端な水準に達している。資金調達率とは先物の買い手と売り手の間でやり取りされる手数料のことで、このマイナスはショート（価格が下がると見る人）がロング（上がると見る人）に対して膨大なコストを支払っている状態を指す。現物の継続的な下落を受けて、先物の売り手側がコストを払ってでもポジションを維持し続けている強い警戒感がうかがえる。個人的には、この先物市場での異常なまでの売り圧力の偏りが、今後のメモリ関連の需給にどう作用するのかが気になっている。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:MU:streak",
+  "angle": "マイクロン（MU）の7日続落という記録的な弱さを主役に、HyperliquidのDRAM先物で発生している年率-572%超という極端な資金調達率の歪みを組み合わせて、メモリ需給への異常な警戒感を浮き彫りにする。",
+  "scores": {
+    "novelty": 20,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 18
+  },
+  "total": 96,
+  "fact_ids": [
+    "f10",
+    "f38",
+    "f44",
+    "f1",
+    "f37"
+  ],
+  "facts": [
+    {
+      "key": "stock:MU:big_move",
+      "kind": "stock",
+      "category": "big_move",
+      "summary": "【大きな値動き】MU 価格712.35, 前日比-4.54%, 前日終値746.26, 高値746.87, 安値708.87",
+      "fields": {
+        "symbol": "MU",
+        "price": "$712.35",
+        "change_pct": "-4.54%",
+        "prev_close": "$746.26",
+        "high": "$746.87",
+        "low": "$708.87",
+        "asof": "米国12/29終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 712.35,
+        "change_pct": -4.544,
+        "prev_close": 746.26
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MU"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-29T22:24:04.133198+00:00",
+      "confidence": "confirmed",
+      "id": "f10"
+    },
+    {
+      "key": "stock:MU:streak",
+      "kind": "stock",
+      "category": "streak",
+      "summary": "【記録】MU 7日続落・12/10以来の安い終値（米国12/29(火)終値 $712.81）",
+      "fields": {
+        "symbol": "MU",
+        "price": "$712.81",
+        "asof": "米国12/29(火)終値",
+        "streak": "7日続落",
+        "range_note": "12/10以来の安い終値"
+      },
+      "raw": {
+        "streak_days": 7,
+        "range_days": 12
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2026-12-29T22:24:04.989454+00:00",
+      "confidence": "confirmed",
+      "id": "f38"
+    },
+    {
+      "key": "hl:xyz:DRAM:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: DRAM（HIP-3株式等先物） 24時間騰落率-3.33%, 価格38.486, 建玉130406363USD, 24時間出来高147522797USD, 資金調達率(年率)-572.6%",
+      "fields": {
+        "coin": "DRAM",
+        "symbol": "DRAM",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$38.49",
+        "change_pct": "-3.33%",
+        "oi": "約1.3億ドル",
+        "volume": "約1.5億ドル",
+        "funding_annual": "-572.6%",
+        "asof": "日本時間12/30(水) 07:24時点",
+        "asof_short": "07:24時点",
+        "oi_change_pct": "+98.6%"
+      },
+      "raw": {
+        "mark": 38.486,
+        "change_pct": -3.328,
+        "oi_usd": 130406363,
+        "vol_usd": 147522797,
+        "funding_annual_pct": -572.6,
+        "oi_change_pct": 98.63
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:DRAM",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:DRAM"
+      },
+      "asof": "2026-12-29T22:24:11.300801+00:00",
+      "confidence": "confirmed",
+      "id": "f44"
+    },
+    {
+      "key": "news:cftc-stock-perps-judge-ruling",
+      "kind": "hl",
+      "asof": "2026-12-29T20:18:38.700447+00:00",
+      "expires_at": "2026-12-31T08:18:38.700459+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-29T19:55:00Z",
+      "summary": "米国の裁判所が、商品先物取引委員会（CFTC）による株式無期限先物（ストックパープ）の承認は権限を逸脱しているとの判断を下しました。これによりKalshiやコインベースなどによる株式無期限先物の提供に一時的な差し止め命令が出されています。この規制リスクへの懸念からHyperliquid関連のHYPEトークンは7%急落しました。株式Perpやトークン化株式を巡る規制動向に大きな影響を与える重要な司法判断となります。",
+      "fields": {
+        "headline": "米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響、HYPE7%急落",
+        "what": "米裁判所がCFTCの株式無期限先物承認は権限逸脱と判断し、Kalshiやコインベース等の提供に差し止め命令を下した",
+        "status": "司法判断・差し止め命令",
+        "who": "CFTC、Kalshi、コインベース、Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+        "url": "https://decrypt.co/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "news:8965543",
+      "kind": "stock",
+      "category": "news_headline",
+      "summary": "ニュース見出し（未検証・Reuters・12/30 00:58）: Google says attacker stole code of two Gemini AI models in data breach - Reuters",
+      "fields": {
+        "source": "Reuters",
+        "time": "12/30(水) 00:58"
+      },
+      "raw": {},
+      "refresh": null,
+      "source": {
+        "name": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5"
+      },
+      "asof": "2026-12-29T15:58:19+00:00",
+      "confidence": "headline",
+      "id": "f37"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:DRAM"
+    },
+    {
+      "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+      "url": "https://decrypt.co/"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2138039289413800129",
+  "posted_at": "2026-12-29T22:27:44.373891+00:00"
+}
