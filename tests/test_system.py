@@ -5785,3 +5785,17 @@ def test_usd_jpy_future_is_labelled_as_fx_with_yen_side():
     t = "S&P500の先物は24時間で{{f1.change_pct}}。ドル円は{{f9.rate}}で、24時間で{{f9.change_pct}}の{{f9.yen_side}}。"
     assert checks.check_template(t, {"f1": sp, "f9": f}) == []
     assert pipeline.pick_slot("1000").get("fx") is True
+
+
+def test_numbers_card_adds_usd_jpy_row():
+    """12/29 12時〜: 『夕方の数字』などの数字の並びに、ドル円（1ドル＝◯円・24時間・円高/円安）の行を足す。"""
+    from aiedit import checks, collect_hyperliquid as c
+    def hl(fid, coin, ch, fr):
+        return {"id": fid, "kind": "hl", "category": "hip3_top", "key": f"hl:xyz:{coin}:hip3_top",
+                "fields": {"coin": coin, "symbol": coin, "change_pct": ch, "funding_annual": fr, "asof_short": "18:15時点", "market": "株式先物（HIP-3）"}}
+    facts = {"f1": hl("f1", "SP500", "-0.08%", "-3.2%"), "f2": hl("f2", "XYZ100", "-0.36%", "-2.3%"), "f3": hl("f3", "SOXL", "-2.15%", "-88.0%")}
+    fx = c._fact({"coin": "xyz:JPY", "dex": "xyz", "mark": 162.68, "change_pct": 0.42, "oi_usd": 3e7, "vol_usd": 1e7, "funding_annual_pct": 1.0}, "fx", "ドル円")
+    facts["f9"] = {**fx, "id": "f9"}
+    tmpl, used = pipeline.numbers_card(pipeline.pick_slot("1830"), facts)
+    assert "f9" in used and checks.check_template(tmpl, used) == []
+    assert "・ドル円：1ドル＝162.68円（24時間で+0.42%・円安）" in checks.render(tmpl, used)

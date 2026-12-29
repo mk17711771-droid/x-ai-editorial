@@ -1585,6 +1585,10 @@ def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
              "", f"Hyperliquidで24時間動く先物を並べると（日本時間{{{{{i0}.asof_short}}}}）", ""]
     for _, label, f in picked:
         lines.append(f"・{label}：{{{{{f['id']}.change_pct}}}}／資金調達率 年率{{{{{f['id']}.funding_annual}}}}（{_card_side(f)}）")
+    fx = next((f for f in facts_by_id.values() if f.get("category") == "fx" and (f.get("fields") or {}).get("rate")), None)
+    if fx:
+        # ドル円（為替の先物）。円での資産の値動きに直結する（12/29〜。円高・円安は数字の向きから機械で）
+        lines.append(f"・ドル円：{{{{{fx['id']}.rate}}}}（24時間で{{{{{fx['id']}.change_pct}}}}・{{{{{fx['id']}.yen_side}}}}）")
     # 中の人の見方の1文（長文の決まり）: 資金調達率が基準からいちばん離れている名前に注目する（この先の値動きは書かない）
     def gap(f: dict) -> float:
         try:
@@ -1596,7 +1600,10 @@ def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     lines += ["", "資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。"
               "マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。",
               f"個人的には、{watch}の資金調達率がこの先どちらに傾くかが気になる。"]
-    return "\n".join(lines), {f["id"]: f for _, _, f in picked}
+    used = {f["id"]: f for _, _, f in picked}
+    if fx:
+        used[fx["id"]] = fx
+    return "\n".join(lines), used
 
 
 # 12/29 6時〜試み（判定 1/2）: 月の最初の平日の『夕方の数字』は、終わった月の米国の大型株の成績表にする（1回目は 1/1 の『12月の成績表』）。
