@@ -2071,7 +2071,8 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     if len(CASHTAG.findall(text)) > 1:
         errors.append("キャッシュタグが多すぎる")
 
-    sim, similar_to = max_similarity(text)
+    series = str(topic_key) if re.fullmatch(r"card:\d{4}", str(topic_key)) else ""
+    sim, similar_to = max_similarity(text, series)
     if sim >= cfg["similarity_threshold"]:
         errors.append(f"過去の投稿と類似（類似度{sim:.2f}）: {similar_to[:40]}")
     hours = topic_cooldown_hours(topic_key)
@@ -2146,9 +2147,14 @@ def similarity(a: str, b: str) -> float:
     return len(sa & sb) / len(sa | sb)
 
 
-def max_similarity(text: str) -> tuple[float, str]:
+def max_similarity(text: str, series: str = "") -> tuple[float, str]:
+    """series（毎日同じ形で出す定番の card:<枠>）は、同じ定番の過去の回とは比べない。
+    12/30 18時『夕方の数字』: 形が同じなので前日の回と類似度0.96になり、2日目から毎回破棄されていた。"""
     best, best_text = 0.0, ""
-    for prev in store.recent_texts():
+    for p in store.posts()[-60:]:
+        if series and p.get("topic_key") == series:
+            continue
+        prev = p.get("text", "")
         s = similarity(text, prev)
         if s > best:
             best, best_text = s, prev

@@ -1616,9 +1616,19 @@ def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
             picked.append((name, label, f))
     if len(picked) < 3:
         return None
-    name0, label0, f0 = picked[0]
+    # 1行目は、直近18時間に主役にしていない名前のうち、24時間でいちばん動いたもの（12/30: 毎日S&P500で始めていたので、
+    # 午前に$SP500を出した日は「主役を直近に投稿済み」で破棄された。毎日同じ1行目では読まれない）
+    recent = {t.lstrip("$").upper() for p in store.recent_posts(18) for t in checks.CASHTAG.findall(str(p.get("text", "")))}
+
+    def moved(p: tuple) -> float:
+        try:
+            return abs(float(str(p[2]["fields"]["change_pct"]).replace("%", "").replace("+", "")))
+        except (KeyError, ValueError):
+            return 0.0
+    name0, label0, f0 = max([p for p in picked if p[0].upper() not in recent] or picked, key=moved)
     i0 = f0["id"]
-    lines = [f"{_card_title(slot)}{label0}（${{{{{i0}.symbol}}}}）は24時間で{{{{{i0}.change_pct}}}}。",
+    lead = label0.replace(f"（{name0}）", "")  # 「半導体ブル3倍（SOXL）の先物（$SOXL）」と名前を2回書かない
+    lines = [f"{_card_title(slot)}{lead}（${{{{{i0}.symbol}}}}）は24時間で{{{{{i0}.change_pct}}}}。",
              "", f"Hyperliquidで24時間動く先物を並べると（日本時間{{{{{i0}.asof_short}}}}）", ""]
     for _, label, f in picked:
         lines.append(f"・{label}：{{{{{f['id']}.change_pct}}}}／資金調達率 年率{{{{{f['id']}.funding_annual}}}}（{_card_side(f)}）")

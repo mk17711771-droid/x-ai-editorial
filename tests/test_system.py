@@ -6042,3 +6042,28 @@ def test_worker_watches_big_semiconductor_deals():
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
     block = src.split("const NEWS_QUERIES")[1].split("];")[0]
     assert "SK Hynix" in block and "ASML" in block and "billion" in block
+
+
+def test_daily_numbers_card_passes_next_day_and_leads_with_fresh_mover(isolated):
+    """12/30 18時『夕方の数字』: 形が同じなので前日の回と類似度0.96で破棄、$SP500 は午前に出していたので主役も破棄された。
+    定番の過去の回とは比べず、1行目は直近18時間に主役にしていない、いちばん動いた名前にする。"""
+    from aiedit import checks, store
+    from aiedit.common import settings
+    facts = {"f1": _card_fact("f1", "xyz:SP500", "-0.12%", "-29.1%"), "f2": _card_fact("f2", "xyz:XYZ100", "-0.25%", "+5.5%"),
+             "f3": _card_fact("f3", "xyz:SOXL", "-2.78%", "+40.1%"), "f4": _card_fact("f4", "BTC", "+1.34%", "+11.0%", market="暗号資産")}
+    slot = next(s for s in settings()["slots"] if s["id"] == "1830")
+    tmpl, used = pipeline.numbers_card(slot, facts)
+    yesterday = checks.render(tmpl, used)
+    assert yesterday.split("\n")[0].count("$SOXL") == 1  # いちばん動いた名前
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    store.record_post({"draft_id": "x-1830", "topic_key": "card:1830", "text": yesterday,
+                       "posted_at": (now_utc() - timedelta(hours=24)).isoformat(), "posted_at_jst": "2026-12-29 18:24"})
+    store.record_post({"draft_id": "x-1000", "topic_key": "hl:xyz:SOXL", "text": "SOXL（$SOXL）の先物は…",
+                       "posted_at": (now_utc() - timedelta(hours=8)).isoformat(), "posted_at_jst": "2026-12-30 10:43"})
+    facts["f1"]["fields"]["change_pct"] = "+0.40%"
+    tmpl, used = pipeline.numbers_card(slot, facts)
+    today = checks.render(tmpl, used)
+    assert "$SOXL" not in today.split("\n")[0] and "$BTC" in today.split("\n")[0]  # 午前に出したSOXLは避け、次に動いたBTC
+    assert not any("類似" in e for e in checks.check_text(today, "card:1830", "long"))
+    assert any("類似" in e for e in checks.check_text(today, "hl:BTC", "long"))  # 定番以外は今までどおり比べる
