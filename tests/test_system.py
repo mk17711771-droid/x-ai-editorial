@@ -6067,3 +6067,12 @@ def test_daily_numbers_card_passes_next_day_and_leads_with_fresh_mover(isolated)
     assert "$SOXL" not in today.split("\n")[0] and "$BTC" in today.split("\n")[0]  # 午前に出したSOXLは避け、次に動いたBTC
     assert not any("類似" in e for e in checks.check_text(today, "card:1830", "long"))
     assert any("類似" in e for e in checks.check_text(today, "hl:BTC", "long"))  # 定番以外は今までどおり比べる
+
+
+def test_post_does_not_label_news_as_good_or_bad(isolated):
+    # 12/30 20:35「装置の大量調達という好材料の裏で、ショートがコストを払って」: 出来事の良し悪しは材料にない
+    from aiedit import checks
+    bad = "SKハイニックスの資金調達率は年率-57.2%。装置の大量調達という好材料の裏で、ショートがコストを払ってる。"
+    assert any("好材料" in e for e in checks.check_text(bad, "hl:xyz:SKHX", "short"))
+    ok = "SKハイニックスの資金調達率は年率-57.2%。装置の購入の発表のあとも、ショートがコストを払ってる。"
+    assert not any("好材料" in e for e in checks.check_text(ok, "hl:xyz:SKHX", "short"))
