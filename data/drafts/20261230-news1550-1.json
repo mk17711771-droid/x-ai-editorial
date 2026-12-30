@@ -1,0 +1,106 @@
+{
+  "id": "20261230-news1550-1",
+  "slot_key": "20261230-news1550",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-30T06:51:10.210362+00:00",
+  "text": "【速報】北朝鮮の2026年暗号資産盗難額、過去最高の70億ドルに到達。\n\n被害報道の一方で、Hyperliquidの$BTC無期限先物は15:50時点で-0.57%と静かな動き。\n\n価格は$48,644、資金調達率も年率+11.0%と買い手と売り手の手数料はほぼ釣り合ってる。\n悪材料が出てもポジションの偏りは見られないな。",
+  "template": "【速報】{{f1.headline}}。\n\n被害報道の一方で、Hyperliquidの${{f2.coin}}無期限先物は{{f2.asof_short}}で{{f2.change_pct}}と静かな動き。\n\n価格は{{f2.price}}、資金調達率も年率{{f2.funding_annual}}と買い手と売り手の手数料はほぼ釣り合ってる。\n悪材料が出てもポジションの偏りは見られないな。",
+  "style": "数字ドン型",
+  "format": "short",
+  "topic_key": "news:north-korea-record-7b-crypto-theft-2026",
+  "angle": "北朝鮮ハッカーによる暗号資産窃取額が過去最高に達した報道と、ビットコイン（$BTC）市場における静かな価格推移の対比。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 16,
+    "utility": 16,
+    "insight": 16
+  },
+  "total": 82,
+  "fact_ids": [
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "news:north-korea-record-7b-crypto-theft-2026",
+      "kind": "hl",
+      "asof": "2026-12-30T06:28:02.748227+00:00",
+      "expires_at": "2026-12-31T18:28:02.748238+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-30T04:26:10.840745+00:00",
+      "summary": "2026年における北朝鮮関連のハッカーグループによる暗号資産の窃取額が、過去最高の70億ドル（約1兆円超）に達したことが明らかになった。外貨調達の主要な手段として暗号資産の標的化が深刻化しており、業界全体でのセキュリティ強化が求められている。",
+      "fields": {
+        "headline": "北朝鮮の2026年暗号資産盗難額、過去最高の70億ドルに到達",
+        "what": "2026年の暗号資産窃取額が過去最高の70億ドルを記録",
+        "status": "確定",
+        "who": "北朝鮮ハッカーグループ"
+      },
+      "raw": {},
+      "source": {
+        "name": "BusinessToday Malaysia・Forbes Middle East・ｄメニューニュース",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-0.57%, 価格48644.0, 建玉2617469996USD, 24時間出来高2333745321USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$48,644",
+        "change_pct": "-0.57%",
+        "oi": "約26.2億ドル",
+        "volume": "約23.3億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/30(水) 15:50時点",
+        "asof_short": "15:50時点",
+        "oi_change_pct": "+2.7%"
+      },
+      "raw": {
+        "mark": 48644.0,
+        "change_pct": -0.574,
+        "oi_usd": 2617469996,
+        "vol_usd": 2333745321,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 2.66
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-30T06:50:23.509431+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BusinessToday Malaysia・Forbes Middle East・ｄメニューニュース",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2138165991180017774",
+  "posted_at": "2026-12-30T06:51:12.407226+00:00"
+}
