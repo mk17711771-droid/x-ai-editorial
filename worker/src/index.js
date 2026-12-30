@@ -452,7 +452,12 @@ function dueEvents(evs, t) {
   });
 }
 
-async function fedStatements(at) {
+// 12/31: FOMCの議事録（fed-minutes-）も公式の発表で確かめる。それまで「FOMC statement」しか見ておらず、4:00 の議事録の公開を
+// 公式として数えられず、報道1社扱いで保留 → 2時間後に点検が手動で出した
+const FED_TITLES = { "fomc-": /FOMC statement|implementation note/i, "fed-minutes-": /Minutes of the Federal Open Market Committee/i };
+
+async function fedStatements(at, key = "fomc-") {
+  const want = FED_TITLES[Object.keys(FED_TITLES).find((p) => key.startsWith(p)) || "fomc-"];
   const r = await fetch(FED_RSS, { headers: { "User-Agent": "Mozilla/5.0 (compatible; x-ai-editorial/1.0)" } });
   if (!r.ok) return [];
   const xml = await r.text();
@@ -461,8 +466,8 @@ async function fedStatements(at) {
     const pick = (tag) => ((m[1].match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
     const title = pick("title");
     const p = Date.parse(pick("pubDate"));
-    if (p >= at - 30 * 60000 && /FOMC statement|implementation note/i.test(title)) {
-      out.push({ title: `${title}（FRBの公式発表）`, detail: pick("link"), source: "Federal Reserve（公式）", official: true, published: pick("pubDate") });
+    if (p >= at - 30 * 60000 && want.test(title)) {
+      out.push({ title: `${title}（FRBの公式発表）`, detail: pick("link"), source: "Federal Reserve（公式）", official: true, published: pick("pubDate"), event: key });
     }
   }
   return out;
@@ -477,8 +482,8 @@ async function eventResults(env, t, fallback = []) {
   let lastErr = null;
   for (const e of due) {
     const at = Date.parse(e.at);
-    if ((e.key || "").startsWith("fomc-")) {
-      try { out.push(...(await fedStatements(at))); } catch (err) { /* 次の回で */ }
+    if ((e.key || "").startsWith("fomc-") || (e.key || "").startsWith("fed-minutes-")) {
+      try { out.push(...(await fedStatements(at, e.key))); } catch (err) { /* 次の回で */ }
     }
     const after = new Date(Math.max(at - 10 * 60000, t.getTime() - 25 * 60000)).toISOString();
     for (const [q, lang] of eventQueries(e)) {

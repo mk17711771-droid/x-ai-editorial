@@ -593,6 +593,12 @@ def real_sources(names: list[str], items: list[dict]) -> list[str]:
     return out
 
 
+def event_done(key: str, known_keys: dict, handled: dict) -> bool:
+    """予定の発表の結果を、もう投稿した（または点検が材料に入れた）か。「1社だけ」で保留しただけなら、まだ扱っていない。"""
+    h = handled.get(key) or {}
+    return key in known_keys or bool(h.get("posted_or_queued") or h.get("posts"))
+
+
 def _verified(story: dict) -> bool:
     outlets = {s.strip() for s in story.get("sources", []) if s and s.strip()
                and not any(a in s.lower() for a in AGGREGATORS)}
@@ -883,8 +889,10 @@ def run(payload: dict | None = None) -> dict:
     for s in stories:
         # AIが既存の話題の story_key を付けても、見出しが別の出来事なら新しい話題にする
         # （11/7 KalshiのCFTC承認・株式Perpの開始を、Hyperliquid StrategiesのFCM申請の「続報」にまとめて見落とした）
-        if s.get("_event") and (s["story_key"] in known_keys or s["story_key"] in handled):
-            continue  # その発表はもう扱った（自動・定期点検の手動のどちらでも。二重に出さない）
+        # その発表はもう扱った（自動・定期点検の手動のどちらでも。二重に出さない）。「1社だけ」で保留した発表は扱い済みにしない
+        # （12/31 4:08 FOMC議事録: 最初の回で保留 → 後の回は「扱った」で飛ばし、Reuters・CNBC が出ても裏取りされなかった）
+        if s.get("_event") and event_done(s["story_key"], known_keys, handled):
+            continue
         prev_f = known_keys.get(s.get("story_key"))
         prev_h = (handled.get(s.get("story_key")) or {}).get("headline", "")
         if (prev_f or prev_h) and not s.get("_event"):

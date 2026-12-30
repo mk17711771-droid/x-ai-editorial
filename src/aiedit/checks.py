@@ -2059,6 +2059,11 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     # 装置の購入は買う側には費用でもある。何が起きたかと数字だけを並べる。noteの記事は別に判断するので投稿だけ）
     if re.search(r"好材料|悪材料", text):
         errors.append("出来事を「好材料」「悪材料」と決めつけている（材料にない評価）。何が起きたかと数字だけを書く")
+    # 金利・物価の発表（FOMC・CPI・PCE・雇用統計・日銀）を「受けて」1つの銘柄の24時間の値動きが起きたように書かない。24時間の数字の
+    # 大半は発表より前の動き（12/31 6:16「FOMC議事要旨…を受けて、$SOXLの先物がえぐい。価格は-4.85%」→ 削除。12/24 PCE も同じ形で削除）
+    if str(topic_key).startswith("news:") and MACRO_NEWS.search(text) and MACRO_CAUSE.search(text):
+        errors.append("金利・物価の発表を「受けて」銘柄の24時間の数字が動いたように書いている（数字の大半は発表より前の動き）。"
+                      "発表の中身と数字は別の文で並べ、因果は書かない")
     kd = KANJI_DUP.search(text)
     if kd:
         errors.append(f"同じ語「{kd.group(1)}」がすぐ繰り返されている（「{kd.group(0)}」）")
@@ -2149,6 +2154,10 @@ def similarity(a: str, b: str) -> float:
     if not sa or not sb:
         return 0.0
     return len(sa & sb) / len(sa | sb)
+
+
+MACRO_NEWS = re.compile(r"FOMC|FRB|CPI|PCE|雇用統計|日銀|議事要旨|議事録|利上げ|利下げ|政策金利|物価指数")
+MACRO_CAUSE = re.compile(r"(を受けて|を受け、|の影響で|を背景に|がきっかけで|に反応して)[^。\n]{0,40}(先物|\$[A-Z]|建玉|資金調達率|価格|急落|急騰|売られ|買われ)")
 
 
 def max_similarity(text: str, series: str = "") -> tuple[float, str]:

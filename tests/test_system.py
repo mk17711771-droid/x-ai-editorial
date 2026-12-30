@@ -6142,3 +6142,34 @@ def test_year_changes_are_computed_from_daily_candles(monkeypatch):
     assert checks.conflicting_changes("{{f1.year_change_pct}}", {"f1": f}) == []
     png = charts.build_for_draft({"topic_key": "card:year", "facts": [f]}, [])
     assert png and png[1:4] == b"PNG"
+
+
+def test_fed_minutes_are_confirmed_by_official_feed_and_held_events_are_rechecked():
+    """12/31 4:00 FOMC議事録: Worker は FRB の公式の RSS で「FOMC statement」しか見ておらず、議事録の公開を公式として数えなかった。
+    最初の回で「1社だけ」と保留した発表は、後の回で「扱った」と飛ばされ、Reuters・CNBC が出ても裏取りされなかった（点検が6時台に手動で出した）。"""
+    from pathlib import Path
+    from aiedit import news_watch
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    titles = src.split("const FED_TITLES")[1].split("\n")[0]
+    assert '"fed-minutes-"' in titles and "Minutes of the Federal Open Market Committee" in titles
+    ev = src.split("async function eventResults")[1].split("\nasync function ")[0]
+    assert 'startsWith("fed-minutes-")' in ev and "fedStatements(at, e.key)" in ev
+    held = {"fed-minutes-2026-12": {"at": "2026-12-30T19:08:00+00:00", "notified": True, "sources": ["FourWeekMBA"]}}
+    assert not news_watch.event_done("fed-minutes-2026-12", {}, held)  # 保留しただけ → 次の回でもう一度裏取りする
+    posted = {"fed-minutes-2026-12": {"posted_or_queued": True, "posts": 1}}
+    assert news_watch.event_done("fed-minutes-2026-12", {}, posted)
+    assert news_watch.event_done("fed-minutes-2026-12", {"fed-minutes-2026-12": {}}, {})  # 点検が手で入れた
+
+
+def test_macro_release_is_not_written_as_cause_of_24h_move(isolated):
+    # 12/31 6:16 FOMC議事要旨の速報: 「…を受けて、$SOXLの先物がえぐい。価格は-4.85%」（24時間の数字の大半は発表より前）→ 削除
+    from aiedit import checks
+    bad = ("「米FOMC議事要旨：ほぼすべての参加者が「さらなる利上げが適切」と判断（12月の会合）」を受けて、Hyperliquidの$SOXLの先物がえぐい。\n\n"
+           "価格は-4.85%だけど、建玉が+27.7%と急増してる。")
+    assert any("受けて" in e for e in checks.check_text(bad, "news:fed-minutes-2026-12", "short"))
+    ok = ("【速報】米FOMC議事要旨：ほぼすべての参加者が、さらなる利上げが適切と判断（12月の会合）。\n\n"
+          "Hyperliquidの$SOXLの先物は24時間で-4.85%、建玉は+27.7%。")
+    assert not any("受けて" in e for e in checks.check_text(ok, "news:fed-minutes-2026-12", "short"))
+    # 会社の決算と、その会社の先物は別（この形は対象外）
+    earn = "【速報】マイクロン、売上高が過去最高。好決算を受けてHyperliquidの$MU先物市場も動いてる。"
+    assert not any("受けて" in e for e in checks.check_text(earn, "news:mu-earnings", "short"))
