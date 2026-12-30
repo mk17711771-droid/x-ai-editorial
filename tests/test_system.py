@@ -5951,3 +5951,27 @@ def test_soxl_is_not_nvidia_and_same_coin_two_changes_is_error():
     assert not any("同じ銘柄" in e for e in checks.check_template("BTCは24時間で{{f2.change_pct}}、1週間で{{f3.change_pct}}。", facts))
     assert any("SOXL" in e for e in checks.check_template("エヌビディアのブル型3倍ETFに対応するSOXLは{{f4.change_pct}}。", facts))
     assert not any("SOXL" in e for e in checks.check_template("半導体株指数の3倍に連動するSOXLの先物は{{f4.change_pct}}。", facts))
+
+
+def test_slot_override_for_one_day_changes_theme_and_kind(isolated, monkeypatch):
+    """data/slot_overrides.json の日付と枠のidが合う日だけ、枠の形（テーマ・材料の種類）を変える（12/30 昼の『3つの疑問』）。"""
+    from aiedit import pipeline, store
+    store.write_json("slot_overrides.json", {"2026-10-26": {"1215": {"kind": "hl", "theme": "3つの疑問に答える"}}})
+    seen = {}
+    def fake_collect(kind, **k):
+        seen["kind"] = kind
+        return []
+    monkeypatch.setattr(pipeline, "collect", fake_collect)
+    monkeypatch.setattr(pipeline, "us_close_stale", lambda *a, **k: False)
+    try:
+        pipeline.generate("1215", force=True)
+    except Exception:
+        pass
+    assert seen.get("kind") == "hl"
+    store.write_json("slot_overrides.json", {"2026-10-27": {"1215": {"kind": "hl", "theme": "x"}}})
+    seen.clear()
+    try:
+        pipeline.generate("1215", force=True)
+    except Exception:
+        pass
+    assert seen.get("kind") == "stock"

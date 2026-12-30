@@ -1350,6 +1350,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if slot.get("explain_terms"):
         # 枠の日付で決める（12/27 0:18 土曜23時の枠の出し直しが日曜になり、次の週の言葉で書いた）
         slot = {**slot, "theme": slot["theme"] + f"。今週の言葉は「{explain_term(slot, slot_base(slot))}」"}
+    # その日だけの枠の形（data/slot_overrides.json: {"YYYY-MM-DD": {"枠のid": {"theme": ..., "kind": ...}}}）。
+    # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
+    ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
+    if ov:
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars")}}
+        log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
         # 週末・祝日明けは米国株の日々の終値が2日以上前。今の24時間の数字と並べると期間の違う対比になるので材料から外す
