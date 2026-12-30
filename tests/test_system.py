@@ -6019,3 +6019,18 @@ def test_worker_watches_exchange_deals_and_regulator_decisions():
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
     block = src.split("const NEWS_QUERIES")[1].split("];")[0]
     assert "Upbit" in block and "takeover" in block and "アップビット" in block and "認めず" in block
+
+
+def test_incident_record_story_is_checked_against_earlier_english_reports(monkeypatch, isolated):
+    """12/30 15:51「北朝鮮の2026年暗号資産盗難額、過去最高の70億ドル」: story_key の record で英語の照合を飛ばし、
+    4:27 から報じられていた話を11時間後に【速報】で出した。事件の累計の記録は値動きの記録ではないので照合する。"""
+    from aiedit import news_watch as nw
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    old = (now_utc() - timedelta(hours=4)).isoformat()
+    monkeypatch.setattr(nw.sources, "news_items", lambda q, w, lang="en": [
+        {"title": "Seoul accuses North Korea of US$7b crypto heist spree, including Binance hack", "published": old, "source": "Malay Mail"}])
+    story = {"story_key": "north-korea-record-7b-crypto-theft-2026", "headline": "北朝鮮の2026年暗号資産盗難額、過去最高の70億ドルに到達"}
+    assert nw._reported_earlier_en(story)
+    # 値動きの記録（新しい最高値）は、前にも似た見出しがあって当然なので照合しない
+    assert not nw._reported_earlier_en({"story_key": "hype-record-high-price-surge", "headline": "HYPEが最高値"})

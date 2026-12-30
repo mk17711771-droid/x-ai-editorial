@@ -481,6 +481,9 @@ EN_COMMON = {"the", "and", "for", "with", "new", "says", "lists", "listing", "la
 # 値動き・記録の話題は、前にも似た見出しがあって当然なので英語の照合をしない（新しい記録・新しい急落は新しい出来事）
 EN_MOVE = re.compile(r"record|ath|high|low|fall|drop|surge|rise|plunge|jump|crash|soar|tumble|rall|liquidat", re.I)
 FUND_CLOSE = re.compile(r"etfs?\b|fund|clos|shut|delist|wind-?down", re.I)
+# 事件の累計・記録（「北朝鮮の盗難額が過去最高」）は値動きの記録ではない。12/30 15:51「北朝鮮の2026年暗号資産盗難額、過去最高の70億ドル」:
+# story_key の record で英語の照合を飛ばし、12/30 4:27（Reuters）から報じられていた話を約11時間後に【速報】で出した → 削除
+INCIDENT_EN = re.compile(r"theft|stole|steal|heist|hack|exploit|launder|sanction|seiz|fraud|scam", re.I)
 
 
 def _reported_earlier_en(story: dict) -> bool:
@@ -493,7 +496,7 @@ def _reported_earlier_en(story: dict) -> bool:
     rare = [w for w in words if w not in EN_COMMON]
     # 「liquidate」は値動き（清算）だけでなく、ファンド・ETFの清算（閉鎖）にも使う。12/28 21:20 に 12/23 発表の
     # 「21SharesがDOGE・SUI・HYPEのレバレッジETFを清算」を速報で出した（story_key の liquidate で英語の照合を飛ばしていた）
-    if len(words) < 3 or not rare or (EN_MOVE.search(key) and not FUND_CLOSE.search(key)):
+    if len(words) < 3 or not rare or (EN_MOVE.search(key) and not FUND_CLOSE.search(key) and not INCIDENT_EN.search(key)):
         return False
     query = " ".join(([rare[0]] + [w for w in words if w != rare[0]])[:3])
     # 12/14: 30日だけでは、6週間前の出来事の焼き直し（10/29 バイナンスのハックでテザーが15.6億ドル分を凍結 → 12/14 に Pluang・TokenPost が
