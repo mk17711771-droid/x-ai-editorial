@@ -1,0 +1,149 @@
+{
+  "id": "20261230-1215-1",
+  "slot_key": "20261230-1215",
+  "slot_theme": "12:26 昼の『1分でわかる』を、前夜の大きな出来事の『3つの疑問に答える』形に（12/30だけ・試み。判定は大きな出来事の翌日の分をまとめて 1/14）。材料の速報（米裁判所が株式無期限先物の承認を差し止め）を必ず使う。1行目は【1分でわかる】のあとに「コインベースの株式Perpが裁判所の命令でストップ。」と書き、材料にあるコインベース（COIN）の先物の24時間の騰落率1つを続ける。2行目に「3つの疑問に答える」。続けて ①何が止まった？（材料の報道の事実: 米国の裁判所がCFTCの承認を差し止め、提供を止められたのは Kalshi・コインベース・Bitnomial）②Hyperliquidも止まった？（材料の報道の事実: 判決は Hyperliquid に触れておらず、対象ではない。材料にあるHIP-3の株式先物の今の数字1つで、取引が続いていることを示す）③数字はどう動いた？（材料にあるHYPEの24時間の騰落率1つ）。各疑問は1〜2文で、知らない人にも分かる言葉で（株式Perp＝期限のない個別株の先物、と一言で言い換える）。キャッシュタグは $COIN の1つだけ。【ひとこと】「個人的には〜」で気になることを1つ。報道にない見通し（控訴の結果・米国で使えるようになるか）は書かない。売買の判断は書かない",
+  "status": "dry_run",
+  "created_at": "2026-12-30T00:39:33.109270+00:00",
+  "text": "【1分でわかる】コインベースなどの株式Perpが、米裁判所の命令でストップ。\n\n「Hyperliquidも止まるの？」と気になった人向けに、3つの疑問に答える。\n\n①何が止まった？\n米国の裁判所が、CFTC（米国の先物の監督官庁）による株式Perp（期限のない個別株の先物）の承認を差し止めた。取引を止められたのは Kalshi・コインベース・Bitnomial。\n\n②Hyperliquidも止まった？\n止まっていない。判決は Hyperliquid に触れておらず、差し止めの対象ではない。HyperliquidのS&P500の先物（HIP-3）は、いまも24時間で約1.8億ドルの取引がある（09:39時点）。\n\n③数字はどう動いた？\nHYPEは24時間で-6.54%。判決に名前がなくても、市場は株式Perpの話をHyperliquidに結びつけて売った形。\n\n【ひとこと】\n個人的には、米国で止まった株式Perpの取引が、米国の外の市場にどれだけ移るのかが気になる。\n\n平日のお昼は、その日いちばん話題の出来事を1分でわかる形で出している。",
+  "template": "【1分でわかる】コインベースなどの株式Perpが、米裁判所の命令でストップ。\n\n「Hyperliquidも止まるの？」と気になった人向けに、3つの疑問に答える。\n\n①何が止まった？\n米国の裁判所が、CFTC（米国の先物の監督官庁）による株式Perp（期限のない個別株の先物）の承認を差し止めた。取引を止められたのは Kalshi・コインベース・Bitnomial。\n\n②Hyperliquidも止まった？\n止まっていない。判決は Hyperliquid に触れておらず、差し止めの対象ではない。HyperliquidのS&P500の先物（HIP-3）は、いまも24時間で{{f19.volume}}の取引がある（{{f19.asof_short}}）。\n\n③数字はどう動いた？\nHYPEは24時間で{{f2.change_pct}}（{{f2.asof_short}}）。判決に名前がなくても、市場は株式Perpの話をHyperliquidに結びつけて売った形。\n\n【ひとこと】\n個人的には、米国で止まった株式Perpの取引が、米国の外の市場にどれだけ移るのかが気になる。\n\n平日のお昼は、その日いちばん話題の出来事を1分でわかる形で出している。",
+  "style": "その日だけの定型",
+  "format": "long",
+  "topic_key": "card:qa",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f900",
+    "f2",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "news:cftc-stock-perps-judge-ruling",
+      "kind": "hl",
+      "asof": "2026-12-29T20:18:38.700447+00:00",
+      "expires_at": "2026-12-31T08:18:38.700459+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-29T19:55:00Z",
+      "summary": "米国の裁判所が、商品先物取引委員会（CFTC）による株式無期限先物（ストックパープ）の承認は権限を逸脱しているとの判断を下しました。これによりKalshiやコインベースなどによる株式無期限先物の提供に一時的な差し止め命令が出されています。この規制リスクへの懸念からHyperliquid関連のHYPEトークンは7%急落しました。株式Perpやトークン化株式を巡る規制動向に大きな影響を与える重要な司法判断となります。 差し止めの対象は Kalshi・コインベース・Bitnomial の3社で、判決は Hyperliquid に触れていない（Hyperliquid の海外向けの市場は取引が続いている。CoinDesk・The Block・Coindoo・The Cryptonomist）。",
+      "fields": {
+        "headline": "米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響、HYPE7%急落",
+        "what": "米裁判所がCFTCの株式無期限先物承認は権限逸脱と判断し、Kalshiやコインベース等の提供に差し止め命令を下した",
+        "status": "司法判断・差し止め命令",
+        "who": "CFTC（承認を差し止められた側）、Kalshi・コインベース・Bitnomial（提供を止められた取引所）",
+        "not_covered": "Hyperliquid（判決では触れられておらず、差し止めの対象ではない。海外向けの市場は取引が続いている）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+        "url": "https://decrypt.co/"
+      },
+      "id": "f900",
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed"
+    },
+    {
+      "key": "hl:HYPE:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: HYPE（無期限先物） 24時間騰落率-6.54%, 価格64.733, 建玉1225966071USD, 24時間出来高494576259USD, 資金調達率(年率)-1.8%",
+      "fields": {
+        "coin": "HYPE",
+        "symbol": "HYPE",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$64.73",
+        "change_pct": "-6.54%",
+        "oi": "約12.3億ドル",
+        "volume": "約4.9億ドル",
+        "funding_annual": "-1.8%",
+        "asof": "日本時間12/30(水) 09:39時点",
+        "asof_short": "09:39時点",
+        "oi_change_pct": "-6.7%"
+      },
+      "raw": {
+        "mark": 64.733,
+        "change_pct": -6.536,
+        "oi_usd": 1225966071,
+        "vol_usd": 494576259,
+        "funding_annual_pct": -1.77,
+        "oi_change_pct": -6.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "HYPE",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/HYPE"
+      },
+      "asof": "2026-12-30T00:39:32.904881+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.36%, 価格7385.8, 建玉588532997USD, 24時間出来高177803134USD, 資金調達率(年率)-9.2%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,386",
+        "change_pct": "-0.36%",
+        "oi": "約5.9億ドル",
+        "volume": "約1.8億ドル",
+        "funding_annual": "-9.2%",
+        "asof": "日本時間12/30(水) 09:39時点",
+        "asof_short": "09:39時点",
+        "oi_change_pct": "+2.0%"
+      },
+      "raw": {
+        "mark": 7385.8,
+        "change_pct": -0.356,
+        "oi_usd": 588532997,
+        "vol_usd": 177803134,
+        "funding_annual_pct": -9.24,
+        "oi_change_pct": 1.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2026-12-30T00:39:32.905360+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Decrypt・NEXTPredict・BigGo ファイナンス",
+      "url": "https://decrypt.co/"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/HYPE"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    }
+  ],
+  "needs_human": false,
+  "model": "none"
+}
