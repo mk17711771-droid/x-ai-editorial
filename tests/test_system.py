@@ -5993,3 +5993,21 @@ def test_template_card_fills_aliases_from_facts_and_news(isolated):
     assert "{{f1.change_pct}}" in tmpl and "{{f900.headline}}" in tmpl
     assert "-6.03%" in checks.render(tmpl, usable)
     assert pipeline.template_card({**slot, "template_facts": {"h": "hl:SOL:"}}, facts) is None
+
+
+def test_news_lead_names_the_big_player_without_filler():
+    """12/30 5:25「これ、株式Perp市場の根幹を揺るがすニュースじゃん。」（見出しにコインベース）は8時間で32表示。
+    速報が主役の投稿の1行目は、雑談の入りを使わず、見出しにある大きな名前から書く。"""
+    from aiedit import checks
+    facts = {"f1": {"id": "f1", "kind": "news", "category": "breaking_news", "summary": "判決",
+                    "fields": {"headline": "米裁判所、株式無期限先物の承認に差し止め命令 Kalshiやコインベースの提供に影響"}},
+             "f2": {"id": "f2", "kind": "hl", "category": "volume_top", "summary": "HYPE", "fields": {"coin": "HYPE", "change_pct": "-6.0%"}}}
+    bad = "これ、株式Perp市場の根幹を揺るがすニュースじゃん。\n\n{{f1.headline}}。"
+    assert any("雑談の入り" in e for e in checks.news_lead_errors(bad, facts))
+    noname = "株式Perpに大きな動き。\n\n{{f1.headline}}。"
+    assert any("コインベース" in e for e in checks.news_lead_errors(noname, facts))
+    good = "【速報】コインベースなどの株式Perpが、米裁判所の命令でストップ。\n\n{{f1.headline}}。"
+    assert checks.news_lead_errors(good, facts) == []
+    # 速報が後ろの段落で触れられるだけの通常の投稿には当てはめない
+    normal = "HYPEは24時間で{{f2.change_pct}}。\n\n数字を見る。\n\n背景。\n\n{{f1.headline}}。"
+    assert checks.news_lead_errors(normal, facts) == []

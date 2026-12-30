@@ -611,9 +611,42 @@ def conflicting_changes(template: str, facts: dict[str, dict]) -> list[str]:
     return out
 
 
+NEWS_BIG = re.compile(r"日銀|FRB|FOMC|CPI|雇用統計|トランプ|米軍|ブラックロック|フィデリティ|グレースケール|ロビンフッド|バイナンス|"
+                      r"オープンAI|OpenAI|アンソロピック|Anthropic|スペースX|SpaceX")
+NEWS_FILLER = re.compile(r"^(これ|おっと|ついに|え[、!！]|マジ|うわ|やば|きた|来た|ちょっと待って|待って)")
+
+
+def news_lead_errors(template: str, facts: dict[str, dict]) -> list[str]:
+    """速報を主役にした投稿の1行目（12/30 9時〜試み・判定 1/13）。11/15〜12/29 の速報: 1行目に大きな名前（ビットコイン・コインベース・
+    マイクロン・日銀・米軍）がある投稿は160〜390、雑談の入り（「これ、〜じゃん」「これ気づいてる人少なそう」）は29〜32。
+    12/30 5:25「これ、株式Perp市場の根幹を揺るがすニュースじゃん。」（見出しにはコインベースがあった）は8時間で32。"""
+    lines = [ln for ln in template.split("\n") if ln.strip()]
+    if not lines:
+        return []
+    news_ids = [fid for fid, f in facts.items() if f.get("category") == "breaking_news"]
+    if not any(re.search(r"\{\{\s*" + fid + r"\.", "\n".join(lines[:3])) for fid in news_ids):
+        return []
+    lead = re.sub(r"^【[^】]{1,24}】", "", lines[0]).strip() or (lines[1] if len(lines) > 1 else "")
+    try:
+        lead_r = render(lead, facts)
+    except Exception:
+        lead_r = lead
+    errors = []
+    if NEWS_FILLER.search(lead_r):
+        errors.append("速報の1行目を雑談の入り（「これ、〜じゃん」など）で始めている。1行目は、何が起きたかを大きな名前から書く（雑談の入りの速報は表示29〜32）")
+    for fid in news_ids:
+        head = str((facts[fid].get("fields") or {}).get("headline", ""))
+        big = [m.group(0) for m in STRONG_LEAD.finditer(head)] + [m.group(0) for m in NEWS_BIG.finditer(head)]
+        if big and not (STRONG_LEAD.search(lead_r) or NEWS_BIG.search(lead_r)):
+            errors.append(f"速報の1行目に、見出しにある大きな名前（{big[0]}）が入っていない。1行目は「{big[0]}」と何が起きたかから書く"
+                          "（大きな名前の1行目の速報は表示160〜390）")
+            break
+    return errors
+
+
 def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     """AIが数字を捏造していないか、存在しないデータを参照していないかを確認する。"""
-    errors = []
+    errors = news_lead_errors(template, facts)
     if ETF_MISREAD.search(template):
         errors.append("SOXL・SOXS は半導体株指数に連動するETF（エヌビディア1社の3倍ではない）。材料の説明どおりに書く")
     errors += conflicting_changes(template, facts)
