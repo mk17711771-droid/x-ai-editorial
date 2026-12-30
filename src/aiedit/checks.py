@@ -580,9 +580,43 @@ def headline_what_same(a: str, b: str) -> bool:
     return bool(ga and gb and len(ga & gb) / min(len(ga), len(gb)) >= 0.3)
 
 
+ETF_MISREAD = re.compile(r"(エヌビディア|NVDA|マイクロン)[^。\n]{0,15}(3倍|ブル|レバレッジ)[^。\n]{0,15}SOX[LS]|SOX[LS][^。\n]{0,8}[（(]?(エヌビディア|NVDA)の?(株の?)?(3倍|ブル)")
+
+
+def conflicting_changes(template: str, facts: dict[str, dict]) -> list[str]:
+    """1つの文章の中で、同じ銘柄の同じ種類の騰落率を、違う材料から2つ書いていないか（12/30 note記事: BTC をタイトルと冒頭で+0.23%、
+    本文で24時間騰落率-1.78% と書いた。期間の違う材料（1週間・1か月）と、米国の終値と先物の組み合わせは別のものなので通す）。"""
+    seen: dict[tuple, dict[str, str]] = {}
+    for fid in dict.fromkeys(re.findall(r"\{\{\s*(f\d+)\.change_pct\s*\}\}", template)):
+        f = facts.get(fid) or {}
+        cat = str(f.get("category", ""))
+        if "week" in cat or "month" in cat:
+            continue
+        coin = str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").upper()
+        val = str((f.get("fields") or {}).get("change_pct", ""))
+        if not coin or not val:
+            continue
+        seen.setdefault((coin, f.get("kind")), {})[fid] = val
+    out = []
+    for (coin, _), vals in seen.items():
+        nums = []
+        for v in vals.values():
+            try:
+                nums.append(float(v.replace("%", "").replace("+", "")))
+            except ValueError:
+                pass
+        if len(nums) >= 2 and max(nums) - min(nums) > 0.3:
+            out.append(f"同じ銘柄（{coin}）の騰落率を、違う材料から2つ書いている（{'と'.join(dict.fromkeys(vals.values()))}）。"
+                       "1つの材料の数字だけを使い、期間（24時間・1週間・米国の終値）を書き分ける")
+    return out
+
+
 def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     """AIが数字を捏造していないか、存在しないデータを参照していないかを確認する。"""
     errors = []
+    if ETF_MISREAD.search(template):
+        errors.append("SOXL・SOXS は半導体株指数に連動するETF（エヌビディア1社の3倍ではない）。材料の説明どおりに書く")
+    errors += conflicting_changes(template, facts)
     # 「{{f8.x}}から{{f6.x}}へ」: 別々の材料（別の銘柄）の値を、1つの値の変化のように書かない
     # （11/8 10:08「資金調達率が年率-16.4%から年率-18.5%へと」はSNDKとBRENTOILの別々の値だった）
     for m in re.finditer(r"\{\{\s*(f\d+)\.(\w+)\s*\}\}\s*から[^。\n]{0,12}?\{\{\s*(f\d+)\.(\w+)\s*\}\}\s*(へ|に|まで)", template):

@@ -116,6 +116,16 @@ COMMODITIES = {"NATGAS", "GOLD", "SILVER", "BRENTOIL", "CL", "WTI", "OIL", "COPP
 FX = {"JPY", "EUR", "GBP"}
 
 
+# ETF に連動する HIP-3 の先物は、何に連動するETFかを材料に入れる（12/30 note記事で SOXL を「エヌビディアのブル型3倍ETF」と書いた。
+# SOXL は半導体株指数の3倍。名前だけの材料では、AIが中身を推測で書く）
+ETF_WHAT = {"SOXL": "半導体株指数の3倍に連動するETF", "SOXS": "半導体株指数の逆3倍（下がると上がる）のETF",
+            "TQQQ": "ナスダック100の3倍に連動するETF", "NVDL": "エヌビディア株の2倍に連動するETF", "MUU": "マイクロン株の2倍に連動するETF",
+            "SMH": "半導体株のETF", "SOXX": "半導体株のETF", "KORU": "韓国株の3倍に連動するETF", "MAGS": "米大型テック7社のETF",
+            "URNM": "ウラン関連株のETF", "XBI": "バイオ株のETF", "KRE": "米地方銀行株のETF", "TLT": "米国の長期国債のETF",
+            "XLE": "米エネルギー株のETF", "EWY": "韓国株のETF", "EWJ": "日本株のETF", "EWZ": "ブラジル株のETF", "EWT": "台湾株のETF",
+            "UVXY": "米国株の恐怖指数（VIX）先物の1.5倍のETF"}
+
+
 def _market_label(m: dict) -> str:
     if not m["dex"]:
         return "無期限先物"
@@ -240,6 +250,8 @@ def collect(must: set[str] | None = None) -> list[dict]:
 
     def desc(m: dict) -> str:
         kind = "HIP-3株式等先物" if m["dex"] else "無期限先物"
+        if m["dex"] and display_name(m).upper() in ETF_WHAT:
+            kind += "・" + ETF_WHAT[display_name(m).upper()]
         return (f"{display_name(m)}（{kind}） 24時間騰落率{m['change_pct']:+.2f}%, 価格{m['mark']}, "
                 f"建玉{m['oi_usd']:.0f}USD, 24時間出来高{m['vol_usd']:.0f}USD, 資金調達率(年率){m['funding_annual_pct']:+.1f}%")
 

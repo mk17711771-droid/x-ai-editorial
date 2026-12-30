@@ -16,8 +16,10 @@ on:
 permissions:
   contents: write
 
+# data-writer の順番待ちに入れない（12/30 7:40 の起動が、待っている間に後から来た速報の見張りに押し出されて cancelled になり、
+# 記事が見回りの再起動の 9:09 まで遅れた）。書くのは記事のフォルダとLINEの記録だけなので、ほかの実行と同時に動いても重ならない
 concurrency:
-  group: data-writer
+  group: note-writer
   cancel-in-progress: false
 
 jobs:
@@ -52,8 +54,10 @@ jobs:
         run: |
           git config user.name "ai-editorial-bot"
           git config user.email "ai-editorial-bot@users.noreply.github.com"
-          git add data
+          # 記事のフォルダとLINE・破棄の記録だけを保存する（市場のスナップショットなどは data-writer の実行が書く）
+          git add data/note_articles data/line_pushes.jsonl data/rejected_variants.jsonl
           git diff --cached --quiet || git commit -m "data: note article $(date -u +%FT%TZ)"
+          git checkout -- data && git clean -fdq data
           for i in 1 2 3 4 5; do
             git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null || true; sleep $((i * 5))

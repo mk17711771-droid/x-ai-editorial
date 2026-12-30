@@ -5935,3 +5935,19 @@ def test_note_theme_override_for_big_event_day(monkeypatch):
     assert "株式Perp" in note_article.THEME_OVERRIDES["2026-12-30"]
     import inspect
     assert "THEME_OVERRIDES.get" in inspect.getsource(note_article.write)
+
+
+def test_soxl_is_not_nvidia_and_same_coin_two_changes_is_error():
+    """12/30 note記事: SOXL を「エヌビディアのブル型3倍ETF」と書き、BTC の騰落率をタイトルで+0.23%・本文で-1.78% と2つ書いた。"""
+    from aiedit import checks, collect_hyperliquid as ch
+    assert "半導体株指数" in ch.ETF_WHAT["SOXL"]
+    f = lambda fid, coin, v, cat="hip3_top", kind="hl": {"id": fid, "kind": kind, "category": cat, "summary": coin,
+                                                         "fields": {"coin": coin, "change_pct": v, "price": "$1"}}
+    facts = {"f1": f("f1", "BTC", "+0.23%", "market"), "f2": f("f2", "BTC", "-1.78%", "volume_top"),
+             "f3": f("f3", "BTC", "+3.10%", "week_change"), "f4": f("f4", "SOXL", "-7.09%")}
+    errs = checks.check_template("BTCは{{f1.change_pct}}。BTCは24時間で{{f2.change_pct}}。", facts)
+    assert any("同じ銘柄（BTC）" in e for e in errs)
+    # 1週間の変化と24時間の変化は別のもの
+    assert not any("同じ銘柄" in e for e in checks.check_template("BTCは24時間で{{f2.change_pct}}、1週間で{{f3.change_pct}}。", facts))
+    assert any("SOXL" in e for e in checks.check_template("エヌビディアのブル型3倍ETFに対応するSOXLは{{f4.change_pct}}。", facts))
+    assert not any("SOXL" in e for e in checks.check_template("半導体株指数の3倍に連動するSOXLの先物は{{f4.change_pct}}。", facts))
