@@ -1,0 +1,218 @@
+{
+  "id": "20261231-0730-1",
+  "slot_key": "20261231-0730",
+  "slot_theme": "07:42 毎朝の定番『けさの数字』（毎朝同じ形。読めば前夜の市場が1分で分かる投稿）: 1行目は【けさの数字】のあとに、前夜の米国株で一番通じる名前（SOXL・ナスダック100・S&P500・エヌビディアなど。決算の急落・急騰を含む）の終値の数字1つで言い切る。続けて【前夜の数字】に、材料にある米国の終値の前日比を、指数・半導体株・大型株から1行に1銘柄ずつ3行（各行は「名前：数字」だけ。説明は付けない。材料にない名前の行は作らない。先物の24時間の数字は期間が違うのでここに混ぜず【今日の注目】で書く。12/29 「BTC：非表示」で削除）。続けて【ひとこと】で、知らない人にも分かる言葉で前夜の現物の動き（何が上げ・何が下げたか、どの予定や材料の後か）を3〜4文。【ひとこと】では先物の話をせず、現物と先物を比べない（SOXLとSOXXの比較は自動で破棄される）。最後に【今日の注目】で、今日見る点を1つだけ（材料にある予定の時刻か、HIP-3株式先物の今の価格・資金調達率）。全体で450字以上（長文の最低文字数）。最後に1行だけ、この形を毎朝出していることを自分の言葉で添える（例: 毎朝この形で前夜の米国株をまとめてる。「フォローして」とは書かない・毎回言い回しを変える・数字は入れない）。専門用語は一言で言い換える。前夜の米国市場が休場なら休場と書き、HIP-3株式先物とBTCの今の数字で並べる。現物の終値の騰落率と先物の24時間騰落率は比べない（期間が違う）。「〜の中で、なぜ」「〜の裏で」の対比の問いにしない",
+  "status": "posted",
+  "created_at": "2026-12-30T22:43:01.383246+00:00",
+  "text": "【けさの数字】エヌビディア（$NVDA）は米国12/30終値で$136.67、-2.46%と下落。\n\n【前夜の数字】\nNVDA終値：$136.67\nMETA終値：$705.19（米国12/30終値）\nMSFT終値：$462.17（米国12/30終値）\n\n【ひとこと】\n前夜の米国市場では、米FOMC議事要旨でほぼすべての参加者がさらなる利上げが適切と判断したことが公開され、インフレ懸念から大型ハイテク株が売られる展開となった。エヌビディアは前日比で-2.46%と値を下げ、メタも-2.34%と軟調な動きを見せている。一方でマイクロソフトは小幅ながらプラスで踏みとどまり、銘柄ごとに明暗が分かれる一日になった。\n\n【今日の注目】\nHyperliquidのNVDAの先物（HIP-3）の今の価格は$136.23で、資金調達率は年率+5.5%と基準値となっている。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "template": "【けさの数字】エヌビディア（$NVDA）は{{f6.asof}}で{{f6.price}}、{{f6.change_pct}}と下落。\n\n【前夜の数字】\nNVDA終値：{{f6.price}}\nMETA終値：{{f17.price}}（{{f17.asof}}）\nMSFT終値：{{f15.price}}（{{f15.asof}}）\n\n【ひとこと】\n前夜の米国市場では、米FOMC議事要旨でほぼすべての参加者がさらなる利上げが適切と判断したことが公開され、インフレ懸念から大型ハイテク株が売られる展開となった。エヌビディアは前日比で{{f6.change_pct}}と値を下げ、メタも{{f17.change_pct}}と軟調な動きを見せている。一方でマイクロソフトは小幅ながらプラスで踏みとどまり、銘柄ごとに明暗が分かれる一日になった。\n\n【今日の注目】\nHyperliquidのNVDAの先物（HIP-3）の今の価格は{{f49.price}}で、資金調達率は年率{{f49.funding_annual}}と基準値となっている。\n\n毎朝この形で前夜の米国株の動きを数字で整理している。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "stock:NVDA:quote",
+  "angle": "エヌビディア（$NVDA）の2.4%安を主役に、大型ハイテク株がFOMC議事要旨の利上げ懸念で売られた明暗を整理する。",
+  "scores": {
+    "novelty": 15,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 17,
+    "insight": 15
+  },
+  "total": 87,
+  "fact_ids": [
+    "f6",
+    "f17",
+    "f15",
+    "f2",
+    "f49"
+  ],
+  "facts": [
+    {
+      "key": "stock:NVDA:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "NVDA 価格136.67, 前日比-2.46%, 前日終値140.11, 高値140.4799, 安値135.24",
+      "fields": {
+        "symbol": "NVDA",
+        "price": "$136.67",
+        "change_pct": "-2.46%",
+        "prev_close": "$140.11",
+        "high": "$140.48",
+        "low": "$135.24",
+        "asof": "米国12/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 136.67,
+        "change_pct": -2.455,
+        "prev_close": 140.11
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "NVDA"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2026-12-30T22:39:11.871584+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "stock:META:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "META 価格705.19, 前日比-2.34%, 前日終値722.07, 高値721.4, 安値699.2",
+      "fields": {
+        "symbol": "META",
+        "price": "$705.19",
+        "change_pct": "-2.34%",
+        "prev_close": "$722.07",
+        "high": "$721.40",
+        "low": "$699.20",
+        "asof": "米国12/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 705.19,
+        "change_pct": -2.338,
+        "prev_close": 722.07
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "META"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2026-12-30T22:39:12.405594+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "stock:MSFT:quote",
+      "kind": "stock",
+      "category": "quote",
+      "summary": "MSFT 価格462.17, 前日比+0.07%, 前日終値461.84, 高値467.22, 安値457.77",
+      "fields": {
+        "symbol": "MSFT",
+        "price": "$462.17",
+        "change_pct": "+0.07%",
+        "prev_close": "$461.84",
+        "high": "$467.22",
+        "low": "$457.77",
+        "asof": "米国12/30終値",
+        "basis": "前日終値比"
+      },
+      "raw": {
+        "price": 462.17,
+        "change_pct": 0.071,
+        "prev_close": 461.84
+      },
+      "refresh": {
+        "type": "stock",
+        "symbol": "MSFT"
+      },
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2026-12-30T22:39:12.295718+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "news:fed-minutes-2026-12-hikes",
+      "kind": "news",
+      "asof": "2026-12-30T21:21:01.949906+00:00",
+      "expires_at": "2027-01-01T09:21:01.949906+00:00",
+      "status": "posted",
+      "first_reported_at": "2026-12-30T19:00:00Z",
+      "summary": "米連邦準備制度理事会（FRB）が日本時間12/31午前4時に公開した12月8〜9日の米連邦公開市場委員会（FOMC）の議事要旨で、ほぼすべての参加者が、さらなる利上げが適切になる可能性が高いと判断していたことがわかった。インフレ（物価の上昇）を下げる動きが止まったとの懸念も示された。",
+      "fields": {
+        "headline": "米FOMC議事要旨：ほぼすべての参加者が「さらなる利上げが適切」と判断（12月の会合）",
+        "what": "12月の会合の議事要旨で、ほぼすべての参加者がさらなる利上げが適切になる可能性が高いと判断していた",
+        "status": "発表（議事要旨の公開）",
+        "who": "米連邦準備制度理事会（FRB）・米連邦公開市場委員会（FOMC）",
+        "why": "インフレを下げる動きが止まったとの懸念"
+      },
+      "raw": {},
+      "source": {
+        "name": "FRB（公式）・Reuters・CNBC・Bloomberg・WSJ",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-2.55%, 価格136.23, 建玉271946686USD, 24時間出来高107729593USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$136.23",
+        "change_pct": "-2.55%",
+        "oi": "約2.7億ドル",
+        "volume": "約1.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/31(木) 07:39時点",
+        "asof_short": "07:39時点",
+        "oi_change_pct": "-21.6%"
+      },
+      "raw": {
+        "mark": 136.23,
+        "change_pct": -2.547,
+        "oi_usd": 271946686,
+        "vol_usd": 107729593,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -21.63
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-30T22:39:16.465473+00:00",
+      "confidence": "confirmed",
+      "id": "f49"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "FRB（公式）・Reuters・CNBC・Bloomberg・WSJ",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-lite-latest",
+  "has_image": true,
+  "tweet_id": "2138405533153423608",
+  "posted_at": "2026-12-30T22:43:03.672758+00:00"
+}
