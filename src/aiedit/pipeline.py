@@ -1788,7 +1788,9 @@ def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: s
         store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
                                                        "style": style, "errors": errors, "length": len(text), "text": text[:1500]})
         return None
-    if slot.get("card"):
+    if kind == "qa":
+        log.info("今日だけの定型（slot_overrides.json）で書きました")
+    elif slot.get("card"):
         log.info("材料の数字だけで定番『%s』を作りました", str(slot.get("card_title", "")).strip("【】"))
     else:
         log.info("AIの原稿が全案破棄されたため、数字の並びを出します")
