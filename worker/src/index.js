@@ -231,6 +231,9 @@ const NEWS_QUERIES = [
   // 検索語がなく拾えず、点検が 14:16 に手動で出した
   ["(Upbit OR Dunamu OR Bithumb OR Coinbase OR Binance OR Kraken OR OKX OR Bybit) (acquisition OR takeover OR merger OR \"blocks\" OR \"approves\" OR license)", "en"],
   ["(アップビット OR コインベース OR バイナンス OR 暗号資産取引所) (買収 OR 合併 OR 認めず OR 不許可 OR 承認)", "ja"],
+  // 半導体の大手の大型の発注・買収・投資（12/30 9時〜試み・判定 1/13）。12/30 17:11「SKハイニックスがASMLから約69億ドルの装置を購入へ」
+  // （Bloomberg・Reuters）を見張りが拾えず、点検が 18:26 に手動で出した
+  ["(\"SK Hynix\" OR Samsung OR TSMC OR Micron OR ASML OR Nvidia OR Broadcom) (billion) (buy OR acquire OR acquisition OR order OR deal OR invest OR stake)", "en"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
@@ -240,7 +243,7 @@ const NEWS_QUERIES = [
 const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://cointelegraph.com/rss", "Cointelegraph"],
                ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"],
                ["https://thedefiant.io/api/feed", "The Defiant"]];
-const FEED_KEY = /hyperliquid|variational|ostium|edgex|aster ?dex|lighter dex|perps? dex|perpetual dex|perps exchange|onchain derivatives|xstocks|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出|(upbit|dunamu|bithumb|coinbase|binance|kraken|okx|bybit)[^.]{0,60}(acqui|takeover|merger|blocks|approv)|(アップビット|コインベース|バイナンス|暗号資産取引所)[^。]{0,30}(買収|合併|認めず|不許可)/i;
+const FEED_KEY = /hyperliquid|variational|ostium|edgex|aster ?dex|lighter dex|perps? dex|perpetual dex|perps exchange|onchain derivatives|xstocks|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出|(upbit|dunamu|bithumb|coinbase|binance|kraken|okx|bybit)[^.]{0,60}(acqui|takeover|merger|blocks|approv)|(アップビット|コインベース|バイナンス|暗号資産取引所)[^。]{0,30}(買収|合併|認めず|不許可)|(sk hynix|samsung|tsmc|micron|asml|nvidia|broadcom)[^.]{0,60}\$\d+(\.\d+)? ?billion/i;
 
 async function fetchFeeds(t) {
   // 5社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて

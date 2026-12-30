@@ -6034,3 +6034,11 @@ def test_incident_record_story_is_checked_against_earlier_english_reports(monkey
     assert nw._reported_earlier_en(story)
     # 値動きの記録（新しい最高値）は、前にも似た見出しがあって当然なので照合しない
     assert not nw._reported_earlier_en({"story_key": "hype-record-high-price-surge", "headline": "HYPEが最高値"})
+
+
+def test_worker_watches_big_semiconductor_deals():
+    # 12/30 17:11 SKハイニックスがASMLから約69億ドルの装置を購入へ: 見張りの検索語になく、点検が手動で出した
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    block = src.split("const NEWS_QUERIES")[1].split("];")[0]
+    assert "SK Hynix" in block and "ASML" in block and "billion" in block
