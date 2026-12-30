@@ -6089,3 +6089,23 @@ def test_second_day_template_uses_its_own_topic(isolated, monkeypatch):
     pipeline.template_problems({"id": "2300", "card_kind": "holidays"}, built)
     pipeline.template_problems({"id": "1215"}, built)
     assert seen == ["card:holidays", "card:qa"]
+
+
+def test_two_word_incident_key_is_checked_against_recent_reports(monkeypatch, isolated):
+    """12/30 23:55 ビットテンサー（tao-hack-36m）: 18:10 から報じられていたが、key が2語（36m は数字で外す）なので英語の照合を飛ばしていた。"""
+    from aiedit import news_watch as nw
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    calls = []
+
+    def items(q, w, lang="en"):
+        calls.append(w)
+        return [{"title": "Bittensor (TAO) Hack: 195,014 TAO Drained via Its Own Quantum-Safe Keys",
+                 "published": (now_utc() - timedelta(hours=6)).isoformat()}]
+    monkeypatch.setattr(nw.sources, "news_items", items)
+    assert nw._reported_earlier_en({"story_key": "tao-hack-36m", "headline": "ビットテンサー（TAO）で3600万ドルのハッキング被害"})
+    assert calls == ["when:2d"]  # 同じ名前の古い別の事件（数日前）とは取り違えない
+    # 出たばかり（1時間前）なら新しい出来事
+    monkeypatch.setattr(nw.sources, "news_items", lambda q, w, lang="en": [
+        {"title": "Bittensor TAO hack drains $36 million", "published": (now_utc() - timedelta(hours=1)).isoformat()}])
+    assert not nw._reported_earlier_en({"story_key": "tao-hack-36m", "headline": "ビットテンサーでハッキング"})

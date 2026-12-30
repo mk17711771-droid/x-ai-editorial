@@ -496,7 +496,17 @@ def _reported_earlier_en(story: dict) -> bool:
     rare = [w for w in words if w not in EN_COMMON]
     # 「liquidate」は値動き（清算）だけでなく、ファンド・ETFの清算（閉鎖）にも使う。12/28 21:20 に 12/23 発表の
     # 「21SharesがDOGE・SUI・HYPEのレバレッジETFを清算」を速報で出した（story_key の liquidate で英語の照合を飛ばしていた）
-    if len(words) < 3 or not rare or (EN_MOVE.search(key) and not FUND_CLOSE.search(key) and not INCIDENT_EN.search(key)):
+    if EN_MOVE.search(key) and not FUND_CLOSE.search(key) and not INCIDENT_EN.search(key):
+        return False
+    # 名前と事件の2語だけの key（tao-hack-36m → tao・hack）。12/30 23:55 ビットテンサーのハッキング（18:10から報道）を
+    # 「1社だけ」で保留していた: 2社目が出ると6時間遅れの速報になるところだった。同じ名前の別の事件と取り違えないよう、直近2日だけを見る
+    if len(words) == 2 and len(rare) == 2 and INCIDENT_EN.search(key):
+        for it in sources.news_items(" ".join(words), "when:2d", lang="en"):
+            title = set(re.findall(r"[a-z0-9]+", (it.get("title") or "").lower()))
+            if _hours_since(it.get("published")) > STORY_FRESH_HOURS and all(w in title for w in words):
+                return True
+        return False
+    if len(words) < 3 or not rare:
         return False
     query = " ".join(([rare[0]] + [w for w in words if w != rare[0]])[:3])
     # 12/14: 30日だけでは、6週間前の出来事の焼き直し（10/29 バイナンスのハックでテザーが15.6億ドル分を凍結 → 12/14 に Pluang・TokenPost が
