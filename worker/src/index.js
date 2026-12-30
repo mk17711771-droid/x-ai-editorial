@@ -227,6 +227,10 @@ const NEWS_QUERIES = [
   // 14:27 のマウントゴックスの約16.6億ドル分のBTCの移動を、検索語がなく拾えなかった（点検で気づいたのは2時間後）
   ["(\"stock futures\" OR \"Wall Street\" OR bitcoin) (strike OR attack OR invasion OR missile OR war OR \"Mt. Gox\")", "en"],
   ["(米株先物 OR 株価 OR ビットコイン) (攻撃 OR 空爆 OR 軍事 OR マウントゴックス)", "ja"],
+  // 大手取引所の買収・合併と、規制当局の判断。12/30 12:00「韓国がネイバーのアップビット運営会社の買収（約113億ドル）を認めず」を
+  // 検索語がなく拾えず、点検が 14:16 に手動で出した
+  ["(Upbit OR Dunamu OR Bithumb OR Coinbase OR Binance OR Kraken OR OKX OR Bybit) (acquisition OR takeover OR merger OR \"blocks\" OR \"approves\" OR license)", "en"],
+  ["(アップビット OR コインベース OR バイナンス OR 暗号資産取引所) (買収 OR 合併 OR 認めず OR 不許可 OR 承認)", "ja"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）
@@ -236,7 +240,7 @@ const NEWS_QUERIES = [
 const FEEDS = [["https://www.theblock.co/rss.xml", "The Block"], ["https://cointelegraph.com/rss", "Cointelegraph"],
                ["https://decrypt.co/feed", "Decrypt"], ["https://coinpost.jp/?feed=rss2", "CoinPost"],
                ["https://thedefiant.io/api/feed", "The Defiant"]];
-const FEED_KEY = /hyperliquid|variational|ostium|edgex|aster ?dex|lighter dex|perps? dex|perpetual dex|perps exchange|onchain derivatives|xstocks|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出/i;
+const FEED_KEY = /hyperliquid|variational|ostium|edgex|aster ?dex|lighter dex|perps? dex|perpetual dex|perps exchange|onchain derivatives|xstocks|\bHYPE\b|HIP-3|trade\[XYZ\]|tradexyz|trade\.xyz|stock perp|equity perp|tokeni[sz]ed (stock|equit|share)|ハイパーリキッド|無期限先物|株式パーペチュアル|トークン化株|\bhack|exploit|drain|withdrawals? (paused|halted|suspended|frozen)|出金停止|ハッキング|不正流出|(upbit|dunamu|bithumb|coinbase|binance|kraken|okx|bybit)[^.]{0,60}(acqui|takeover|merger|blocks|approv)|(アップビット|コインベース|バイナンス|暗号資産取引所)[^。]{0,30}(買収|合併|認めず|不許可)/i;
 
 async function fetchFeeds(t) {
   // 5社を並べて取り、1社8秒で打ち切る（12/11 Decrypt が50秒かけて503を返し、見回りの /watch-debug が60秒を超えて

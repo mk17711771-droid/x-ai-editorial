@@ -6011,3 +6011,11 @@ def test_news_lead_names_the_big_player_without_filler():
     # 速報が後ろの段落で触れられるだけの通常の投稿には当てはめない
     normal = "HYPEは24時間で{{f2.change_pct}}。\n\n数字を見る。\n\n背景。\n\n{{f1.headline}}。"
     assert checks.news_lead_errors(normal, facts) == []
+
+
+def test_worker_watches_exchange_deals_and_regulator_decisions():
+    # 12/30 12:00 韓国がネイバーのアップビット運営会社の買収を認めず: 検索語がなく見張りが拾えなかった
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    block = src.split("const NEWS_QUERIES")[1].split("];")[0]
+    assert "Upbit" in block and "takeover" in block and "アップビット" in block and "認めず" in block
