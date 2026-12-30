@@ -1,0 +1,197 @@
+{
+  "id": "20261231-news0612-1",
+  "slot_key": "20261231-news0612",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-30T21:16:56.920536+00:00",
+  "text": "「米FOMC議事要旨：ほぼすべての参加者が「さらなる利上げが適切」と判断（12月の会合）」を受けて、Hyperliquidの$SOXLの先物がえぐい。\n\n価格は-4.85%だけど、建玉が+27.7%と急増してる。\n\nロング（上がると見る人）がコストを払って粘ってるけど、価格は沈んでる。",
+  "template": "「{{f1.headline}}」を受けて、Hyperliquidの${{f19.symbol}}の先物がえぐい。\n\n価格は{{f19.change_pct}}だけど、建玉が{{f19.oi_change_pct}}と急増してる。\n\nロング（上がると見る人）がコストを払って粘ってるけど、価格は沈んでる。\nこの需給のねじれ、どこで弾けるか気になるな。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:fed-minutes-2026-12",
+  "angle": "FOMCのタカ派内容を受けて、半導体セクター（SOXL）で起きている建玉の急増と価格下落の「歪み」を突く。NVDAの動きも補足として添える。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 93,
+  "fact_ids": [
+    "f1",
+    "f19",
+    "f25",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "news:fed-minutes-2026-12",
+      "kind": "news",
+      "asof": "2026-12-30T21:11:53.202702+00:00",
+      "expires_at": "2027-01-01T09:11:53.202702+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-30T19:00:00Z",
+      "summary": "米連邦準備制度理事会（FRB）が日本時間12/31午前4時に公開した12月8〜9日の米連邦公開市場委員会（FOMC）の議事要旨で、ほぼすべての参加者が、さらなる利上げが適切になる可能性が高いと判断していたことがわかった。インフレ（物価の上昇）を下げる動きが止まったとの懸念も示された。",
+      "fields": {
+        "headline": "米FOMC議事要旨：ほぼすべての参加者が「さらなる利上げが適切」と判断（12月の会合）",
+        "what": "12月の会合の議事要旨で、ほぼすべての参加者がさらなる利上げが適切になる可能性が高いと判断していた",
+        "status": "発表（議事要旨の公開）",
+        "who": "米連邦準備制度理事会（FRB）・米連邦公開市場委員会（FOMC）",
+        "why": "インフレを下げる動きが止まったとの懸念"
+      },
+      "raw": {},
+      "source": {
+        "name": "FRB（公式）・Reuters・CNBC・Bloomberg・WSJ",
+        "url": "<![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]>"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:SOXL:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+27.7%: SOXL（HIP-3株式等先物・半導体株指数の3倍に連動するETF） 24時間騰落率-4.85%, 価格35.219, 建玉40198383USD, 24時間出来高87271759USD, 資金調達率(年率)+15.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.22",
+        "change_pct": "-4.85%",
+        "oi": "約4,020万ドル",
+        "volume": "約8,727万ドル",
+        "funding_annual": "+15.0%",
+        "asof": "日本時間12/31(木) 06:12時点",
+        "asof_short": "06:12時点",
+        "oi_change_pct": "+27.7%"
+      },
+      "raw": {
+        "mark": 35.219,
+        "change_pct": -4.847,
+        "oi_usd": 40198383,
+        "vol_usd": 87271759,
+        "funding_annual_pct": 14.97,
+        "oi_change_pct": 27.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-30T21:12:56.875209+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の一番通じる銘柄: SOXL（HIP-3株式等先物・半導体株指数の3倍に連動するETF） 24時間騰落率-4.85%, 価格35.219, 建玉40198383USD, 24時間出来高87271759USD, 資金調達率(年率)+15.0%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$35.22",
+        "change_pct": "-4.85%",
+        "oi": "約4,020万ドル",
+        "volume": "約8,727万ドル",
+        "funding_annual": "+15.0%",
+        "asof": "日本時間12/31(木) 06:12時点",
+        "asof_short": "06:12時点",
+        "oi_change_pct": "+27.7%"
+      },
+      "raw": {
+        "mark": 35.219,
+        "change_pct": -4.847,
+        "oi_usd": 40198383,
+        "vol_usd": 87271759,
+        "funding_annual_pct": 14.97,
+        "oi_change_pct": 27.71
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2026-12-30T21:12:56.875466+00:00",
+      "confidence": "confirmed",
+      "id": "f25"
+    },
+    {
+      "key": "hl:xyz:NVDA:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: NVDA（HIP-3株式等先物） 24時間騰落率-2.64%, 価格136.46, 建玉272196230USD, 24時間出来高107163294USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "NVDA",
+        "symbol": "NVDA",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$136.46",
+        "change_pct": "-2.64%",
+        "oi": "約2.7億ドル",
+        "volume": "約1.1億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間12/31(木) 06:12時点",
+        "asof_short": "06:12時点",
+        "oi_change_pct": "-21.3%"
+      },
+      "raw": {
+        "mark": 136.46,
+        "change_pct": -2.64,
+        "oi_usd": 272196230,
+        "vol_usd": 107163294,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -21.28
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:NVDA",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+      },
+      "asof": "2026-12-30T21:12:56.875357+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "FRB（公式）・Reuters・CNBC・Bloomberg・WSJ",
+      "url": "<![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]>"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:NVDA"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2138383872106856723",
+  "posted_at": "2026-12-30T21:16:59.241471+00:00"
+}
