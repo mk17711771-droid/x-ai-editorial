@@ -6109,3 +6109,16 @@ def test_two_word_incident_key_is_checked_against_recent_reports(monkeypatch, is
     monkeypatch.setattr(nw.sources, "news_items", lambda q, w, lang="en": [
         {"title": "Bittensor TAO hack drains $36 million", "published": (now_utc() - timedelta(hours=1)).isoformat()}])
     assert not nw._reported_earlier_en({"story_key": "tao-hack-36m", "headline": "ビットテンサーでハッキング"})
+
+
+def test_breaking_news_without_market_chart_gets_headline_card():
+    """12/31〜試み: 市場の図がない速報（12/30 14:16 ネイバー×アップビット・図なしで10表示）にも、見出しの図を付ける。"""
+    from aiedit import charts
+    fact = {"id": "f1", "kind": "news", "category": "breaking_news", "refresh": None,
+            "fields": {"headline": "韓国の公正取引委員会、ネイバーによるアップビット運営会社ドゥナムの買収を認めず（約113億ドル規模）"},
+            "source": {"name": "The Korea Times・KED Global・朝鮮日報", "url": ""}}
+    png = charts.build_for_draft({"topic_key": "news:korea-blocks-naver", "facts": [fact]}, [])
+    assert png and png[1:4] == b"PNG"
+    # 速報でない投稿は、これまでどおり図なし（材料に速報があっても見出しの図は付けない）
+    assert charts.build_for_draft({"topic_key": "card:qa", "facts": [fact]}, []) is None
+    assert charts._wrap_ja(fact["fields"]["headline"], 22)[:2] == ["韓国の公正取引委員会、ネイバーによる", "アップビット運営会社ドゥナムの買収を"]

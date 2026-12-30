@@ -352,6 +352,40 @@ def hl_ranking_chart(facts: list[dict]) -> bytes:
 MEDAL_JA = ("1位", "2位", "3位")
 
 
+def _wrap_ja(text: str, width: int) -> list[str]:
+    """日本語の見出しを1行 width 文字前後で折り返す（句読点・閉じかっこ・助詞の後で切れるならそこで切る。
+    「ア／ップビット」のように語の途中で切らない）。"""
+    out, rest = [], text.strip()
+    while len(rest) > width:
+        cut = max((i + 1 for i, ch in enumerate(rest[:width + 1]) if ch in "、。）」・のをにがはでとへもる" and i + 1 >= width * 0.6),
+                  default=width)
+        while cut > 1 and rest[cut - 1] in "（「":  # 開きかっこで行を終えない（「約69億ドル（」→次の行へ）
+            cut -= 1
+        out.append(rest[:cut])
+        rest = rest[cut:].lstrip()
+    return out + ([rest] if rest else [])
+
+
+def news_card(fact: dict, asof: datetime) -> bytes:
+    """市場の図がない速報の図: 見出しを大きく、出典の報道機関を小さく（12/31〜試み・判定 1/14）。
+    11/1〜の速報で図あり38件の中央値96・図なし15件の中央値51。図がないとタイムラインで小さく、読まれない
+    （12/30 14:16 ネイバー×アップビットは図なしで、21時に10表示）。見出しは材料（裏取り済みの速報）のまま。"""
+    f = fact.get("fields") or {}
+    fig = plt.figure(figsize=(16, 9), facecolor=BG)
+    fig.text(0.04, 0.86, " 速報 ", color=BG, fontsize=26, fontweight="bold",
+             bbox={"boxstyle": "round,pad=0.35", "facecolor": DOWN, "edgecolor": "none"})
+    lines = _wrap_ja(str(f.get("headline", "")).replace("【速報】", ""), 22)[:5]
+    y = 0.72
+    for ln in lines:
+        fig.text(0.04, y, ln, color=TEXT, fontsize=44, fontweight="bold")
+        y -= 0.115
+    src = str((fact.get("source") or {}).get("name", "")).strip()
+    if src:
+        fig.text(0.04, max(y - 0.02, 0.13), f"報道・発表: {src[:60]}", color=MUTED, fontsize=18)
+    _footer(fig, "報道", asof)
+    return _to_png(fig)
+
+
 def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes | None:
     """下書きの主役の材料に合わせてチャートを作る。作れなければ None（画像なしで投稿する）。"""
     from . import collect_hyperliquid, store
@@ -375,6 +409,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
         weekly = {f["fields"]["symbol"] for f in draft["facts"] if f.get("category") == "week_change" and f["kind"] == "stock"}
         if weekly and all_facts:
             return stock_change_chart(all_facts, highlight=weekly, weekly=True)
+        news = next((f for f in draft["facts"] if f.get("category") == "breaking_news" and (f.get("fields") or {}).get("headline")), None)
+        if news and str(draft.get("topic_key", "")).startswith("news:"):
+            return news_card(news, datetime.now(timezone.utc))
         return None
     if main["kind"] == "hl":
         end = datetime.now(timezone.utc)
