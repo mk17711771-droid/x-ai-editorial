@@ -5975,3 +5975,21 @@ def test_slot_override_for_one_day_changes_theme_and_kind(isolated, monkeypatch)
     except Exception:
         pass
     assert seen.get("kind") == "stock"
+
+
+def test_template_card_fills_aliases_from_facts_and_news(isolated):
+    """その日だけの定型（slot_overrides.json の template）: 別名の差し込みを材料に置き換え、数字は材料だけから出す。
+    速報は通常の枠で使い終えていても news_facts.json から読む。材料がそろわなければ使わない（AIの原稿に戻る）。"""
+    from aiedit import pipeline, store, checks
+    store.write_json("news_facts.json", [{"key": "news:x-ruling", "status": "posted", "summary": "判決", "fields": {"headline": "判決"},
+                                          "source": {"name": "報道", "url": ""}, "asof": "2026-10-26T00:00:00+00:00",
+                                          "expires_at": "2026-10-27T00:00:00+00:00"}])
+    facts = {"f1": {"id": "f1", "key": "hl:HYPE:volume_top", "kind": "hl", "category": "volume_top", "summary": "HYPE",
+                    "fields": {"coin": "HYPE", "change_pct": "-6.03%", "asof_short": "09:31時点"}, "source": {"name": "Hyperliquid", "url": ""}}}
+    slot = {"id": "1215", "time": "12:26", "theme": "t", "format": "long", "kind": "hl",
+            "template": "【1分でわかる】コインベースなどが止まった。{{n.headline}}。HYPEは24時間で{{h.change_pct}}。",
+            "template_facts": {"n": "news:x-ruling", "h": "hl:HYPE:"}}
+    tmpl, usable = pipeline.template_card(slot, facts)
+    assert "{{f1.change_pct}}" in tmpl and "{{f900.headline}}" in tmpl
+    assert "-6.03%" in checks.render(tmpl, usable)
+    assert pipeline.template_card({**slot, "template_facts": {"h": "hl:SOL:"}}, facts) is None

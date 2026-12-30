@@ -1354,7 +1354,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1367,9 +1367,18 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     store.write_json(f"facts/{key}.json", facts)
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}
+    if slot.get("template"):
+        # その日だけの定型（slot_overrides.json の template）。材料の数字だけで書く。基準を満たさなければ、いつもどおりAIが書く
+        built = template_card(slot, facts_by_id)
+        problems = template_problems(slot, built) if built else ["定型に使う材料がそろわない"]
+        if problems:
+            log.info("今日だけの定型を使えないため、いつもどおり書きます: %s", problems[:3])
+            slot = {k: v for k, v in slot.items() if k not in ("template", "template_facts")}
+        else:
+            slot = {**slot, "_tbuilt": built}
 
     # 12/29〜試み（判定 1/11）: 平日18時台の定番『夕方の数字』は、材料の数字だけで作る（編集長・執筆AIを呼ばない）
-    all_cands = [] if slot.get("card") else run_editor(slot, facts)
+    all_cands = [] if slot.get("card") or slot.get("_tbuilt") else run_editor(slot, facts)
     cands = [c for c in all_cands if c["total"] >= cfg["scoring"]["auto_post_min"]]
     log.info("80点以上の候補 %d 件", len(cands))
     store.write_json(f"editor/{key}.json", all_cands)
@@ -1482,13 +1491,13 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
                                                      f"（{target['id']}）を主役にした候補だけを出す。fact_ids の最初に {target['id']} を入れる"))
                 picked = news_cands([c for c in again if c["total"] >= cfg["scoring"]["auto_post_min"] - 10])
         cands = picked
-    if slot.get("card"):
+    if slot.get("card") or slot.get("_tbuilt"):
         cands = []
     drafts = []
     tried_syms: set[str] = set()
     for _round in range(2):
         if _round == 1:
-            if drafts or slot["id"] in ("news", "newslong") or slot.get("card"):
+            if drafts or slot["id"] in ("news", "newslong") or slot.get("card") or slot.get("_tbuilt"):
                 break
             # 1巡目の候補が全部だめだったら、主役を変えて編集をやり直す（11/14 10時 候補3件のうち2件が直近の銘柄、
             # 残り1件はSOXLとSOXXの比較で2回とも破棄され、週末の長文の枠を落とした）
@@ -1507,7 +1516,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if not drafts and slot["id"] not in ("news", "newslong"):
         # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
-        card = month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id)
+        card = ((_card_draft(slot, key, seq, slot["_tbuilt"], "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
+                or month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id))
         if not card and not slot.get("card"):
             # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
             card = traders_card_draft(slot, key, seq, facts_by_id)
@@ -1732,6 +1742,37 @@ def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dic
         log.info("数字の並びに使える材料（S&P500・ナスダック100・SOXL・BTCのうち3つ）がそろわないため作りません")
         return None
     return _card_draft(slot, key, seq, built, slot["id"], "数字の並び")
+
+
+def template_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    """slot_overrides.json の template（{{別名.項目}}）を、材料の差し込み（{{fN.項目}}）に置き換える。
+    template_facts は {別名: 材料の key の頭（または頭の一覧）}。速報（news:）は、通常の枠で使い終えた話題でも
+    点検で決めたその日の定型では使う（data/news_facts.json から直接読む。削除・見送りの速報は使わない）。"""
+    tmpl = str(slot.get("template") or "")
+    usable: dict[str, dict] = {}
+    news = {str(f.get("key")): f for f in store.read_json("news_facts.json", []) or [] if f.get("status") not in ("deleted", "skipped")}
+    for alias, prefixes in (slot.get("template_facts") or {}).items():
+        prefixes = [prefixes] if isinstance(prefixes, str) else list(prefixes)
+        f = next((f for p in prefixes for f in facts_by_id.values() if str(f.get("key", "")).startswith(p)), None)
+        if not f:
+            raw = next((news[k] for p in prefixes for k in news if k.startswith(p)), None)
+            if raw:
+                f = {**raw, "id": f"f{900 + len(usable)}", "kind": raw.get("kind", "news"), "category": "breaking_news",
+                     "refresh": None, "confidence": "confirmed"}
+        if not f:
+            return None
+        usable[f["id"]] = f
+        tmpl = re.sub(r"\{\{\s*" + re.escape(alias) + r"\.", "{{" + f["id"] + ".", tmpl)
+    return tmpl, usable
+
+
+def template_problems(slot: dict, built: tuple[str, dict]) -> list[str]:
+    tmpl, usable = built
+    errors = checks.check_template(tmpl, usable)
+    if errors:
+        return errors
+    text = checks.render(tmpl, usable)
+    return slot_length_ok({**slot, "min_chars": CARD_MIN_CHARS}, checks.check_text(text, "card:qa", "long"))
 
 
 def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: str, style: str) -> dict | None:
