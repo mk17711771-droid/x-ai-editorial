@@ -386,6 +386,36 @@ def news_card(fact: dict, asof: datetime) -> bytes:
     return _to_png(fig)
 
 
+def year_change_chart(facts: list[dict]) -> bytes:
+    """年末の『1年の成績表』の図: 並べた銘柄の1年の値動き（1/1の始値から）を横棒で（12/31〜試み）。"""
+    names = [display_name(f["fields"]["coin"]) for f in facts]
+    vals = [float(f["raw"]["year_change_pct"]) for f in facts]
+    year = str(facts[0]["fields"].get("year", ""))
+    fig = plt.figure(figsize=(16, 9), facecolor=BG)
+    fig.text(0.04, 0.9, f"{year}の1年の成績表", color=TEXT, fontsize=34, fontweight="bold")
+    fig.text(0.04, 0.852, "Hyperliquid の無期限先物 ・ 1/1の日足の始値から今まで", color=MUTED, fontsize=16)
+    ax = fig.add_axes([0.3, 0.14, 0.62, 0.64], facecolor=BG)
+    ax.set_axisbelow(True)
+    ys = list(range(len(vals)))[::-1]
+    bars = ax.barh(ys, vals, color=[(UP if v >= 0 else DOWN) for v in vals], height=0.55)
+    span = max((abs(v) for v in vals), default=1) * 1.35
+    for b, v in zip(bars, vals):
+        ax.text(v + (span * 0.02 if v >= 0 else -span * 0.02), b.get_y() + b.get_height() / 2, f"{v:+.2f}%",
+                va="center", ha="left" if v >= 0 else "right", color=TEXT, fontsize=24, fontweight="bold")
+    ax.set_yticks(ys)
+    ax.set_yticklabels(names, color=TEXT, fontsize=22, fontweight="bold")
+    ax.axvline(0, color=GRID, linewidth=1)
+    ax.set_xlim(-span, span)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    ax.tick_params(axis="x", colors=MUTED, labelsize=12)
+    ax.tick_params(axis="y", length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:+.0f}%"))
+    _footer(fig, "Hyperliquid", max(datetime.fromisoformat(f["asof"]) for f in facts))
+    return _to_png(fig)
+
+
 def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes | None:
     """下書きの主役の材料に合わせてチャートを作る。作れなければ None（画像なしで投稿する）。"""
     from . import collect_hyperliquid, store
@@ -397,6 +427,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     if smart:
         snap = store.read_json("traders/latest.json")
         return smart_money_chart(snap, {f["fields"]["coin"] for f in smart}) if snap else None
+    yearly = [f for f in draft["facts"] if f.get("category") == "year_change" and (f.get("raw") or {}).get("year_change_pct") is not None]
+    if yearly:
+        return year_change_chart(yearly)
     ranked = ranking_facts(draft)
     if ranked:
         return hl_ranking_chart(ranked)

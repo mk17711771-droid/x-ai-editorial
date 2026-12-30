@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -426,6 +426,37 @@ def refresh_fact(fact: dict) -> dict | None:
     new = _fact(m, fact["category"], fact["summary"])
     new["id"] = fact["id"]
     return new
+
+
+def year_changes(coins: tuple[str, ...] = ("BTC", "ETH", "SOL", "HYPE"), year: int | None = None) -> list[dict]:
+    """1年の値動き（年初＝1/1 の日足の始値から今まで）。年末の『1年の成績表』用（12/31〜試み）。
+    外部の記事の数字ではなく、Hyperliquid の日足から計算する。年初の日足がない銘柄（年の途中に上場）は出さない。"""
+    end = now_utc()
+    year = year or end.astimezone(JST).year
+    start = datetime(year, 1, 1, tzinfo=timezone.utc)
+    markets = {m["coin"]: m for m in fetch_markets() if not m["dex"]}
+    out = []
+    for coin in coins:
+        m = markets.get(coin)
+        if not m:
+            continue
+        try:
+            cs = candles(coin, start, end, interval="1d")
+        except requests.RequestException:
+            continue
+        if not cs or int(cs[0]["t"]) > int(start.timestamp() * 1000) + 3600 * 1000:
+            continue  # 年初の日足がない
+        base = float(cs[0]["o"])
+        if base <= 0:
+            continue
+        ch = (m["mark"] / base - 1) * 100
+        f = _fact(m, "year_change", f"{year}年の1年の値動き{ch:+.2f}%: {display_name(m)}（1/1の始値{base}から）",
+                  extra_fields={"year_change_pct": fmt.pct(ch), "price_start": fmt.usd_price(base), "year": f"{year}年",
+                                "period_start": "1/1"},
+                  extra_raw={"year_change_pct": round(ch, 3), "price_start": base})
+        f["refresh"] = None  # 投稿の直前の24時間の数字の更新で、1年の数字の材料を書き換えない
+        out.append(f)
+    return out
 
 
 def week_changes(n: int = 8) -> list[dict]:

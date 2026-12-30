@@ -1354,7 +1354,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1364,6 +1364,17 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         facts = [f for f in facts if not (f.get("kind") == "stock" and f.get("category") != "week_change")]
         if len(facts) != before:
             log.info("米国株の終値が古いため、日々の米国株の材料 %d 件を外しました", before - len(facts))
+    if slot.get("year_facts"):
+        # 年末の『1年の成績表』（slot_overrides.json の year_facts。12/31〜試み）: 日足から計算した1年の値動きを材料に足す
+        try:
+            extra = collect_hyperliquid.year_changes(tuple(slot["year_facts"]))
+        except requests.RequestException as e:
+            log.warning("1年の値動きを取得できません: %s", e)
+            extra = []
+        for i, f in enumerate(extra, len(facts) + 1):
+            f["id"] = f"f{i}"
+        facts += extra
+        log.info("1年の値動きの材料 %d 件", len(extra))
     store.write_json(f"facts/{key}.json", facts)
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}

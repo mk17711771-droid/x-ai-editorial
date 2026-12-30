@@ -23,5 +23,24 @@
       "template": "🇺🇸今夜の米国株はふつうに開く。S&P500の先物は24時間で{{s.change_pct}}（{{s.asof_short}}）。\n\n一方で東証は、今日（{{c.jp_last}}）の大納会で年内の取引がおしまい。「年末年始、市場はいつ休み？」と気になる人向けにまとめた。\n\n①日本株（東証）\n{{c.jp_closed}}は休み。次に開くのは{{c.jp_open}}の大発会。\n\n②米国株\n{{c.us_open}}は通常どおり開く。休みは元日の{{c.us_closed}}だけ。\n\n③休みのあいだも動く数字\nHyperliquidの株式先物（HIP-3）は、休みの日も24時間動く。いまはナスダック100の先物が24時間で{{q.change_pct}}。休みのあいだに出たニュースへの反応は、まず先物の数字に出る。\n\n【ひとこと】\n個人的には、休みのあいだにナスダック100の先物がどちらに傾くかが気になる。\n年末年始も、休まず動く先物の数字を毎日ここで出していく。休み明けの答え合わせに使ってほしい。",
       "card_kind": "holidays"
     }
+  },
+  "2026-12-31": {
+    "1215": {
+      "kind": "hl",
+      "card_kind": "year",
+      "year_facts": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "HYPE"
+      ],
+      "theme": "大晦日の『1分でわかる』を『2026年の1年の成績表』に（12/31だけ・試み。判定 1/7）。年末に誰もが気にする「結局、今年はどうだった？」に、Hyperliquidの日足から計算した1年の値動きで答える",
+      "template_facts": {
+        "b": "hl:BTC:year_change",
+        "e": "hl:ETH:year_change",
+        "h": "hl:HYPE:year_change"
+      },
+      "template": "【1分でわかる】{{b.year}}、ビットコインは年初から{{b.year_change_pct}}。\n\n今日で{{b.year}}もおしまい。「結局、今年はどうだった？」に、Hyperliquidの先物の今年の数字で答える（{{b.period_start}}の始値から{{b.asof_short}}まで）。\n\n①ビットコイン\n{{b.price_start}} → {{b.price}}（{{b.year_change_pct}}）\n\n②イーサリアム\n{{e.price_start}} → {{e.price}}（{{e.year_change_pct}}）\n\n③HYPE（Hyperliquidのトークン）\n{{h.price_start}} → {{h.price}}（{{h.year_change_pct}}）\n\n【ひとこと】\n個人的には、毎日の上げ下げより、年の初めと終わりで並べたときの差のほうが流れがよく見えると思う。\n年明けも、毎日 朝・昼・夜に米国株と先物の数字を出していく。"
+    }
   }
 }

@@ -590,7 +590,7 @@ def conflicting_changes(template: str, facts: dict[str, dict]) -> list[str]:
     for fid in dict.fromkeys(re.findall(r"\{\{\s*(f\d+)\.change_pct\s*\}\}", template)):
         f = facts.get(fid) or {}
         cat = str(f.get("category", ""))
-        if "week" in cat or "month" in cat:
+        if "week" in cat or "month" in cat or "year" in cat:
             continue
         coin = str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").upper()
         val = str((f.get("fields") or {}).get("change_pct", ""))

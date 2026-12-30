@@ -6122,3 +6122,23 @@ def test_breaking_news_without_market_chart_gets_headline_card():
     # 速報でない投稿は、これまでどおり図なし（材料に速報があっても見出しの図は付けない）
     assert charts.build_for_draft({"topic_key": "card:qa", "facts": [fact]}, []) is None
     assert charts._wrap_ja(fact["fields"]["headline"], 22)[:2] == ["韓国の公正取引委員会、ネイバーによる", "アップビット運営会社ドゥナムの買収を"]
+
+
+def test_year_changes_are_computed_from_daily_candles(monkeypatch):
+    """12/31〜試み『1年の成績表』: 1年の値動きは外部の記事の数字ではなく、Hyperliquid の日足（1/1の始値）から計算する。
+    年初の日足がない銘柄（年の途中に上場）は出さない。図も作る。"""
+    from aiedit import collect_hyperliquid as ch, charts, checks
+    from datetime import datetime, timezone
+    start = int(datetime(2026, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+    mk = lambda c, mark: {"coin": c, "dex": "", "mark": mark, "change_pct": -1.0, "oi_usd": 1e9, "vol_usd": 1e9, "funding_annual_pct": 11.0}
+    monkeypatch.setattr(ch, "fetch_markets", lambda: [mk("BTC", 48600.0), mk("NEW", 2.0)])
+    monkeypatch.setattr(ch, "candles", lambda coin, s, e, interval="1h": (
+        [{"t": start, "o": "94000"}] if coin == "BTC" else [{"t": start + 200 * 86400 * 1000, "o": "1"}]))
+    out = ch.year_changes(("BTC", "NEW"), year=2026)
+    assert [f["fields"]["coin"] for f in out] == ["BTC"]
+    f = out[0]
+    assert f["fields"]["year_change_pct"] == "-48.30%" and f["fields"]["price_start"] == "$94,000" and f["refresh"] is None
+    f["id"] = "f1"
+    assert checks.conflicting_changes("{{f1.year_change_pct}}", {"f1": f}) == []
+    png = charts.build_for_draft({"topic_key": "card:year", "facts": [f]}, [])
+    assert png and png[1:4] == b"PNG"
