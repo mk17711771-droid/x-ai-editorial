@@ -6076,3 +6076,16 @@ def test_post_does_not_label_news_as_good_or_bad(isolated):
     assert any("好材料" in e for e in checks.check_text(bad, "hl:xyz:SKHX", "short"))
     ok = "SKハイニックスの資金調達率は年率-57.2%。装置の購入の発表のあとも、ショートがコストを払ってる。"
     assert not any("好材料" in e for e in checks.check_text(ok, "hl:xyz:SKHX", "short"))
+
+
+def test_second_day_template_uses_its_own_topic(isolated, monkeypatch):
+    """12/30 23時の年末年始の休みの定型: 昼の『1分でわかる』（card:qa）と同じ話題の名前だと「24時間以内に投稿済み」で使えなかった。
+    card_kind で話題の名前を分ける。"""
+    from aiedit import pipeline, checks
+    seen = []
+    monkeypatch.setattr(checks, "check_text", lambda text, topic, fmt: seen.append(topic) or [])
+    monkeypatch.setattr(checks, "check_template", lambda tmpl, usable: [])
+    built = ("年末年始の休み", {})
+    pipeline.template_problems({"id": "2300", "card_kind": "holidays"}, built)
+    pipeline.template_problems({"id": "1215"}, built)
+    assert seen == ["card:holidays", "card:qa"]

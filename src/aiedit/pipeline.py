@@ -1354,7 +1354,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1516,7 +1516,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if not drafts and slot["id"] not in ("news", "newslong"):
         # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
-        card = ((_card_draft(slot, key, seq, slot["_tbuilt"], "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
+        card = ((_card_draft(slot, key, seq, slot["_tbuilt"], slot.get("card_kind") or "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
                 or month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id))
         if not card and not slot.get("card"):
             # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
@@ -1782,7 +1782,9 @@ def template_problems(slot: dict, built: tuple[str, dict]) -> list[str]:
     if errors:
         return errors
     text = checks.render(tmpl, usable)
-    return slot_length_ok({**slot, "min_chars": CARD_MIN_CHARS}, checks.check_text(text, "card:qa", "long"))
+    # card_kind: 同じ日に定型を2回使うとき、話題の名前を分ける（12/30 昼の『1分でわかる』card:qa と 23時の年末年始の休み）
+    return slot_length_ok({**slot, "min_chars": CARD_MIN_CHARS},
+                          checks.check_text(text, f"card:{slot.get('card_kind') or 'qa'}", "long"))
 
 
 def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: str, style: str) -> dict | None:
@@ -1798,7 +1800,7 @@ def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: s
         store.append_jsonl("rejected_variants.jsonl", {"at": now_utc().isoformat(), "slot": slot["id"], "format": "long",
                                                        "style": style, "errors": errors, "length": len(text), "text": text[:1500]})
         return None
-    if kind == "qa":
+    if slot.get("_tbuilt") is not None and built is slot.get("_tbuilt"):
         log.info("今日だけの定型（slot_overrides.json）で書きました")
     elif slot.get("card"):
         log.info("材料の数字だけで定番『%s』を作りました", str(slot.get("card_title", "")).strip("【】"))
