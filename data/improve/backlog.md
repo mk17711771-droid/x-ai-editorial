@@ -6,3 +6,4 @@
 - [x] 2026-12-06 note記事作成時の自動バリデーションに「3行まとめ」および「この記事でわかること」のセクション存在チェックを追加する。
 - ✅（12/19 3時点検で対応: pipeline.timeline_text を執筆AIに渡す・test_writer_gets_timeline_of_close_news_and_earnings）【12/18 21時点検】夜の長文で「時間の順序」の誤りが続いた（終値の後の決算・日銀を、その終値の理由にした）。執筆AIに渡す材料に、米国株の終値の時刻（日本時間）と速報・決算の時刻を並べた「時系列」を1行で付ける（いまはチェックで破棄して書き直すだけ）。
 - [x] ✅（12/20 14時点検: 既存の checks.earnings_after_close_cause（終値の後の速報・決算を理由にしたら破棄）と pipeline.timeline_text（執筆AIに時系列を渡す）で対応済み。「の裏で」「と同時に」「で買われ/売られ」も破棄の対象に追加・test_news_after_close_is_not_used_as_the_reason_of_that_close）2026-12-20 夜の長文生成用プロンプトに、参照する終値の確定時刻と、速報ニュースの発生時刻を比較し、矛盾があれば棄却するロジックを組み込む
+- [ ] 2026-12-30 速報の見張り（Worker の NEWS_QUERIES・FEED_KEY）に、海外の大手取引所（Upbit・Bithumb・Coinbase・Binance・Kraken・OKX）の買収・合併と規制当局の判断（blocks・approves・merger・acquisition）を足す。12/30 12:00「韓国がネイバーのアップビット運営会社の買収を認めず」を見張りが拾えず、14:16 に点検が手動で出した。雑音が増えないよう、取引所の名前と出来事の語の両方がある見出しだけにする。
