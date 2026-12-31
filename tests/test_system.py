@@ -6254,3 +6254,36 @@ def test_daily_series_card_waits_12_hours_not_24():
     from aiedit import checks
     assert checks.topic_cooldown_hours("card:1830") == 12
     assert checks.topic_cooldown_hours("card:qa") == checks.settings()["limits"]["same_topic_cooldown_hours"]
+
+
+def test_poll_post_and_result_fact(monkeypatch):
+    """12/31 21時〜試み（判定 1/8）: 投票の投稿。2か月で返信・いいね・保存がほぼ0で、読み手が参加できる投稿が1本もなかった。
+    選択肢はXの決まり（2〜4個・25文字まで）と本文と同じ数字・禁止語の確認を通す。画像は付けない（投票と一緒に付けられない）。
+    結果は24時間後の記録（metrics.json・読み取りは増やさない）から材料にし、票数・割合は差し込みだけで書く。"""
+    from datetime import datetime, timezone
+    from aiedit import xapi, store
+    assert pipeline.poll_problems({"options": ["S&P500", "オルカン（全世界株）", "ナスダック100", "個別株・そのほか"]}) == []
+    assert pipeline.poll_problems({"options": ["S&P500"]})  # 1個だけ
+    assert pipeline.poll_problems({"options": ["上がる", "3万円まで"]})  # データ以外の数字
+    assert pipeline.poll_problems({"options": ["あ" * 26, "い"]})
+    sent = {}
+
+    class R:
+        status_code = 201
+        text = ""
+        def json(self):
+            return {"data": {"id": "1"}}
+    monkeypatch.setattr(xapi.requests, "post", lambda url, json=None, **k: sent.update(json) or R())
+    monkeypatch.setattr(xapi, "_auth", lambda: None)
+    assert xapi.post("本文", media_ids=["m"], poll={"options": ["a", "b"], "minutes": 1440}) == "1"
+    assert sent["poll"] == {"options": ["a", "b"], "duration_minutes": 1440} and "media" not in sent
+    posts = [{"tweet_id": "9", "draft_id": "20270101-1000-1", "posted_at": "2027-01-01T01:17:00+00:00", "text": "x", "poll": ["a", "b"]}]
+    monkeypatch.setattr(store, "posts", lambda include_deleted=False: posts)
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: {"9": {"24h": {"poll": [
+        {"label": "S&P500", "votes": 3}, {"label": "オルカン（全世界株）", "votes": 9}]}}} if name == "metrics.json" else default)
+    f = pipeline.poll_result_fact(datetime(2027, 1, 2, 9, tzinfo=timezone.utc))
+    assert f["fields"]["top"] == "オルカン（全世界株）" and f["fields"]["top_pct"] == "75%" and f["fields"]["total"] == "12票"
+    assert f["fields"]["list"].split("\n")[0] == "・オルカン（全世界株）　75%（9票）" and f["fields"]["date"] == "1/1"
+    # まだ記録されていなければ材料にしない（いつもどおりAIが書く）
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: {} if name == "metrics.json" else default)
+    assert pipeline.poll_result_fact(datetime(2027, 1, 2, 9, tzinfo=timezone.utc)) is None

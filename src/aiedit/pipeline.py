@@ -1370,7 +1370,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts", "poll", "poll_result")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1410,6 +1410,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         if cal:
             facts.append({**cal, "id": f"f{len(facts) + 1}"})
         log.info("予定の一覧の材料 %d 件", 1 if cal else 0)
+    if slot.get("poll_result"):
+        # 投票の結果（slot_overrides.json の poll_result。1/2〜試み）: 24時間後の記録（metrics.json）に入った投票の数を材料にする
+        pr = poll_result_fact()
+        if pr:
+            facts.append({**pr, "id": f"f{len(facts) + 1}"})
+        log.info("投票の結果の材料 %d 件", 1 if pr else 0)
     store.write_json(f"facts/{key}.json", facts)
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}
@@ -1822,11 +1828,65 @@ def template_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     return tmpl, usable
 
 
+def poll_problems(poll: dict) -> list[str]:
+    """投票の選択肢の確認（Xの決まり: 2〜4個・1個25文字まで）。選択肢も本文と同じく、決まった言葉以外の数字・禁止語を入れない。"""
+    opts = list((poll or {}).get("options") or [])
+    errors = []
+    if not 2 <= len(opts) <= 4:
+        errors.append("投票の選択肢は2〜4個")
+    for o in opts:
+        o = str(o)
+        if not 1 <= len(o) <= 25:
+            errors.append(f"投票の選択肢が長すぎる（25文字まで）: {o}")
+        stripped = o
+        for term in sorted(checks.read_list("allowed_numeric_terms.txt"), key=len, reverse=True):
+            stripped = stripped.replace(term, "")
+        if checks.DIGIT.search(stripped):
+            errors.append(f"投票の選択肢にデータ以外の数字: {o}")
+        if any(b in o for b in checks.read_list("banned_phrases.txt")):
+            errors.append(f"投票の選択肢に禁止の表現: {o}")
+    if not 5 <= int((poll or {}).get("minutes", 1440)) <= 10080:
+        errors.append("投票の期間は5分〜7日")
+    return errors
+
+
+def poll_result_fact(now: datetime | None = None) -> dict | None:
+    """直近の投票の投稿（7日以内）の、24時間後の記録（metrics.json）に入った投票の結果を材料にする。
+    数字（票数・割合）はAIに書かせず、この材料から差し込む。結果がまだ記録されていなければ None。"""
+    now = now or now_utc()
+    metrics = store.read_json("metrics.json", {})
+    for p in reversed(store.posts()):
+        if not p.get("poll") or now - datetime.fromisoformat(p["posted_at"]) > timedelta(days=7):
+            continue
+        res = (metrics.get(p["tweet_id"], {}).get("24h") or {}).get("poll")
+        if not res:
+            return None
+        total = sum(int(o["votes"]) for o in res)
+        if total <= 0:
+            return None
+        rows = sorted(res, key=lambda o: -int(o["votes"]))
+        def pct(v: int) -> str:
+            return f"{v / total * 100:.0f}%"
+        lines = "\n".join(f"・{o['label']}　{pct(int(o['votes']))}（{int(o['votes'])}票）" for o in rows)
+        posted = datetime.fromisoformat(p["posted_at"]).astimezone(JST)
+        return {"kind": "poll", "category": "poll_result", "key": f"poll:{p['draft_id']}",
+                "fields": {"total": f"{total}票", "list": lines, "top": str(rows[0]["label"]), "top_pct": pct(int(rows[0]["votes"])),
+                           "date": f"{posted.month}/{posted.day}", "status": "context"},
+                "raw": {"options": res, "total": total}, "refresh": None,
+                "source": "このアカウントの投票（X）", "summary": f"{posted:%m/%d}の投票の結果: " + "、".join(
+                    f"{o['label']} {int(o['votes'])}票" for o in rows)}
+    return None
+
+
 def template_problems(slot: dict, built: tuple[str, dict]) -> list[str]:
     tmpl, usable = built
     errors = checks.check_template(tmpl, usable)
     if errors:
         return errors
+    if slot.get("poll"):
+        errors = poll_problems(slot["poll"])
+        if errors:
+            return errors
     text = checks.render(tmpl, usable)
     # card_kind: 同じ日に定型を2回使うとき、話題の名前を分ける（12/30 昼の『1分でわかる』card:qa と 23時の年末年始の休み）
     return slot_length_ok({**slot, "min_chars": CARD_MIN_CHARS},
@@ -1857,6 +1917,8 @@ def _card_draft(slot: dict, key: str, seq: int, built: tuple[str, dict], kind: s
              "topic_key": topic_key, "angle": "", "scores": dict.fromkeys(("novelty", "interest", "evidence", "utility", "insight"), 0), "total": 0, "fact_ids": list(usable),
              "facts": list(usable.values()), "sources": [f["source"] for f in usable.values()], "needs_human": False,
              "model": "none"}
+    if slot.get("poll") and slot.get("_tbuilt") is not None and built is slot.get("_tbuilt"):
+        draft["poll"] = {"options": list(slot["poll"]["options"]), "minutes": int(slot["poll"].get("minutes", 1440))}
     store.save_draft(draft)
     return draft
 
@@ -2133,10 +2195,11 @@ def publish(draft_id: str, action: str, decided_by: str = "admin") -> str:
                         + "\n\n値動きで投稿の切り口が成り立たなくなったため、作り直しも見送りました。")
         return "stale"
 
-    media_ids = _attach_chart(draft)
+    # 投票の投稿には画像を付けない（Xでは投票と画像は一緒に付けられない）
+    media_ids = None if draft.get("poll") else _attach_chart(draft)
     try:
         # 公式の投稿の引用は、このAPIでは許可されていない（11/2 403で自動運用が止まった）ので使わない
-        tweet_id = xapi.post(draft["text"], media_ids=media_ids)
+        tweet_id = xapi.post(draft["text"], media_ids=media_ids, **({"poll": draft["poll"]} if draft.get("poll") else {}))
     except xapi.XAuthError as e:
         store.halt(f"X API認証・権限エラー: {e}")
         _close(draft, "failed", error=str(e))
@@ -2169,6 +2232,7 @@ def publish(draft_id: str, action: str, decided_by: str = "admin") -> str:
         "format": draft.get("format", "short"),
         "has_image": bool(draft.get("has_image")),
         "decided_by": decided_by,
+        **({"poll": draft["poll"]["options"]} if draft.get("poll") else {}),
     })
     _close(draft, "posted", tweet_id=tweet_id, posted_at=posted_at.isoformat())
     # 同じ枠の他の候補は投稿しない

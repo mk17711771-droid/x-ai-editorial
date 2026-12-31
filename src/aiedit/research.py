@@ -78,6 +78,9 @@ def _metrics_of(t: dict) -> dict:
     }
     if "user_profile_clicks" in npm:
         m["profile_clicks"] = npm["user_profile_clicks"]
+    if t.get("_poll"):
+        m["poll"] = t["_poll"]
+        m["poll_status"] = t.get("_poll_status")
     return m
 
 
@@ -106,7 +109,9 @@ def measure() -> int:
         elif age >= timedelta(hours=24) and "24h" not in got and age < timedelta(days=3):
             due[p["tweet_id"]] = "24h"
     if due:
-        for t in xapi.get_tweets(list(due)):
+        # 投票の投稿があるときだけ、投票の結果も同じ読み取りで受け取る（読み取りの件数は増えない）
+        polls = any(p.get("poll") and p["tweet_id"] in due for p in store.posts())
+        for t in xapi.get_tweets(list(due), **({"polls": True} if polls else {})):
             metrics.setdefault(t["id"], {})[due[t["id"]]] = {**_metrics_of(t), "at": now.isoformat()}
         store.write_json("metrics.json", metrics)
 

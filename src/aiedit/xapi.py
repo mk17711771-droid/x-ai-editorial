@@ -67,7 +67,8 @@ def upload_image(png: bytes) -> str:
     return str(data.get("id") or data.get("media_id_string") or data["media_id"])
 
 
-def post(text: str, reply_to: str | None = None, media_ids: list[str] | None = None, quote_id: str | None = None) -> str:
+def post(text: str, reply_to: str | None = None, media_ids: list[str] | None = None, quote_id: str | None = None,
+         poll: dict | None = None) -> str:
     """投稿してIDを返す。
 
     重複投稿を防ぐため、リクエスト送信後の失敗（タイムアウトなど）では再試行しない。
@@ -78,6 +79,9 @@ def post(text: str, reply_to: str | None = None, media_ids: list[str] | None = N
         body["reply"] = {"in_reply_to_tweet_id": reply_to}
     if quote_id:
         body["quote_tweet_id"] = quote_id  # 引用投稿（公式の発表を引用すると、その投稿を見ている人にも届く）
+    elif poll:
+        # 投票（12/31〜試み）。Xでは投票と画像は一緒に付けられない
+        body["poll"] = {"options": list(poll["options"]), "duration_minutes": int(poll.get("minutes", 1440))}
     elif media_ids:
         body["media"] = {"media_ids": media_ids}
     for attempt in range(2 + len(BLOCK_WAITS)):
@@ -122,12 +126,15 @@ def delete(tweet_id: str) -> None:
         raise XPostError(f"{r.status_code}: {r.text[:300]}")
 
 
-def get_tweets(ids: list[str]) -> list[dict]:
-    """自分の投稿の反応（表示回数・いいね・プロフィールクリックなど）を取得する。"""
+def get_tweets(ids: list[str], polls: bool = False) -> list[dict]:
+    """自分の投稿の反応（表示回数・いいね・プロフィールクリックなど）を取得する。
+    polls=True のときは投票の結果も同じ読み取りで受け取り、各投稿の "_poll"（[{label, votes}]）に入れる。"""
     out = []
     for i in range(0, len(ids), 100):
         params = {"ids": ",".join(ids[i:i + 100]),
-                  "tweet.fields": "public_metrics,non_public_metrics,created_at"}
+                  "tweet.fields": "public_metrics,non_public_metrics,created_at" + (",attachments" if polls else "")}
+        if polls:
+            params.update({"expansions": "attachments.poll_ids", "poll.fields": "options,voting_status"})
         r = requests.get(f"{API}/tweets", params=params, auth=_auth(), timeout=30)
         if r.status_code in (400, 403):
             # 非公開指標が取れない場合は公開指標だけで取り直す
@@ -135,7 +142,14 @@ def get_tweets(ids: list[str]) -> list[dict]:
             r = requests.get(f"{API}/tweets", params=params, auth=_auth(), timeout=30)
         if r.status_code >= 400:
             raise XPostError(f"投稿の取得 {r.status_code}: {r.text[:300]}")
-        out += r.json().get("data", [])
+        got = r.json()
+        found = {pl["id"]: pl for pl in (got.get("includes") or {}).get("polls", [])}
+        for t in got.get("data", []):
+            for pid in (t.get("attachments") or {}).get("poll_ids", []):
+                if pid in found:
+                    t["_poll"] = [{"label": o.get("label"), "votes": int(o.get("votes", 0))} for o in found[pid].get("options", [])]
+                    t["_poll_status"] = found[pid].get("voting_status")
+        out += got.get("data", [])
     return out
 
 
