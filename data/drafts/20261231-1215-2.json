@@ -1,0 +1,167 @@
+{
+  "id": "20261231-1215-2",
+  "slot_key": "20261231-1215",
+  "slot_theme": "12:26 大晦日の『1分でわかる』を『2026年の1年の成績表』に（12/31だけ・試み。判定 1/7）。年末に誰もが気にする「結局、今年はどうだった？」に、Hyperliquidの日足から計算した1年の値動きで答える",
+  "status": "posted",
+  "created_at": "2026-12-31T03:59:00.128783+00:00",
+  "text": "【1分でわかる】2026年、ビットコインは年初から-41.65%。\n\n今日で2026年もおしまい。「結局、今年はどうだった？」に、Hyperliquidの先物の今年の数字で答える（1/1の始値から12:58時点まで）。\n\n①ビットコイン\n$87,631→$51,136（-41.65%）\n\n②イーサリアム\n$2,972→$1,645（-44.65%）\n\n③HYPE（Hyperliquidのトークン）\n$25.45→$69.41（+172.73%）\n\n【ひとこと】\n個人的には、毎日の上げ下げより、年の初めと終わりで並べたときの差のほうが流れがよく見えると思う。\n年明けも、毎日 朝・昼・夜に米国株と先物の数字を出していく。",
+  "template": "【1分でわかる】{{f30.year}}、ビットコインは年初から{{f30.year_change_pct}}。\n\n今日で{{f30.year}}もおしまい。「結局、今年はどうだった？」に、Hyperliquidの先物の今年の数字で答える（{{f30.period_start}}の始値から{{f30.asof_short}}まで）。\n\n①ビットコイン\n{{f30.price_start}} → {{f30.price}}（{{f30.year_change_pct}}）\n\n②イーサリアム\n{{f31.price_start}} → {{f31.price}}（{{f31.year_change_pct}}）\n\n③HYPE（Hyperliquidのトークン）\n{{f33.price_start}} → {{f33.price}}（{{f33.year_change_pct}}）\n\n【ひとこと】\n個人的には、毎日の上げ下げより、年の初めと終わりで並べたときの差のほうが流れがよく見えると思う。\n年明けも、毎日 朝・昼・夜に米国株と先物の数字を出していく。",
+  "style": "その日だけの定型",
+  "format": "long",
+  "topic_key": "card:year",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f30",
+    "f31",
+    "f33"
+  ],
+  "facts": [
+    {
+      "key": "hl:BTC:year_change",
+      "kind": "hl",
+      "category": "year_change",
+      "summary": "2026年の1年の値動き-41.65%: BTC（1/1の始値87631.0から）",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$51,136",
+        "change_pct": "+6.79%",
+        "oi": "約27.7億ドル",
+        "volume": "約37.4億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/31(木) 12:58時点",
+        "asof_short": "12:58時点",
+        "year_change_pct": "-41.65%",
+        "price_start": "$87,631",
+        "year": "2026年",
+        "period_start": "1/1"
+      },
+      "raw": {
+        "mark": 51136.0,
+        "change_pct": 6.787,
+        "oi_usd": 2768854846,
+        "vol_usd": 3739475040,
+        "funding_annual_pct": 10.95,
+        "year_change_pct": -41.646,
+        "price_start": 87631.0
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-31T03:58:59.215418+00:00",
+      "confidence": "confirmed",
+      "id": "f30"
+    },
+    {
+      "key": "hl:ETH:year_change",
+      "kind": "hl",
+      "category": "year_change",
+      "summary": "2026年の1年の値動き-44.65%: ETH（1/1の始値2971.9から）",
+      "fields": {
+        "coin": "ETH",
+        "symbol": "ETH",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$1,645",
+        "change_pct": "+6.93%",
+        "oi": "約11.1億ドル",
+        "volume": "約9.7億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/31(木) 12:58時点",
+        "asof_short": "12:58時点",
+        "year_change_pct": "-44.65%",
+        "price_start": "$2,972",
+        "year": "2026年",
+        "period_start": "1/1"
+      },
+      "raw": {
+        "mark": 1644.9,
+        "change_pct": 6.93,
+        "oi_usd": 1106528935,
+        "vol_usd": 973413484,
+        "funding_annual_pct": 10.95,
+        "year_change_pct": -44.652,
+        "price_start": 2971.9
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/ETH"
+      },
+      "asof": "2026-12-31T03:58:59.584803+00:00",
+      "confidence": "confirmed",
+      "id": "f31"
+    },
+    {
+      "key": "hl:HYPE:year_change",
+      "kind": "hl",
+      "category": "year_change",
+      "summary": "2026年の1年の値動き+172.73%: HYPE（1/1の始値25.45から）",
+      "fields": {
+        "coin": "HYPE",
+        "symbol": "HYPE",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$69.41",
+        "change_pct": "+6.68%",
+        "oi": "約12.8億ドル",
+        "volume": "約2.7億ドル",
+        "funding_annual": "-2.1%",
+        "asof": "日本時間12/31(木) 12:58時点",
+        "asof_short": "12:58時点",
+        "year_change_pct": "+172.73%",
+        "price_start": "$25.45",
+        "year": "2026年",
+        "period_start": "1/1"
+      },
+      "raw": {
+        "mark": 69.409,
+        "change_pct": 6.68,
+        "oi_usd": 1276526373,
+        "vol_usd": 268011076,
+        "funding_annual_pct": -2.13,
+        "year_change_pct": 172.727,
+        "price_start": 25.45
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/HYPE"
+      },
+      "asof": "2026-12-31T03:58:59.971839+00:00",
+      "confidence": "confirmed",
+      "id": "f33"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/HYPE"
+    }
+  ],
+  "needs_human": false,
+  "model": "none",
+  "has_image": true,
+  "tweet_id": "2138485053705314312",
+  "posted_at": "2026-12-31T03:59:02.858866+00:00"
+}
