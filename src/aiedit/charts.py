@@ -386,14 +386,21 @@ def news_card(fact: dict, asof: datetime) -> bytes:
     return _to_png(fig)
 
 
-def year_change_chart(facts: list[dict]) -> bytes:
-    """年末の『1年の成績表』の図: 並べた銘柄の1年の値動き（1/1の始値から）を横棒で（12/31〜試み）。"""
+def year_change_chart(facts: list[dict], period: bool = False) -> bytes:
+    """年末の『1年の成績表』の図: 並べた銘柄の1年の値動き（1/1の始値から）を横棒で（12/31〜試み）。
+    period=True は『休み明けの数字』（休みに入った時刻から今まで。1/4〜試み）。"""
     names = [display_name(f["fields"]["coin"]) for f in facts]
-    vals = [float(f["raw"]["year_change_pct"]) for f in facts]
-    year = str(facts[0]["fields"].get("year", ""))
+    key = "period_change_pct" if period else "year_change_pct"
+    vals = [float(f["raw"][key]) for f in facts]
     fig = plt.figure(figsize=(16, 9), facecolor=BG)
-    fig.text(0.04, 0.9, f"{year}の1年の成績表", color=TEXT, fontsize=34, fontweight="bold")
-    fig.text(0.04, 0.852, "Hyperliquid の無期限先物 ・ 1/1の日足の始値から今まで", color=MUTED, fontsize=16)
+    if period:
+        fig.text(0.04, 0.9, "休みのあいだの値動き", color=TEXT, fontsize=34, fontweight="bold")
+        fig.text(0.04, 0.852, f"Hyperliquid の24時間動く先物 ・ {facts[0]['fields'].get('period_start', '')}から今まで",
+                 color=MUTED, fontsize=16)
+    else:
+        year = str(facts[0]["fields"].get("year", ""))
+        fig.text(0.04, 0.9, f"{year}の1年の成績表", color=TEXT, fontsize=34, fontweight="bold")
+        fig.text(0.04, 0.852, "Hyperliquid の無期限先物 ・ 1/1の日足の始値から今まで", color=MUTED, fontsize=16)
     ax = fig.add_axes([0.3, 0.14, 0.62, 0.64], facecolor=BG)
     ax.set_axisbelow(True)
     ys = list(range(len(vals)))[::-1]
@@ -451,6 +458,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     yearly = [f for f in draft["facts"] if f.get("category") == "year_change" and (f.get("raw") or {}).get("year_change_pct") is not None]
     if yearly:
         return year_change_chart(yearly)
+    spans = [f for f in draft["facts"] if f.get("category") == "period_change" and (f.get("raw") or {}).get("period_change_pct") is not None]
+    if len(spans) >= 2:
+        return year_change_chart(spans, period=True)
     ranked = ranking_facts(draft)
     if ranked:
         return hl_ranking_chart(ranked)

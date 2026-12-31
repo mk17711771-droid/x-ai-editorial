@@ -1354,7 +1354,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1375,6 +1375,18 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
             f["id"] = f"f{i}"
         facts += extra
         log.info("1年の値動きの材料 %d 件", len(extra))
+    if slot.get("period_facts"):
+        # 『休み明けの数字』（slot_overrides.json の period_facts: {coins, start, label}。1/4〜試み）: 休みに入った時刻からの値動き
+        pf = slot["period_facts"]
+        try:
+            extra = collect_hyperliquid.period_changes(list(pf["coins"]), datetime.fromisoformat(pf["start"]), str(pf["label"]))
+        except requests.RequestException as e:
+            log.warning("期間の値動きを取得できません: %s", e)
+            extra = []
+        for i, f in enumerate(extra, len(facts) + 1):
+            f["id"] = f"f{i}"
+        facts += extra
+        log.info("期間の値動きの材料 %d 件", len(extra))
     if slot.get("calendar_days"):
         # 『◯月、市場が動く日』（slot_overrides.json の calendar_days。12/31〜試み）: 公式の予定表の日付の一覧を材料に足す
         from . import events

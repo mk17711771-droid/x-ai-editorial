@@ -459,6 +459,34 @@ def year_changes(coins: tuple[str, ...] = ("BTC", "ETH", "SOL", "HYPE"), year: i
     return out
 
 
+def period_changes(coins: list[str], start: datetime, label: str) -> list[dict]:
+    """決まった時刻（休みに入った時刻など）から今までの値動き。『休み明けの数字』用（1/4〜試み）。
+    15分足の、start 以後の最初の足の始値から計算する。start から30分以内の足がない銘柄は出さない。"""
+    end = now_utc()
+    markets = {m["coin"]: m for m in fetch_markets()}
+    out = []
+    for coin in coins:
+        m = markets.get(coin)
+        if not m:
+            continue
+        try:
+            cs = [c for c in candles(coin, start, end, interval="15m") if int(c["t"]) >= int(start.timestamp() * 1000)]
+        except requests.RequestException:
+            continue
+        if not cs or int(cs[0]["t"]) > int(start.timestamp() * 1000) + 30 * 60 * 1000:
+            continue
+        base = float(cs[0]["o"])
+        if base <= 0:
+            continue
+        ch = (m["mark"] / base - 1) * 100
+        f = _fact(m, "period_change", f"{label}から今までの値動き{ch:+.2f}%: {display_name(m)}（始値{base}から）",
+                  extra_fields={"period_change_pct": fmt.pct(ch), "price_start": fmt.usd_price(base), "period_start": label},
+                  extra_raw={"period_change_pct": round(ch, 3), "price_start": base})
+        f["refresh"] = None  # 投稿の直前の24時間の数字の更新で、期間の数字と今の価格がずれないようにする
+        out.append(f)
+    return out
+
+
 def week_changes(n: int = 8) -> list[dict]:
     """主要銘柄（建玉上位の暗号資産＋出来高上位のHIP-3株式先物）の1週間の値動き。週末の振り返り用。"""
     cfg = settings()["hyperliquid"]

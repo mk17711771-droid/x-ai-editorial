@@ -6199,3 +6199,27 @@ def test_calendar_fact_lists_official_dates_and_draws_a_table(isolated):
     png = charts.build_for_draft({"facts": [f], "topic_key": "card:calendar"})
     assert png and png[1:4] == b"PNG"
     assert events.calendar_fact(datetime(2027, 1, 20, tzinfo=timezone.utc)) is None  # 3つに満たなければ作らない
+
+
+def test_period_changes_since_holiday_start(monkeypatch):
+    """1/4〜試み『休み明けの数字』: 大納会のあと（12/30 15:30）から今までの値動きを、Hyperliquid の15分足から計算する。
+    始まりの時刻から30分以内の足がない銘柄は出さない。期間の数字は24時間の騰落率と別のもの（対比のチェックで止めない）。図も作る。"""
+    from aiedit import collect_hyperliquid as ch, charts, checks
+    from datetime import datetime, timezone
+    start = datetime(2026, 12, 30, 6, 30, tzinfo=timezone.utc)
+    t0 = int(start.timestamp() * 1000)
+    mk = lambda c, mark, dex="": {"coin": c, "dex": dex, "mark": mark, "change_pct": -1.0, "oi_usd": 1e9, "vol_usd": 1e9,
+                                  "funding_annual_pct": 5.5}
+    monkeypatch.setattr(ch, "fetch_markets", lambda: [mk("xyz:SP500", 6800.0, "xyz"), mk("BTC", 51000.0), mk("xyz:LATE", 2.0, "xyz")])
+    monkeypatch.setattr(ch, "candles", lambda coin, s, e, interval="1h": (
+        [{"t": t0 - 900000, "o": "1"}, {"t": t0, "o": "6900"}] if coin == "xyz:SP500"
+        else [{"t": t0, "o": "48000"}] if coin == "BTC" else [{"t": t0 + 3 * 3600000, "o": "1"}]))
+    out = ch.period_changes(["xyz:SP500", "BTC", "xyz:LATE"], start, "12/30(水)15:30")
+    assert [f["key"] for f in out] == ["hl:xyz:SP500:period_change", "hl:BTC:period_change"]
+    sp = out[0]
+    assert sp["fields"]["period_change_pct"] == "-1.45%" and sp["fields"]["price_start"] == "$6,900"
+    assert sp["fields"]["period_start"] == "12/30(水)15:30" and sp["refresh"] is None
+    sp["id"], out[1]["id"] = "f1", "f2"
+    assert checks.conflicting_changes("{{f1.period_change_pct}} {{f1.change_pct}}", {"f1": sp}) == []
+    png = charts.build_for_draft({"topic_key": "card:holiday_return", "facts": out}, [])
+    assert png and png[1:4] == b"PNG"
