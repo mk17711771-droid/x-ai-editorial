@@ -1,0 +1,125 @@
+{
+  "id": "20261231-1000-1",
+  "slot_key": "20261231-1000",
+  "slot_theme": "10:17 平日10時の『新NISAの人向け』: 読み手は、新NISAでS&P500・オール・カントリー・ナスダック100の投資信託を持っている人（本文に「〜の人向け」「〜の人に向けて」とは書かず、「新NISAでS&P500を持ってるなら」のように読み手に話しかける）。米国市場が閉まっている日本の昼の間も取引されている指数の先物（HIP-3のS&P500・ナスダック100）の、24時間の騰落率か今の価格をひとつだけ1行目で言い切る（1行目に必ずS&P500かナスダック100の名前を入れる）。続けて、材料にドル円（為替の先物。{{fN.rate}}・24時間で{{fN.change_pct}}・{{fN.yen_side}}）があれば2行目に必ず入れ、「円で持っている投資信託の値動きは、S&P500（またはナスダック100）とドル円の両方で決まる」ことを一言で書く（円安なら円での値は上がりやすく、円高なら下がりやすい。向きは材料の yen_side をそのまま使い、自分で円高・円安を判断しない）。投資信託の基準価額は米国市場の終値で決まり、先物はその前の今の動きだということも、知らない人にも分かる言葉で一言で説明する。1行目の先物の騰落率が小さい日（±0.3%未満）は、ドル円の数字で入ってよい（12/29〜試み・判定 1/12）。資金調達率・建玉は使うなら一言で言い換える。売買や積立の判断には触れない（買い時・売り時・積立を続けるべきか・この先の値動きは書かない）。指数の先物に大きな動きがない日は、SOXL・エヌビディアなど一番通じる名前の極端な数字ひとつで書く。米国の休場日（クリスマス・元日など）は「今夜の開場」と書かず、今日の米国市場は休場で、先物だけが動いていることを書く",
+  "status": "posted",
+  "created_at": "2026-12-31T01:20:40.939318+00:00",
+  "text": "ナスダック100先物は24時間で-0.88%。\n\nドル円は1ドル＝162.26円（24時間で-0.23%・円高）。\n\n新NISAでナスダック100を持ってるなら、円建ての投信の値動きは指数とドル円の両方で決まる。投信の基準価額は夜の米国市場の終値で決まるけど、先物はその前の今の体温だな。",
+  "template": "ナスダック100先物は24時間で{{f22.change_pct}}。\n\nドル円は{{f26.rate}}（24時間で{{f26.change_pct}}・{{f26.yen_side}}）。\n\n新NISAでナスダック100を持ってるなら、円建ての投信の値動きは指数とドル円の両方で決まる。投信の基準価額は夜の米国市場の終値で決まるけど、先物はその前の今の体温だな。\n\n平日のこの時間に、日本の昼間も動く先物の数字を毎日追ってるよ。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "hl:xyz:XYZ100:volume_top",
+  "angle": "ナスダック100先物（-0.88%）とドル円の動向（162.26円・円高）を提示し、ハイテク系投信を保有する新NISA投資家に昼間の相場変化をわかりやすく説明する切り口。",
+  "scores": {
+    "novelty": 16,
+    "interest": 18,
+    "evidence": 19,
+    "utility": 18,
+    "insight": 17
+  },
+  "total": 88,
+  "fact_ids": [
+    "f22",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.88%, 価格27519.0, 建玉629051334USD, 24時間出来高309671392USD, 資金調達率(年率)+4.4%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,519",
+        "change_pct": "-0.88%",
+        "oi": "約6.3億ドル",
+        "volume": "約3.1億ドル",
+        "funding_annual": "+4.4%",
+        "asof": "日本時間12/31(木) 10:18時点",
+        "asof_short": "10:18時点",
+        "oi_change_pct": "-12.4%"
+      },
+      "raw": {
+        "mark": 27519.0,
+        "change_pct": -0.882,
+        "oi_usd": 629051334,
+        "vol_usd": 309671392,
+        "funding_annual_pct": 4.43,
+        "oi_change_pct": -12.39
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2026-12-31T01:18:13.497712+00:00",
+      "confidence": "confirmed",
+      "id": "f22"
+    },
+    {
+      "key": "hl:xyz:JPY:fx",
+      "kind": "hl",
+      "category": "fx",
+      "summary": "ドル円（為替の先物）: 1ドル＝162.26円, 24時間で-0.23%（円高）",
+      "fields": {
+        "coin": "JPY",
+        "symbol": "JPY",
+        "venue": "Hyperliquid",
+        "market": "為替の先物（HIP-3）",
+        "price": "1ドル＝162.26円",
+        "change_pct": "-0.23%",
+        "oi": "約2,937万ドル",
+        "volume": "約369万ドル",
+        "funding_annual": "-3.5%",
+        "asof": "日本時間12/31(木) 10:18時点",
+        "asof_short": "10:18時点",
+        "name": "ドル円",
+        "rate": "1ドル＝162.26円",
+        "yen_side": "円高",
+        "oi_change_pct": "+1.1%"
+      },
+      "raw": {
+        "mark": 162.26,
+        "change_pct": -0.228,
+        "oi_usd": 29373830,
+        "vol_usd": 3689002,
+        "funding_annual_pct": -3.47,
+        "oi_change_pct": 1.12
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JPY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+      },
+      "asof": "2026-12-31T01:18:13.497932+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2138445215136629012",
+  "posted_at": "2026-12-31T01:20:44.562108+00:00"
+}
