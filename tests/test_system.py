@@ -6223,3 +6223,15 @@ def test_period_changes_since_holiday_start(monkeypatch):
     assert checks.conflicting_changes("{{f1.period_change_pct}} {{f1.change_pct}}", {"f1": sp}) == []
     png = charts.build_for_draft({"topic_key": "card:holiday_return", "facts": out}, [])
     assert png and png[1:4] == b"PNG"
+
+
+def test_night_2300_lead_ends_with_a_human_reaction():
+    """12/31 14時〜試み: 平日23時の枠は、1行目を数字のあと中の人の短い反応で締める（くだけた1行目はプロフィールのクリックが約4倍）。"""
+    from aiedit import pipeline
+    slot = {"id": "2300"}
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "🇺🇸今夜の米国株、S&P500の先物が24時間で-0.85%と冷えてるのが気になる。\n\n本文")  == []
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SOXL:big_move", "🇺🇸今夜の米国株、SOXLの先物が24時間で+9.35%ってえぐいな。") == []
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:COIN:oi_change", "🇺🇸今夜の米国株、コインベース（$COIN）の先物で建玉が24時間で-29.2%。\n\n本文")
+    assert pipeline.reaction_lead_errors({"id": "1000"}, "hl:x", "ナスダック100先物は24時間で-0.88%。") == []
+    assert pipeline.reaction_lead_errors(slot, "news:x", "【速報】…") == []
+    assert pipeline.reaction_lead_errors(slot, "card:holidays", "🇺🇸今夜の米国株はふつうに開く。") == []

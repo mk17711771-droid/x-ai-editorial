@@ -1144,7 +1144,7 @@ def _write_once(slot: dict, system: str, user: str, used: list[dict], facts_by_i
                 asof = str(usable[fid]["fields"].get("asof", ""))
                 if asof and asof not in text:
                     errors.append(f"{sym}は2日以上前の終値なのに、投稿文に時点（{asof}）が残っていない")
-        errors = (errors or checks.prev_top_errors(tmpl, usable) or checks.wrong_name_for_value_errors(tmpl, usable) or checks.ranking_scope_errors(tmpl, usable, facts_by_id) or us_open_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
+        errors = (errors or checks.prev_top_errors(tmpl, usable) or checks.wrong_name_for_value_errors(tmpl, usable) or checks.ranking_scope_errors(tmpl, usable, facts_by_id) or us_open_lead_errors(slot, topic_key, text) or reaction_lead_errors(slot, topic_key, text) or calm_lead_errors(topic_key, text)
                   or crowd_side_errors(slot, topic_key, text, fmt) or checks.close_before_news_errors(text, usable)
                   or slot_length_ok(slot, checks.check_text(text, topic_key, fmt)))
         if errors:
@@ -1190,6 +1190,22 @@ CARD_MIN_CHARS = 200  # 数字の並び（材料の数字だけ）は行の数�
 
 
 US_OPEN_LEAD = re.compile(r"今夜|開場|オープン|取引開始|寄り付き|開く前")
+
+
+REACTION_END = re.compile(r"(だな|だね|じゃん|えぐい|えぐ|気になる|ヤバい|やばい|マジか|おもしろい|面白い|渋い|冷えてる|熱い|きてる|来てる|だよな|っぽい|"
+                          r"気配|効いてくる|見逃せない|強い|弱い|重い|すごい)(な|ね|よな|よね)?[。！!？?]?$")
+
+
+def reaction_lead_errors(slot: dict, topic_key: str, text: str) -> list[str]:
+    """平日23時の枠は、1行目を数字のあと中の人の短い反応（〜だな・〜じゃん・〜が気になる）で締める（12/31 14時〜試み・判定 1/14）。
+    11/15〜の248件: くだけた1行目はプロフィールのクリック 100表示あたり0.65（7件）、それ以外は0.16。【】の連載は0.05。
+    12/25〜 連載の形が増えて表示は上がったが、プロフィールのクリックはほぼ0になった（数字を読むだけで、書いている人が見えない）。"""
+    if slot.get("id") != "2300" or str(topic_key).startswith(("news:", "card:")):
+        return []
+    if REACTION_END.search(text.strip().split("\n")[0].strip()):
+        return []
+    return ["平日23時の枠は、1行目を数字のあと中の人の短い反応（〜だな・〜じゃん・〜が気になる・〜えぐい など）で締める"
+            "（くだけた1行目はプロフィールのクリックが約4倍）"]
 
 
 def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | None = None) -> list[str]:
