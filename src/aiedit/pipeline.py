@@ -1354,7 +1354,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1375,6 +1375,13 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
             f["id"] = f"f{i}"
         facts += extra
         log.info("1年の値動きの材料 %d 件", len(extra))
+    if slot.get("calendar_days"):
+        # 『◯月、市場が動く日』（slot_overrides.json の calendar_days。12/31〜試み）: 公式の予定表の日付の一覧を材料に足す
+        from . import events
+        cal = events.calendar_fact(days=int(slot["calendar_days"]))
+        if cal:
+            facts.append({**cal, "id": f"f{len(facts) + 1}"})
+        log.info("予定の一覧の材料 %d 件", 1 if cal else 0)
     store.write_json(f"facts/{key}.json", facts)
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}

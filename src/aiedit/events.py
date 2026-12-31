@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -98,6 +99,41 @@ def week_ahead_fact(now: datetime | None = None) -> dict | None:
                    **{f"event{i + 1}": it for i, it in enumerate(items)},
                    "status": "予定（結果は未発表）"},
         "raw": {}, "source": {"name": "公式の予定表（events.json）"}, "refresh": None, "confidence": "confirmed",
+    }
+
+
+def _short_name(e: dict) -> str:
+    name = re.sub(r"(の結果発表|の発表|の決算発表)$", "", str(e.get("name", "")))
+    return name + "（政策金利の決定）" if name.endswith("FOMC") else name
+
+
+def calendar_fact(now: datetime | None = None, days: int = 31) -> dict | None:
+    """これから days 日の大きな予定の一覧（『◯月、市場が動く日』。12/31〜試み）。公式の予定表で確かめた events.json の日付だけ。
+    行は「1/8(金) 午後10:30　米国の12月の雇用統計」。時刻が決まっていない予定は「時刻は未定」。"""
+    now = now or now_utc()
+    evs = upcoming(now, 24 * days)
+    if len(evs) < 3:
+        return None
+    rows = []
+    for e in evs[:6]:
+        t = _at(e).astimezone(JST)
+        day = f"{t.month}/{t.day}({'月火水木金土日'[t.weekday()]})"
+        if "決まっていない" in str(e.get("when", "")) or "未定" in str(e.get("when", "")):
+            clock = "時刻は未定"
+        elif e.get("when") and "取引終了後" in str(e["when"]):
+            clock = "米国の取引終了後"
+        else:
+            clock = f"{'午前' if t.hour < 12 else '午後'}{t.hour if t.hour <= 12 else t.hour - 12}:{t.minute:02d}"
+        rows.append([day, clock, _short_name(e)])
+    first = _at(evs[0]).astimezone(JST)
+    return {
+        "key": f"event:calendar:{first:%Y%m}", "kind": "hl", "category": "calendar", "status": "context",
+        "asof": now.isoformat(), "expires_at": (now + timedelta(hours=24)).isoformat(),
+        "summary": "これからの大きな予定（公式の予定表で確認済み。結果はまだ出ていない）: " + "・".join(f"{r[2]}（{r[0]}）" for r in rows),
+        "fields": {"headline": f"{first.month}月、市場が動く日", "month": f"{first.month}月", "count": f"{len(rows)}つ",
+                   "list": "\n".join(f"・{r[0]} {r[1]}　{r[2]}" for r in rows),
+                   "status": "予定（結果は未発表）"},
+        "raw": {"rows": rows}, "source": {"name": "公式の予定表（BLS・FRB・日銀など）"}, "refresh": None, "confidence": "confirmed",
     }
 
 

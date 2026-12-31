@@ -416,6 +416,24 @@ def year_change_chart(facts: list[dict]) -> bytes:
     return _to_png(fig)
 
 
+def calendar_card(fact: dict) -> bytes:
+    """『◯月、市場が動く日』の図: 公式の予定表の日付・時刻・予定を表に（12/31〜試み）。保存して見返せる形にする。"""
+    f = fact.get("fields") or {}
+    rows = (fact.get("raw") or {}).get("rows") or []
+    fig = plt.figure(figsize=(16, 9), facecolor=BG)
+    fig.text(0.04, 0.88, f"{f.get('headline', '')}", color=TEXT, fontsize=40, fontweight="bold")
+    fig.text(0.04, 0.82, "日本時間 ・ 公式の予定表で確かめた日付だけ", color=MUTED, fontsize=18)
+    y = 0.70
+    step = min(0.15, 0.6 / max(len(rows), 1))
+    for day, clock, name in rows:
+        fig.text(0.04, y, day, color=ACCENT, fontsize=34, fontweight="bold")
+        fig.text(0.25, y + 0.008, clock, color=MUTED, fontsize=22)
+        fig.text(0.42, y, name, color=TEXT, fontsize=30, fontweight="bold")
+        y -= step
+    _footer(fig, "公式の予定表", datetime.fromisoformat(fact["asof"]))
+    return _to_png(fig)
+
+
 def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes | None:
     """下書きの主役の材料に合わせてチャートを作る。作れなければ None（画像なしで投稿する）。"""
     from . import collect_hyperliquid, store
@@ -427,6 +445,9 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     if smart:
         snap = store.read_json("traders/latest.json")
         return smart_money_chart(snap, {f["fields"]["coin"] for f in smart}) if snap else None
+    cal = next((f for f in draft["facts"] if f.get("category") == "calendar" and (f.get("raw") or {}).get("rows")), None)
+    if cal:
+        return calendar_card(cal)
     yearly = [f for f in draft["facts"] if f.get("category") == "year_change" and (f.get("raw") or {}).get("year_change_pct") is not None]
     if yearly:
         return year_change_chart(yearly)

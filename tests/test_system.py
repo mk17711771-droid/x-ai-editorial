@@ -6173,3 +6173,26 @@ def test_macro_release_is_not_written_as_cause_of_24h_move(isolated):
     # 会社の決算と、その会社の先物は別（この形は対象外）
     earn = "【速報】マイクロン、売上高が過去最高。好決算を受けてHyperliquidの$MU先物市場も動いてる。"
     assert not any("受けて" in e for e in checks.check_text(earn, "news:mu-earnings", "short"))
+
+
+def test_calendar_fact_lists_official_dates_and_draws_a_table(isolated):
+    """12/31〜試み『1月、市場が動く日』: 公式の予定表（events.json）の日付だけで一覧を作り、図も表にする。
+    2か月の投稿は保存がほぼ0。読み終えて手元に残る一覧を出す（数字・日付は材料から。AIに書かせない）。"""
+    from datetime import datetime, timezone
+    from aiedit import charts, events, store
+    store.write_json("events.json", [
+        {"key": "us-jobs-2026-12", "name": "米国の12月の雇用統計の発表", "at": "2027-01-08T22:30:00+09:00"},
+        {"key": "us-cpi-2026-12", "name": "米国の12月の消費者物価指数（CPI）の発表", "at": "2027-01-13T22:30:00+09:00"},
+        {"key": "boj-2027-01", "name": "日銀の金融政策決定会合の結果発表", "at": "2027-01-22T12:00:00+09:00",
+         "when": "日本時間1/22(金)の会合2日目の終了後（時刻は決まっていない）"},
+        {"key": "fomc-2027-01", "name": "米FOMCの結果発表", "at": "2027-01-28T04:00:00+09:00"},
+        {"key": "fomc-2027-03", "name": "米FOMCの結果発表", "at": "2027-03-18T03:00:00+09:00"}])
+    f = events.calendar_fact(datetime(2026, 12, 31, 1, 0, tzinfo=timezone.utc))
+    assert f["category"] == "calendar" and f["fields"]["month"] == "1月" and f["fields"]["count"] == "4つ"
+    lines = f["fields"]["list"].split("\n")
+    assert lines[0] == "・1/8(金) 午後10:30　米国の12月の雇用統計"
+    assert lines[2] == "・1/22(金) 時刻は未定　日銀の金融政策決定会合"
+    assert lines[3] == "・1/28(木) 午前4:00　米FOMC（政策金利の決定）"
+    png = charts.build_for_draft({"facts": [f], "topic_key": "card:calendar"})
+    assert png and png[1:4] == b"PNG"
+    assert events.calendar_fact(datetime(2027, 1, 20, tzinfo=timezone.utc)) is None  # 3つに満たなければ作らない

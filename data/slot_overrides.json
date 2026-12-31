@@ -41,6 +41,17 @@
         "h": "hl:HYPE:year_change"
       },
       "template": "【1分でわかる】{{b.year}}、ビットコインは年初から{{b.year_change_pct}}。\n\n今日で{{b.year}}もおしまい。「結局、今年はどうだった？」に、Hyperliquidの先物の今年の数字で答える（{{b.period_start}}の始値から{{b.asof_short}}まで）。\n\n①ビットコイン\n{{b.price_start}} → {{b.price}}（{{b.year_change_pct}}）\n\n②イーサリアム\n{{e.price_start}} → {{e.price}}（{{e.year_change_pct}}）\n\n③HYPE（Hyperliquidのトークン）\n{{h.price_start}} → {{h.price}}（{{h.year_change_pct}}）\n\n【ひとこと】\n個人的には、毎日の上げ下げより、年の初めと終わりで並べたときの差のほうが流れがよく見えると思う。\n年明けも、毎日 朝・昼・夜に米国株と先物の数字を出していく。"
+    },
+    "2030": {
+      "kind": "hl",
+      "card_kind": "calendar",
+      "calendar_days": 31,
+      "theme": "大晦日の夜を『1月、市場が動く日』（保存して使える予定表）に（12/31だけ・試み。判定 1/7）。2か月の投稿は保存がほぼ0。読み終えて手元に残る一覧を出す",
+      "template_facts": {
+        "c": "event:calendar:",
+        "s": "hl:xyz:SP500:"
+      },
+      "template": "【保存版】{{c.month}}、米国株（S&P500・ナスダック）が動く日（日本時間）\n\n年が明けると、この{{c.count}}の発表で大きく動きやすい。公式の予定表で確かめた日付だけを並べた。\n\n{{c.list}}\n\n雇用統計とCPI（物価の統計）は、FRBが金利をどうするかを決める材料。FOMCはその答えが出る日。日銀の会合は、円と日本株に効く。\n\nいまのS&P500の先物は24時間で{{s.change_pct}}（{{s.asof_short}}）。\n\n【ひとこと】\n個人的には、年明け最初の雇用統計で、FRBの金利の見通しが変わるかが気になる。\n発表の日は、結果と先物の数字をすぐここで出していく。この表は保存しておくと、{{c.month}}のあいだ使える。"
     }
   },
   "2027-01-01": {
