@@ -2116,10 +2116,22 @@ def _mark_news_posted(draft: dict) -> None:
     if not keys or draft.get("format") == "long":  # 解説の長文は速報の後に出すので、速報の材料を使い切らない
         return
     facts = store.read_json("news_facts.json", []) or []
+    held = []
     for f in facts:
         if f["key"] in keys:
             f["status"] = "posted"
+            if f.get("held_key"):
+                held.append(f["held_key"])
     store.write_json("news_facts.json", facts)
+    if held:
+        # 点検が手で足した速報（held_key＝見張りが1社だけで保留していた話題の story_key）。見張りの保留も投稿済みにして、
+        # 2社目の記事が見つかったときに同じ出来事をもう一度出さない（1/1 6:16 コインベースの申請）
+        stories = store.read_json("news/stories.json", {}) or {}
+        for k in held:
+            if k in stories:
+                stories[k].update({"posted_or_queued": True, "posts": max(1, int(stories[k].get("posts", 0))),
+                                   "last_post_at": now_utc().isoformat()})
+        store.write_json("news/stories.json", stories)
 
 
 def _close(draft: dict, status: str, **extra) -> None:

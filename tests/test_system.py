@@ -6327,3 +6327,14 @@ def test_pending_story_is_searched_again_by_its_own_words(monkeypatch):
     monkeypatch.setattr(news_watch, "_cfg", lambda: {"verify_queries": []})
     got = news_watch._corroborate([{"title": "Coinbase files rule change for dated security futures", "source": "Crypto Briefing"}])
     assert ("coinbase rule", "when:6h") in asked and any(i["source"] == "The Crypto Times" for i in got)
+
+
+def test_manual_news_fact_marks_the_watchers_held_story_as_posted(monkeypatch):
+    # 1/1 6:16 点検が手で出した速報と、見張りが保留していた同じ出来事（別の story_key）の二重投稿を防ぐ
+    from aiedit import store
+    data = {"news_facts.json": [{"key": "news:a", "status": "pending", "held_key": "watch-key"}],
+            "news/stories.json": {"watch-key": {"at": "2026-12-31T19:15:52+00:00", "notified": True, "sources": ["X"]}}}
+    monkeypatch.setattr(store, "read_json", lambda name, default=None: data.get(name, default))
+    monkeypatch.setattr(store, "write_json", lambda name, obj: data.__setitem__(name, obj))
+    pipeline._mark_news_posted({"facts": [{"key": "news:a", "category": "breaking_news"}], "format": "short"})
+    assert data["news_facts.json"][0]["status"] == "posted" and data["news/stories.json"]["watch-key"]["posted_or_queued"] is True
