@@ -534,6 +534,10 @@ def _ending(text: str) -> dict:
 def topic_cooldown_hours(topic_key: str) -> int:
     """話題ごとの再投稿までの間隔。定番企画（絞り込みなど）は長めに空ける。"""
     cfg = settings()["limits"]
+    if re.fullmatch(r"card:\d{4}", str(topic_key)):
+        # 毎日の定番（『夕方の数字』card:1830 など）は1日1回。24時間だと、前日の出し直しが遅れた分だけ今日の枠が出せない
+        # （12/31 18:11『夕方の数字』: 前日の出し直しが19:17で、24時間以内として見送り → 点検が直して出し直し）
+        return 12
     for prefix, hours in cfg.get("topic_cooldown_overrides", {}).items():
         if str(topic_key).startswith(prefix) or (prefix.startswith(":") and str(topic_key).endswith(prefix)):
             return hours

@@ -6247,3 +6247,10 @@ def test_nikkei_future_is_always_material_and_priced_in_yen(monkeypatch):
     assert f["fields"]["price"] == "60,755円" and f["fields"]["name"] == "日経225の先物" and "日本の株価指数" in f["fields"]["market"]
     from aiedit import charts
     assert charts._price(60755.4, True) == "60,755円" and charts._price(60755.4) == "$60,755"
+
+
+def test_daily_series_card_waits_12_hours_not_24():
+    # 12/31 18:11『夕方の数字』: 前日の出し直しが19:17だったため「同じ話題を24時間以内に投稿済み」で見送りになった
+    from aiedit import checks
+    assert checks.topic_cooldown_hours("card:1830") == 12
+    assert checks.topic_cooldown_hours("card:qa") == checks.settings()["limits"]["same_topic_cooldown_hours"]
