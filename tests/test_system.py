@@ -896,6 +896,9 @@ def test_worker_watches_market_shocks():
     from pathlib import Path
     src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
     assert "const SHOCKS" in src and "BTC" in src.split("const SHOCKS")[1].split(";")[0]
+    # 12/31 BTCが数時間で約7%上げ5万ドル台を回復（1時間では3%に届かず拾えなかった）→ 4時間の値動きも見る・節目の報道も検索する
+    assert "BTC" in src.split("const SHOCKS_4H")[1].split(";")[0] and "hypeMove(coin, 240)" in src
+    assert "reclaims" in src.split("const NEWS_QUERIES")[1].split("];")[0]
     assert "急変" in Path(__file__).resolve().parents[1].joinpath("prompts/news_triage.md").read_text(encoding="utf-8")
 
 

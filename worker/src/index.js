@@ -216,6 +216,9 @@ const NEWS_QUERIES = [
   ["(バイナンス OR コインベース OR 取引所) (ハッキング OR 出金停止 OR 不正流出 OR 出金再開 OR 出金を再開)", "ja"],
   ["(crypto OR DeFi OR exchange) (hack OR exploit OR \"withdrawals paused\" OR \"drained\")", "en"],
   ["(暗号資産 OR 仮想通貨 OR ビットコイン) (急落 OR 急騰 OR ハッキング)", "ja"],
+  // ビットコインの大きな節目（5万ドル台の回復・割れ）。12/31 10:23 Bloomberg「Bitcoin Reclaims $50,000」を検索語がなく拾えなかった
+  ["bitcoin (reclaims OR \"back above\" OR \"falls below\" OR \"drops below\" OR \"slips below\") (\"$40,000\" OR \"$45,000\" OR \"$50,000\" OR \"$55,000\" OR \"$60,000\" OR \"$70,000\" OR \"$80,000\" OR \"$90,000\" OR \"$100,000\")", "en"],
+  ["ビットコイン (万ドル台 OR 万ドル割れ OR 万ドル回復 OR 万ドル突破)", "ja"],
   // 株式Perp・株式のトークン化を扱うほかのサービス（Hyperliquidの競合）。12/22 CircleのVariationalへの3億ドルの提携
   // （22:00 公式発表・23:07 The Block）を、名前が検索語になく00:27まで拾えず、初報から157分後の速報になった
   ["(Variational OR Ostium OR edgeX OR \"Aster DEX\" OR \"Lighter DEX\" OR xStocks) (perp OR perpetual OR derivatives OR stocks OR raises OR backs)", "en"],
@@ -270,6 +273,9 @@ async function fetchFeeds(t) {
 
 // 相場の急変（ハッキング・大きな発表は、報道より先に値動きに出る）。1時間でこの幅を超えたら原因を探しにいく
 const SHOCKS = { BTC: 3, ETH: 4, SOL: 5 };
+// 数時間かけて大きく動いたとき（12/31 BTCが数時間で約7%上げ5万ドル台を回復。1時間で3%に届かず、Bloomberg の初報 10:23 から
+// 見張りが拾うまで73分・点検が手で出した）。4時間の値動きで見る。見出しは「銘柄・向き・日付」で1日1回
+const SHOCKS_4H = { BTC: 5, ETH: 7, SOL: 9 };
 
 async function fetchNews(q, lang) {
   const loc = lang === "ja" ? "hl=ja&gl=JP&ceid=JP:ja" : "hl=en-US&gl=US&ceid=US:en";
@@ -286,12 +292,13 @@ async function fetchNews(q, lang) {
   return items;
 }
 
-async function hypeMove(coin = "HYPE") {
-  // 直近1時間の値動き（5分足）
+async function hypeMove(coin = "HYPE", minutes = 60) {
+  // 直近 minutes 分の値動き（1時間は5分足・それより長いときは15分足）
   const end = Date.now();
+  const interval = minutes > 60 ? "15m" : "5m";
   const r = await fetch("https://api.hyperliquid.xyz/info", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ type: "candleSnapshot", req: { coin, interval: "5m", startTime: end - 65 * 60000, endTime: end } }),
+    body: JSON.stringify({ type: "candleSnapshot", req: { coin, interval, startTime: end - (minutes + 5) * 60000, endTime: end } }),
   });
   if (!r.ok) return null;
   const cs = await r.json();
@@ -583,6 +590,15 @@ async function newsWatch(env, t, dry = false) {
     // 見出しは「銘柄・向き・時間帯」で固定（同じ急変を10分おきに何度も扱わない）
     items.unshift({ title: `【急変】${coin}が直近1時間で${m > 0 ? "急騰" : "急落"}（${hourJst}時台・日本時間）`,
                     detail: `1時間の値動き ${m > 0 ? "+" : ""}${m.toFixed(2)}%（Hyperliquidのオンチェーン価格）。原因の報道・公式発表を探して裏取りする`,
+                    source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
+  }
+  const dayJst = hourJst.split(" ")[0];
+  for (const [coin, th] of Object.entries(SHOCKS_4H)) {
+    let m = null;
+    try { m = await hypeMove(coin, 240); } catch (e) { errs.shocks = String(e).slice(0, 160); /* 次の回で */ }
+    if (m === null || Math.abs(m) < th) continue;
+    items.unshift({ title: `【急変】${coin}が直近4時間で${m > 0 ? "急騰" : "急落"}（${dayJst}・日本時間）`,
+                    detail: `4時間の値動き ${m > 0 ? "+" : ""}${m.toFixed(2)}%（Hyperliquidのオンチェーン価格）。原因の報道・公式発表を探して裏取りする`,
                     source: "Hyperliquid（オンチェーン）", official: true, published: t.toUTCString() });
   }
   tm.shocks = Date.now() - s1;
