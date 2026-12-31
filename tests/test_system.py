@@ -6313,3 +6313,17 @@ def test_weekend_night_is_a_short_post_with_a_human_reaction_lead():
     assert pipeline.slot_format(slot) == "short" and slot.get("news_lead") is True
     assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "週末なのにS&P500の先物が24時間で-1.20%まで売られてるの、気になる。") == []
     assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "S&P500の先物は24時間で-1.20%。\n\n本文")
+
+
+def test_pending_story_is_searched_again_by_its_own_words(monkeypatch):
+    # 1/1 4:15 コインベースの申請を1社だけで保留 → 2社目・3社目の記事は検索に遅れて載り、見張りが拾えなかった
+    from aiedit import news_watch, sources
+    monkeypatch.setattr(news_watch, "pending_stories", lambda: [
+        {"story_key": "coinbase-rule-change-dated-security-futures", "headline": "x", "first_seen_at": "", "sources_so_far": ["Crypto Briefing"]}])
+    assert news_watch.pending_queries() == ["coinbase rule"]
+    asked = []
+    monkeypatch.setattr(sources, "news_items", lambda q, window="when:1d", lang="ja": asked.append((q, window)) or (
+        [{"title": "Coinbase Files New Rule After Court Blocks Equity Perpetual Trading", "source": "The Crypto Times"}] if q == "coinbase rule" else []))
+    monkeypatch.setattr(news_watch, "_cfg", lambda: {"verify_queries": []})
+    got = news_watch._corroborate([{"title": "Coinbase files rule change for dated security futures", "source": "Crypto Briefing"}])
+    assert ("coinbase rule", "when:6h") in asked and any(i["source"] == "The Crypto Times" for i in got)

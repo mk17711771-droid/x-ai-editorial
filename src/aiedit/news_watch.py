@@ -131,11 +131,26 @@ def official_posts() -> list[dict]:
     return out
 
 
+def pending_queries(limit: int = 3) -> list[str]:
+    """裏取り待ちの話題の検索語（story_key の頭の2語。例: coinbase-rule-change-dated-security-futures → "coinbase rule"）。
+    1/1 4:15 コインベースの申請（Crypto Briefing 4:12）を1社だけで保留したあと、The Defiant（4:18）・The Crypto Times（4:46）が
+    報じたのに、見張りの検索（直近25分）に遅れて載った記事は二度と拾われず、2社目がそろわないまま点検が6:13に手動で出した。"""
+    out = []
+    for p in pending_stories():
+        words = [w for w in str(p.get("story_key", "")).split("-") if w.isalpha() and len(w) >= 3]
+        if len(words) >= 2:
+            out.append(" ".join(words[:2]))
+    return list(dict.fromkeys(out))[-limit:]
+
+
 def _corroborate(items: list[dict]) -> list[dict]:
-    """同じ話題を報じている記事を、直近24時間のニュースから集める（別々の媒体の数で裏取りする）。"""
+    """同じ話題を報じている記事を、直近24時間のニュースから集める（別々の媒体の数で裏取りする）。
+    裏取り待ちの話題は、その話題の言葉でも探す（遅れて検索に載った2社目の記事を拾う）。"""
     extra = []
     for q in _cfg().get("verify_queries", []):
         extra += sources.news_items(q, "when:1d", lang="en") + sources.news_items(q, "when:1d", lang="ja")
+    for q in pending_queries():
+        extra += sources.news_items(q, "when:6h", lang="en")
     seen = {(i["title"], i.get("source")) for i in items}
     return items + [e for e in extra if (e["title"], e.get("source")) not in seen]
 
