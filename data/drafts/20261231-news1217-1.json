@@ -1,0 +1,107 @@
+{
+  "id": "20261231-news1217-1",
+  "slot_key": "20261231-news1217",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応",
+  "status": "posted",
+  "created_at": "2026-12-31T03:19:24.213832+00:00",
+  "text": "なぜビットコイン（$BTC）は24時間で+5.23%も急騰したのか？\n\n理由は「ビットコインが5万ドル台を回復、量子コンピューター対策の案で開発者らが合意に近づく」という大きなニュースだな。\n12:17時点に$50,845まで回復したけど、資金調達率は年率+11.0%と冷静。",
+  "template": "なぜビットコイン（${{f2.symbol}}）は24時間で{{f2.change_pct}}も急騰したのか？\n\n理由は「{{f1.headline}}」という大きなニュースだな。\n{{f2.asof_short}}に{{f2.price}}まで回復したけど、資金調達率は年率{{f2.funding_annual}}と冷静。\nロング（上がると見る人）が群がってないから、この上げはまだ続きそうな予感がする。",
+  "style": "問いかけ型",
+  "format": "short",
+  "topic_key": "news:bitcoin-reclaims-50k-quantum-consensus",
+  "angle": "量子耐性アップデートの対立解消ニュースを受けて、ビットコインが5万ドル台を回復し24時間で+5.23%急騰した市場反応を追う切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 20,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 95,
+  "fact_ids": [
+    "f1",
+    "f2"
+  ],
+  "facts": [
+    {
+      "key": "news:bitcoin-reclaims-50k-quantum-consensus",
+      "kind": "news",
+      "asof": "2026-12-31T03:12:10.714928+00:00",
+      "expires_at": "2027-01-01T15:12:10.714928+00:00",
+      "status": "pending",
+      "first_reported_at": "2026-12-31T01:23:00Z",
+      "summary": "ビットコインが5万ドル台を回復した。将来の量子コンピューターで署名が破られるおそれに備えるアップグレードの案で、最大の対立点が解消し、開発者らが合意に近づいたと報じられた。",
+      "fields": {
+        "headline": "ビットコインが5万ドル台を回復、量子コンピューター対策の案で開発者らが合意に近づく",
+        "what": "ビットコインの安全性を強化するアップグレード（量子コンピューター対策）の案で、最大の対立点が解消し、開発者らが合意に近づいた",
+        "status": "報道（価格は5万ドル台を回復）",
+        "who": "ビットコインの開発者",
+        "why": "将来の量子コンピューターで、いまの署名の仕組みが破られるおそれへの備え"
+      },
+      "raw": {},
+      "source": {
+        "name": "Bloomberg・CoinPost・Benzinga",
+        "url": "https://www.bloomberg.com/"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率+5.23%, 価格50845.0, 建玉2746114846USD, 24時間出来高3702469510USD, 資金調達率(年率)+11.0%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$50,845",
+        "change_pct": "+5.23%",
+        "oi": "約27.5億ドル",
+        "volume": "約37.0億ドル",
+        "funding_annual": "+11.0%",
+        "asof": "日本時間12/31(木) 12:17時点",
+        "asof_short": "12:17時点",
+        "oi_change_pct": "+2.7%"
+      },
+      "raw": {
+        "mark": 50845.0,
+        "change_pct": 5.23,
+        "oi_usd": 2746114846,
+        "vol_usd": 3702469510,
+        "funding_annual_pct": 10.95,
+        "oi_change_pct": 2.68
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2026-12-31T03:17:38.538475+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Bloomberg・CoinPost・Benzinga",
+      "url": "https://www.bloomberg.com/"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2138475088336896497",
+  "posted_at": "2026-12-31T03:19:26.990601+00:00"
+}
