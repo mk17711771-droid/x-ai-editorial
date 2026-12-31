@@ -2093,7 +2093,7 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
     if len(CASHTAG.findall(text)) > 1:
         errors.append("キャッシュタグが多すぎる")
 
-    series = str(topic_key) if re.fullmatch(r"card:\d{4}", str(topic_key)) else ""
+    series = str(topic_key) if CARD_SERIES.fullmatch(str(topic_key)) else ""
     sim, similar_to = max_similarity(text, series)
     if sim >= cfg["similarity_threshold"]:
         errors.append(f"過去の投稿と類似（類似度{sim:.2f}）: {similar_to[:40]}")
@@ -2173,13 +2173,17 @@ MACRO_NEWS = re.compile(r"FOMC|FRB|CPI|PCE|雇用統計|日銀|議事要旨|議�
 MACRO_CAUSE = re.compile(r"(を受けて|を受け、|の影響で|を背景に|がきっかけで|に反応して)[^。\n]{0,40}(先物|\$[A-Z]|建玉|資金調達率|価格|急落|急騰|売られ|買われ)")
 
 
+# 毎日・毎週同じ形で出す数字の並び（card:1830『夕方の数字』・card:0730w『週末の朝の数字』など）
+CARD_SERIES = re.compile(r"card:\d{4}[a-z]?")
+
+
 def max_similarity(text: str, series: str = "") -> tuple[float, str]:
     """series（毎日同じ形で出す定番の card:<枠>）は、同じ定番の過去の回とは比べない。
     12/30 18時『夕方の数字』: 形が同じなので前日の回と類似度0.96になり、2日目から毎回破棄されていた。"""
     best, best_text = 0.0, ""
     for p in store.posts()[-60:]:
-        if series and p.get("topic_key") == series:
-            continue
+        if series and CARD_SERIES.fullmatch(str(p.get("topic_key", ""))):
+            continue  # 数字の並びどうしは形が同じ（1/2〜 土曜の朝にも出すので、平日の夕方の回とも比べない）
         prev = p.get("text", "")
         s = similarity(text, prev)
         if s > best:

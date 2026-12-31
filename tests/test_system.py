@@ -6294,3 +6294,14 @@ def test_commodity_names_get_no_cashtag():
     from aiedit import checks
     assert checks.normalize_cashtags("原油先物（$CL）が急伸。$NVDAも") == "原油先物（CL）が急伸。$NVDAも"
     assert checks.normalize_cashtags("金の先物（$GOLD）と$SOXL") == "金の先物（GOLD）と$SOXL"
+
+
+def test_saturday_morning_is_a_numbers_card_not_compared_with_weekday_cards(monkeypatch):
+    # 1/1 0時〜試み: 土曜の朝（中央値45）を『夕方の数字』（中央値232）と同じ数字の並びに。形が同じなので、平日の夕方の回とは類似を比べない
+    from aiedit import checks, store
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "0730w")
+    assert slot.get("card") and pipeline._card_title(slot) == "【週末の朝の数字】"
+    assert ("JP225", "日経225の先物") in pipeline.CARD_NAMES
+    monkeypatch.setattr(store, "posts", lambda include_deleted=False: [{"topic_key": "card:1830", "text": "同じ形の文" * 30}])
+    assert checks.max_similarity("同じ形の文" * 30, "card:0730w")[0] == 0.0
+    assert checks.max_similarity("同じ形の文" * 30, "")[0] > 0.9
