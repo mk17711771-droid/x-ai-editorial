@@ -126,9 +126,25 @@ ETF_WHAT = {"SOXL": "半導体株指数の3倍に連動するETF", "SOXS": "半�
             "UVXY": "米国株の恐怖指数（VIX）先物の1.5倍のETF"}
 
 
+# 日本の株価指数の先物（trade[XYZ] の xyz:JP225）。価格は日経225の指数の値（円）なので「$」を付けない（11/24 の材料で $57,573 と書かれていた）
+JP_INDEX = {"JP225"}
+
+
+def price_text(m: dict, x: float) -> str:
+    """材料の価格の書き方。ドル円は「1ドル＝◯円」、日経225の先物は「◯円」、ほかはドル。"""
+    name = display_name(m).upper()
+    if name == "JPY":
+        return f"1ドル＝{x:.2f}円"
+    if name in JP_INDEX:
+        return f"{x:,.0f}円"
+    return fmt.usd_price(x)
+
+
 def _market_label(m: dict) -> str:
     if not m["dex"]:
         return "無期限先物"
+    if display_name(m).upper() in JP_INDEX:
+        return "日本の株価指数の先物（HIP-3・24時間取引）"
     if display_name(m).upper() in FX:
         return "為替の先物（HIP-3）"
     return "商品先物（HIP-3）" if display_name(m).upper() in COMMODITIES else "株式先物（HIP-3）"
@@ -150,7 +166,7 @@ def _fact(m: dict, category: str, summary: str, extra_fields: dict | None = None
         "symbol": display_name(m),  # 米国株の材料と同じ名前でも書けるように（AIの書き間違いを減らす）
         "venue": "Hyperliquid",
         "market": _market_label(m),
-        "price": fmt.usd_price(m["mark"]),
+        "price": price_text(m, m["mark"]),
         "change_pct": fmt.pct(m["change_pct"]),
         "oi": fmt.usd_amount_ja(m["oi_usd"]),
         "volume": fmt.usd_amount_ja(m["vol_usd"]),
@@ -158,6 +174,8 @@ def _fact(m: dict, category: str, summary: str, extra_fields: dict | None = None
         "asof": f"日本時間{fmt_jst(asof)}時点",
         "asof_short": f"{asof.astimezone(JST):%H:%M}時点",
     }
+    if display_name(m).upper() in JP_INDEX:
+        fields.update({"name": "日経225の先物"})
     if display_name(m).upper() == "JPY":
         fields.update({"name": "ドル円", "price": f"1ドル＝{m['mark']:.2f}円", "rate": f"1ドル＝{m['mark']:.2f}円",
                        "yen_side": yen_side(m["change_pct"])})
@@ -290,6 +308,11 @@ def collect(must: set[str] | None = None) -> list[dict]:
     for m in sorted((m for m in markets if m["dex"] and display_name(m).upper() == "JPY" and m["vol_usd"] >= NEW_MARKET_VOL_USD),
                     key=lambda m: m["oi_usd"], reverse=True)[:1]:
         add(m, "fx", f"ドル円（為替の先物）: 1ドル＝{m['mark']:.2f}円, 24時間で{m['change_pct']:+.2f}%（{yen_side(m['change_pct'])}）")
+    # 日経225の先物（xyz:JP225）も順位に関係なく材料に入れる（12/31 18時〜試み・判定 1/14）。日本の読み手に一番通じる名前で、
+    # 東証が休みの日・夜も24時間動く。これまで材料に入らず、11/15〜の投稿で日経に触れたものは0件だった
+    for m in sorted((m for m in markets if m["dex"] and display_name(m).upper() in JP_INDEX and m["vol_usd"] >= NEW_MARKET_VOL_USD),
+                    key=lambda m: m["oi_usd"], reverse=True)[:1]:
+        add(m, "hip3_top", "日経225（日本の株価指数）の先物・東証が閉まっている時間も動く: " + desc(m))
     # 『あの数字のその後』の銘柄（先週の投稿の主役）は、週末で出来高が基準に届かなくても今の数字を入れる。
     # 取引がほとんどない市場（NEW_MARKET_VOL_USD 未満）は入れない
     have = {display_name(m).upper() for m in liquid if any(f["key"].startswith(f"hl:{m['coin']}:") for f in facts)}
@@ -480,7 +503,7 @@ def period_changes(coins: list[str], start: datetime, label: str) -> list[dict]:
             continue
         ch = (m["mark"] / base - 1) * 100
         f = _fact(m, "period_change", f"{label}から今までの値動き{ch:+.2f}%: {display_name(m)}（始値{base}から）",
-                  extra_fields={"period_change_pct": fmt.pct(ch), "price_start": fmt.usd_price(base), "period_start": label},
+                  extra_fields={"period_change_pct": fmt.pct(ch), "price_start": price_text(m, base), "period_start": label},
                   extra_raw={"period_change_pct": round(ch, 3), "price_start": base})
         f["refresh"] = None  # 投稿の直前の24時間の数字の更新で、期間の数字と今の価格がずれないようにする
         out.append(f)

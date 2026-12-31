@@ -6235,3 +6235,15 @@ def test_night_2300_lead_ends_with_a_human_reaction():
     assert pipeline.reaction_lead_errors({"id": "1000"}, "hl:x", "ナスダック100先物は24時間で-0.88%。") == []
     assert pipeline.reaction_lead_errors(slot, "news:x", "【速報】…") == []
     assert pipeline.reaction_lead_errors(slot, "card:holidays", "🇺🇸今夜の米国株はふつうに開く。") == []
+
+
+def test_nikkei_future_is_always_material_and_priced_in_yen(monkeypatch):
+    """12/31 18時〜試み: 日経225の先物（xyz:JP225）を順位に関係なく材料に入れる（日本の読み手に一番通じる名前・東証が休みでも動く）。
+    価格は指数の値（円）なので「$」を付けない（11/24 の材料で $57,573 と書かれていた）。"""
+    from aiedit import collect_hyperliquid as ch
+    m = {"coin": "xyz:JP225", "dex": "xyz", "mark": 60755.4, "change_pct": 0.42, "oi_usd": 1.6e6, "vol_usd": 5e6, "funding_annual_pct": 3.1}
+    assert ch.price_text(m, m["mark"]) == "60,755円"
+    f = ch._fact(m, "hip3_top", "x")
+    assert f["fields"]["price"] == "60,755円" and f["fields"]["name"] == "日経225の先物" and "日本の株価指数" in f["fields"]["market"]
+    from aiedit import charts
+    assert charts._price(60755.4, True) == "60,755円" and charts._price(60755.4) == "$60,755"

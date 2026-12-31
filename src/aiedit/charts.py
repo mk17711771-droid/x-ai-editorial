@@ -48,7 +48,9 @@ def _usd(x: float) -> str:
     return fmt.usd_amount_ja(x).replace("約", "")
 
 
-def _price(x: float) -> str:
+def _price(x: float, yen: bool = False) -> str:
+    if yen:  # 日経225の先物は指数の値（円）
+        return f"{x:,.0f}円"
     if x >= 1000:
         return f"${x:,.0f}"
     if x >= 1:
@@ -122,6 +124,7 @@ def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) ->
     change = raw["change_pct"]
     color = UP if change >= 0 else DOWN
     focus_value = str(fact["fields"].get(focus, "")) if focus else ""
+    yen = str(name).split(":")[-1].upper() == "JP225"
 
     times = [datetime.fromtimestamp(c["t"] / 1000, tz=timezone.utc).astimezone(JST) for c in candles]
     closes = [float(c["c"]) for c in candles]
@@ -135,10 +138,10 @@ def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) ->
         fcolor = DOWN if focus_value.lstrip("年率").startswith("-") else UP
         fig.text(0.96, 0.9, focus_value if focus_value.startswith("年率") or focus != "funding_annual" else f"年率 {focus_value}",
                  color=fcolor, fontsize=34, fontweight="bold", ha="right")
-        fig.text(0.96, 0.852, f"{FOCUS_LABELS[focus]}  ・  価格 {_price(raw['mark'])}（24時間 {change:+.2f}%）",
+        fig.text(0.96, 0.852, f"{FOCUS_LABELS[focus]}  ・  価格 {_price(raw['mark'], yen)}（24時間 {change:+.2f}%）",
                  color=MUTED, fontsize=16, fontweight="bold", ha="right")
     else:
-        fig.text(0.96, 0.9, _price(raw["mark"]), color=TEXT, fontsize=30, fontweight="bold", ha="right")
+        fig.text(0.96, 0.9, _price(raw["mark"], yen), color=TEXT, fontsize=30, fontweight="bold", ha="right")
         fig.text(0.96, 0.852, f"24時間  {change:+.2f}%", color=color, fontsize=18, fontweight="bold", ha="right")
 
     ax = fig.add_axes([0.06, 0.34, 0.9, 0.47], facecolor=BG)
@@ -156,7 +159,7 @@ def hl_price_chart(fact: dict, candles: list[dict], focus: str | None = None) ->
         for s in a.spines.values():
             s.set_visible(False)
     ax.tick_params(labelbottom=False)
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _price(v)))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _price(v, yen)))
     vx.set_yticks([])
     vx.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d", tz=JST))
     fig.text(0.06, 0.815, "直近7日間（1時間足）", color=MUTED, fontsize=12)
