@@ -6287,3 +6287,10 @@ def test_poll_post_and_result_fact(monkeypatch):
     # まだ記録されていなければ材料にしない（いつもどおりAIが書く）
     monkeypatch.setattr(store, "read_json", lambda name, default=None: {} if name == "metrics.json" else default)
     assert pipeline.poll_result_fact(datetime(2027, 1, 2, 9, tzinfo=timezone.utc)) is None
+
+
+def test_commodity_names_get_no_cashtag():
+    # 12/31 23:43「原油先物（$CL）」: $CL はXではコルゲート・パーモリーブの株のキャッシュタグ
+    from aiedit import checks
+    assert checks.normalize_cashtags("原油先物（$CL）が急伸。$NVDAも") == "原油先物（CL）が急伸。$NVDAも"
+    assert checks.normalize_cashtags("金の先物（$GOLD）と$SOXL") == "金の先物（GOLD）と$SOXL"

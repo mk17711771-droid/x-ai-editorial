@@ -392,12 +392,21 @@ def add_ja_names(text: str) -> str:
     return text
 
 
+# 商品・指数の先物の名前（HIP-3）。Xのキャッシュタグは米国株の銘柄コードとして扱われるので「$」を付けない
+# （12/31 23:43「原油先物（$CL）」: $CL はXではコルゲート・パーモリーブの株の銘柄コード。$GOLD も昔のバリック・ゴールド）
+NOT_STOCK_TAGS = {"CL", "WTI", "OIL", "BRENTOIL", "NATGAS", "GOLD", "SILVER", "COPPER", "PLATINUM", "PALLADIUM", "URANIUM",
+                  "XAU", "XAG", "CORN", "WHEAT", "SOYBEAN", "COCOA", "COFFEE", "SUGAR", "GASOLINE", "DIESEL", "JP225", "JPY"}
+
+
 def normalize_cashtags(text: str, limit: int = 1) -> str:
-    """キャッシュタグ（$NVDA）はX APIの制限で1投稿1つまで。最初に出てきた銘柄を1回だけ残し、それ以外は「$」を外す。"""
+    """キャッシュタグ（$NVDA）はX APIの制限で1投稿1つまで。最初に出てきた銘柄を1回だけ残し、それ以外は「$」を外す。
+    商品・指数の先物の名前（NOT_STOCK_TAGS）は、別の会社の株のキャッシュタグになるので、いつも「$」を外す。"""
     kept: list[str] = []
 
     def sub(m: re.Match) -> str:
         tag = m.group(0)
+        if tag[1:].upper() in NOT_STOCK_TAGS:
+            return tag[1:]
         if tag not in kept and len(kept) < limit:
             kept.append(tag)
             return tag
