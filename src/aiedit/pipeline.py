@@ -1200,12 +1200,16 @@ def reaction_lead_errors(slot: dict, topic_key: str, text: str) -> list[str]:
     """平日23時の枠は、1行目を数字のあと中の人の短い反応（〜だな・〜じゃん・〜が気になる）で締める（12/31 14時〜試み・判定 1/14）。
     11/15〜の248件: くだけた1行目はプロフィールのクリック 100表示あたり0.65（7件）、それ以外は0.16。【】の連載は0.05。
     12/25〜 連載の形が増えて表示は上がったが、プロフィールのクリックはほぼ0になった（数字を読むだけで、書いている人が見えない）。"""
-    if slot.get("id") != "2300" or str(topic_key).startswith(("news:", "card:")):
+    if slot.get("id") not in REACTION_SLOTS or str(topic_key).startswith(("news:", "card:")):
         return []
     if REACTION_END.search(text.strip().split("\n")[0].strip()):
         return []
-    return ["平日23時の枠は、1行目を数字のあと中の人の短い反応（〜だな・〜じゃん・〜が気になる・〜えぐい など）で締める"
+    return [f"{REACTION_SLOTS[slot['id']]}の枠は、1行目を数字のあと中の人の短い反応（〜だな・〜じゃん・〜が気になる・〜えぐい など）で締める"
             "（くだけた1行目はプロフィールのクリックが約4倍）"]
+
+
+# 1行目を中の人の反応で締める枠（平日23時は 12/31〜・週末の夜20時台は 1/2〜 試み）
+REACTION_SLOTS = {"2300": "平日23時", "2030w": "週末の夜20時台"}
 
 
 def us_open_lead_errors(slot: dict, topic_key: str, text: str, now: datetime | None = None) -> list[str]:

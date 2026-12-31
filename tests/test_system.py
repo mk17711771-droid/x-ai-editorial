@@ -6305,3 +6305,11 @@ def test_saturday_morning_is_a_numbers_card_not_compared_with_weekday_cards(monk
     monkeypatch.setattr(store, "posts", lambda include_deleted=False: [{"topic_key": "card:1830", "text": "同じ形の文" * 30}])
     assert checks.max_similarity("同じ形の文" * 30, "card:0730w")[0] == 0.0
     assert checks.max_similarity("同じ形の文" * 30, "")[0] > 0.9
+
+
+def test_weekend_night_is_a_short_post_with_a_human_reaction_lead():
+    # 1/1 3時〜試み（判定 1/11）: 週末の夜20時台の長文の考察は 100・231・67・97、クリックは9件で1回。平日23時のくだけた短文の形にする
+    slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2030w")
+    assert pipeline.slot_format(slot) == "short" and slot.get("news_lead") is True
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "週末なのにS&P500の先物が24時間で-1.20%まで売られてるの、気になる。") == []
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "S&P500の先物は24時間で-1.20%。\n\n本文")
