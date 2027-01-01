@@ -1234,6 +1234,18 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
                 not re.search(r"(並べた|上の|この|材料の|挙げた)[^。\n]{0,12}(中で|うち)|(\d+|[二三四五六七八九十])(銘柄|社|つ)の?(中で|うち)", sen):
             errors.append("「◯だけが急落・急騰」と書いているが、比べた範囲が書かれていない（材料は市場の一部。「並べた中で」「この中で」のように範囲を書くか、「だけ」を使わない。数（4銘柄など）は書かない＝データ以外の数字になる）")
             break
+    # 2つの銘柄だけで「半導体全体・セクター全体」「そろって売られてる」と広げない（1/1 12:56『1分でわかる』: マイクロンとTSMCの続落だけで
+    # 「半導体セクター全体が調整の波に飲み込まれて、まだ底が見えていない」）。業種のETF・指数の材料があれば言ってよい
+    syms = {str(((facts.get(fid) or {}).get("fields") or {}).get("symbol") or ((facts.get(fid) or {}).get("fields") or {}).get("coin") or "").split(":")[-1].upper()
+            for fid, _ in PLACEHOLDER.findall(template)} - {""}
+    if re.search(r"(セクター|業界|業種|半導体株?|ハイテク株?|銘柄)全体|そろって(売られ|買われ|下げ|上げ|下落|上昇)|軒並み", PLACEHOLDER.sub("◯", template)) \
+            and len(syms) < 3 and not syms & {"SOXX", "SMH", "SOXL", "SOXS", "XLK", "QQQ", "XYZ100", "SPY", "SP500"}:
+        errors.append("2つ以下の銘柄の材料で「セクター全体・そろって・軒並み」と広げている（業種のETF・指数の材料がないときは、挙げた銘柄のことだけを書く）")
+    # 先物の数字を書かずに、先物の様子（空気・ムードが数字に出ている）を言い切らない（同じ投稿「24時間動く先物市場ではこの重い空気がずっと数字に出続けてる」）
+    for sen in re.split(r"[。\n！？!?]", template):
+        if re.search(r"先物[^。\n]{0,25}(空気|ムード|雰囲気|数字に出|数字に表れ|映って|表れて)", sen) and not PLACEHOLDER.search(sen):
+            errors.append("先物の数字を書かずに、先物の様子（空気・ムードが数字に出ている など）を言い切っている。書くなら材料の先物の数字を同じ文に入れる")
+            break
     # 指数の動きを、数銘柄の動きで「埋めた・相殺した・支えた」と説明しない（指数は多くの銘柄の合計で、寄与の材料はない）
     # （12/12 10:44「指数の-1.50%は、テスラの-14.97%の穴をブロードコムの+10.60%やメタの+9.85%が埋めることで成立している」）
     idx_used = any(str(((facts.get(fid) or {}).get("fields") or {}).get("symbol", "")).upper() in ("XYZ100", "SP500", "QQQ", "SPY", "SOXX", "NDX", "SPX")

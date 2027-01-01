@@ -3062,7 +3062,7 @@ def test_auto_mode_rewrites_draft_that_uses_unverified_headline(isolated, monkey
                     "fields": {"symbol": "AMD", "change_pct": "-6.94%", "asof": "米国12/10終値"}}}
     monkeypatch.setattr(llm, "generate_json", lambda s, u: {"best": 0, "variants": [
         {"style": "考察型", "template": "「{{f1.headline}}」と報じられる中、$AMDが{{f2.change_pct}}（{{f2.asof}}）。"},
-        {"style": "速報型", "template": "$AMDが{{f2.change_pct}}（{{f2.asof}}）。半導体の主力がそろって売られた。"}]})
+        {"style": "速報型", "template": "$AMDが{{f2.change_pct}}（{{f2.asof}}）。半導体の主力の一角が売られた。"}]})
     monkeypatch.setattr(pipeline.checks, "check_text", lambda *a, **k: [])
     slot = {"id": "2030", "time": "20:47", "theme": "夜", "kind": "stock"}
     w = pipeline._write_once(slot, "", "", [facts["f2"]], facts, "stock:AMD:big_move", "short", [])
@@ -6396,3 +6396,16 @@ def test_weekday_ten_oclock_gets_big_number_card_not_line_chart(monkeypatch):
     # ほかの枠はいつもの線の図
     monkeypatch.setattr(collect_hyperliquid, "candles", lambda *a, **k: [])
     assert charts.build_for_draft({"slot_key": "20270105-2300", "facts": [main, fx], "template": "x"}) is None
+
+
+def test_two_stocks_do_not_make_a_whole_sector_and_futures_mood_needs_a_number():
+    # 1/1 12:56『1分でわかる』: マイクロンとTSMCだけで「半導体セクター全体が調整の波に」・先物の数字なしで「先物市場では重い空気が数字に出続けてる」
+    facts = {"f1": {"kind": "stock", "fields": {"symbol": "MU", "streak": "9日続落"}},
+             "f2": {"kind": "stock", "fields": {"symbol": "TSM", "streak": "5日続落"}},
+             "f3": {"kind": "stock", "fields": {"symbol": "SOXX", "change_pct": "-1.20%"}}}
+    bad = "マイクロンは{{f1.streak}}、TSMCは{{f2.streak}}。半導体セクター全体が調整の波に飲み込まれてる。"
+    assert any("セクター全体" in e for e in checks.check_template(bad, facts))
+    ok = "マイクロンは{{f1.streak}}、TSMCは{{f2.streak}}。半導体のETF（SOXX）も{{f3.change_pct}}で、半導体株全体が売られた。"
+    assert not any("セクター全体" in e for e in checks.check_template(ok, facts))
+    mood = "今夜は休場だけど、24時間動く先物市場ではこの重い空気がずっと数字に出続けてるんだ。マイクロンは{{f1.streak}}。"
+    assert any("先物の様子" in e for e in checks.check_template(mood, facts))
