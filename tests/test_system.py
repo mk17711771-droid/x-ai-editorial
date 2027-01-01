@@ -4319,8 +4319,10 @@ def test_market_mood_claim_needs_news_material():
     bad = "SKハイニックスの先物は{{f1.change_pct}}。メモリセクターへの強気な見方が広がる中で、資金調達率は年率{{f1.funding_annual}}。"
     assert any(msg in e for e in checks.check_template(bad, facts))
     assert any(msg in e for e in checks.check_template("SKHXは{{f1.change_pct}}。市場全体の警戒感が高まっている。", facts))
-    # 報道の材料があるときはよい
+    # 報道の見出しに見方（警戒・懸念など）が書かれているときはよい。見出しに見方がなければ書けない（1/1〜）
     ok = "「{{f9.headline}}」。市場全体の警戒感が高まっている。SKHXは{{f1.change_pct}}。"
+    assert any(msg in e for e in checks.check_template(ok, facts))
+    facts["f9"]["fields"]["headline"] = "日銀が利上げ、市場に警戒感"
     assert not any(msg in e for e in checks.check_template(ok, facts))
 
 
@@ -6416,3 +6418,19 @@ def test_two_stocks_do_not_make_a_whole_sector_and_futures_mood_needs_a_number()
     assert not any("セクター全体" in e for e in checks.check_template(ok, facts))
     mood = "今夜は休場だけど、24時間動く先物市場ではこの重い空気がずっと数字に出続けてるんだ。マイクロンは{{f1.streak}}。"
     assert any("先物の様子" in e for e in checks.check_template(mood, facts))
+
+
+def test_year_review_numbers_are_not_breaking_and_news_sentiment_needs_the_headline():
+    # 1/1 15:02「【速報】Hyperliquid、2026年のピーク建玉が180億ドルに到達」（年末の振り返りの数字）
+    from aiedit import news_watch
+    for h in ("Hyperliquid、2026年のピーク建玉が180億ドルに到達", "Hyperliquid、2026年の利用者数が370万人を突破しピーク建玉は180億ドルに到達",
+              "Hyperliquid hits $18B peak open interest in 2026"):
+        assert news_watch.continuing_total({"headline": h, "summary_ja": "", "sources": ["Crypto Briefing（公式）"]})
+    assert not news_watch.continuing_total({"headline": "Relay Protocolでハッキング発生、約1090万ドルが不正流出か", "summary_ja": "", "sources": ["X"]})
+    # 1/1 17:42「オンチェーン上で警戒感が一気に広がってるな」: 見出しに見方がない速報は、見方の広がりを書けない
+    facts = {"f1": {"key": "news:relay", "category": "breaking_news",
+                    "fields": {"headline": "Relay Protocolでハッキング発生、約1090万ドルが不正流出か", "what": "約1090万ドルが流出した疑い"}}}
+    t = "{{f1.headline}}\n\n元日で米国市場が休場の中、オンチェーン上で警戒感が一気に広がってるな。"
+    assert any("見方を示す材料" in e for e in checks.check_template(t, facts))
+    facts["f1"]["fields"]["headline"] = "米規制当局の発言で、暗号資産市場に警戒感"
+    assert not any("見方を示す材料" in e for e in checks.check_template(t, facts))

@@ -761,9 +761,17 @@ def accumulate_sources(story: dict, prev: dict) -> None:
         story["sources"] = sorted(set(story.get("sources") or []) | set(prev["sources"]))
 
 
+# 1年の振り返りの数字（「2026年のピーク建玉が180億ドル」「年間の利用者数が370万人」）は、その日の出来事ではない。
+# 1/1 15:02「【速報】Hyperliquid、2026年のピーク建玉が180億ドルに到達」: 年末の振り返り記事の数字を、いま到達したように速報した → 削除
+YEAR_RECAP = re.compile(r"(20\d\d年|年間|この1年|1年間|昨年|去年)[^。\n]{0,8}(ピーク|最高|最大|累計|利用者|ユーザー|取引高|出来高|収益|成績|振り返り|まとめ)"
+                        r"|year in review|in review|annual (report|recap|volume|revenue)|(20\d\d|year)[- ]end (recap|review)|(peak|record)[^.\n]{0,20}in 20\d\d", re.I)
+
+
 def continuing_total(story: dict) -> bool:
-    """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字の話題なら True（公式の1回きりの発表は除く）。"""
+    """毎日続いている仕組み（バーン・買い戻し）の量や、累計の数字・1年の振り返りの数字の話題なら True（公式の1回きりの発表は除く）。"""
     text = f"{story.get('headline', '')} {story.get('summary_ja', '')}"
+    if YEAR_RECAP.search(text):
+        return True  # 1年の振り返りは、公式の発表でも出来事ではない
     official = any(("（公式）" in s or "（オンチェーン）" in s) for s in story.get("sources", []) if s)
     return bool(CONTINUING.search(text) or PERIODIC_STATS.search(text)) and not official
 

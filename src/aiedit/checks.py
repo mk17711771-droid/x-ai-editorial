@@ -963,9 +963,13 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     # （12/21 21:18 夜の長文「メモリセクターへの強気な見方が広がる中で」: 見方の材料はなく、数字は SKHX の先物だけ。
     #  12/14 22:40「市場全体の警戒感が高まっている」も SOXX・ARM の下げだけ）
     if re.search(r"(強気|弱気|楽観|悲観|先高|先安)(な|の|的な)?(見方|ムード|空気|観測)が(広が|強ま|高ま|台頭)|期待(感)?が(高ま|広が|強ま)|"
-                 r"警戒(感|ムード)が(強ま|広が|高ま)|懸念が(広が|強ま|高ま)", plain0) and \
+                 r"警戒(感|ムード)が[^。\n]{0,4}(強ま|広が|高ま)|懸念が[^。\n]{0,4}(広が|強ま|高ま)", plain0) and \
             not any((facts.get(fid) or {}).get("category") == "breaking_news" or str((facts.get(fid) or {}).get("key", "")).startswith("news:")
-                    for fid, _ in PLACEHOLDER.findall(template)):
+                    for fid, _ in PLACEHOLDER.findall(template)
+                    # 速報の材料でも、見方（警戒・懸念・期待・強気・弱気）が見出しか what に書かれているときだけ（要約はAIの言葉なので数えない。
+                    # 1/1 17:42 Relay Protocolの流出「オンチェーン上で警戒感が一気に広がってるな」: 要約の「警戒感が広がっている」はAIの付け足し）
+                    if re.search(r"警戒|懸念|期待|強気|弱気|楽観|悲観|不安", " ".join(str(((facts.get(fid) or {}).get("fields") or {}).get(k, ""))
+                                                                     for k in ("headline", "what")))):
         errors.append("市場の見方（強気・警戒感・期待など）が「広がる・高まる」と書いているが、見方を示す材料（報道）がない。数字で言えることだけを書く")
     # 「市場最大・最大規模」は、順位の材料がないと言えない（12/12 20:42 NVDAの建玉約4.0億ドルを「市場最大規模」。S&P500 約4.8億ドルのほうが大きかった）
     if re.search(r"(市場|HIP-3|全体|業界)[^。\n]{0,6}(最大|一番大きい|トップ|首位)|最大規模|最大級", plain0):
