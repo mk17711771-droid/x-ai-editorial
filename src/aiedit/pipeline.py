@@ -1374,7 +1374,7 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     # 大きな出来事の翌日に、ふだんの枠をその出来事の「3つの疑問に答える」形にするなど（12/30〜試み）
     ov = ((store.read_json("slot_overrides.json", {}) or {}).get(f"{slot_base(slot):%Y-%m-%d}") or {}).get(slot["id"])
     if ov:
-        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts", "poll", "poll_result")}}
+        slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts", "poll", "poll_result", "month_card")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
     facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
     if us_close_stale():
@@ -1420,6 +1420,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         if pr:
             facts.append({**pr, "id": f"f{len(facts) + 1}"})
         log.info("投票の結果の材料 %d 件", 1 if pr else 0)
+    if slot.get("month_card"):
+        # 『◯月の成績表』をその日の枠で（slot_overrides.json の month_card。1/2〜: 1/1 の夕方に出せなかった12月の回を土曜10時に）
+        built_m = month_card(collect_stocks.month_change_facts(slot_base(slot).date()))
+        if built_m:
+            slot = {**slot, "_tbuilt": built_m, "card_kind": "month"}
+        log.info("月の成績表の材料 %d 件", len(built_m[1]) if built_m else 0)
     store.write_json(f"facts/{key}.json", facts)
     log.info("材料 %d 件を収集", len(facts))
     facts_by_id = {f["id"]: f for f in facts}
@@ -1780,7 +1786,7 @@ def month_card(facts: list[dict]) -> tuple[str, dict] | None:
         lines += ["", "指数は、" + "・".join(f"{label} {{{{{f['id']}.month_change_pct}}}}" for label, f in have_idx) + "。"]
     lines += ["", f"同じ大型株でも、上位の{names[t0['fields']['symbol']]}と下位の{names[b0['fields']['symbol']]}で、"
               f"ひと月の値動きはここまで分かれた。個人的には、{names[b0['fields']['symbol']]}が次の月にどう動くかが気になる。",
-              "毎月の最初の平日の夕方に、終わった月の成績表をこの形で出していく。"]
+              "毎月のはじめに、終わった月の成績表をこの形で出していく。"]
     return "\n".join(lines), {f["id"]: f for f in facts}
 
 

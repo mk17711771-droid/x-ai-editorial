@@ -2376,6 +2376,11 @@ def funding_direction_errors(template: str, facts: dict[str, dict], prev: dict[s
             was = f"直前の記録は年率{float(p):+.1f}%で、動いている" if p is not None else "時間の変化の材料がない"
             errs.append(f"{coin}の資金調達率を「〜のまま・動かない・横ばい」と書いているが、{was}。資金調達率は数時間で大きく動くので、今の水準（年率{float(cur):+.1f}%）だけを書く")
             continue
+        if cur is not None and p is None and (FUNDING_UP.search(near) or FUNDING_DOWN.search(near)):
+            # 1/1 22:59 $MSTR「資金調達率が年率+92.5%まで跳ね上がってるじゃん」: 直前の記録がなく、上がったかどうか分からない
+            errs.append(f"{coin}の資金調達率を「跳ね上がった・沈んだ」と書いているが、直前の記録がなく時間の変化の材料がない。"
+                        f"今の水準（年率{float(cur):+.1f}%）だけを書く")
+            continue
         if cur is None or p is None:
             continue
         margin = max(30.0, 0.25 * abs(float(p)))

@@ -2070,9 +2070,11 @@ def test_funding_direction_must_match_previous_record():
                     "raw": {"funding_annual_pct": 107.99}}}
     up = "${{f1.symbol}}の先物、資金調達率が年率{{f1.funding_annual}}まで跳ね上がっている。"
     assert checks.funding_direction_errors(up, facts, {"SOXL": 620.21})
-    # 前の記録より本当に上がっていれば通す・前の記録がなければ通す・水準だけなら通す
+    # 前の記録より本当に上がっていれば通す・水準だけなら通す
     assert not checks.funding_direction_errors(up, facts, {"SOXL": 5.5})
-    assert not checks.funding_direction_errors(up, facts, {})
+    # 前の記録がなければ、上がったかどうか分からない（1/1 22:59 $MSTR「年率+92.5%まで跳ね上がってるじゃん」）
+    assert any("直前の記録がなく" in e for e in checks.funding_direction_errors(up, facts, {}))
+    assert not checks.funding_direction_errors("${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}。", facts, {})
     assert not checks.funding_direction_errors("${{f1.symbol}}の資金調達率は年率{{f1.funding_annual}}と高い水準。", facts, {"SOXL": 620.21})
     # 値動き（価格）の「急騰」は資金調達率の向きとは別
     assert not checks.funding_direction_errors("${{f1.symbol}}が{{f1.change_pct}}と急騰する中で、資金調達率は年率{{f1.funding_annual}}。", facts, {"SOXL": 620.21})
@@ -6484,3 +6486,17 @@ def test_weekday_2030_fallback_keeps_the_three_numbers_series(monkeypatch):
     monkeypatch.setattr(store, "recent_posts", lambda h: [{"text": "【夕方の数字】半導体ブル3倍の先物（$SOXL）は24時間で-2.55%。"}])
     tmpl, used = pipeline.tonight_card(pipeline.pick_slot("2030"), fb)
     assert "日経225の先物（JP225）は24時間で-0.41%" in checks.render(tmpl, used).split("\n")[0]
+
+
+def test_month_scorecard_can_run_on_a_weekend_slot_by_override(isolated, monkeypatch):
+    # 1/1 18:20 に出せなかった『12月の成績表』を 1/2(土) 10時の枠で（slot_overrides.json の month_card）
+    from datetime import date, datetime, timezone
+    from aiedit import collect_stocks, common
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 2, 1, 17, tzinfo=timezone.utc))
+    syms = ["NVDA", "AVGO", "AMD", "TSLA", "META", "MSFT", "AAPL", "AMZN", "GOOGL", "PLTR", "SPY", "QQQ"]
+    store.write_json("stock_closes.json", {s_: {"2026-11-27": 90.0, "2026-11-30": 100.0, "2026-12-31": 95.0 + i * 3} for i, s_ in enumerate(syms)})
+    built = pipeline.month_card(collect_stocks.month_change_facts(date(2027, 1, 2)))
+    d = pipeline._card_draft(pipeline.pick_slot("1000w"), "20270102-1000w", 1, built, "month", "その日だけの定型")
+    assert d and d["topic_key"] == "card:month" and d["text"].startswith("【12月の成績表】S&P500（$SPY）は12月に")
+    assert "毎月のはじめに" in d["text"] and "平日の夕方" not in d["text"]
+    assert '"month_card")' in open("src/aiedit/pipeline.py", encoding="utf-8").read()  # slot_overrides で使える
