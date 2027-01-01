@@ -1580,7 +1580,10 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
         card = ((_card_draft(slot, key, seq, slot["_tbuilt"], slot.get("card_kind") or "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
                 or month_card_draft(slot, key, seq) or tonight_card_draft(slot, key, seq, facts_by_id)
-                or numbers_card_draft(slot, key, seq, facts_by_id))
+                or weekend_ranking_card_draft(slot, key, seq, facts_by_id)
+                # 週末のランキングの材料がそろわなければ、ランキングの見出しは使わずに数字の並びにする
+                or numbers_card_draft({**slot, "card_title": "【週末の夕方の数字】"} if slot["id"] == "1215w" else slot,
+                                      key, seq, facts_by_id))
         if not card and not slot.get("card"):
             # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
             card = traders_card_draft(slot, key, seq, facts_by_id)
@@ -1834,6 +1837,69 @@ def traders_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dic
         log.info("上位トレーダーの並びに使える材料（2銘柄以上）がないため作りません")
         return None
     return _card_draft(slot, key, seq, built, "traders", "上位トレーダーの並び")
+
+
+RANK_NAMES = (("SP500", "S&P500の先物"), ("XYZ100", "ナスダック100の先物"), ("JP225", "日経225の先物"),
+              ("SOXL", "半導体ブル3倍（SOXL）の先物"), ("NVDA", "エヌビディアの先物"), ("TSLA", "テスラの先物"),
+              ("MU", "マイクロンの先物"), ("AAPL", "アップルの先物"), ("MSFT", "マイクロソフトの先物"), ("META", "メタの先物"),
+              ("AMZN", "アマゾンの先物"), ("GOOGL", "アルファベットの先物"), ("MSTR", "ストラテジーの先物"), ("COIN", "コインベースの先物"))
+RANK_MAX = 8
+
+
+def weekend_ranking_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    """週末の夕方『週末の先物ランキング』を材料の数字だけで（1/2 3時〜試み・判定 1/11）。
+    AIが書いたランキングは 12/26・12/27 に133・165表示（それまでの週末の昼の中央値54）と型は効いたが、5回のうち3回が誤りで削除
+    （範囲を書かずに🥇・業種のくくりの外の銘柄など）。材料の数字だけの並び（12/10〜 7件）は中央値180・プロフィールのクリック率0.18%
+    （ほかは中央値107・0.11%）。並べる範囲は「よく知られた◯銘柄」（RANK_NAMES の順に材料にあるものから最大8つ）を先に決めてから騰落率で並べる。"""
+    picked = []
+    for name, label in RANK_NAMES:
+        f = next((f for f in facts_by_id.values() if f.get("kind") == "hl"
+                  and "HIP-3" in str((f.get("fields") or {}).get("market", ""))
+                  and str((f.get("fields") or {}).get("coin") or "").split(":")[-1].upper() == name
+                  and (f.get("fields") or {}).get("change_pct")
+                  and isinstance((f.get("raw") or {}).get("change_pct"), (int, float))), None)
+        if f:
+            picked.append((name, label, f))
+        if len(picked) >= RANK_MAX:
+            break
+    if len(picked) < 4:
+        return None
+    rows = sorted(picked, key=lambda p: p[2]["raw"]["change_pct"], reverse=True)
+    n0, l0, f0 = rows[0]
+    nb, lb, fb = rows[-1]
+    up = f0["raw"]["change_pct"] > 0
+    recent = {t.lstrip("$").upper() for p in store.recent_posts(18) for t in checks.CASHTAG.findall(str(p.get("text", "")))}
+    tag = "" if n0 in recent else f"（${{{{{f0['id']}.symbol}}}}）"
+    lead = l0.replace(f"（{n0}）", "")
+    # 並べた数も材料の数字として差し込む（材料にない数字は算用数字も漢数字も点検で止まる）
+    cnt = {"id": "f950", "key": "rank:weekend:count", "kind": "hl", "category": "ranking_scope", "status": "context",
+           "fields": {"count": f"{len(rows)}銘柄"}, "raw": {"count": len(rows)}, "refresh": None, "confidence": "confirmed",
+           "source": f0.get("source") or {"name": "Hyperliquid", "url": "https://app.hyperliquid.xyz/"}}
+    lines = [f"【週末の先物ランキング】よく知られた株式先物{{{{f950.count}}}}で、24時間でいちばん{'上げた' if up else '強かった'}のは"
+             f"{lead}{tag}の{{{{{f0['id']}.change_pct}}}}。", "",
+             f"米国市場が閉まっている週末も、Hyperliquidでは株式の先物（HIP-3）が24時間取引されている。"
+             f"24時間の騰落率の順に並べると（日本時間{{{{{f0['id']}.asof_short}}}}）", ""]
+    medals = ["🥇", "🥈", "🥉"]
+    for i, (_, label, f) in enumerate(rows):
+        lines.append(f"{medals[i] + ' ' if i < 3 else '・'}{label}：{{{{{f['id']}.change_pct}}}}")
+    lines.append("")
+    if checks.hours_since_us_close() < 24:
+        # 土曜の24時間には、金曜の夜の米国の取引時間の値動きが入っている（1/1 8:02 の削除の反省）
+        lines.append("土曜の24時間には、金曜の夜の米国の取引時間の値動きも入っている。")
+    lines += [f"個人的には、いちばん{'下げた' if fb['raw']['change_pct'] < 0 else '弱かった'}{lb.replace(f'（{nb}）', '')}が、"
+              "週明けの米国株でどう動くかが気になる。",
+              "毎週末の夕方に、この形で先物の順位を出していく。"]
+    return "\n".join(lines), {**{f["id"]: f for _, _, f in rows}, "f950": cnt}
+
+
+def weekend_ranking_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
+    if slot.get("id") != "1215w":
+        return None
+    built = weekend_ranking_card(slot, facts_by_id)
+    if not built:
+        log.info("『週末の先物ランキング』に使える材料（よく知られた名前の株式先物4つ以上）がないため作りません")
+        return None
+    return _card_draft(slot, key, seq, built, "1215w", "週末の先物ランキング")
 
 
 def tonight_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:

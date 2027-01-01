@@ -6504,3 +6504,30 @@ def test_month_scorecard_can_run_on_a_weekend_slot_by_override(isolated, monkeyp
     assert d and d["topic_key"] == "card:month" and d["text"].startswith("【12月の成績表】S&P500（$SPY）は12月に")
     assert "毎月のはじめに" in d["text"] and "平日の夕方" not in d["text"]
     assert '"month_card")' in open("src/aiedit/pipeline.py", encoding="utf-8").read()  # slot_overrides で使える
+
+
+def test_weekend_ranking_is_a_numbers_only_card(monkeypatch):
+    # 1/2 3時〜試み: 週末の先物ランキングは材料の数字だけで。範囲（よく知られた◯銘柄）を先に決めて、騰落率の順に並べる
+    from datetime import datetime, timezone
+    from aiedit import checks, common, store
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 9, 8, 26, tzinfo=timezone.utc))  # 土曜 17:26
+    monkeypatch.setattr(store, "recent_posts", lambda h: [])
+
+    def hl(i, coin, ch):
+        return {"id": f"f{i}", "kind": "hl", "key": f"hl:xyz:{coin}:hip3_top", "category": "hip3_top",
+                "fields": {"coin": f"xyz:{coin}", "symbol": coin, "market": "株式先物（HIP-3）", "change_pct": f"{ch:+.2f}%", "asof_short": "17:20時点"},
+                "raw": {"change_pct": ch}}
+    fb = {f["id"]: f for f in [hl(1, "SP500", 0.4), hl(2, "NVDA", 1.2), hl(3, "SOXL", -2.1), hl(4, "TSLA", 0.9), hl(5, "KORU", 5.0)]}
+    slot = pipeline.pick_slot("1215w")
+    assert slot.get("card") and slot.get("card_title") == "【週末の先物ランキング】"
+    tmpl, used = pipeline.weekend_ranking_card(slot, fb)
+    assert checks.check_template(tmpl, used) == []
+    text = checks.render(tmpl, used)
+    assert text.startswith("【週末の先物ランキング】よく知られた株式先物4銘柄で、24時間でいちばん上げたのはエヌビディアの先物（$NVDA）の+1.20%。")
+    body = text.split("\n")
+    assert body.index("🥇 エヌビディアの先物：+1.20%") < body.index("🥈 テスラの先物：+0.90%") < body.index("・半導体ブル3倍（SOXL）の先物：-2.10%")
+    assert "KORU" not in text  # よく知られた名前だけを並べる（範囲を1行目に書く）
+    assert "金曜の夜の米国の取引時間" in text  # 土曜の24時間には金曜の夜の取引時間が入る
+    assert checks.weak_lead_errors(text, "card:1215w") == [] and checks.ranking_scope_errors(tmpl, used, fb) == []
+    # 材料が3つ以下なら作らない（ランキングの見出しで数字の並びを出さない）
+    assert pipeline.weekend_ranking_card(slot, {k: fb[k] for k in ("f1", "f2", "f3")}) is None
