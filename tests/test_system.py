@@ -6434,3 +6434,9 @@ def test_year_review_numbers_are_not_breaking_and_news_sentiment_needs_the_headl
     assert any("見方を示す材料" in e for e in checks.check_template(t, facts))
     facts["f1"]["fields"]["headline"] = "米規制当局の発言で、暗号資産市場に警戒感"
     assert not any("見方を示す材料" in e for e in checks.check_template(t, facts))
+
+
+def test_buzz_only_route_needs_six_conditions():
+    # 1/1 18時〜試み: 重要度4・条件5つの道で出た速報4件のうち3件が誤りで削除（1年の振り返りの数字など）
+    from aiedit import news_watch
+    assert news_watch._cfg()["min_buzz"] == 6 and news_watch._cfg()["min_importance"] == 5
