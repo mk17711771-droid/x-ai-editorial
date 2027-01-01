@@ -1,0 +1,61 @@
+{
+  "id": "20270101-news1740-1",
+  "slot_key": "20270101-news1740",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応。最後の1行は「つまり、」で始めて、読み手にとって何が変わるか・変わらないかを一言で書く（材料の status・not_covered・what にあることだけ。例:「つまり、差し止めはまだ続いていて、Hyperliquidの株式先物は対象外。」。材料にないこと・この先の値動き・売買の判断は書かない）",
+  "status": "posted",
+  "created_at": "2027-01-01T08:42:46.053545+00:00",
+  "text": "【速報】Relay Protocolでハッキング発生、約1090万ドルが不正流出か。\n\nオンチェーン分析の報告で、Relay ProtocolのEVM関連から資金が流出した模様。\n元日で米国市場が休場の中、オンチェーン上で警戒感が一気に広がってるな。",
+  "template": "【速報】{{f1.headline}}。\n\nオンチェーン分析の報告で、{{f1.who}}のEVM関連から資金が流出した模様。\n元日で米国市場が休場の中、オンチェーン上で警戒感が一気に広がってるな。\n\nつまり、Relay Protocolでセキュリティ上の警戒感が強まっていて、影響の調査が続いてるってこと。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:relay-protocol-evm-exploit-10-9m",
+  "angle": "Relay Protocolで発生した約1090万ドルの不正流出事件に焦点を当て、流出規模の大きさとDEXユーザーへの影響範囲を「つまり、」で明確に伝える切り口。",
+  "scores": {
+    "novelty": 18,
+    "interest": 16,
+    "evidence": 18,
+    "utility": 17,
+    "insight": 16
+  },
+  "total": 85,
+  "fact_ids": [
+    "f1"
+  ],
+  "facts": [
+    {
+      "key": "news:relay-protocol-evm-exploit-10-9m",
+      "kind": "hl",
+      "asof": "2027-01-01T08:36:58.842447+00:00",
+      "expires_at": "2027-01-02T20:36:58.842455+00:00",
+      "status": "pending",
+      "first_reported_at": "2027-01-01T08:30:13Z",
+      "summary": "オンチェーン分析家のZachXBTの報告によると、Relay ProtocolのEVM関連のエクスプロイトにより、約1090万ドルの暗号資産が不正に流出した可能性がある。セキュリティ上の懸念から市場で警戒感が広がっている。",
+      "fields": {
+        "headline": "Relay Protocolでハッキング発生、約1090万ドルが不正流出か",
+        "what": "Relay ProtocolのEVMエクスプロイトにより約1090万ドルが流出した疑いがある",
+        "status": "被害額は未確認（分析会社・報道の推計）",
+        "who": "Relay Protocol"
+      },
+      "raw": {},
+      "source": {
+        "name": "Crypto Briefing・Bitcoin Sistemi",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Crypto Briefing・Bitcoin Sistemi",
+      "url": ""
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3.5-flash",
+  "has_image": true,
+  "tweet_id": "2138918847428034904",
+  "posted_at": "2027-01-01T08:42:47.311222+00:00"
+}
