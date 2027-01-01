@@ -389,6 +389,31 @@ def news_card(fact: dict, asof: datetime) -> bytes:
     return _to_png(fig)
 
 
+# 1/1 12時〜試み（判定 1/14）: 平日10時『新NISAの人向け』の図を、7日の値動きの線から「名前と24時間の騰落率を特大の文字で」に替える。
+# 図はタイムラインで最初に目に入るのに、線の図では数字が小さく、投稿の1行目（「ナスダック100先物は24時間で-0.88%。」）と同じことが一目で伝わらない
+BIG_NUMBER_SLOTS = {"1000"}
+BIG_NUMBER_COINS = {"SP500", "XYZ100"}
+
+
+def big_number_card(fact: dict, fx: dict | None, asof: datetime) -> bytes:
+    """名前と24時間の騰落率を特大で、ドル円を下に（材料の数字だけ）。"""
+    f = fact.get("fields") or {}
+    name = display_name(f.get("coin") or f.get("symbol") or "")
+    chg = str(f.get("change_pct", ""))
+    color = DOWN if chg.startswith("-") else UP
+    d = asof.astimezone(JST)
+    fig = plt.figure(figsize=(16, 9), facecolor=BG)
+    fig.text(0.05, 0.84, f"{name}の先物", color=TEXT, fontsize=54, fontweight="bold")
+    fig.text(0.05, 0.765, f"24時間の値動き（Hyperliquid・日本時間 {d:%H:%M}）", color=MUTED, fontsize=22)
+    fig.text(0.05, 0.40, chg, color=color, fontsize=190, fontweight="bold")
+    x = (fx or {}).get("fields") or {}
+    if x.get("rate"):
+        side = f"・{x['yen_side']}" if x.get("yen_side") else ""
+        fig.text(0.05, 0.19, f"ドル円  {x['rate']}（24時間で{x.get('change_pct', '')}{side}）", color=TEXT, fontsize=38, fontweight="bold")
+    _footer(fig, "Hyperliquid", asof)
+    return _to_png(fig)
+
+
 def year_change_chart(facts: list[dict], period: bool = False) -> bytes:
     """年末の『1年の成績表』の図: 並べた銘柄の1年の値動き（1/1の始値から）を横棒で（12/31〜試み）。
     period=True は『休み明けの数字』（休みに入った時刻から今まで。1/4〜試み）。"""
@@ -482,6 +507,15 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
         return None
     if main["kind"] == "hl":
         end = datetime.now(timezone.utc)
+        sid = str(draft.get("slot_key", "")).split("-", 1)[-1]
+        coin = str((main.get("fields") or {}).get("coin") or "").split(":")[-1].upper()
+        if sid in BIG_NUMBER_SLOTS and coin in BIG_NUMBER_COINS and (main.get("fields") or {}).get("change_pct"):
+            fx = next((f for f in draft["facts"] if f.get("category") == "fx"), None)
+            try:
+                asof = datetime.fromisoformat(str(main.get("asof")))  # 数字を取った時刻（図を作った時刻ではない）
+            except ValueError:
+                asof = end
+            return big_number_card(main, fx, asof)
         candles = collect_hyperliquid.candles(main["refresh"]["coin"], end - timedelta(days=7), end)
         if len(candles) < 24:
             return None

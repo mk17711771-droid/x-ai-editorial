@@ -6381,3 +6381,18 @@ def test_poll_post_is_not_counted_as_long_post_without_chart(monkeypatch):
         {"format": "long", "has_image": True, "posted_at_jst": "2027-01-01 09:21"}])
     r = departments.watch_image(datetime(2027, 1, 1, 3, 8, tzinfo=timezone.utc))
     assert not any("図のない長文" in x[1] for x in r["findings"])
+
+
+def test_weekday_ten_oclock_gets_big_number_card_not_line_chart(monkeypatch):
+    # 1/1 12時〜試み: 平日10時『新NISAの人向け』の図は、名前と24時間の騰落率を特大で（7日の線の図を取りに行かない）
+    from aiedit import charts, collect_hyperliquid
+    monkeypatch.setattr(collect_hyperliquid, "candles", lambda *a, **k: (_ for _ in ()).throw(AssertionError("線の図は作らない")))
+    got = {}
+    monkeypatch.setattr(charts, "big_number_card", lambda main, fx, asof: got.update(main=main, fx=fx, asof=asof) or b"png")
+    main = {"id": "f1", "kind": "hl", "asof": "2027-01-05T01:17:00+00:00", "fields": {"coin": "xyz:SP500", "change_pct": "-0.88%"}, "refresh": {"coin": "xyz:SP500"}}
+    fx = {"id": "f2", "kind": "hl", "category": "fx", "fields": {"rate": "1ドル＝162.26円", "change_pct": "-0.23%", "yen_side": "円高"}}
+    assert charts.build_for_draft({"slot_key": "20270105-1000", "facts": [main, fx], "template": "x"}) == b"png"
+    assert got["fx"] is fx and got["asof"].hour == 1
+    # ほかの枠はいつもの線の図
+    monkeypatch.setattr(collect_hyperliquid, "candles", lambda *a, **k: [])
+    assert charts.build_for_draft({"slot_key": "20270105-2300", "facts": [main, fx], "template": "x"}) is None
