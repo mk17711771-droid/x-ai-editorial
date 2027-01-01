@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-01T01:26:15.462686+00:00",
-  "at_jst": "01/01 10:26",
+  "at": "2027-01-01T01:48:29.685283+00:00",
+  "at_jst": "01/01 10:48",
   "departments": [
     {
       "id": "scout",
@@ -27,7 +27,7 @@
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 2件（主役: QQQ）・一番通じる主役 1件・チェックで破棄した案 55件",
+      "report": "今日の投稿 3件（主役: QQQ・XYZ100）・一番通じる主役 2件・チェックで破棄した案 55件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -55,11 +55,20 @@
       "id": "image",
       "name": "画像制作部",
       "watcher": "画像の見張り",
-      "status": "green",
-      "report": "図つきの投稿 2/2件",
-      "findings": [],
+      "status": "yellow",
+      "report": "図つきの投稿 2/3件",
+      "findings": [
+        {
+          "level": "yellow",
+          "text": "図のない長文 1件（長文には日本語ラベルの図を付ける）",
+          "fix": "claude",
+          "auto": "Claudeの定期点検（12時台）で原因を直して仕組みにする"
+        }
+      ],
       "red_since": null,
-      "auto": []
+      "auto": [
+        "Claudeの定期点検（12時台）で原因を直して仕組みにする"
+      ]
     },
     {
       "id": "buzz",
@@ -213,7 +222,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "red",
-      "report": "見張り 15人が点検・🔴2部署・🟡2部署・自動の対処 7件",
+      "report": "見張り 15人が点検・🔴2部署・🟡3部署・自動の対処 8件",
       "findings": [
         {
           "level": "red",
