@@ -5716,7 +5716,9 @@ def test_month_scorecard_uses_recorded_month_end_closes(isolated):
     tmpl, usable = pipeline.month_card(facts)
     assert checks.check_template(tmpl, usable) == []
     text = checks.render(tmpl, usable)
-    assert text.startswith("【12月の成績表】米国の大型株で、12月にいちばん上げたのはパランティア（$PLTR）の+27.00%。")
+    # 1/1 18:20: 1行目が上位の銘柄（パランティア）で「1行目の主役」の点検に落ちた → 一番通じる指数から書く
+    assert text.startswith("【12月の成績表】S&P500（$SPY）は12月に+30.00%。大型株でいちばん上げたのはパランティア（PLTR）の+27.00%。")
+    assert checks.weak_lead_errors(text, "card:month") == []
     assert text.count("$") == 1 and "・エヌビディア（NVDA）：+0.00%" in text and "ナスダック100（QQQ）" in text and "+33.00%" in text
     assert "・AMD：+6.00%" in text.split("▼下位")[1]  # 社名の対応がない銘柄もティッカーのまま入る
     # 月末の終値が記録されていなければ作らない（12/31 の記録がない）

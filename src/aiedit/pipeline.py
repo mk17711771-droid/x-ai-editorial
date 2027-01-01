@@ -1760,11 +1760,17 @@ def month_card(facts: list[dict]) -> tuple[str, dict] | None:
     lab = lambda f: (f"{names[f['fields']['symbol']]}（{f['fields']['symbol']}）"  # noqa: E731
                      if names[f["fields"]["symbol"]] != f["fields"]["symbol"] else f["fields"]["symbol"])
     up = t0["raw"]["month_change_pct"] > 0
-    lines = [f"【{{{{{t0['id']}.month}}}}の成績表】米国の大型株で、{{{{{t0['id']}.month}}}}に"
-             f"{'いちばん上げた' if up else 'いちばん強かった'}のは"
-             f"{names[t0['fields']['symbol']] + '（' if names[t0['fields']['symbol']] != t0['fields']['symbol'] else ''}"
-             f"${{{{{t0['id']}.symbol}}}}{'）' if names[t0['fields']['symbol']] != t0['fields']['symbol'] else ''}の{{{{{t0['id']}.month_change_pct}}}}。",
-             "", f"{{{{{t0['id']}.month}}}}の値動き（{{{{{t0['id']}.period}}}}）", "", "▼上位"]
+    # 1行目は一番通じる指数（S&P500・ナスダック100）の月の騰落率から（1/1 18:20『12月の成績表』: 1行目の主役が上位の銘柄
+    # （誰でも知っている名前ではない）で「1行目の主役」の点検で破棄され、いつもの夕方の数字になった）
+    lead = next(((label, by_sym[s_]) for s_, label in MONTH_INDEX[:2] if s_ in by_sym), None)
+    best = (f"{'いちばん上げた' if up else 'いちばん強かった'}のは{lab(t0)}の{{{{{t0['id']}.month_change_pct}}}}。")
+    if lead:
+        name, tick = lead[0].split("（")[0], lead[1]["fields"]["symbol"]
+        first = (f"【{{{{{t0['id']}.month}}}}の成績表】{name}（${{{{{lead[1]['id']}.symbol}}}}）は{{{{{t0['id']}.month}}}}に"
+                 f"{{{{{lead[1]['id']}.month_change_pct}}}}。大型株で{best}")
+    else:
+        first = f"【{{{{{t0['id']}.month}}}}の成績表】米国の大型株で、{{{{{t0['id']}.month}}}}に{best}"
+    lines = [first, "", f"{{{{{t0['id']}.month}}}}の値動き（{{{{{t0['id']}.period}}}}）", "", "▼上位"]
     lines += [f"・{lab(f)}：{{{{{f['id']}.month_change_pct}}}}" for f in top]
     lines += ["", "▼下位（騰落率の低い順）"]
     lines += [f"・{lab(f)}：{{{{{f['id']}.month_change_pct}}}}" for f in bottom]
