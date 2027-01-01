@@ -1,0 +1,178 @@
+{
+  "id": "20270101-1000-1",
+  "slot_key": "20270101-1000",
+  "slot_theme": "10:17 元日の朝は『新NISAの枠がまた使える日』の投票（1/1だけ・試み・判定 1/8）。2か月で返信・いいね・保存がほぼ0で、読み手が参加できる投稿が1本もなかった。日本の読み手がいちばん自分ごとにする新NISAで、何を持っているかを聞く（結果は1/2の夕方に数字で出す）",
+  "status": "posted",
+  "created_at": "2027-01-01T01:36:49.221964+00:00",
+  "text": "【投票】新NISAで、S&P500・オルカン・ナスダック100のうち、いちばん多く持っているのは？\n\n今日から、新NISAの今年の枠がまた使える。去年、何に積み立ててきたかを聞いてみたい。\n\n元日の今日、米国市場は休場。昨夜の、去年最後の取引をはさんだ24時間で、HyperliquidのS&P500の先物は-1.05%、ナスダック100は-1.06%。ドル円は1ドル＝162.97円（10:36時点）。\n円で持っている投資信託の値動きは、指数とドル円の両方で決まる。\n\n個人的には、米国市場が休みの今日、先物とドル円がどちらに動くかが気になる。\n結果は、あすの夕方にこのアカウントで数字にして出す。投票だけでも大歓迎。",
+  "template": "【投票】新NISAで、S&P500・オルカン・ナスダック100のうち、いちばん多く持っているのは？\n\n今日から、新NISAの今年の枠がまた使える。去年、何に積み立ててきたかを聞いてみたい。\n\n元日の今日、米国市場は休場。昨夜の、去年最後の取引をはさんだ24時間で、HyperliquidのS&P500の先物は{{f20.change_pct}}、ナスダック100は{{f5.change_pct}}。ドル円は{{f24.rate}}（{{f20.asof_short}}）。\n円で持っている投資信託の値動きは、指数とドル円の両方で決まる。\n\n個人的には、米国市場が休みの今日、先物とドル円がどちらに動くかが気になる。\n結果は、あすの夕方にこのアカウントで数字にして出す。投票だけでも大歓迎。",
+  "style": "その日だけの定型",
+  "format": "long",
+  "topic_key": "card:poll",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f20",
+    "f5",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-1.05%, 価格7243.7, 建玉528473130USD, 24時間出来高296158429USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,244",
+        "change_pct": "-1.05%",
+        "oi": "約5.3億ドル",
+        "volume": "約3.0億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間1/1(金) 10:36時点",
+        "asof_short": "10:36時点",
+        "oi_change_pct": "-4.4%"
+      },
+      "raw": {
+        "mark": 7243.7,
+        "change_pct": -1.048,
+        "oi_usd": 528473130,
+        "vol_usd": 296158429,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -4.43
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2027-01-01T01:36:46.292858+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.06%, 価格27220.0, 建玉514039874USD, 24時間出来高491110777USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,220",
+        "change_pct": "-1.06%",
+        "oi": "約5.1億ドル",
+        "volume": "約4.9億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間1/1(金) 10:36時点",
+        "asof_short": "10:36時点",
+        "oi_change_pct": "-18.3%"
+      },
+      "raw": {
+        "mark": 27220.0,
+        "change_pct": -1.058,
+        "oi_usd": 514039874,
+        "vol_usd": 491110777,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -18.28
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2027-01-01T01:36:46.292458+00:00",
+      "confidence": "confirmed",
+      "id": "f5"
+    },
+    {
+      "key": "hl:xyz:JPY:fx",
+      "kind": "hl",
+      "category": "fx",
+      "summary": "ドル円（為替の先物）: 1ドル＝162.97円, 24時間で+0.45%（円安）",
+      "fields": {
+        "coin": "JPY",
+        "symbol": "JPY",
+        "venue": "Hyperliquid",
+        "market": "為替の先物（HIP-3）",
+        "price": "1ドル＝162.97円",
+        "change_pct": "+0.45%",
+        "oi": "約2,850万ドル",
+        "volume": "約335万ドル",
+        "funding_annual": "+0.0%",
+        "asof": "日本時間1/1(金) 10:36時点",
+        "asof_short": "10:36時点",
+        "name": "ドル円",
+        "rate": "1ドル＝162.97円",
+        "yen_side": "円安",
+        "oi_change_pct": "-3.0%"
+      },
+      "raw": {
+        "mark": 162.97,
+        "change_pct": 0.45,
+        "oi_usd": 28497368,
+        "vol_usd": 3354964,
+        "funding_annual_pct": 0.0,
+        "oi_change_pct": -2.98
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JPY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+      },
+      "asof": "2027-01-01T01:36:46.293095+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "none",
+  "poll": {
+    "options": [
+      "S&P500",
+      "オルカン（全世界株）",
+      "ナスダック100",
+      "個別株・そのほか"
+    ],
+    "minutes": 1440
+  },
+  "tweet_id": "2138811655236485520",
+  "posted_at": "2027-01-01T01:36:50.610049+00:00"
+}
