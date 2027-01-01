@@ -1663,6 +1663,22 @@ def _card_side(fact: dict) -> str:
     return "ほぼ釣り合い"
 
 
+NEXT_MORNING_LINE = "今夜の米国株の終値は、あすの朝の【けさの数字】で出す。"
+
+
+def next_morning_numbers(now: datetime | None = None) -> bool:
+    """今夜の米国市場が開いていて、あすの朝に平日の『けさの数字』（0730）がある（夕方の数字の最後の1行が本当になる）。"""
+    now = now or now_jst()
+    tonight = checks.us_session_dates(now)[1]
+    tomorrow = (now + timedelta(days=1)).date()
+    slot = next((x for x in settings()["slots"] if x["id"] == "0730"), None)
+    return bool(slot) and not checks._us_closed(tonight) and tomorrow.weekday() < 5 and f"{tomorrow:%m-%d}" not in JP_NO_MORNING
+
+
+# あすの朝の『けさの数字』を出さない日（1/1 は元日の形の別の朝）
+JP_NO_MORNING = {"01-01"}
+
+
 def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     picked = []
     for name, label in CARD_NAMES:
@@ -1704,6 +1720,10 @@ def numbers_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     lines += ["", "資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。"
               "マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。",
               f"個人的には、{watch}の資金調達率がこの先どちらに傾くかが気になる。"]
+    if slot.get("id") == "1830" and next_morning_numbers():
+        # 1/1 9時〜試み（判定 1/14）: 2か月でプロフィールのクリックは100表示あたり約0.1。数字の並びは読まれても「続きを見に来る理由」がない。
+        # 夕方の数字の最後に、今夜の米国株の終値をあすの朝に出すと書く（次も見に来る・フォローする理由）
+        lines.append(NEXT_MORNING_LINE)
     used = {f["id"]: f for _, _, f in picked}
     if fx:
         used[fx["id"]] = fx

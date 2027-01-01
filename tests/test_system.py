@@ -6357,3 +6357,14 @@ def test_holiday_contrast_with_24h_numbers_and_this_years_label(monkeypatch):
     monkeypatch.setattr(common, "now_jst", lambda: datetime(2027, 1, 1, 8, 0, tzinfo=common.JST))
     assert checks.check_template("2026年の最後の終値と2027年の最初の朝。", {}) == []
     assert checks.check_template("2030年までに。", {})
+
+
+def test_evening_numbers_card_promises_next_morning_only_when_true(monkeypatch):
+    # 1/1 9時〜試み: 夕方の数字の最後に「今夜の米国株の終値は、あすの朝の【けさの数字】で出す。」（本当に出る日だけ）
+    from datetime import datetime
+    from aiedit.common import JST
+    assert pipeline.next_morning_numbers(datetime(2027, 1, 5, 18, 20, tzinfo=JST))       # 火曜の夕方 → 水曜の朝
+    assert not pipeline.next_morning_numbers(datetime(2027, 1, 8, 18, 20, tzinfo=JST))   # 金曜の夕方 → 土曜の朝（週末の形）
+    assert not pipeline.next_morning_numbers(datetime(2026, 12, 31, 18, 20, tzinfo=JST))  # 今夜は元日で休場
+    assert not pipeline.next_morning_numbers(datetime(2027, 1, 1, 18, 20, tzinfo=JST))   # 今夜（米国1/1）は休場
+    assert pipeline.NEXT_MORNING_LINE and not checks.DIGIT.search(pipeline.NEXT_MORNING_LINE)
