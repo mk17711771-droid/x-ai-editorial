@@ -6350,6 +6350,8 @@ def test_holiday_contrast_with_24h_numbers_and_this_years_label(monkeypatch):
     assert any("前の晩の米国の取引時間" in e for e in checks.check_text(bad, "hl:xyz:SOXL:hip3_top", "short"))
     ok = "元日の今日、米国市場は休場。昨夜の、去年最後の取引をはさんだ24時間で、S&P500の先物は-1.26%。\n\n建玉は+2.0%。"
     assert not any("前の晩の米国の取引時間" in e for e in checks.check_text(ok, "hl:xyz:SP500:hip3_top", "short"))
+    fine = "元日の今日、米国市場は休みでも、Hyperliquidの先物は24時間取引できる。S&P500の先物の資金調達率は年率+5.5%。\n\n建玉は+2.0%。"
+    assert not any("前の晩の米国の取引時間" in e for e in checks.check_text(fine, "hl:xyz:SP500:hip3_top", "short"))
     # 日曜の夜（金曜の取引の終わりから24時間以上）は対比してよい
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 3, 11, 47, tzinfo=timezone.utc))
     assert checks.hours_since_us_close() > 24

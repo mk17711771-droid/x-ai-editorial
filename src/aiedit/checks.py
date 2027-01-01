@@ -2064,7 +2064,7 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         ny = _now().astimezone(ZoneInfo("America/New_York"))
         if ny.weekday() < 5 and (ny.hour, ny.minute) >= (9, 30) and ny.hour < 16:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
-    if HOLIDAY_CONTRAST.search(text) and "24時間" in text and hours_since_us_close() < 24:
+    if any("24時間で" in text[m.end():m.end() + 60] for m in HOLIDAY_CONTRAST.finditer(text)) and hours_since_us_close() < 24:
         errors.append("24時間の数字には、前の晩の米国の取引時間の値動きが入っている。「休場なのに（週末なのに）先物が24時間で動いた」と対比しない"
                       "（「昨夜の取引をはさんだ24時間で」のように書く）")
     # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
