@@ -6458,3 +6458,24 @@ def test_holiday_series_header_is_not_a_contrast_and_same_day_cards_are_compared
     assert checks.max_similarity(card.replace("夕方", "今夜"), "card:2030")[0] > 0.8  # 同じ日の回とは比べる
     posts[0]["posted_at"] = "2026-12-31T09:18:00+00:00"
     assert checks.max_similarity(card, "card:1830")[0] == 0.0  # 前の日の回とは比べない
+
+
+def test_weekday_2030_fallback_keeps_the_three_numbers_series(monkeypatch):
+    # 1/1 20:30: 『今夜の米国株で見る3つの数字』が全案破棄 → 夕方の数字とほぼ同じ並びが出て削除。予備も連載の形で
+    from datetime import datetime, timezone
+    from aiedit import checks, common
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 1, 11, 38, tzinfo=timezone.utc))
+    fb = {
+        "f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SP500", "symbol": "SP500", "change_pct": "-0.65%", "funding_annual": "+5.5%"}},
+        "f2": {"id": "f2", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SOXL", "symbol": "SOXL", "change_pct": "-2.55%", "funding_annual": "-18.3%"}},
+        "f3": {"id": "f3", "kind": "fx", "category": "fx", "fields": {"rate": "1ドル＝163.16円", "change_pct": "+0.45%", "yen_side": "円安"}},
+    }
+    built = pipeline.tonight_card(pipeline.pick_slot("2030"), fb)
+    assert built, "指数・動いた銘柄・ドル円がそろえば作る"
+    tmpl, used = built
+    assert checks.check_template(tmpl, used) == []
+    text = checks.render(tmpl, used)
+    assert text.startswith("【今夜の米国株は休場。それでも見る3つの数字】") and "（$SOXL）は24時間で-2.55%" in text.split("\n")[0]
+    assert "① S&P500" in text and "② " in text and "③ ドル円" in text and text.count("$") == 1
+    assert checks.weak_lead_errors(text, "card:2030") == []
+    assert pipeline.tonight_card_draft(pipeline.pick_slot("1830"), "k", 1, fb) is None  # 平日20時台だけ

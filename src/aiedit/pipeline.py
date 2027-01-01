@@ -1573,7 +1573,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 12/29〜試み（判定 1/11）: AIの原稿が全案破棄されたら、材料の数字だけで「数字の並び」を出して枠を落とさない
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
         card = ((_card_draft(slot, key, seq, slot["_tbuilt"], slot.get("card_kind") or "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
-                or month_card_draft(slot, key, seq) or numbers_card_draft(slot, key, seq, facts_by_id))
+                or month_card_draft(slot, key, seq) or tonight_card_draft(slot, key, seq, facts_by_id)
+                or numbers_card_draft(slot, key, seq, facts_by_id))
         if not card and not slot.get("card"):
             # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
             card = traders_card_draft(slot, key, seq, facts_by_id)
@@ -1827,6 +1828,53 @@ def traders_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dic
         log.info("上位トレーダーの並びに使える材料（2銘柄以上）がないため作りません")
         return None
     return _card_draft(slot, key, seq, built, "traders", "上位トレーダーの並び")
+
+
+def tonight_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    """平日20時台『今夜の米国株で見る3つの数字』を材料の数字だけで（AIの原稿が全案破棄されたときの予備。1/1 21時〜試み・判定 1/13）。
+    1/1 20:30 全案破棄 → 18:24『夕方の数字』とほぼ同じ並びが出て削除。12/29 も全案破棄で枠を落とした。連載の形をAIに頼らずに守る。"""
+    picked = []
+    for name, label in CARD_NAMES:
+        f = next((f for f in facts_by_id.values() if f.get("kind") == "hl"
+                  and str((f.get("fields") or {}).get("coin") or (f.get("fields") or {}).get("symbol") or "").split(":")[-1] == name
+                  and (f.get("fields") or {}).get("change_pct") and (f.get("fields") or {}).get("funding_annual")), None)
+        if f and _card_side(f):
+            picked.append((name, label, f))
+    idx = next((p for p in picked if p[0] == "SP500"), None) or next((p for p in picked if p[0] == "XYZ100"), None)
+    fx = next((f for f in facts_by_id.values() if f.get("category") == "fx" and (f.get("fields") or {}).get("rate")), None)
+    movers = [p for p in picked if p[0] not in ("SP500", "XYZ100")]
+    if not idx or not movers or not fx:
+        return None
+
+    def moved(p: tuple) -> float:
+        try:
+            return abs(float(str(p[2]["fields"]["change_pct"]).replace("%", "").replace("+", "")))
+        except (KeyError, ValueError):
+            return 0.0
+    m = max(movers, key=moved)
+    mi, ii, xi = m[2]["id"], idx[2]["id"], fx["id"]
+    closed = checks._us_closed(checks.us_session_dates()[1])
+    head = "【今夜の米国株は休場。それでも見る3つの数字】" if closed else "【今夜の米国株で見る3つの数字】"
+    mlabel = m[1].replace(f"（{m[0]}）", "")
+    lines = [f"{head}{mlabel}（${{{{{mi}.symbol}}}}）は24時間で{{{{{mi}.change_pct}}}}。", "",
+             f"① {idx[1]}：24時間で{{{{{ii}.change_pct}}}}／資金調達率 年率{{{{{ii}.funding_annual}}}}（{_card_side(idx[2])}）",
+             f"② {m[1]}：資金調達率 年率{{{{{mi}.funding_annual}}}}（{_card_side(m[2])}）",
+             f"③ ドル円：{{{{{xi}.rate}}}}（24時間で{{{{{xi}.change_pct}}}}・{{{{{xi}.yen_side}}}}）",
+             "", "円で持っている米国株や投資信託は、指数とドル円の両方で動く。"
+             "資金調達率は先物の買い手と売り手のあいだの手数料で、プラスならロング（上がると見る人）が、マイナスならショート（下がると見る人）が払う。",
+             f"個人的には、{mlabel}の資金調達率がこの先どちらに傾くかが気になる。",
+             "平日の夜はこの形で、米国株の前に見ておきたい3つの数字を出していく。"]
+    return "\n".join(lines), {mi: m[2], ii: idx[2], xi: fx}
+
+
+def tonight_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
+    if slot.get("id") != "2030":
+        return None
+    built = tonight_card(slot, facts_by_id)
+    if not built:
+        log.info("『今夜の米国株で見る3つの数字』の材料（指数・動いた銘柄・ドル円）がそろわないため作りません")
+        return None
+    return _card_draft(slot, key, seq, built, "2030", "今夜の3つの数字")
 
 
 def numbers_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
