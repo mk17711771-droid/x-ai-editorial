@@ -6463,7 +6463,7 @@ def test_holiday_series_header_is_not_a_contrast_and_same_day_cards_are_compared
 def test_weekday_2030_fallback_keeps_the_three_numbers_series(monkeypatch):
     # 1/1 20:30: 『今夜の米国株で見る3つの数字』が全案破棄 → 夕方の数字とほぼ同じ並びが出て削除。予備も連載の形で
     from datetime import datetime, timezone
-    from aiedit import checks, common
+    from aiedit import checks, common, store
     monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 1, 11, 38, tzinfo=timezone.utc))
     fb = {
         "f1": {"id": "f1", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:SP500", "symbol": "SP500", "change_pct": "-0.65%", "funding_annual": "+5.5%"}},
@@ -6479,3 +6479,8 @@ def test_weekday_2030_fallback_keeps_the_three_numbers_series(monkeypatch):
     assert "① S&P500" in text and "② " in text and "③ ドル円" in text and text.count("$") == 1
     assert checks.weak_lead_errors(text, "card:2030") == []
     assert pipeline.tonight_card_draft(pipeline.pick_slot("1830"), "k", 1, fb) is None  # 平日20時台だけ
+    # いちばん動いた銘柄が直近の主役なら、次に動いた銘柄を主役に（18:24『夕方の数字』の主役 $SOXL）
+    fb["f4"] = {"id": "f4", "kind": "hl", "category": "hip3_top", "fields": {"coin": "xyz:JP225", "symbol": "JP225", "change_pct": "-0.41%", "funding_annual": "+32.7%"}}
+    monkeypatch.setattr(store, "recent_posts", lambda h: [{"text": "【夕方の数字】半導体ブル3倍の先物（$SOXL）は24時間で-2.55%。"}])
+    tmpl, used = pipeline.tonight_card(pipeline.pick_slot("2030"), fb)
+    assert "日経225の先物（JP225）は24時間で-0.41%" in checks.render(tmpl, used).split("\n")[0]

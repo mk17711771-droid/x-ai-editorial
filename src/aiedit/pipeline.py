@@ -1851,6 +1851,11 @@ def tonight_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
             return abs(float(str(p[2]["fields"]["change_pct"]).replace("%", "").replace("+", "")))
         except (KeyError, ValueError):
             return 0.0
+    # 主役は直近18時間に投稿していない銘柄から（1/1 21時: いちばん動いたBTCは18:24『夕方の数字』の主役で、点検に落ちる）
+    recent = {t.lstrip("$").upper() for p in store.recent_posts(18) for t in checks.CASHTAG.findall(str(p.get("text", "")))}
+    movers = [p for p in movers if p[0].upper() not in recent]
+    if not movers:
+        return None
     m = max(movers, key=moved)
     mi, ii, xi = m[2]["id"], idx[2]["id"], fx["id"]
     closed = checks._us_closed(checks.us_session_dates()[1])
