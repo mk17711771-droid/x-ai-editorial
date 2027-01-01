@@ -1817,9 +1817,18 @@ def lead_line(text: str) -> str:
     return head if head or len(lines) < 2 else lines[1]
 
 
+# 見出しだけの1行目を使わない連載（名前と数字まで1行目に書く）。日曜の『週明けに見る3つの数字』（見出しだけで208）は判定 1/10 まで今のまま
+HEADER_ONLY = re.compile(r"^\s*【(今夜の米国株で見る3つの数字|今夜の米国株は休場。それでも見る3つの数字|けさの数字)】\s*$")
+
+
 def weak_lead_errors(text: str, topic_key: str) -> list[str]:
     if str(topic_key).startswith(("news:", "note:", "traders:")) or "weekly" in str(topic_key):
         return []
+    first = next((ln for ln in text.split("\n") if ln.strip()), "")
+    # 1/1 14時〜（判定 1/13）: 見出しだけの1行目（【今夜の米国株で見る3つの数字】）は、タイムラインで名前も数字も見えない
+    # （12/30 20:35 40表示・平日20時台の中央値139。【けさの数字】も見出しだけの日 114・71、名前と数字まで1行目に書いた日 266）
+    if HEADER_ONLY.match(first):
+        return ["1行目が見出しだけ（【〜】）。見出しのすぐ後ろ、同じ1行目に、一番通じる名前と数字を1つ書く（例: 【夕方の数字】S&P500の先物は24時間で◯%。）"]
     if STRONG_LEAD.search(lead_line(text)):
         return []
     return ["1行目の主役が、誰でも知っている名前ではない（SOXL・ビットコイン・S&P500・ナスダック100・イーサリアム・エヌビディア・半導体など）。"

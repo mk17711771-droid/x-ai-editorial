@@ -4746,7 +4746,9 @@ def test_weak_lead_is_rejected():
     assert checks.weak_lead_errors("$ONDOはなぜ24時間で-15.88%も急落しているのか？\n…", "hl:ONDO:oi_change")
     assert not checks.weak_lead_errors("$SOXLの先物は24時間で-13.43%。\n…", "hl:xyz:SOXL:big_move")
     # 見出しだけの1行目は次の行で見る（朝の「けさの数字」）・速報とnoteの案内は対象外
-    assert not checks.weak_lead_errors("【けさの数字】\nナスダック100（$QQQ）の終値は+1.21%。", "stock:QQQ:big_move")
+    assert not checks.weak_lead_errors("【けさの数字】ナスダック100（$QQQ）の終値は+1.21%。", "stock:QQQ:big_move")
+    # 1/1 14時〜: 見出しだけの1行目は通さない（名前と数字まで1行目に）
+    assert checks.weak_lead_errors("【けさの数字】\nナスダック100（$QQQ）の終値は+1.21%。", "stock:QQQ:big_move")
     assert not checks.weak_lead_errors("【1分でわかる】ビットコインの資金調達率は年率+10.9%。", "hl:BTC:funding")
     assert not checks.weak_lead_errors("「Hyperliquidに新しい市場」と報じられてるな。", "news:x")
 
@@ -5886,11 +5888,16 @@ def test_weekday_evening_long_slot_is_three_numbers_series():
     assert "【今夜の米国株で見る3つの数字】" in slot["theme"] and "あなたはどっち" not in slot["theme"]
     short = pipeline.short_fallback_slot(slot)
     assert "【" not in short["theme"]
-    # 見出しだけの1行目は、次の行（①の行）の主役で見る（12/30 3時の試し書きで、見出しが14字のため全案が「1行目の主役」で破棄された）
+    # 1/1 14時〜（判定 1/13）: 見出しだけの1行目は通さない（12/30 20:35 40表示）。見出しの後ろ、同じ1行目に名前と数字
     t = "【今夜の米国株で見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。\n② SOXLの先物は+8.8%。"
-    assert checks.weak_lead_errors(t, "hl:xyz:SP500:hip3_top") == []
-    t2 = "【今夜の米国株は休場。それでも見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。"
+    assert checks.weak_lead_errors(t, "hl:xyz:SP500:hip3_top")
+    ok = "【今夜の米国株で見る3つの数字】いちばん動いたのはSOXLの先物の+8.8%。\n\n① S&P500の先物は24時間で+0.2%。"
+    assert checks.weak_lead_errors(ok, "hl:xyz:SOXL:hip3_top") == []
+    t2 = "【今夜の米国株は休場。それでも見る3つの数字】S&P500の先物は24時間で+0.2%。\n\n① …"
     assert checks.weak_lead_errors(t2, "hl:xyz:SP500:hip3_top") == []
+    assert "の見出しだけ。" not in slot["theme"] and "同じ1行目" in slot["theme"]
+    # 日曜の『週明けに見る3つの数字』は判定 1/10 まで見出しだけでよい
+    assert checks.weak_lead_errors("【週明けに見る3つの数字】\n\n① S&P500の先物は24時間で+0.2%。", "hl:xyz:SP500:hip3_top") == []
 
 
 def test_several_new_markets_at_once_are_not_single_listing():
