@@ -6460,6 +6460,10 @@ def test_holiday_series_header_is_not_a_contrast_and_same_day_cards_are_compared
     assert checks.max_similarity(card.replace("夕方", "今夜"), "card:2030")[0] > 0.8  # 同じ日の回とは比べる
     posts[0]["posted_at"] = "2026-12-31T09:18:00+00:00"
     assert checks.max_similarity(card, "card:1830")[0] == 0.0  # 前の日の回とは比べない
+    # 翌朝の『週末の朝の数字』は、前の夜（出し直しで遅れた19:20）の夕方の数字と比べない
+    posts[0]["posted_at"] = "2027-01-01T10:20:00+00:00"
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 1, 22, 0, tzinfo=timezone.utc))
+    assert checks.max_similarity(card, "card:0730w")[0] == 0.0
 
 
 def test_weekday_2030_fallback_keeps_the_three_numbers_series(monkeypatch):

@@ -2238,17 +2238,20 @@ def max_similarity(text: str, series: str = "") -> tuple[float, str]:
     """series（毎日同じ形で出す定番の card:<枠>）は、同じ定番の過去の回とは比べない。
     12/30 18時『夕方の数字』: 形が同じなので前日の回と類似度0.96になり、2日目から毎回破棄されていた。"""
     best, best_text = 0.0, ""
-    from datetime import datetime
+    from datetime import datetime, timedelta
     from .common import now_utc as _now
     for p in store.posts()[-60:]:
         if series and CARD_SERIES.fullmatch(str(p.get("topic_key", ""))):
             # 数字の並びどうしは形が同じ（1/2〜 土曜の朝にも出すので、前の日の平日の夕方の回とも比べない）。
-            # ただし12時間以内の回とは比べる（1/1 20:38 の夜の枠の数字の並びが、18:24『夕方の数字』とほぼ同じ並びで出た）
+            # ただし同じ日（日本時間）か6時間以内の回とは比べる（1/1 20:38 の夜の枠の数字の並びが、18:24『夕方の数字』とほぼ同じ並びで出た）。
+            # 翌朝の回（『週末の朝の数字』など）は、前の夜の回と比べない（出し直しで夕方の回が遅れても、翌朝の枠を落とさない）
             try:
-                age_h = (_now() - datetime.fromisoformat(str(p.get("posted_at")).replace("Z", "+00:00"))).total_seconds() / 3600
+                at = datetime.fromisoformat(str(p.get("posted_at")).replace("Z", "+00:00"))
+                age_h = (_now() - at).total_seconds() / 3600
+                same_day = (_now() + timedelta(hours=9)).date() == (at + timedelta(hours=9)).date()
             except ValueError:
-                age_h = 99.0
-            if age_h >= 12:
+                age_h, same_day = 99.0, False
+            if not same_day and age_h >= 6:
                 continue
         prev = p.get("text", "")
         s = similarity(text, prev)
