@@ -1,0 +1,303 @@
+{
+  "id": "20270102-0730w-1",
+  "slot_key": "20270102-0730w",
+  "slot_theme": "07:42 週末の朝の考察（長文）: 米国市場が閉まっている間に動いたHIP-3株式先物（SOXL・ナスダック100・S&P500など一番通じる名前を優先）・HYPE・BTCで、いちばん極端な数字1つを1行目に（読み手の疑問の形か言い切り）。続けて今の価格・建玉の24時間変化・資金調達率で“週末の構え”を書き、次に見るポイント（週明けの米国株の取引開始など）で締める。金曜の終値と先物の24時間騰落率は比べない（期間が違う）。対比の問い（〜の中で、なぜ）にしない",
+  "status": "dry_run",
+  "created_at": "2027-01-01T15:25:15.007381+00:00",
+  "text": "【週末の朝の数字】日経225の先物（JP225）は24時間で-0.57%。\n\nHyperliquidで24時間動く先物を並べると（日本時間00:25時点）\n\n・S&P500の先物：-0.38%／資金調達率 年率+5.5%（ほぼ釣り合い）\n・ナスダック100の先物：-0.38%／資金調達率 年率-5.2%（ショートが払う側）\n・日経225の先物：-0.57%／資金調達率 年率+5.5%（ほぼ釣り合い）\n・半導体ブル3倍（SOXL）の先物：-1.88%／資金調達率 年率-27.3%（ショートが払う側）\n・ビットコイン：-2.85%／資金調達率 年率+4.7%（ほぼ釣り合い）\n・ドル円：1ドル＝163.17円（24時間で+0.31%・円安）\n\n資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。\n個人的には、半導体ブル3倍（SOXL）の先物の資金調達率がこの先どちらに傾くかが気になる。",
+  "template": "【週末の朝の数字】日経225の先物（${{f20.symbol}}）は24時間で{{f20.change_pct}}。\n\nHyperliquidで24時間動く先物を並べると（日本時間{{f20.asof_short}}）\n\n・S&P500の先物：{{f15.change_pct}}／資金調達率 年率{{f15.funding_annual}}（ほぼ釣り合い）\n・ナスダック100の先物：{{f4.change_pct}}／資金調達率 年率{{f4.funding_annual}}（ショートが払う側）\n・日経225の先物：{{f20.change_pct}}／資金調達率 年率{{f20.funding_annual}}（ほぼ釣り合い）\n・半導体ブル3倍（SOXL）の先物：{{f17.change_pct}}／資金調達率 年率{{f17.funding_annual}}（ショートが払う側）\n・ビットコイン：{{f2.change_pct}}／資金調達率 年率{{f2.funding_annual}}（ほぼ釣り合い）\n・ドル円：{{f19.rate}}（24時間で{{f19.change_pct}}・{{f19.yen_side}}）\n\n資金調達率は、先物の買い手と売り手のあいだでやり取りする手数料。マイナスならショート（下がると見る人）が、プラスならロング（上がると見る人）が払う。\n個人的には、半導体ブル3倍（SOXL）の先物の資金調達率がこの先どちらに傾くかが気になる。",
+  "style": "数字の並び",
+  "format": "long",
+  "topic_key": "card:0730w",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f15",
+    "f4",
+    "f20",
+    "f17",
+    "f2",
+    "f19"
+  ],
+  "facts": [
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.38%, 価格7251.4, 建玉525406394USD, 24時間出来高192266307USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,251",
+        "change_pct": "-0.38%",
+        "oi": "約5.3億ドル",
+        "volume": "約1.9億ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "oi_change_pct": "-6.5%"
+      },
+      "raw": {
+        "mark": 7251.4,
+        "change_pct": -0.383,
+        "oi_usd": 525406394,
+        "vol_usd": 192266307,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -6.5
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2027-01-01T15:25:12.096717+00:00",
+      "confidence": "confirmed",
+      "id": "f15"
+    },
+    {
+      "key": "hl:xyz:XYZ100:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.38%, 価格27190.0, 建玉532762171USD, 24時間出来高325128139USD, 資金調達率(年率)-5.2%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$27,190",
+        "change_pct": "-0.38%",
+        "oi": "約5.3億ドル",
+        "volume": "約3.3億ドル",
+        "funding_annual": "-5.2%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "oi_change_pct": "-23.7%"
+      },
+      "raw": {
+        "mark": 27190.0,
+        "change_pct": -0.385,
+        "oi_usd": 532762171,
+        "vol_usd": 325128139,
+        "funding_annual_pct": -5.2,
+        "oi_change_pct": -23.68
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2027-01-01T15:25:12.096288+00:00",
+      "confidence": "confirmed",
+      "id": "f4"
+    },
+    {
+      "key": "hl:xyz:JP225:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "日経225（日本の株価指数）の先物・東証が閉まっている時間も動く: JP225（HIP-3株式等先物） 24時間騰落率-0.57%, 価格60121.0, 建玉1486652USD, 24時間出来高168981USD, 資金調達率(年率)+5.5%",
+      "fields": {
+        "coin": "JP225",
+        "symbol": "JP225",
+        "venue": "Hyperliquid",
+        "market": "日本の株価指数の先物（HIP-3・24時間取引）",
+        "price": "60,121円",
+        "change_pct": "-0.57%",
+        "oi": "約149万ドル",
+        "volume": "約17万ドル",
+        "funding_annual": "+5.5%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "name": "日経225の先物",
+        "oi_change_pct": "-6.7%"
+      },
+      "raw": {
+        "mark": 60121.0,
+        "change_pct": -0.567,
+        "oi_usd": 1486652,
+        "vol_usd": 168981,
+        "funding_annual_pct": 5.48,
+        "oi_change_pct": -6.69
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JP225",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JP225"
+      },
+      "asof": "2027-01-01T15:25:12.097153+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:xyz:SOXL:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物・半導体株指数の3倍に連動するETF） 24時間騰落率-1.88%, 価格33.632, 建玉48096761USD, 24時間出来高92042125USD, 資金調達率(年率)-27.3%",
+      "fields": {
+        "coin": "SOXL",
+        "symbol": "SOXL",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$33.63",
+        "change_pct": "-1.88%",
+        "oi": "約4,810万ドル",
+        "volume": "約9,204万ドル",
+        "funding_annual": "-27.3%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "oi_change_pct": "+15.0%"
+      },
+      "raw": {
+        "mark": 33.632,
+        "change_pct": -1.882,
+        "oi_usd": 48096761,
+        "vol_usd": 92042125,
+        "funding_annual_pct": -27.27,
+        "oi_change_pct": 14.99
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SOXL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+      },
+      "asof": "2027-01-01T15:25:12.096781+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-2.85%, 価格49059.0, 建玉2704860360USD, 24時間出来高2534570212USD, 資金調達率(年率)+4.7%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$49,059",
+        "change_pct": "-2.85%",
+        "oi": "約27.0億ドル",
+        "volume": "約25.3億ドル",
+        "funding_annual": "+4.7%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "oi_change_pct": "-2.9%"
+      },
+      "raw": {
+        "mark": 49059.0,
+        "change_pct": -2.848,
+        "oi_usd": 2704860360,
+        "vol_usd": 2534570212,
+        "funding_annual_pct": 4.75,
+        "oi_change_pct": -2.91
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2027-01-01T15:25:12.096126+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:JPY:fx",
+      "kind": "hl",
+      "category": "fx",
+      "summary": "ドル円（為替の先物）: 1ドル＝163.17円, 24時間で+0.31%（円安）",
+      "fields": {
+        "coin": "JPY",
+        "symbol": "JPY",
+        "venue": "Hyperliquid",
+        "market": "為替の先物（HIP-3）",
+        "price": "1ドル＝163.17円",
+        "change_pct": "+0.31%",
+        "oi": "約2,853万ドル",
+        "volume": "約319万ドル",
+        "funding_annual": "+0.0%",
+        "asof": "日本時間1/2(土) 00:25時点",
+        "asof_short": "00:25時点",
+        "name": "ドル円",
+        "rate": "1ドル＝163.17円",
+        "yen_side": "円安",
+        "oi_change_pct": "-0.4%"
+      },
+      "raw": {
+        "mark": 163.17,
+        "change_pct": 0.314,
+        "oi_usd": 28525441,
+        "vol_usd": 3186011,
+        "funding_annual_pct": 0.0,
+        "oi_change_pct": -0.36
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JPY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+      },
+      "asof": "2027-01-01T15:25:12.097035+00:00",
+      "confidence": "confirmed",
+      "id": "f19"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JP225"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "none"
+}
