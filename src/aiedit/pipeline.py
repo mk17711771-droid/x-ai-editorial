@@ -1580,10 +1580,12 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
         # 月の最初の平日の夕方の数字は、終わった月の成績表（12/29 6時〜試み・判定 1/2）
         card = ((_card_draft(slot, key, seq, slot["_tbuilt"], slot.get("card_kind") or "qa", "その日だけの定型") if slot.get("_tbuilt") else None)
                 or month_card_draft(slot, key, seq) or tonight_card_draft(slot, key, seq, facts_by_id)
-                or weekend_ranking_card_draft(slot, key, seq, facts_by_id)
+                or weekend_ranking_card_draft(slot, key, seq, facts_by_id) or nisa_week_card_draft(slot, key, seq, facts_by_id)
                 # 週末のランキングの材料がそろわなければ、ランキングの見出しは使わずに数字の並びにする
-                or numbers_card_draft({**slot, "card_title": "【週末の夕方の数字】"} if slot["id"] == "1215w" else slot,
-                                      key, seq, facts_by_id))
+                # （新NISAの週末チェックの材料がそろわなければ出さない。見出しと中身が合わないため）
+                or (None if slot["id"] == "1226w" else
+                    numbers_card_draft({**slot, "card_title": "【週末の夕方の数字】"} if slot["id"] == "1215w" else slot,
+                                       key, seq, facts_by_id)))
         if not card and not slot.get("card"):
             # 数字の並びが今日の『夕方の数字』と同じになる夜の枠は、上位トレーダーの集計の並びにする（12/29 20時半〜）
             card = traders_card_draft(slot, key, seq, facts_by_id)
@@ -1901,6 +1903,40 @@ def weekend_ranking_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict
         log.info("『週末の先物ランキング』に使える材料（よく知られた名前の株式先物4つ以上）がないため作りません")
         return None
     return _card_draft(slot, key, seq, built, "1215w", "週末の先物ランキング")
+
+
+def nisa_week_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
+    """土曜の昼『新NISAの週末チェック』（1/2 6時〜試み・判定 1/10）。材料の数字だけ（記録した終値の5取引日の値動きとドル円）。
+    1/1 10:36 の投票『新NISAで、S&P500・オルカン・ナスダック100のうち…』は219表示で、その日いちばん読まれたAIの投稿。
+    先物の数字を知らない、新NISAで指数の投資信託を持っている人に、今週の指数とドル円だけを持ち帰ってもらう（売買は勧めない）。"""
+    def week(sym: str) -> dict | None:
+        return next((f for f in facts_by_id.values() if f.get("category") == "week_change" and f.get("kind") == "stock"
+                     and str((f.get("fields") or {}).get("symbol", "")).upper() == sym and (f.get("fields") or {}).get("week_change_pct")), None)
+    spy, qqq = week("SPY"), week("QQQ")
+    fx = next((f for f in facts_by_id.values() if f.get("category") == "fx" and (f.get("fields") or {}).get("rate")), None)
+    if not spy or not qqq or not fx:
+        return None
+    si, qi, xi = spy["id"], qqq["id"], fx["id"]
+    lines = [f"【新NISAの週末チェック】S&P500（${{{{{si}.symbol}}}}）は{{{{{si}.period}}}}で{{{{{si}.week_change_pct}}}}、"
+             f"ナスダック100（QQQ）は{{{{{qi}.week_change_pct}}}}。", "",
+             "新NISAで人気の、S&P500やナスダック100に連動する投資信託は、この指数の値動きとドル円の両方で動く。", "",
+             f"・S&P500（SPY）：{{{{{si}.week_change_pct}}}}",
+             f"・ナスダック100（QQQ）：{{{{{qi}.week_change_pct}}}}",
+             f"・ドル円：いまは{{{{{xi}.rate}}}}", "",
+             "円で持っている投資信託は、同じ期間に円安が進めば指数の動きより上に、円高が進めば下に動く。",
+             "個人的には、週明けのドル円がどちらに動くかが気になる。",
+             "毎週土曜の昼に、新NISAで人気の指数の値動きをこの形で出していく。"]
+    return "\n".join(lines), {si: spy, qi: qqq, xi: fx}
+
+
+def nisa_week_card_draft(slot: dict, key: str, seq: int, facts_by_id: dict) -> dict | None:
+    if slot.get("id") != "1226w":
+        return None
+    built = nisa_week_card(slot, facts_by_id)
+    if not built:
+        log.info("『新NISAの週末チェック』の材料（SPY・QQQの1週間の値動きとドル円）がそろわないため作りません")
+        return None
+    return _card_draft(slot, key, seq, built, "1226w", "新NISAの週末チェック")
 
 
 def tonight_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:

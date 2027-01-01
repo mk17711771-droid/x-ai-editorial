@@ -6536,3 +6536,28 @@ def test_weekend_ranking_is_a_numbers_only_card(monkeypatch):
     assert checks.weak_lead_errors(text, "card:1215w") == [] and checks.ranking_scope_errors(tmpl, used, fb) == []
     # 材料が3つ以下なら作らない（ランキングの見出しで数字の並びを出さない）
     assert pipeline.weekend_ranking_card(slot, {k: fb[k] for k in ("f1", "f2", "f3")}) is None
+
+
+def test_saturday_noon_nisa_week_card(isolated, monkeypatch):
+    # 1/2 6時〜試み: 土曜の昼『新NISAの週末チェック』。SPY・QQQ の5取引日の値動き（動きが小さくても材料に入る）といまのドル円だけ
+    from datetime import datetime, timezone
+    from aiedit import checks, common, collect_stocks
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 9, 3, 26, tzinfo=timezone.utc))
+    days = ["2026-12-23", "2026-12-24", "2026-12-26", "2026-12-29", "2026-12-30", "2026-12-31"]
+    closes = {s_: {d: 100.0 + (i * 5 if s_ not in ("SPY", "QQQ") else 0.5 * i) for i, d in enumerate(days)}
+              for s_ in ["NVDA", "AVGO", "AMD", "MU", "ARM", "HOOD", "SMCI", "SOXX", "INTC", "SPY", "QQQ"]}
+    store.write_json("stock_closes.json", closes)
+    wk = collect_stocks.week_change_facts()
+    assert {"SPY", "QQQ"} <= {f["fields"]["symbol"] for f in wk}  # 動きが小さい指数も入る
+    fx = {"id": "f1", "kind": "hl", "category": "fx", "fields": {"rate": "1ドル＝163.17円", "change_pct": "+0.31%", "yen_side": "円安"}}
+    fb = {"f1": fx, **{f"f{i}": {**f, "id": f"f{i}"} for i, f in enumerate(wk, 2)}}
+    slot = pipeline.pick_slot("1226w")
+    assert slot["days"] == "sat" and slot.get("card") and slot.get("weekly")
+    tmpl, used = pipeline.nisa_week_card(slot, fb)
+    assert checks.check_template(tmpl, used) == []
+    text = checks.render(tmpl, used)
+    assert text.startswith("【新NISAの週末チェック】S&P500（$SPY）は12/23(水)〜12/31(木)の終値で+2.50%、ナスダック100（QQQ）は+2.50%。")
+    assert "・ドル円：いまは1ドル＝163.17円" in text and text.count("$") == 1
+    assert checks.weak_lead_errors(text, "card:1226w") == []
+    # 材料がそろわなければ出さない（ほかの数字の並びで見出しと中身が合わない投稿にしない）
+    assert pipeline.nisa_week_card(slot, {"f1": fx}) is None

@@ -121,7 +121,9 @@ def week_change_facts() -> list[dict]:
             "source": {"name": SOURCE_NAME, "url": f"https://finance.yahoo.com/quote/{sym}"},
             "asof": now_utc().isoformat(), "confidence": "confirmed",
         })
-    return sorted(out, key=lambda f: abs(f["raw"]["week_change_pct"]), reverse=True)[:8]
+    top = sorted(out, key=lambda f: abs(f["raw"]["week_change_pct"]), reverse=True)[:8]
+    # 指数（S&P500・ナスダック100）は動きの大きさに関係なく入れる（土曜の昼『新NISAの週末チェック』・週の振り返りの物差し。1/2〜）
+    return top + [f for f in out if f["fields"]["symbol"] in ("SPY", "QQQ") and f not in top]
 
 
 def last_trading_day(year: int, month: int):
