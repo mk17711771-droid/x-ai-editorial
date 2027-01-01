@@ -1,0 +1,744 @@
+[
+  {
+    "key": "news:relay-protocol-evm-exploit-10-9m",
+    "kind": "hl",
+    "asof": "2027-01-01T08:36:58.842447+00:00",
+    "expires_at": "2027-01-02T20:36:58.842455+00:00",
+    "status": "posted",
+    "first_reported_at": "2027-01-01T08:30:13Z",
+    "summary": "オンチェーン分析家のZachXBTの報告によると、Relay ProtocolのEVM関連のエクスプロイトにより、約1090万ドルの暗号資産が不正に流出した可能性がある。セキュリティ上の懸念から市場で警戒感が広がっている。",
+    "fields": {
+      "headline": "Relay Protocolでハッキング発生、約1090万ドルが不正流出か",
+      "what": "Relay ProtocolのEVMエクスプロイトにより約1090万ドルが流出した疑いがある",
+      "status": "被害額は未確認（分析会社・報道の推計）",
+      "who": "Relay Protocol"
+    },
+    "raw": {},
+    "source": {
+      "name": "Crypto Briefing・Bitcoin Sistemi",
+      "url": ""
+    },
+    "category": "breaking_news",
+    "refresh": null,
+    "confidence": "confirmed",
+    "id": "f1"
+  },
+  {
+    "key": "hl:BTC:volume_top",
+    "kind": "hl",
+    "category": "volume_top",
+    "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-2.51%, 価格49462.0, 建玉2752030376USD, 24時間出来高2869682186USD, 資金調達率(年率)+11.0%",
+    "fields": {
+      "coin": "BTC",
+      "symbol": "BTC",
+      "venue": "Hyperliquid",
+      "market": "無期限先物",
+      "price": "$49,462",
+      "change_pct": "-2.51%",
+      "oi": "約27.5億ドル",
+      "volume": "約28.7億ドル",
+      "funding_annual": "+11.0%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-0.7%"
+    },
+    "raw": {
+      "mark": 49462.0,
+      "change_pct": -2.507,
+      "oi_usd": 2752030376,
+      "vol_usd": 2869682186,
+      "funding_annual_pct": 10.95,
+      "oi_change_pct": -0.66
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "BTC",
+      "dex": ""
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    "asof": "2027-01-01T09:24:19.404402+00:00",
+    "confidence": "confirmed",
+    "id": "f2"
+  },
+  {
+    "key": "hl:ETH:volume_top",
+    "kind": "hl",
+    "category": "volume_top",
+    "summary": "出来高上位: ETH（無期限先物） 24時間騰落率-1.47%, 価格1604.8, 建玉1012683100USD, 24時間出来高562418819USD, 資金調達率(年率)+2.7%",
+    "fields": {
+      "coin": "ETH",
+      "symbol": "ETH",
+      "venue": "Hyperliquid",
+      "market": "無期限先物",
+      "price": "$1,605",
+      "change_pct": "-1.47%",
+      "oi": "約10.1億ドル",
+      "volume": "約5.6億ドル",
+      "funding_annual": "+2.7%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-6.1%"
+    },
+    "raw": {
+      "mark": 1604.8,
+      "change_pct": -1.473,
+      "oi_usd": 1012683100,
+      "vol_usd": 562418819,
+      "funding_annual_pct": 2.73,
+      "oi_change_pct": -6.13
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "ETH",
+      "dex": ""
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ETH"
+    },
+    "asof": "2027-01-01T09:24:19.404471+00:00",
+    "confidence": "confirmed",
+    "id": "f3"
+  },
+  {
+    "key": "hl:xyz:XYZ100:volume_top",
+    "kind": "hl",
+    "category": "volume_top",
+    "summary": "出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.68%, 価格27231.0, 建玉523835465USD, 24時間出来高474566414USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "XYZ100",
+      "symbol": "XYZ100",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$27,231",
+      "change_pct": "-0.68%",
+      "oi": "約5.2億ドル",
+      "volume": "約4.7億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-16.6%"
+    },
+    "raw": {
+      "mark": 27231.0,
+      "change_pct": -0.678,
+      "oi_usd": 523835465,
+      "vol_usd": 474566414,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -16.62
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:XYZ100",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    "asof": "2027-01-01T09:24:19.404499+00:00",
+    "confidence": "confirmed",
+    "id": "f4"
+  },
+  {
+    "key": "hl:ZEC:volume_top",
+    "kind": "hl",
+    "category": "volume_top",
+    "summary": "出来高上位: ZEC（無期限先物） 24時間騰落率-1.15%, 価格1026.8, 建玉361216370USD, 24時間出来高370854163USD, 資金調達率(年率)+11.0%",
+    "fields": {
+      "coin": "ZEC",
+      "symbol": "ZEC",
+      "venue": "Hyperliquid",
+      "market": "無期限先物",
+      "price": "$1,027",
+      "change_pct": "-1.15%",
+      "oi": "約3.6億ドル",
+      "volume": "約3.7億ドル",
+      "funding_annual": "+11.0%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-8.0%"
+    },
+    "raw": {
+      "mark": 1026.8,
+      "change_pct": -1.146,
+      "oi_usd": 361216370,
+      "vol_usd": 370854163,
+      "funding_annual_pct": 10.95,
+      "oi_change_pct": -7.96
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "ZEC",
+      "dex": ""
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/ZEC"
+    },
+    "asof": "2027-01-01T09:24:19.404521+00:00",
+    "confidence": "confirmed",
+    "id": "f5"
+  },
+  {
+    "key": "hl:xyz:SP500:volume_top",
+    "kind": "hl",
+    "category": "volume_top",
+    "summary": "出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.60%, 価格7252.8, 建玉522344016USD, 24時間出来高260332663USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "SP500",
+      "symbol": "SP500",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$7,253",
+      "change_pct": "-0.60%",
+      "oi": "約5.2億ドル",
+      "volume": "約2.6億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-9.3%"
+    },
+    "raw": {
+      "mark": 7252.8,
+      "change_pct": -0.596,
+      "oi_usd": 522344016,
+      "vol_usd": 260332663,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -9.33
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:SP500",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    "asof": "2027-01-01T09:24:19.404542+00:00",
+    "confidence": "confirmed",
+    "id": "f6"
+  },
+  {
+    "key": "hl:xyz:AVGO:oi_change",
+    "kind": "hl",
+    "category": "oi_change",
+    "summary": "建玉の24時間変化-36.8%: AVGO（HIP-3株式等先物） 24時間騰落率-0.12%, 価格388.51, 建玉4477282USD, 24時間出来高5071818USD, 資金調達率(年率)-5.9%",
+    "fields": {
+      "coin": "AVGO",
+      "symbol": "AVGO",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$388.51",
+      "change_pct": "-0.12%",
+      "oi": "約448万ドル",
+      "volume": "約507万ドル",
+      "funding_annual": "-5.9%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-36.8%"
+    },
+    "raw": {
+      "mark": 388.51,
+      "change_pct": -0.121,
+      "oi_usd": 4477282,
+      "vol_usd": 5071818,
+      "funding_annual_pct": -5.9,
+      "oi_change_pct": -36.85
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:AVGO",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:AVGO"
+    },
+    "asof": "2027-01-01T09:24:19.404606+00:00",
+    "confidence": "confirmed",
+    "id": "f7"
+  },
+  {
+    "key": "hl:kPEPE:oi_change",
+    "kind": "hl",
+    "category": "oi_change",
+    "summary": "建玉の24時間変化-19.4%: kPEPE（無期限先物） 24時間騰落率-3.14%, 価格0.003762, 建玉14317676USD, 24時間出来高8626790USD, 資金調達率(年率)-3.2%",
+    "fields": {
+      "coin": "kPEPE",
+      "symbol": "kPEPE",
+      "venue": "Hyperliquid",
+      "market": "無期限先物",
+      "price": "$0.003762",
+      "change_pct": "-3.14%",
+      "oi": "約1,432万ドル",
+      "volume": "約863万ドル",
+      "funding_annual": "-3.2%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-19.4%"
+    },
+    "raw": {
+      "mark": 0.003762,
+      "change_pct": -3.141,
+      "oi_usd": 14317676,
+      "vol_usd": 8626790,
+      "funding_annual_pct": -3.21,
+      "oi_change_pct": -19.4
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "kPEPE",
+      "dex": ""
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/kPEPE"
+    },
+    "asof": "2027-01-01T09:24:19.404628+00:00",
+    "confidence": "confirmed",
+    "id": "f8"
+  },
+  {
+    "key": "hl:xyz:BRENTOIL:oi_change",
+    "kind": "hl",
+    "category": "oi_change",
+    "summary": "建玉の24時間変化+19.0%: BRENTOIL（HIP-3株式等先物） 24時間騰落率+1.18%, 価格90.077, 建玉107663243USD, 24時間出来高51950964USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "BRENTOIL",
+      "symbol": "BRENTOIL",
+      "venue": "Hyperliquid",
+      "market": "商品先物（HIP-3）",
+      "price": "$90.08",
+      "change_pct": "+1.18%",
+      "oi": "約1.1億ドル",
+      "volume": "約5,195万ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "+19.0%"
+    },
+    "raw": {
+      "mark": 90.077,
+      "change_pct": 1.184,
+      "oi_usd": 107663243,
+      "vol_usd": 51950964,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": 19.03
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:BRENTOIL",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:BRENTOIL"
+    },
+    "asof": "2027-01-01T09:24:19.404648+00:00",
+    "confidence": "confirmed",
+    "id": "f9"
+  },
+  {
+    "key": "hl:xyz:TSM:oi_change",
+    "kind": "hl",
+    "category": "oi_change",
+    "summary": "建玉の24時間変化-18.6%: TSM（HIP-3株式等先物） 24時間騰落率-1.17%, 価格338.72, 建玉14912270USD, 24時間出来高6549864USD, 資金調達率(年率)-1.7%",
+    "fields": {
+      "coin": "TSM",
+      "symbol": "TSM",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$338.72",
+      "change_pct": "-1.17%",
+      "oi": "約1,491万ドル",
+      "volume": "約655万ドル",
+      "funding_annual": "-1.7%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-18.6%"
+    },
+    "raw": {
+      "mark": 338.72,
+      "change_pct": -1.17,
+      "oi_usd": 14912270,
+      "vol_usd": 6549864,
+      "funding_annual_pct": -1.65,
+      "oi_change_pct": -18.57
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:TSM",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:TSM"
+    },
+    "asof": "2027-01-01T09:24:19.404667+00:00",
+    "confidence": "confirmed",
+    "id": "f10"
+  },
+  {
+    "key": "hl:xyz:XYZ100:oi_change",
+    "kind": "hl",
+    "category": "oi_change",
+    "summary": "建玉の24時間変化-16.6%: XYZ100（HIP-3株式等先物） 24時間騰落率-0.68%, 価格27231.0, 建玉523835465USD, 24時間出来高474566414USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "XYZ100",
+      "symbol": "XYZ100",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$27,231",
+      "change_pct": "-0.68%",
+      "oi": "約5.2億ドル",
+      "volume": "約4.7億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-16.6%"
+    },
+    "raw": {
+      "mark": 27231.0,
+      "change_pct": -0.678,
+      "oi_usd": 523835465,
+      "vol_usd": 474566414,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -16.62
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:XYZ100",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    "asof": "2027-01-01T09:24:19.404686+00:00",
+    "confidence": "confirmed",
+    "id": "f11"
+  },
+  {
+    "key": "hl:xyz:XYZ100:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-0.68%, 価格27231.0, 建玉523835465USD, 24時間出来高474566414USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "XYZ100",
+      "symbol": "XYZ100",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$27,231",
+      "change_pct": "-0.68%",
+      "oi": "約5.2億ドル",
+      "volume": "約4.7億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-16.6%"
+    },
+    "raw": {
+      "mark": 27231.0,
+      "change_pct": -0.678,
+      "oi_usd": 523835465,
+      "vol_usd": 474566414,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -16.62
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:XYZ100",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    "asof": "2027-01-01T09:24:19.404709+00:00",
+    "confidence": "confirmed",
+    "id": "f12"
+  },
+  {
+    "key": "hl:xyz:SP500:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.60%, 価格7252.8, 建玉522344016USD, 24時間出来高260332663USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "SP500",
+      "symbol": "SP500",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$7,253",
+      "change_pct": "-0.60%",
+      "oi": "約5.2億ドル",
+      "volume": "約2.6億ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-9.3%"
+    },
+    "raw": {
+      "mark": 7252.8,
+      "change_pct": -0.596,
+      "oi_usd": 522344016,
+      "vol_usd": 260332663,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -9.33
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:SP500",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    "asof": "2027-01-01T09:24:19.404726+00:00",
+    "confidence": "confirmed",
+    "id": "f13"
+  },
+  {
+    "key": "hl:xyz:ANT:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: ANT（HIP-3株式等先物） 24時間騰落率-6.75%, 価格142.74, 建玉574388326USD, 24時間出来高236121850USD, 資金調達率(年率)-4.2%",
+    "fields": {
+      "coin": "ANT",
+      "symbol": "ANT",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$142.74",
+      "change_pct": "-6.75%",
+      "oi": "約5.7億ドル",
+      "volume": "約2.4億ドル",
+      "funding_annual": "-4.2%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-14.7%"
+    },
+    "raw": {
+      "mark": 142.74,
+      "change_pct": -6.755,
+      "oi_usd": 574388326,
+      "vol_usd": 236121850,
+      "funding_annual_pct": -4.23,
+      "oi_change_pct": -14.71
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:ANT",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:ANT"
+    },
+    "asof": "2027-01-01T09:24:19.404743+00:00",
+    "confidence": "confirmed",
+    "id": "f14"
+  },
+  {
+    "key": "hl:xyz:SOXL:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: SOXL（HIP-3株式等先物・半導体株指数の3倍に連動するETF） 24時間騰落率-1.33%, 価格33.788, 建玉48314596USD, 24時間出来高121141651USD, 資金調達率(年率)-28.3%",
+    "fields": {
+      "coin": "SOXL",
+      "symbol": "SOXL",
+      "venue": "Hyperliquid",
+      "market": "株式先物（HIP-3）",
+      "price": "$33.79",
+      "change_pct": "-1.33%",
+      "oi": "約4,831万ドル",
+      "volume": "約1.2億ドル",
+      "funding_annual": "-28.3%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "+11.1%"
+    },
+    "raw": {
+      "mark": 33.788,
+      "change_pct": -1.329,
+      "oi_usd": 48314596,
+      "vol_usd": 121141651,
+      "funding_annual_pct": -28.25,
+      "oi_change_pct": 11.08
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:SOXL",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SOXL"
+    },
+    "asof": "2027-01-01T09:24:19.404762+00:00",
+    "confidence": "confirmed",
+    "id": "f15"
+  },
+  {
+    "key": "hl:xyz:CL:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "HIP-3市場（株式先物など）の出来高上位: CL（HIP-3株式等先物） 24時間騰落率-0.09%, 価格80.69, 建玉116965381USD, 24時間出来高71736863USD, 資金調達率(年率)+5.5%",
+    "fields": {
+      "coin": "CL",
+      "symbol": "CL",
+      "venue": "Hyperliquid",
+      "market": "商品先物（HIP-3）",
+      "price": "$80.69",
+      "change_pct": "-0.09%",
+      "oi": "約1.2億ドル",
+      "volume": "約7,174万ドル",
+      "funding_annual": "+5.5%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "oi_change_pct": "-2.4%"
+    },
+    "raw": {
+      "mark": 80.69,
+      "change_pct": -0.085,
+      "oi_usd": 116965381,
+      "vol_usd": 71736863,
+      "funding_annual_pct": 5.48,
+      "oi_change_pct": -2.45
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:CL",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+    },
+    "asof": "2027-01-01T09:24:19.404780+00:00",
+    "confidence": "confirmed",
+    "id": "f16"
+  },
+  {
+    "key": "hl:xyz:JPY:fx",
+    "kind": "hl",
+    "category": "fx",
+    "summary": "ドル円（為替の先物）: 1ドル＝163.14円, 24時間で+0.44%（円安）",
+    "fields": {
+      "coin": "JPY",
+      "symbol": "JPY",
+      "venue": "Hyperliquid",
+      "market": "為替の先物（HIP-3）",
+      "price": "1ドル＝163.14円",
+      "change_pct": "+0.44%",
+      "oi": "約2,853万ドル",
+      "volume": "約381万ドル",
+      "funding_annual": "+0.0%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "name": "ドル円",
+      "rate": "1ドル＝163.14円",
+      "yen_side": "円安",
+      "oi_change_pct": "-1.9%"
+    },
+    "raw": {
+      "mark": 163.14,
+      "change_pct": 0.437,
+      "oi_usd": 28532592,
+      "vol_usd": 3808499,
+      "funding_annual_pct": 0.0,
+      "oi_change_pct": -1.86
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:JPY",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    },
+    "asof": "2027-01-01T09:24:19.405071+00:00",
+    "confidence": "confirmed",
+    "id": "f17"
+  },
+  {
+    "key": "hl:xyz:JP225:hip3_top",
+    "kind": "hl",
+    "category": "hip3_top",
+    "summary": "日経225（日本の株価指数）の先物・東証が閉まっている時間も動く: JP225（HIP-3株式等先物） 24時間騰落率-0.39%, 価格60035.0, 建玉1459057USD, 24時間出来高275086USD, 資金調達率(年率)+32.6%",
+    "fields": {
+      "coin": "JP225",
+      "symbol": "JP225",
+      "venue": "Hyperliquid",
+      "market": "日本の株価指数の先物（HIP-3・24時間取引）",
+      "price": "60,035円",
+      "change_pct": "-0.39%",
+      "oi": "約146万ドル",
+      "volume": "約28万ドル",
+      "funding_annual": "+32.6%",
+      "asof": "日本時間1/1(金) 18:24時点",
+      "asof_short": "18:24時点",
+      "name": "日経225の先物",
+      "oi_change_pct": "-10.6%"
+    },
+    "raw": {
+      "mark": 60035.0,
+      "change_pct": -0.388,
+      "oi_usd": 1459057,
+      "vol_usd": 275086,
+      "funding_annual_pct": 32.61,
+      "oi_change_pct": -10.61
+    },
+    "refresh": {
+      "type": "hl_coin",
+      "coin": "xyz:JP225",
+      "dex": "xyz"
+    },
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JP225"
+    },
+    "asof": "2027-01-01T09:24:19.405147+00:00",
+    "confidence": "confirmed",
+    "id": "f18"
+  },
+  {
+    "key": "hl:market:overview",
+    "kind": "hl",
+    "category": "overview",
+    "summary": "Hyperliquid全体: 建玉合計11030336829USD, 24時間出来高合計6337768483USD, うちHIP-3市場1809800033USD, 上場銘柄数395。株式・商品（HIP-3）の建玉4254750961USDは、BTCとETHの建玉の合計3764713476USDを上回っている",
+    "fields": {
+      "total_oi": "約110.3億ドル",
+      "total_volume": "約63.4億ドル",
+      "hip3_volume": "約18.1億ドル",
+      "hip3_volume_share": "28.6%",
+      "hip3_oi": "約42.5億ドル",
+      "hip3_oi_change_pct": "-4.6%",
+      "btc_eth_oi": "約37.6億ドル",
+      "hip3_vs_btc_eth": "上回っている",
+      "hip3_oi_share": "38.6%",
+      "asof": "日本時間1/1(金) 18:24時点"
+    },
+    "raw": {
+      "total_oi": 11030336829,
+      "total_vol": 6337768483,
+      "hip3_vol": 1809800033,
+      "hip3_oi": 4254750961,
+      "btc_eth_oi": 3764713476,
+      "hip3_oi_change_pct": -4.61
+    },
+    "refresh": null,
+    "source": {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    },
+    "asof": "2027-01-01T09:24:19.405385+00:00",
+    "confidence": "confirmed",
+    "id": "f19"
+  }
+]
