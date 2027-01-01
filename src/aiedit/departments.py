@@ -253,7 +253,8 @@ def watch_image(now: datetime) -> dict:
     f: list[tuple[str, str]] = []
     posts = _posts_on(f"{now:%Y-%m-%d}")
     with_img = [p for p in posts if p.get("has_image")]
-    long_no_img = [p for p in posts if p.get("format") == "long" and not p.get("has_image")]
+    # 投票つきの投稿は画像を付けられない（X の決まり。1/1 10:36 新NISAの投票が「図のない長文」と数えられた）
+    long_no_img = [p for p in posts if p.get("format") == "long" and not p.get("has_image") and not p.get("poll")]
     if long_no_img:
         f.append(("yellow", f"図のない長文 {len(long_no_img)}件（長文には日本語ラベルの図を付ける）", "claude"))
     if len(posts) >= 3 and not with_img:

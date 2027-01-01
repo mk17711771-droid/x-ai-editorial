@@ -6370,3 +6370,14 @@ def test_evening_numbers_card_promises_next_morning_only_when_true(monkeypatch):
     assert not pipeline.next_morning_numbers(datetime(2026, 12, 31, 18, 20, tzinfo=JST))  # 今夜は元日で休場
     assert not pipeline.next_morning_numbers(datetime(2027, 1, 1, 18, 20, tzinfo=JST))   # 今夜（米国1/1）は休場
     assert pipeline.NEXT_MORNING_LINE and not checks.DIGIT.search(pipeline.NEXT_MORNING_LINE)
+
+
+def test_poll_post_is_not_counted_as_long_post_without_chart(monkeypatch):
+    # 1/1 10:36 新NISAの投票（X は投票に画像を付けられない）が、画像の見張りに「図のない長文」と数えられた
+    from datetime import datetime, timezone
+    from aiedit import departments
+    monkeypatch.setattr(departments, "_posts_on", lambda day: [
+        {"format": "long", "has_image": False, "poll": ["A", "B"], "posted_at_jst": "2027-01-01 10:36"},
+        {"format": "long", "has_image": True, "posted_at_jst": "2027-01-01 09:21"}])
+    r = departments.watch_image(datetime(2027, 1, 1, 3, 8, tzinfo=timezone.utc))
+    assert not any("図のない長文" in x[1] for x in r["findings"])
