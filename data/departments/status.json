@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-01T05:56:09.257955+00:00",
-  "at_jst": "01/01 14:56",
+  "at": "2027-01-01T06:06:05.361486+00:00",
+  "at_jst": "01/01 15:06",
   "departments": [
     {
       "id": "scout",
@@ -16,27 +16,18 @@
       "id": "breaking",
       "name": "速報部",
       "watcher": "スピードの見張り",
-      "status": "red",
-      "report": "今日の速報 1件（ネットに出てから投稿まで 平均124分）・直した指摘: 1/1 6:16 コインベースの申請（1社だけで保留 → 2社目が検索に遅れて載り拾えなかった）。裏取り待ちの話題を直近",
-      "findings": [
-        {
-          "level": "red",
-          "text": "速報の仕組みの異常: announced_not_posted",
-          "fix": "claude",
-          "auto": "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-        }
-      ],
-      "red_since": "2027-01-01T14:56:08.975729+09:00",
-      "auto": [
-        "Claudeの定期点検（18時台）で原因を直して仕組みにする"
-      ]
+      "status": "green",
+      "report": "今日の速報 2件（ネットに出てから投稿まで 平均85分）・直した指摘: 1/1 6:16 コインベースの申請（1社だけで保留 → 2社目が検索に遅れて載り拾えなかった）。裏取り待ちの話題を直近",
+      "findings": [],
+      "red_since": null,
+      "auto": []
     },
     {
       "id": "posting",
       "name": "運用投稿部",
       "watcher": "枠と主役の見張り",
       "status": "green",
-      "report": "今日の投稿 4件（主役: QQQ・XYZ100・MU）・一番通じる主役 2件・チェックで破棄した案 67件",
+      "report": "今日の投稿 5件（主役: QQQ・XYZ100・MU）・一番通じる主役 2件・チェックで破棄した案 67件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -56,7 +47,7 @@
       "name": "画像制作部",
       "watcher": "画像の見張り",
       "status": "green",
-      "report": "図つきの投稿 3/4件",
+      "report": "図つきの投稿 4/5件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -168,7 +159,7 @@
       "name": "話題便乗部",
       "watcher": "話題の見張り",
       "status": "green",
-      "report": "いま話題: BTC（27）・NVDA（21）・HYPE（11）・今日扱えた 0件",
+      "report": "いま話題: BTC（27）・NVDA（21）・HYPE（11）・今日扱えた 1件",
       "findings": [],
       "red_since": null,
       "auto": []
@@ -207,7 +198,7 @@
       "name": "監視統括部",
       "watcher": "統括の見張り",
       "status": "red",
-      "report": "見張り 15人が点検・🔴2部署・🟡2部署・自動の対処 7件",
+      "report": "見張り 15人が点検・🔴1部署・🟡2部署・自動の対処 6件",
       "findings": [
         {
           "level": "red",
