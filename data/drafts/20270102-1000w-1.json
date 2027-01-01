@@ -1,0 +1,680 @@
+{
+  "id": "20270102-1000w-1",
+  "slot_key": "20270102-1000w",
+  "slot_theme": "10:17 『12月の成績表』（1/1 の夕方に点検に落ちて出せなかった12月の回を、土曜の朝の振り返りの枠で。1/2だけ・試み・判定 1/4）。材料の数字（記録した月末の終値）だけで書く",
+  "status": "dry_run",
+  "created_at": "2027-01-01T15:16:51.814286+00:00",
+  "text": "【12月の成績表】S&P500（$SPY）は12月に-1.29%。大型株でいちばん上げたのはパランティア（PLTR）の+25.05%。\n\n12月の値動き（11/30→12/31の終値）\n\n▼上位\n・パランティア（PLTR）：+25.05%\n・ブロードコム（AVGO）：+19.30%\n・メタ（META）：+11.00%\n・AMD：+9.03%\n・スーパーマイクロ（SMCI）：+7.95%\n\n▼下位（騰落率の低い順）\n・エヌビディア（NVDA）：-11.58%\n・コインベース（COIN）：-9.08%\n・TSMC（TSM）：-7.18%\n\n指数は、S&P500（SPY）-1.29%・ナスダック100（QQQ）+0.67%・半導体株（SOXX）-1.60%。\n\n同じ大型株でも、上位のパランティアと下位のエヌビディアで、ひと月の値動きはここまで分かれた。個人的には、エヌビディアが次の月にどう動くかが気になる。\n毎月のはじめに、終わった月の成績表をこの形で出していく。",
+  "template": "【{{f901.month}}の成績表】S&P500（${{f920.symbol}}）は{{f901.month}}に{{f920.month_change_pct}}。大型株でいちばん上げたのはパランティア（PLTR）の{{f901.month_change_pct}}。\n\n{{f901.month}}の値動き（{{f901.period}}）\n\n▼上位\n・パランティア（PLTR）：{{f901.month_change_pct}}\n・ブロードコム（AVGO）：{{f902.month_change_pct}}\n・メタ（META）：{{f903.month_change_pct}}\n・AMD：{{f904.month_change_pct}}\n・スーパーマイクロ（SMCI）：{{f905.month_change_pct}}\n\n▼下位（騰落率の低い順）\n・エヌビディア（NVDA）：{{f918.month_change_pct}}\n・コインベース（COIN）：{{f917.month_change_pct}}\n・TSMC（TSM）：{{f916.month_change_pct}}\n\n指数は、S&P500（SPY） {{f920.month_change_pct}}・ナスダック100（QQQ） {{f919.month_change_pct}}・半導体株（SOXX） {{f921.month_change_pct}}。\n\n同じ大型株でも、上位のパランティアと下位のエヌビディアで、ひと月の値動きはここまで分かれた。個人的には、エヌビディアが次の月にどう動くかが気になる。\n毎月のはじめに、終わった月の成績表をこの形で出していく。",
+  "style": "その日だけの定型",
+  "format": "long",
+  "topic_key": "card:month",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f901",
+    "f902",
+    "f903",
+    "f904",
+    "f905",
+    "f906",
+    "f907",
+    "f908",
+    "f909",
+    "f910",
+    "f911",
+    "f912",
+    "f913",
+    "f914",
+    "f915",
+    "f916",
+    "f917",
+    "f918",
+    "f919",
+    "f920",
+    "f921"
+  ],
+  "facts": [
+    {
+      "key": "stock:PLTR:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "PLTR 12月の値動き+25.05%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "PLTR",
+        "month_change_pct": "+25.05%",
+        "price": "$210.58",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 25.055
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/PLTR"
+      },
+      "asof": "2027-01-01T15:16:51.698171+00:00",
+      "confidence": "confirmed",
+      "id": "f901"
+    },
+    {
+      "key": "stock:AVGO:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "AVGO 12月の値動き+19.30%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "AVGO",
+        "month_change_pct": "+19.30%",
+        "price": "$386.89",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 19.3
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AVGO"
+      },
+      "asof": "2027-01-01T15:16:51.697488+00:00",
+      "confidence": "confirmed",
+      "id": "f902"
+    },
+    {
+      "key": "stock:META:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "META 12月の値動き+11.00%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "META",
+        "month_change_pct": "+11.00%",
+        "price": "$703.17",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 11.003
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/META"
+      },
+      "asof": "2027-01-01T15:16:51.697944+00:00",
+      "confidence": "confirmed",
+      "id": "f903"
+    },
+    {
+      "key": "stock:AMD:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "AMD 12月の値動き+9.03%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "AMD",
+        "month_change_pct": "+9.03%",
+        "price": "$466.41",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 9.03
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMD"
+      },
+      "asof": "2027-01-01T15:16:51.697436+00:00",
+      "confidence": "confirmed",
+      "id": "f904"
+    },
+    {
+      "key": "stock:SMCI:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "SMCI 12月の値動き+7.95%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "SMCI",
+        "month_change_pct": "+7.95%",
+        "price": "$25.67",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 7.948
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SMCI"
+      },
+      "asof": "2027-01-01T15:16:51.697793+00:00",
+      "confidence": "confirmed",
+      "id": "f905"
+    },
+    {
+      "key": "stock:AMZN:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "AMZN 12月の値動き+4.38%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "AMZN",
+        "month_change_pct": "+4.38%",
+        "price": "$270.06",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 4.375
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AMZN"
+      },
+      "asof": "2027-01-01T15:16:51.697994+00:00",
+      "confidence": "confirmed",
+      "id": "f906"
+    },
+    {
+      "key": "stock:ASML:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "ASML 12月の値動き+2.90%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "ASML",
+        "month_change_pct": "+2.90%",
+        "price": "$1,354",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 2.902
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ASML"
+      },
+      "asof": "2027-01-01T15:16:51.697590+00:00",
+      "confidence": "confirmed",
+      "id": "f907"
+    },
+    {
+      "key": "stock:HOOD:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "HOOD 12月の値動き+0.97%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "HOOD",
+        "month_change_pct": "+0.97%",
+        "price": "$69.98",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 0.967
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/HOOD"
+      },
+      "asof": "2027-01-01T15:16:51.698281+00:00",
+      "confidence": "confirmed",
+      "id": "f908"
+    },
+    {
+      "key": "stock:ARM:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "ARM 12月の値動き+0.16%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "ARM",
+        "month_change_pct": "+0.16%",
+        "price": "$171.59",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 0.158
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/ARM"
+      },
+      "asof": "2027-01-01T15:16:51.697692+00:00",
+      "confidence": "confirmed",
+      "id": "f909"
+    },
+    {
+      "key": "stock:MU:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "MU 12月の値動き-1.50%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "MU",
+        "month_change_pct": "-1.50%",
+        "price": "$680.07",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -1.505
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MU"
+      },
+      "asof": "2027-01-01T15:16:51.697641+00:00",
+      "confidence": "confirmed",
+      "id": "f910"
+    },
+    {
+      "key": "stock:AAPL:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "AAPL 12月の値動き-4.70%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "AAPL",
+        "month_change_pct": "-4.70%",
+        "price": "$337.37",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -4.698
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/AAPL"
+      },
+      "asof": "2027-01-01T15:16:51.698045+00:00",
+      "confidence": "confirmed",
+      "id": "f911"
+    },
+    {
+      "key": "stock:GOOGL:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "GOOGL 12月の値動き-4.70%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "GOOGL",
+        "month_change_pct": "-4.70%",
+        "price": "$281.29",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -4.699
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/GOOGL"
+      },
+      "asof": "2027-01-01T15:16:51.697894+00:00",
+      "confidence": "confirmed",
+      "id": "f912"
+    },
+    {
+      "key": "stock:TSLA:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "TSLA 12月の値動き-5.73%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "TSLA",
+        "month_change_pct": "-5.73%",
+        "price": "$390.03",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -5.728
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSLA"
+      },
+      "asof": "2027-01-01T15:16:51.698095+00:00",
+      "confidence": "confirmed",
+      "id": "f913"
+    },
+    {
+      "key": "stock:MSFT:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "MSFT 12月の値動き-6.13%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "MSFT",
+        "month_change_pct": "-6.13%",
+        "price": "$457.35",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -6.127
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/MSFT"
+      },
+      "asof": "2027-01-01T15:16:51.697843+00:00",
+      "confidence": "confirmed",
+      "id": "f914"
+    },
+    {
+      "key": "stock:INTC:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "INTC 12月の値動き-6.18%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "INTC",
+        "month_change_pct": "-6.18%",
+        "price": "$55.54",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -6.182
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/INTC"
+      },
+      "asof": "2027-01-01T15:16:51.697742+00:00",
+      "confidence": "confirmed",
+      "id": "f915"
+    },
+    {
+      "key": "stock:TSM:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "TSM 12月の値動き-7.18%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "TSM",
+        "month_change_pct": "-7.18%",
+        "price": "$339.13",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -7.182
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/TSM"
+      },
+      "asof": "2027-01-01T15:16:51.697538+00:00",
+      "confidence": "confirmed",
+      "id": "f916"
+    },
+    {
+      "key": "stock:COIN:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "COIN 12月の値動き-9.08%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "COIN",
+        "month_change_pct": "-9.08%",
+        "price": "$94.48",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -9.075
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/COIN"
+      },
+      "asof": "2027-01-01T15:16:51.698227+00:00",
+      "confidence": "confirmed",
+      "id": "f917"
+    },
+    {
+      "key": "stock:NVDA:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "NVDA 12月の値動き-11.58%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "NVDA",
+        "month_change_pct": "-11.58%",
+        "price": "$134.88",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -11.583
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/NVDA"
+      },
+      "asof": "2027-01-01T15:16:51.697384+00:00",
+      "confidence": "confirmed",
+      "id": "f918"
+    },
+    {
+      "key": "stock:QQQ:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "QQQ 12月の値動き+0.67%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "QQQ",
+        "month_change_pct": "+0.67%",
+        "price": "$662.56",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": 0.67
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2027-01-01T15:16:51.697277+00:00",
+      "confidence": "confirmed",
+      "id": "f919"
+    },
+    {
+      "key": "stock:SPY:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "SPY 12月の値動き-1.29%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "SPY",
+        "month_change_pct": "-1.29%",
+        "price": "$723.45",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -1.292
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2027-01-01T15:16:51.697212+00:00",
+      "confidence": "confirmed",
+      "id": "f920"
+    },
+    {
+      "key": "stock:SOXX:month_change",
+      "kind": "stock",
+      "category": "month_change",
+      "summary": "SOXX 12月の値動き-1.60%（11/30→12/31の終値）",
+      "fields": {
+        "symbol": "SOXX",
+        "month_change_pct": "-1.60%",
+        "price": "$135.70",
+        "month": "12月",
+        "period": "11/30→12/31の終値",
+        "asof": "米国12/31終値",
+        "basis": "前の月の最後の終値比"
+      },
+      "raw": {
+        "month_change_pct": -1.602
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SOXX"
+      },
+      "asof": "2027-01-01T15:16:51.697331+00:00",
+      "confidence": "confirmed",
+      "id": "f921"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/PLTR"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SMCI"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AMZN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ASML"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/HOOD"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/ARM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/AAPL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/MSFT"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/INTC"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/COIN"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SOXX"
+    }
+  ],
+  "needs_human": false,
+  "model": "none"
+}
