@@ -2089,7 +2089,9 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         ny = _now().astimezone(ZoneInfo("America/New_York"))
         if ny.weekday() < 5 and (ny.hour, ny.minute) >= (9, 30) and ny.hour < 16:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
-    if any("24時間で" in text[m.end():m.end() + 60] for m in HOLIDAY_CONTRAST.finditer(text)) and hours_since_us_close() < 24:
+    # 連載の見出し（【今夜の米国株は休場。それでも見る3つの数字】）は値動きの対比ではないので見ない（1/1 20:30 見出しのせいで全案破棄）
+    body = re.sub(r"【[^】\n]{0,40}】", "", text)
+    if any("24時間で" in body[m.end():m.end() + 60] for m in HOLIDAY_CONTRAST.finditer(body)) and hours_since_us_close() < 24:
         errors.append("24時間の数字には、前の晩の米国の取引時間の値動きが入っている。「休場なのに（週末なのに）先物が24時間で動いた」と対比しない"
                       "（「昨夜の取引をはさんだ24時間で」のように書く）")
     # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
@@ -2236,9 +2238,18 @@ def max_similarity(text: str, series: str = "") -> tuple[float, str]:
     """series（毎日同じ形で出す定番の card:<枠>）は、同じ定番の過去の回とは比べない。
     12/30 18時『夕方の数字』: 形が同じなので前日の回と類似度0.96になり、2日目から毎回破棄されていた。"""
     best, best_text = 0.0, ""
+    from datetime import datetime
+    from .common import now_utc as _now
     for p in store.posts()[-60:]:
         if series and CARD_SERIES.fullmatch(str(p.get("topic_key", ""))):
-            continue  # 数字の並びどうしは形が同じ（1/2〜 土曜の朝にも出すので、平日の夕方の回とも比べない）
+            # 数字の並びどうしは形が同じ（1/2〜 土曜の朝にも出すので、前の日の平日の夕方の回とも比べない）。
+            # ただし12時間以内の回とは比べる（1/1 20:38 の夜の枠の数字の並びが、18:24『夕方の数字』とほぼ同じ並びで出た）
+            try:
+                age_h = (_now() - datetime.fromisoformat(str(p.get("posted_at")).replace("Z", "+00:00"))).total_seconds() / 3600
+            except ValueError:
+                age_h = 99.0
+            if age_h >= 12:
+                continue
         prev = p.get("text", "")
         s = similarity(text, prev)
         if s > best:

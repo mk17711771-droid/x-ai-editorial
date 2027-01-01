@@ -6442,3 +6442,19 @@ def test_buzz_only_route_needs_six_conditions():
     # 1/1 18時〜試み: 重要度4・条件5つの道で出た速報4件のうち3件が誤りで削除（1年の振り返りの数字など）
     from aiedit import news_watch
     assert news_watch._cfg()["min_buzz"] == 6 and news_watch._cfg()["min_importance"] == 5
+
+
+def test_holiday_series_header_is_not_a_contrast_and_same_day_cards_are_compared(monkeypatch):
+    # 1/1 20:30: 見出し【今夜の米国株は休場。それでも見る3つの数字】＋「24時間で」が休場の対比の点検に落ちて全案破棄
+    # → 数字の並びが18:24『夕方の数字』と比べられずに、ほぼ同じ並びで出た
+    from datetime import datetime, timezone
+    from aiedit import checks, common, store
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 1, 11, 38, tzinfo=timezone.utc))
+    t = "【今夜の米国株は休場。それでも見る3つの数字】S&P500の先物は24時間で-0.65%。\n\n① …"
+    assert not any("前の晩の米国の取引時間" in e for e in checks.check_text(t, "hl:xyz:SP500:hip3_top", "long"))
+    card = "【夕方の数字】ビットコイン（$BTC）は24時間で-2.51%。\n\nHyperliquidで24時間動く先物を並べると\n\n・S&P500の先物：-0.60%\n・ナスダック100の先物：-0.68%"
+    posts = [{"topic_key": "card:1830", "text": card, "posted_at": "2027-01-01T09:24:26+00:00"}]
+    monkeypatch.setattr(store, "posts", lambda: posts)
+    assert checks.max_similarity(card.replace("夕方", "今夜"), "card:2030")[0] > 0.8  # 同じ日の回とは比べる
+    posts[0]["posted_at"] = "2026-12-31T09:18:00+00:00"
+    assert checks.max_similarity(card, "card:1830")[0] == 0.0  # 前の日の回とは比べない
