@@ -1328,6 +1328,11 @@ def check_template(template: str, facts: dict[str, dict]) -> list[str]:
     stripped = PLACEHOLDER.sub("", lever3_stripped(template, facts))
     for term in sorted(read_list("allowed_numeric_terms.txt"), key=len, reverse=True):
         stripped = stripped.replace(term, "")
+    # 今年・去年の「◯◯◯◯年」は日付の呼び名なので書いてよい（1/1 7時台『2026年の最後の終値』の案が「2026」で全部破棄された）
+    from .common import now_jst as _now_jst
+    y = _now_jst().year
+    for term in (f"{y}年", f"{y - 1}年"):
+        stripped = stripped.replace(term, "")
     if DIGIT.search(stripped):
         errors.append(f"データ以外の数字が含まれている: {DIGIT.findall(stripped)}")
     if KANJI_QUANTITY.search(stripped):
@@ -1362,6 +1367,28 @@ def last_us_session_night(now=None):
 
 def _us_closed(d) -> bool:
     return d.weekday() >= 5 or f"{d:%m-%d}" in US_HOLIDAYS
+
+
+def hours_since_us_close(now=None) -> float:
+    """いちばん最近の米国の取引の終わり（ニューヨークの16時）から何時間たったか。"""
+    from datetime import datetime as _dt, time as _time, timedelta
+    from zoneinfo import ZoneInfo
+    from .common import now_utc as _now
+    tz = ZoneInfo("America/New_York")
+    ny = (now or _now()).astimezone(tz)
+    d = ny.date()
+    for _ in range(10):
+        close = _dt.combine(d, _time(16, 0), tz)
+        if not _us_closed(d) and close <= ny:
+            return (ny - close).total_seconds() / 3600
+        d -= timedelta(days=1)
+    return 999.0
+
+
+# 「休場なのに・週末なのに、先物は24時間で◯%」の対比（1/1 8:02「元日の今日、米国市場は休場だけど、$SOXLの先物は24時間で-4.80%と
+# しっかり下げてる」: 24時間には前の晩（米国12/31）の取引時間が入っていて、下げたのは市場が開いていたあいだ）
+HOLIDAY_CONTRAST = re.compile(r"(休場|休み|閉まって|週末)[^。\n]{0,8}(だけど|だが|なのに|でも|けど|にもかかわらず|のに)"
+                              r"|(休場|休み)。?\s*(それでも|でも|なのに)|先物だけ(が|は)動")
 
 
 # 大きく動いている暗号資産（BTC・ETH が±7%以上）。pipeline が材料を集めたあとに入れる
@@ -2037,6 +2064,9 @@ def check_text(text: str, topic_key: str, fmt: str = "short") -> list[str]:
         ny = _now().astimezone(ZoneInfo("America/New_York"))
         if ny.weekday() < 5 and (ny.hour, ny.minute) >= (9, 30) and ny.hour < 16:
             errors.append("米国市場はすでに開いている（取引時間中）のに「オープン前」と書いている")
+    if HOLIDAY_CONTRAST.search(text) and "24時間" in text and hours_since_us_close() < 24:
+        errors.append("24時間の数字には、前の晩の米国の取引時間の値動きが入っている。「休場なのに（週末なのに）先物が24時間で動いた」と対比しない"
+                      "（「昨夜の取引をはさんだ24時間で」のように書く）")
     # 米国の取引日（平日・祝日以外）に「休場」と書かない（11/30 月曜21:15「米国株の休場中に」＝取引開始前なだけ）
     if re.search(r"米国[^。\n]{0,6}(休場|市場が休み|休み|休ん)|休場中", text):
         today_ny, tonight = us_session_dates()

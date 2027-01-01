@@ -6311,7 +6311,7 @@ def test_weekend_night_is_a_short_post_with_a_human_reaction_lead():
     # 1/1 3時〜試み（判定 1/11）: 週末の夜20時台の長文の考察は 100・231・67・97、クリックは9件で1回。平日23時のくだけた短文の形にする
     slot = next(s for s in pipeline.settings()["slots"] if s["id"] == "2030w")
     assert pipeline.slot_format(slot) == "short" and slot.get("news_lead") is True
-    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "週末なのにS&P500の先物が24時間で-1.20%まで売られてるの、気になる。") == []
+    assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "S&P500の先物が24時間で-1.20%まで売られてるの、気になる。") == []
     assert pipeline.reaction_lead_errors(slot, "hl:xyz:SP500:hip3_top", "S&P500の先物は24時間で-1.20%。\n\n本文")
 
 
@@ -6338,3 +6338,22 @@ def test_manual_news_fact_marks_the_watchers_held_story_as_posted(monkeypatch):
     monkeypatch.setattr(store, "write_json", lambda name, obj: data.__setitem__(name, obj))
     pipeline._mark_news_posted({"facts": [{"key": "news:a", "category": "breaking_news"}], "format": "short"})
     assert data["news_facts.json"][0]["status"] == "posted" and data["news/stories.json"]["watch-key"]["posted_or_queued"] is True
+
+
+def test_holiday_contrast_with_24h_numbers_and_this_years_label(monkeypatch):
+    # 1/1 8:02「元日の今日、米国市場は休場だけど、$SOXLの先物は24時間で-4.80%としっかり下げてる」: 24時間には米国12/31の取引時間が入っていた
+    from datetime import datetime, timezone
+    from aiedit import checks, common
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2026, 12, 31, 23, 2, tzinfo=timezone.utc))
+    assert 0 < checks.hours_since_us_close() < 24
+    bad = "元日の今日、米国市場は休場だけど、半導体ブル3倍の先物（$SOXL）は24時間で-4.80%としっかり下げてる。\n\n建玉は+22.0%。"
+    assert any("前の晩の米国の取引時間" in e for e in checks.check_text(bad, "hl:xyz:SOXL:hip3_top", "short"))
+    ok = "元日の今日、米国市場は休場。昨夜の、去年最後の取引をはさんだ24時間で、S&P500の先物は-1.26%。\n\n建玉は+2.0%。"
+    assert not any("前の晩の米国の取引時間" in e for e in checks.check_text(ok, "hl:xyz:SP500:hip3_top", "short"))
+    # 日曜の夜（金曜の取引の終わりから24時間以上）は対比してよい
+    monkeypatch.setattr(common, "now_utc", lambda: datetime(2027, 1, 3, 11, 47, tzinfo=timezone.utc))
+    assert checks.hours_since_us_close() > 24
+    # 今年・去年の「◯◯◯◯年」は書いてよい（それ以外の年は数字として止める）
+    monkeypatch.setattr(common, "now_jst", lambda: datetime(2027, 1, 1, 8, 0, tzinfo=common.JST))
+    assert checks.check_template("2026年の最後の終値と2027年の最初の朝。", {}) == []
+    assert checks.check_template("2030年までに。", {})
