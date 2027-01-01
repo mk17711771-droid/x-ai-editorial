@@ -1,0 +1,100 @@
+{
+  "id": "20270101-news1500-1",
+  "slot_key": "20270101-news1500",
+  "slot_theme": "00:00 速報（確認済みのニュース）と、Hyperliquidの実データで見る市場の反応。最後の1行は「つまり、」で始めて、読み手にとって何が変わるか・変わらないかを一言で書く（材料の status・not_covered・what にあることだけ。例:「つまり、差し止めはまだ続いていて、Hyperliquidの株式先物は対象外。」。材料にないこと・この先の値動き・売買の判断は書かない）",
+  "status": "posted",
+  "created_at": "2027-01-01T06:02:18.487553+00:00",
+  "text": "【速報】Hyperliquid、2026年のピーク建玉が180億ドルに到達。\n\n日本時間1/1(金) 15:00時点で、Hyperliquid上の株式・商品先物（HIP-3）の建玉が約42.5億ドル。\nこれが約37.4億ドルのBTCとETHの合計を上回っている。",
+  "template": "【速報】{{f1.headline}}。\n\n{{f24.asof}}で、Hyperliquid上の株式・商品先物（HIP-3）の建玉が{{f24.hip3_oi}}。\nこれが{{f24.btc_eth_oi}}のBTCとETHの合計を{{f24.hip3_vs_btc_eth}}。\n\nつまり、オンチェーンでの株式取引が、主要な暗号資産を上回る規模まで成長したってこと。",
+  "style": "気づき型",
+  "format": "short",
+  "topic_key": "news:hyperliquid-peak-open-interest-2026",
+  "angle": "Hyperliquidが2026年の建玉ピーク到達を発表。株式・商品（HIP-3）の建玉がBTCとETHの合計を上回る42.5億ドル規模に成長した事実と組み合わせ、インフラとしての優位性を強調する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 18,
+    "evidence": 20,
+    "utility": 18,
+    "insight": 19
+  },
+  "total": 94,
+  "fact_ids": [
+    "f1",
+    "f24"
+  ],
+  "facts": [
+    {
+      "key": "news:hyperliquid-peak-open-interest-2026",
+      "kind": "hl",
+      "asof": "2027-01-01T05:35:52.302414+00:00",
+      "expires_at": "2027-01-02T17:35:52.302425+00:00",
+      "status": "pending",
+      "first_reported_at": "2027-01-01T05:15:47Z",
+      "summary": "Hyperliquidは、2026年のオープンインターレスト（建玉）のピークが180億ドルに達したことを明らかにした。オンチェーン取引のインフラとしての存在感を強め、年間を通じて主要な暗号資産市場を牽引した。",
+      "fields": {
+        "headline": "Hyperliquid、2026年のピーク建玉が180億ドルに到達",
+        "what": "Hyperliquidの2026年の最高オープンインターレストが180億ドルを記録した",
+        "status": "確定",
+        "who": "Hyperliquid"
+      },
+      "raw": {},
+      "source": {
+        "name": "TOKENPOST・Crypto Briefing",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5wVkVyWHFKeERYejJtT0VpWkVVNm9HTzZuRWRBNV9wc0t5cGRnRGdKVUpJeTFmRkVESWZEbDFLS0lNSGpPRDNRamVGMFdrWUFUckIzeDVjU2JvUQ"
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10976265723USD, 24時間出来高合計6882080982USD, うちHIP-3市場1913095831USD, 上場銘柄数390。株式・商品（HIP-3）の建玉4252425617USDは、BTCとETHの建玉の合計3740067894USDを上回っている",
+      "fields": {
+        "total_oi": "約109.8億ドル",
+        "total_volume": "約68.8億ドル",
+        "hip3_volume": "約19.1億ドル",
+        "hip3_volume_share": "27.8%",
+        "hip3_oi": "約42.5億ドル",
+        "hip3_oi_change_pct": "-4.8%",
+        "btc_eth_oi": "約37.4億ドル",
+        "hip3_vs_btc_eth": "上回っている",
+        "hip3_oi_share": "38.7%",
+        "asof": "日本時間1/1(金) 15:00時点"
+      },
+      "raw": {
+        "total_oi": 10976265723,
+        "total_vol": 6882080982,
+        "hip3_vol": 1913095831,
+        "hip3_oi": 4252425617,
+        "btc_eth_oi": 3740067894,
+        "hip3_oi_change_pct": -4.81
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2027-01-01T06:00:36.030868+00:00",
+      "confidence": "confirmed",
+      "id": "f24"
+    }
+  ],
+  "sources": [
+    {
+      "name": "TOKENPOST・Crypto Briefing",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5wVkVyWHFKeERYejJtT0VpWkVVNm9HTzZuRWRBNV9wc0t5cGRnRGdKVUpJeTFmRkVESWZEbDFLS0lNSGpPRDNRamVGMFdrWUFUckIzeDVjU2JvUQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-3-flash-preview",
+  "has_image": true,
+  "tweet_id": "2138878471149596889",
+  "posted_at": "2027-01-01T06:02:20.835531+00:00"
+}
