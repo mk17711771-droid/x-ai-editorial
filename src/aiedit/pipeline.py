@@ -1869,8 +1869,9 @@ def weekend_ranking_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | No
     nb, lb, fb = rows[-1]
     up = f0["raw"]["change_pct"] > 0
     recent = {t.lstrip("$").upper() for p in store.recent_posts(18) for t in checks.CASHTAG.findall(str(p.get("text", "")))}
-    tag = "" if n0 in recent else f"（${{{{{f0['id']}.symbol}}}}）"
     lead = l0.replace(f"（{n0}）", "")
+    # 直近の主役と同じ銘柄なら「$」は付けない。そのときも銘柄の名前（SOXL）は1行目に書く（1/2 試し書き: 名前なしで点検に落ちた）
+    tag = f"（{n0}）" if n0 in recent else f"（${{{{{f0['id']}.symbol}}}}）"
     # 並べた数も材料の数字として差し込む（材料にない数字は算用数字も漢数字も点検で止まる）
     cnt = {"id": "f950", "key": "rank:weekend:count", "kind": "hl", "category": "ranking_scope", "status": "context",
            "fields": {"count": f"{len(rows)}銘柄"}, "raw": {"count": len(rows)}, "refresh": None, "confidence": "confirmed",
@@ -1884,8 +1885,8 @@ def weekend_ranking_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | No
         lines.append(f"{medals[i] + ' ' if i < 3 else '・'}{label}：{{{{{f['id']}.change_pct}}}}")
     lines.append("")
     if checks.hours_since_us_close() < 24:
-        # 土曜の24時間には、金曜の夜の米国の取引時間の値動きが入っている（1/1 8:02 の削除の反省）
-        lines.append("土曜の24時間には、金曜の夜の米国の取引時間の値動きも入っている。")
+        # 24時間に前の晩の米国の取引時間の値動きが入っている（1/1 8:02 の削除の反省。元日の翌日は木曜の晩なので「金曜」とは書かない）
+        lines.append("この24時間には、前の晩の米国の取引時間の値動きも入っている。")
     lines += [f"個人的には、いちばん{'下げた' if fb['raw']['change_pct'] < 0 else '弱かった'}{lb.replace(f'（{nb}）', '')}が、"
               "週明けの米国株でどう動くかが気になる。",
               "毎週末の夕方に、この形で先物の順位を出していく。"]

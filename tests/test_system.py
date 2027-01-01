@@ -6527,7 +6527,12 @@ def test_weekend_ranking_is_a_numbers_only_card(monkeypatch):
     body = text.split("\n")
     assert body.index("🥇 エヌビディアの先物：+1.20%") < body.index("🥈 テスラの先物：+0.90%") < body.index("・半導体ブル3倍（SOXL）の先物：-2.10%")
     assert "KORU" not in text  # よく知られた名前だけを並べる（範囲を1行目に書く）
-    assert "金曜の夜の米国の取引時間" in text  # 土曜の24時間には金曜の夜の取引時間が入る
+    assert "前の晩の米国の取引時間" in text  # 土曜の24時間には金曜の夜の取引時間が入る
+    # 直近の主役と同じ銘柄が1位なら「$」は付けないが、名前（NVDA）は書く
+    monkeypatch.setattr(store, "recent_posts", lambda h: [{"text": "エヌビディア（$NVDA）の先物"}])
+    t2, u2 = pipeline.weekend_ranking_card(slot, fb)
+    line1 = checks.render(t2, u2).split("\n")[0]
+    assert "エヌビディアの先物（NVDA）の+1.20%" in line1 and "$" not in line1
     assert checks.weak_lead_errors(text, "card:1215w") == [] and checks.ranking_scope_errors(tmpl, used, fb) == []
     # 材料が3つ以下なら作らない（ランキングの見出しで数字の並びを出さない）
     assert pipeline.weekend_ranking_card(slot, {k: fb[k] for k in ("f1", "f2", "f3")}) is None
