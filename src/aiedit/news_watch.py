@@ -849,6 +849,13 @@ def _already_listed(story: dict) -> bool:
     return bool(cands & names)
 
 
+def _skip(result: dict, story: dict, why: str) -> None:
+    """速報にしなかった話題と理由を log.jsonl に残す（1/2 米国とイスラエルのイラン攻撃: 見張りは記事を拾ったのに話題にせず、
+    どこで外れたかを後から確かめられなかった）。"""
+    result.setdefault("skipped", []).append({"story_key": story.get("story_key"), "headline": str(story.get("headline", ""))[:60],
+                                             "importance": story.get("importance"), "buzz_fit": story.get("buzz_fit"), "why": why})
+
+
 def run(payload: dict | None = None) -> dict:
     payload = payload or {}
     seen = store.read_json("news/seen.json", {})
@@ -915,6 +922,7 @@ def run(payload: dict | None = None) -> dict:
         # その発表はもう扱った（自動・定期点検の手動のどちらでも。二重に出さない）。「1社だけ」で保留した発表は扱い済みにしない
         # （12/31 4:08 FOMC議事録: 最初の回で保留 → 後の回は「扱った」で飛ばし、Reuters・CNBC が出ても裏取りされなかった）
         if s.get("_event") and event_done(s["story_key"], known_keys, handled):
+            _skip(result, s, "発表は扱い済み")
             continue
         prev_f = known_keys.get(s.get("story_key"))
         prev_h = (handled.get(s.get("story_key")) or {}).get("headline", "")
@@ -948,7 +956,10 @@ def run(payload: dict | None = None) -> dict:
                                   and not (now_utc() - datetime.fromisoformat(f["asof"]) > timedelta(hours=24)
                                            and different_actor(text, f["fields"].get("headline", "")))))), None)
             if not same:  # まだ裏取り前（確認中）で知らせた話題とも比べる（11/1 同じKrakenの件を別の名前で2回知らせた）
+                # 裏取りされず投稿もしないまま24時間を過ぎた話題には、まとめない（1/2 米国とイスラエルのイラン攻撃を、12/31 の
+                # 「トランプ氏のイラン攻撃計画の報道」（1社だけ・未投稿）にまとめ、「前に見た話題から3時間超」で落とした疑い）
                 same = next((k for k, h in handled.items() if h.get("headline")
+                             and (h.get("posts") or h.get("posted_or_queued") or _hours_since(h.get("at")) <= 24)
                              and not different_listing(s.get("headline", ""), h["headline"])
                              and now_utc() - datetime.fromisoformat(h["at"]) < timedelta(days=SAME_EVENT_DAYS)
                              # 12/14: 20分後の見張りが、同じ見出しの話題を別の名前（-expansion-2027 と -launch-2027）で2回数えた → 見出しの近さでもそろえる
@@ -976,6 +987,7 @@ def run(payload: dict | None = None) -> dict:
         # アカウントの属性からぶれない: 範囲外の話題はどれだけ熱くても出さない
         # 速報＝ネット上でいち早くキャッチした情報。ネットに最初に出てから3時間を過ぎていたら、もう速報ではない（管理者の定義）
         if _hours_since(s.get("first_reported_at")) > STORY_FRESH_HOURS:
+            _skip(result, s, f"初報から3時間超（{s.get('first_reported_at')}）")
             continue
         # 前の見張りで最初に見た時刻からも3時間で判定する（12/17 08:27 Initia の流出は 01:16 に The Block の1社で見つけ、
         # 7時間後に2社目の報道で裏取りがそろって速報を起動 → 投稿側は「初報から3時間を過ぎた」で見送り、見張りが🔴「告知したのに未投稿」。
@@ -983,13 +995,16 @@ def run(payload: dict | None = None) -> dict:
         seen = handled.get(s.get("story_key") or "", {})
         if (not s.get("_event") and seen.get("at") and not seen.get("posts") and not seen.get("posted_or_queued")
                 and _hours_since(seen["at"]) > STORY_FRESH_HOURS):
+            _skip(result, s, f"前に見た話題（{seen['at'][:16]}）から3時間超")
             continue
         # 機械の確認: 同じ出来事の報道が3時間より前にすでにあれば、もう速報ではない（11/1 9月発表のKrakenの件を速報扱いした）
         # 予定された発表の結果は、発表の時刻で新しさを決めた（毎月のCPIなどは前月の報道があっても古い話ではない）
         if not s.get("_event") and _reported_earlier(s):
+            _skip(result, s, "同じ出来事の報道が3時間より前にある")
             continue
         # 上場の報道なのに、その銘柄は前から上場している（12/15 02:45 OpenAI の先物 io:OAI）
         if not s.get("_event") and _already_listed(s):
+            _skip(result, s, "前から上場している")
             continue
         # 米国株の取引が終わった後の値動きのまとめは速報にしない（us_session_wrap）
         if us_session_wrap(s):
@@ -1001,6 +1016,7 @@ def run(payload: dict | None = None) -> dict:
             continue
         # 文中の出来事の時刻（「日本時間午前11時から開始」）が3時間より前なら、もう速報ではない（12/7 17:43 米国株の23時間取引）
         if not s.get("_event") and _event_started_long_ago(s):
+            _skip(result, s, "出来事の時刻が3時間より前")
             continue
         # 出来事そのものが古い（昨日・一昨日の話の再報道）なら速報にしない（10/31 2:05 ICEの件を「速報をキャッチ」と知らせた反省）
         # 特定のトレーダー・アドレスの売買を主役にした話題は扱わない（上位トレーダーは集計だけ。11/2「利益上位トレーダー2名が…」）
@@ -1009,11 +1025,13 @@ def run(payload: dict | None = None) -> dict:
         trend = re.search(r"(拡大|急増|増加|高水準|伸び|成長|人気)(して|が続|を続|傾向)?", s.get("headline", "")) and not re.search(
             r"(発表|開始|上場|承認|申請|提出|ハッキング|流出|停止|再開|買収|提携|記録|過去最高|突破|ローンチ|導入|採用)", story_text)
         if trend and not s.get("_event"):
+            _skip(result, s, "傾向の記事")
             continue
         # 毎日続いている仕組みの累計（HYPEのバーン・買い戻しの累計、累計の取引高・収益など）は出来事ではない。公式の1回きりの発表だけ扱う
         # （12/12 18:11「Hyperliquid、5205万HYPEをバーン（供給量の5.21%）」: 実際はこれまでの累計（直近24時間は約2.18万HYPE）で、
         #  データの集計アカウントの数字を報道が「Burns 52.05 Million HYPE」と書いた見出しを1回のバーンとして速報した → 削除）
         if not s.get("_event") and continuing_total(s):
+            _skip(result, s, "続いている仕組みの累計")
             continue
         individual = (re.search(r"(トレーダー|クジラ|大口|whale|アドレス)[^。]{0,6}[0-9０-９一二三]\s*(名|人|人の|つ)", story_text)
                       # 特定のウォレット・特定の会社や人のポジションの損益を追う話題も扱わない（11/9 Wintermute のものとされるアドレスの空売り利益。
@@ -1023,6 +1041,8 @@ def run(payload: dict | None = None) -> dict:
                       # 特定のファンド・会社のポジションの清算・整理も個別の追跡（11/18 12:31「Abraxas Capitalが関連ポジションを清算」）
                       or re.search(r"(ポジション|建玉)を(清算|解消|整理|閉じ|手仕舞)", story_text))  # 「清算の損失を補填」などの事件は対象外
         if not s.get("story_key") or not hot or s.get("in_scope") is False or s.get("fresh") is False or individual:
+            _skip(result, s, "重要度・バズる条件が足りない" if not hot else "範囲外" if s.get("in_scope") is False
+                  else "AIが新しくないと判定" if s.get("fresh") is False else "個人の追跡" if individual else "story_key なし")
             continue
         prev = handled.get(s["story_key"], {})
         accumulate_sources(s, prev)
@@ -1046,6 +1066,7 @@ def run(payload: dict | None = None) -> dict:
                         "summary": s.get("summary_ja", "")[:300], "sources": s.get("sources", []), "verified": verified})
                 continue
         elif prev.get("notified") and not verified:
+            _skip(result, s, "裏取り待ち")
             continue
         result["stories"].append({k: s.get(k) for k in ("story_key", "headline", "importance", "buzz_fit",
                                                          "buzz_reasons", "sources", "official")})

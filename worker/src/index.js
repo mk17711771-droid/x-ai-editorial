@@ -237,6 +237,10 @@ const NEWS_QUERIES = [
   // 半導体の大手の大型の発注・買収・投資（12/30 9時〜試み・判定 1/13）。12/30 17:11「SKハイニックスがASMLから約69億ドルの装置を購入へ」
   // （Bloomberg・Reuters）を見張りが拾えず、点検が 18:26 に手動で出した
   ["(\"SK Hynix\" OR Samsung OR TSMC OR Micron OR ASML OR Nvidia OR Broadcom) (billion) (buy OR acquire OR acquisition OR order OR deal OR invest OR stake)", "en"],
+  // 米国が関わる軍事行動そのものの見出し（1/2 米国とイスラエルのイラン攻撃: 最初の報道（20:44 UTC〜）には bitcoin・Wall Street の語がなく、
+  // 見張りが拾ったのは暗号資産の記事が出た 23:46 UTC。初報から約3時間たっていた）
+  ["(\"U.S.\" OR \"United States\" OR Trump OR Pentagon OR Israel) (strikes OR airstrikes OR \"military action\" OR invasion OR blockade) (Iran OR China OR Russia OR Venezuela OR Cuba OR \"North Korea\" OR Taiwan)", "en"],
+  ["(米国 OR 米軍 OR トランプ OR イスラエル) (攻撃 OR 空爆 OR 軍事行動 OR 侵攻) (イラン OR 中国 OR ロシア OR ベネズエラ OR キューバ OR 北朝鮮 OR 台湾)", "ja"],
 ];
 
 // 主要な報道機関の自前のRSS（Google ニュースに頼らない2本目の目。12/10 Google ニュースがWorkerに503を返し続けた）

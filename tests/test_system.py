@@ -6589,3 +6589,34 @@ def test_nisa_card_image_is_the_weekly_index_chart(monkeypatch):
     draft = {"topic_key": "card:1226w", "slot_key": "20270102-1226w", "facts": [wk("SPY"), wk("QQQ"), fx]}
     assert charts.build_for_draft(draft, [wk("SPY"), wk("QQQ"), wk("NVDA")]) == b"png"
     assert seen == {"h": {"SPY", "QQQ"}, "w": True}
+
+
+def test_worker_watches_military_action_headlines():
+    # 1/2 米国とイスラエルのイラン攻撃: 最初の報道に bitcoin・Wall Street の語がなく、見張りが拾ったのは約3時間後
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1].joinpath("worker/src/index.js").read_text(encoding="utf-8")
+    block = src.split("const NEWS_QUERIES")[1].split("];")[0]
+    assert "airstrikes" in block and "Iran" in block and "空爆" in block and "イラン" in block
+
+
+def test_news_watch_logs_why_a_story_was_skipped_and_does_not_merge_into_stale_rumor(monkeypatch, isolated):
+    """1/2 米国とイスラエルのイラン攻撃: 12/31 の「イラン攻撃計画の報道」（1社だけ・未投稿）にまとめられ、
+    「前に見た話題から3時間超」で落ちた疑い。どこで外れたかも残っていなかった。"""
+    from aiedit import news_watch as nw, store
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    old = (now_utc() - timedelta(hours=40)).isoformat()
+    store.write_json("news/stories.json", {"trump-iran-attack-oil-surge": {
+        "at": old, "notified": True, "headline": "【速報】トランプ氏のイラン攻撃計画報道で原油が6%急騰", "sources": ["BigGo"]}})
+    story = {"story_key": "us-israel-strike-iran", "headline": "【速報】米国とイスラエルがイランを攻撃、原油が急騰",
+             "importance": 3, "buzz_fit": 2, "buzz_reasons": ["速さ", "大きな名前"], "in_scope": True, "fresh": True,
+             "first_reported_at": now_utc().isoformat(), "sources": ["Reuters"]}
+    monkeypatch.setattr(nw, "triage", lambda *a, **k: [dict(story)])
+    monkeypatch.setattr(nw, "_corroborate", lambda new: [])
+    monkeypatch.setattr(nw, "official_posts", lambda: [])
+    monkeypatch.setattr(nw, "_reported_earlier", lambda s: False)
+    out = nw.run({"items": [{"title": "US, Israel launch fresh strikes on Iran - Reuters", "source": "Reuters",
+                             "published": now_utc().isoformat()}]})
+    sk = out.get("skipped") or []
+    assert sk and sk[0]["story_key"] == "us-israel-strike-iran"  # 40時間前の未投稿の噂にはまとめない
+    assert "重要度" in sk[0]["why"]
