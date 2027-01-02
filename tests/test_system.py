@@ -6572,3 +6572,14 @@ def test_note_article_drops_news_to_price_causation():
     out, dropped = checks.drop_news_cause_sentences(body)
     assert len(dropped) == 2 and "押し上げる要因" not in out and "加速" not in out
     assert "12/31に報道がありました。ただ1週間では下げています。" in out and "コインベースの申請は1/1でした。" in out
+
+
+def test_nisa_card_image_is_the_weekly_index_chart(monkeypatch):
+    from aiedit import charts
+    seen = {}
+    monkeypatch.setattr(charts, "stock_change_chart", lambda facts, highlight=None, weekly=False, **k: seen.update(h=highlight, w=weekly) or b"png")
+    wk = lambda s_: {"kind": "stock", "category": "week_change", "fields": {"symbol": s_, "week_change_pct": "-1.50%"}, "refresh": None}
+    fx = {"kind": "hl", "category": "fx", "fields": {"coin": "JPY", "rate": "1ドル＝163.17円"}, "refresh": {"coin": "xyz:JPY"}}
+    draft = {"topic_key": "card:1226w", "slot_key": "20270102-1226w", "facts": [wk("SPY"), wk("QQQ"), fx]}
+    assert charts.build_for_draft(draft, [wk("SPY"), wk("QQQ"), wk("NVDA")]) == b"png"
+    assert seen == {"h": {"SPY", "QQQ"}, "w": True}

@@ -492,6 +492,12 @@ def build_for_draft(draft: dict, all_facts: list[dict] | None = None) -> bytes |
     ranked = ranking_facts(draft)
     if ranked:
         return hl_ranking_chart(ranked)
+    if str(draft.get("topic_key", "")) == "card:1226w":
+        # 土曜の昼『新NISAの週末チェック』: 1行目の主役は指数の1週間。ドル円（refresh のある材料）の7日の図にしない
+        weekly = {f["fields"]["symbol"] for f in draft["facts"] if f.get("category") == "week_change" and f["kind"] == "stock"}
+        if weekly:
+            return stock_change_chart(all_facts or [f for f in draft["facts"] if f.get("category") == "week_change"],
+                                      highlight=weekly, weekly=True)
     main = next((f for f in draft["facts"] if f.get("refresh")), None)
     if not main:
         # 週の振り返り（米国株の1週間の値動き）は refresh がないので図なしになっていた（11/8 12:16 ARMの長文）
