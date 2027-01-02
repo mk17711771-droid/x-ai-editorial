@@ -2355,7 +2355,7 @@
     "kind": "news",
     "asof": "2027-01-02T03:28:39.548634+00:00",
     "expires_at": "2027-01-02T12:30:00+00:00",
-    "status": "context",
+    "status": "skipped",
     "first_reported_at": "2027-01-01T22:48:00Z",
     "summary": "米国とイスラエルがイランへの新たな攻撃を始めたと、ロイター・ガーディアン・FOXニュース・ジャパンタイムズなど複数の報道機関が1/1（米国時間）夜に報じた。点検で確かめた材料（速報の枠では使わない）。",
     "fields": {
@@ -2368,6 +2368,7 @@
     "source": {
       "name": "Reuters・The Guardian・Fox News・The Japan Times",
       "url": ""
-    }
+    },
+    "skip_reason": "起動した時点で初報から3時間を過ぎていた（速報ではない）"
   }
 ]
