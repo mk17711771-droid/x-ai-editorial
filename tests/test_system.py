@@ -6644,3 +6644,22 @@ def test_health_does_not_skip_context_news_added_by_inspection(isolated):
                                           "fields": {"headline": "x"}}])
     health.announced_not_posted([])
     assert store.read_json("news_facts.json")[0]["status"] == "context"
+
+
+def test_measure_rereads_poll_once_when_24h_record_has_no_poll(monkeypatch, isolated):
+    """1/2 17時『投票の結果』: 1/1 10:36 の投票の24時間後の記録に投票の数がなく、材料なしで出せなかった。"""
+    from aiedit import research, store, xapi
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    t = now_utc() - timedelta(hours=30)
+    store.append_jsonl("posts.jsonl", {"tweet_id": "1", "posted_at": t.isoformat(), "posted_at_jst": "x", "slot_key": "20270101-1000",
+                                       "draft_id": "20270101-1000-1", "text": "【投票】", "poll": ["A", "B"]})
+    store.write_json("metrics.json", {"1": {"24h": {"impressions": 234, "at": now_utc().isoformat()}}})
+    calls = []
+    monkeypatch.setattr(xapi, "get_poll", lambda tid: calls.append(tid) or {"options": [{"label": "A", "votes": 3}, {"label": "B", "votes": 1}], "status": "closed"})
+    monkeypatch.setattr(xapi, "get_tweets", lambda ids, **k: [])
+    monkeypatch.setattr(xapi, "me", lambda: {"public_metrics": {}})
+    research.measure()
+    research.measure()
+    rec = store.read_json("metrics.json")["1"]
+    assert calls == ["1"] and rec["24h"]["poll"][0]["votes"] == 3

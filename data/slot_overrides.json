@@ -103,6 +103,29 @@
     "n": "hl:xyz:JP225:period_change"
    },
    "template": "【休み明けの数字】年末年始の休みのあいだに、日経225の先物は{{n.period_change_pct}}。\n\n東証は今日が大発会（今年最初の取引の日）。大納会のあと（{{s.period_start}}）から今朝まで、休まず動いていた先物の数字で「休みのあいだに何があった？」に答える。\n\n①日経225の先物（Hyperliquid）\n{{n.price_start}} → {{n.price}}（{{n.period_change_pct}}）\n\n②S&P500の先物\n{{s.price_start}} → {{s.price}}（{{s.period_change_pct}}）\n\n③ナスダック100の先物\n{{q.price_start}} → {{q.price}}（{{q.period_change_pct}}）\n\n④半導体ブル3倍（SOXL）の先物\n{{x.price_start}} → {{x.price}}（{{x.period_change_pct}}）\n\n⑤ビットコイン\n{{b.price_start}} → {{b.price}}（{{b.period_change_pct}}）\n\n数字はHyperliquidの24時間動く先物（{{s.asof_short}}）。日本株が開く前に、休みのあいだの流れをこれで確かめられる。\n\n【ひとこと】\n個人的には、東証の半導体株が、休みのあいだのSOXLの先物の動きにどこまで追いつくかが気になる。\n今年も毎日 朝・昼・夜に、米国株と先物の数字をここで出していく。"
+  },
+  "2300": {
+   "kind": "hl",
+   "card_kind": "event_after",
+   "theme": "週末の出来事のその後（1/4だけ・試み・判定 1/11）: 土曜の昼『週末に先物が先に反応』の数字の、月曜の米国の取引の前までの動き",
+   "period_facts": {
+    "coins": [
+     "xyz:SP500",
+     "xyz:XYZ100",
+     "xyz:CL",
+     "BTC"
+    ],
+    "start": "2027-01-02T03:58:00+00:00",
+    "label": "1/2(土)12:58"
+   },
+   "template_facts": {
+    "n": "news:us-israel-strikes-iran-jan",
+    "s": "hl:xyz:SP500:period_change",
+    "q": "hl:xyz:XYZ100:period_change",
+    "c": "hl:xyz:CL:period_change",
+    "b": "hl:BTC:period_change"
+   },
+   "template": "【今夜の米国株の前に】S&P500の先物は、土曜の昼（{{s.period_start}}）から今までで{{s.period_change_pct}}。\n\n{{n.headline}}。米国株は、今夜がそのあと最初の取引になる。土曜の昼に『週末に先物が先に反応』で出した数字の、その後を並べると：\n\n①S&P500の先物\n{{s.price_start}} → {{s.price}}（{{s.period_change_pct}}）\n\n②ナスダック100の先物\n{{q.price_start}} → {{q.price}}（{{q.period_change_pct}}）\n\n③原油の先物（CL）\n{{c.price_start}} → {{c.price}}（{{c.period_change_pct}}）\n\n④ビットコイン（BTC）\n{{b.price_start}} → {{b.price}}（{{b.period_change_pct}}）\n\n数字はHyperliquidの24時間動く先物（{{s.asof_short}}）。\n今夜の米国株は、今年最初の取引の日でもある。週末に先物が先に出した反応を、本番の取引がどう受け止めるかが今夜分かる。\n個人的には、原油の先物が週末の上げをどこまで保っているかが気になる。\n週末に大きな出来事があったときは、月曜の夜にこの形でその後を出していく。"
   }
  },
  "2027-01-02": {

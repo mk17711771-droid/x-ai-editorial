@@ -153,6 +153,23 @@ def get_tweets(ids: list[str], polls: bool = False) -> list[dict]:
     return out
 
 
+def get_poll(tweet_id: str) -> dict | None:
+    """投票だけを読む（公開の項目だけ。非公開の指標と一緒に読むと投票が返らなかった: 1/1 10:36 の投票の24時間後の記録に投票がなかった）。
+    返り値: {"options": [{label, votes}], "status": voting_status}。投票がなければ None。読み取り1件。"""
+    params = {"ids": str(tweet_id), "tweet.fields": "attachments", "expansions": "attachments.poll_ids",
+              "poll.fields": "options,voting_status,end_datetime"}
+    r = requests.get(f"{API}/tweets", params=params, auth=_auth(), timeout=30)
+    if r.status_code >= 400:
+        raise XPostError(f"投票の取得 {r.status_code}: {r.text[:300]}")
+    got = r.json()
+    polls = (got.get("includes") or {}).get("polls", [])
+    if not polls:
+        return None
+    pl = polls[0]
+    return {"options": [{"label": o.get("label"), "votes": int(o.get("votes", 0))} for o in pl.get("options", [])],
+            "status": pl.get("voting_status")}
+
+
 def me() -> dict:
     r = requests.get(f"{API}/users/me", params={"user.fields": "public_metrics"}, auth=_auth(), timeout=30)
     if r.status_code >= 400:

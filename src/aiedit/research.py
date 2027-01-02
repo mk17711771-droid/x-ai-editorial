@@ -114,6 +114,27 @@ def measure() -> int:
         for t in xapi.get_tweets(list(due), **({"polls": True} if polls else {})):
             metrics.setdefault(t["id"], {})[due[t["id"]]] = {**_metrics_of(t), "at": now.isoformat()}
         store.write_json("metrics.json", metrics)
+    # 24時間後の記録に投票の結果が入らなかった投票の投稿は、3日以内に1回だけ投票だけを読み直す（1/2 17時『投票の結果』が材料なしで出せなかった）
+    changed = False
+    for p in store.posts():
+        rec = metrics.get(p["tweet_id"], {})
+        if (p.get("poll") and "24h" in rec and not (rec["24h"] or {}).get("poll") and "poll_checked" not in rec
+                and now - datetime.fromisoformat(p["posted_at"]) < timedelta(days=3)):
+            try:
+                pl = xapi.get_poll(p["tweet_id"])
+            except xapi.XPostError as e:
+                log.warning("投票の結果を取得できません: %s", e)
+                pl = None
+            rec["poll_checked"] = now.isoformat()
+            if pl:
+                rec["24h"]["poll"] = pl["options"]
+                rec["24h"]["poll_status"] = pl["status"]
+            else:
+                log.warning("投票の投稿 %s に投票が見つかりません", p["tweet_id"])
+            metrics[p["tweet_id"]] = rec
+            changed = True
+    if changed:
+        store.write_json("metrics.json", metrics)
 
     followers = store.read_jsonl("followers.jsonl")
     today = now.astimezone(JST).strftime("%Y-%m-%d")
