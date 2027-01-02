@@ -1,0 +1,232 @@
+{
+  "id": "20270102-2300w-4",
+  "slot_key": "20270102-2300w",
+  "slot_theme": "23:13 土曜の夜の定番『数字の読み方』（長文・450字以上）。今夜だけの試み（1/2・判定 1/10）: 教材を、今週いちばん話題の出来事で動いた銘柄にする。今週の言葉は「建玉」。米国株は知っているが先物の数字は見たことがない人に向けて、原油の先物（CL。Hyperliquidで24時間取引されている）の建玉の24時間の変化を実例に、建玉の読み方を1つだけ教える。1行目は【数字の読み方】のあとに、読み手がそのまま思う疑問を1つ（形の例:「原油の先物の建玉が24時間で（材料の建玉の変化率）増えたって、何が起きてるの？」）。続けて【ひとことで】で建玉を専門用語なしで言い換え（まだ決済されずに残っている先物の約束の量）、【今週の実例】で原油の先物の材料の数字（建玉・建玉の24時間の変化・24時間の値動き・資金調達率）を時刻つきで2つか3つ、材料に米国とイスラエルによるイランへの新たな攻撃の報道（category: breaking_news）があれば、その材料の id を使った材料（fact_ids）に必ず入れたうえで「報じられたあとの24時間で」と時間の順番だけを書く（材料になければ出来事に触れない）（報道が建玉や値段を動かしたとは書かない・攻撃の評価や被害の数字は書かない）。【ここから言えること】で、建玉が増えたことから言えること（新しく売り買いの約束をした人が増えた）と言えないこと（買いと売りのどちらが勝つか・この先の値段）を書く。資金調達率がマイナスなら、ショートが払う側と一言で言い換える。最後に【持ち帰り】で、次に大きなニュースのあとに建玉を見たときに使える見方を1行で書く。売買の勧め・値動きの予想は書かない",
+  "status": "dry_run",
+  "created_at": "2027-01-02T05:25:12.246249+00:00",
+  "text": "【数字の読み方】原油の先物の建玉が24時間で+54.2%増えたって、何が起きてるの？\n\n米国株は知っていても、先物の数字は見慣れない人が多いよね。今週は基本の言葉「建玉」を実例で整理してみる。\n\n【ひとことで】\n建玉っていうのは、まだ決済されずに市場に残っている先物の売り買いの約束の量のこと。\n\n【今週の実例】\n米国とイスラエルによるイランへの新たな攻撃が報じられた。米国の株式市場は休場中だけど、Hyperliquidで24時間取引されている原油先物（CL）では、報じられたあとの24時間でこれだけの数字が出てる（日本時間1/2(土) 14:24時点）。\n\n・建玉の24時間変化：+54.2%\n・建玉の規模：約1.8億ドル\n・24時間の値動き：+7.47%（価格は$86.70）\n・資金調達率：年率+125.1%\n\n【ここから言えること】\n建玉がこれだけ増えたことから言えるのは、「新しく売り買いの約束をした参加者が一気に市場に入ってきた」って事実だけなんだよね。\n\n逆に言えないのは、「買いと売りのどちらが勝つか」や「この先の価格がどう動くか」ってこと。先物市場では、買い手と売り手が常に同じ数量だけペアになって契約してるから、建玉が増えたからといって買い手だけが増えたわけじゃないんだ。\n\nただ、買い手と売り手のバランスを見る資金調達率は年率+125.1%と高くて、ロング（上がると見る人）がショート（下がると見る人）に手数料を払ってでも強気に維持してる偏りが見える。個人的には、この膨らんだ建玉がどちらの決済で崩れていくのかに注目してる。\n\n【持ち帰り】\n大きなニュースのあとの建玉は、先行きを当てる道具じゃなくて「市場にどれだけ新しい資金と参加者が雪崩れ込んできたか」を確かめる目印として使うのがいい。\n\n土曜の夜はこの形で、気になる数字の読み方をひとつずつ解説していく。",
+  "template": "【数字の読み方】原油の先物の建玉が24時間で{{f16.oi_change_pct}}増えたって、何が起きてるの？\n\n米国株は知っていても、先物の数字は見慣れない人が多いよね。今週は基本の言葉「建玉」を実例で整理してみる。\n\n【ひとことで】\n建玉っていうのは、まだ決済されずに市場に残っている先物の売り買いの約束の量のこと。\n\n【今週の実例】\n{{f1.headline}}。米国の株式市場は休場中だけど、Hyperliquidで24時間取引されている原油先物（${{f16.symbol}}）では、報じられたあとの24時間でこれだけの数字が出てる（{{f16.asof}}）。\n\n・建玉の24時間変化：{{f16.oi_change_pct}}\n・建玉の規模：{{f16.oi}}\n・24時間の値動き：{{f16.change_pct}}（価格は{{f16.price}}）\n・資金調達率：年率{{f16.funding_annual}}\n\n【ここから言えること】\n建玉がこれだけ増えたことから言えるのは、「新しく売り買いの約束をした参加者が一気に市場に入ってきた」って事実だけなんだよね。\n\n逆に言えないのは、「買いと売りのどちらが勝つか」や「この先の価格がどう動くか」ってこと。先物市場では、買い手と売り手が常に同じ数量だけペアになって契約してるから、建玉が増えたからといって買い手だけが増えたわけじゃないんだ。\n\nただ、買い手と売り手のバランスを見る資金調達率は年率{{f16.funding_annual}}と高くて、ロング（上がると見る人）がショート（下がると見る人）に手数料を払ってでも強気に維持してる偏りが見える。個人的には、この膨らんだ建玉がどちらの決済で崩れていくのかに注目してる。\n\n【持ち帰り】\n大きなニュースのあとの建玉は、先行きを当てる道具じゃなくて「市場にどれだけ新しい資金と参加者が雪崩れ込んできたか」を確かめる目印として使うのがいい。\n\n土曜の夜はこの形で、気になる数字の読み方をひとつずつ解説していく。",
+  "style": "考察型",
+  "format": "long",
+  "topic_key": "hl:xyz:CL:oi_change",
+  "angle": "【数字の読み方】原油先物（CL）の建玉が24時間で+54.2%急増した実例を取り上げ、イラン攻撃の報道直後の数字をもとに「建玉」の意味と正しく持ち帰れる視点を解説する。",
+  "scores": {
+    "novelty": 19,
+    "interest": 19,
+    "evidence": 20,
+    "utility": 20,
+    "insight": 19
+  },
+  "total": 97,
+  "fact_ids": [
+    "f1",
+    "f16",
+    "f11",
+    "f6",
+    "f26"
+  ],
+  "facts": [
+    {
+      "key": "news:us-israel-strikes-iran-jan",
+      "kind": "news",
+      "asof": "2027-01-02T03:28:39.548634+00:00",
+      "expires_at": "2027-01-02T15:30:00+00:00",
+      "status": "context",
+      "first_reported_at": "2027-01-01T22:48:00Z",
+      "summary": "米国とイスラエルがイランへの新たな攻撃を始めたと、ロイター・ガーディアン・FOXニュース・ジャパンタイムズなど複数の報道機関が1/1（米国時間）夜に報じた。点検で確かめた材料（速報の枠では使わない）。",
+      "fields": {
+        "headline": "米国とイスラエルによるイランへの新たな攻撃が報じられた",
+        "what": "米国とイスラエルがイランへの新たな攻撃を始めたと複数の報道",
+        "who": "米国・イスラエル",
+        "status": "複数の報道機関の報道（被害・規模などの数字は使わない）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Reuters・The Guardian・Fox News・The Japan Times",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:CL:oi_change",
+      "kind": "hl",
+      "category": "oi_change",
+      "summary": "建玉の24時間変化+54.2%: CL（HIP-3株式等先物） 24時間騰落率+7.47%, 価格86.696, 建玉179884244USD, 24時間出来高258039999USD, 資金調達率(年率)+125.1%",
+      "fields": {
+        "coin": "CL",
+        "symbol": "CL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$86.70",
+        "change_pct": "+7.47%",
+        "oi": "約1.8億ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "+125.1%",
+        "asof": "日本時間1/2(土) 14:24時点",
+        "asof_short": "14:24時点",
+        "oi_change_pct": "+54.2%"
+      },
+      "raw": {
+        "mark": 86.696,
+        "change_pct": 7.466,
+        "oi_usd": 179884244,
+        "vol_usd": 258039999,
+        "funding_annual_pct": 125.07,
+        "oi_change_pct": 54.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+      },
+      "asof": "2027-01-02T05:24:34.272590+00:00",
+      "confidence": "confirmed",
+      "id": "f16"
+    },
+    {
+      "key": "hl:xyz:CL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ロング過熱（ロングがショートに支払い）: CL（HIP-3株式等先物） 24時間騰落率+7.47%, 価格86.696, 建玉179884244USD, 24時間出来高258039999USD, 資金調達率(年率)+125.1%",
+      "fields": {
+        "coin": "CL",
+        "symbol": "CL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$86.70",
+        "change_pct": "+7.47%",
+        "oi": "約1.8億ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "+125.1%",
+        "asof": "日本時間1/2(土) 14:24時点",
+        "asof_short": "14:24時点",
+        "oi_change_pct": "+54.2%"
+      },
+      "raw": {
+        "mark": 86.696,
+        "change_pct": 7.466,
+        "oi_usd": 179884244,
+        "vol_usd": 258039999,
+        "funding_annual_pct": 125.07,
+        "oi_change_pct": 54.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+      },
+      "asof": "2027-01-02T05:24:34.272404+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:CL:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: CL（HIP-3株式等先物） 24時間騰落率+7.47%, 価格86.696, 建玉179884244USD, 24時間出来高258039999USD, 資金調達率(年率)+125.1%",
+      "fields": {
+        "coin": "CL",
+        "symbol": "CL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$86.70",
+        "change_pct": "+7.47%",
+        "oi": "約1.8億ドル",
+        "volume": "約2.6億ドル",
+        "funding_annual": "+125.1%",
+        "asof": "日本時間1/2(土) 14:24時点",
+        "asof_short": "14:24時点",
+        "oi_change_pct": "+54.2%"
+      },
+      "raw": {
+        "mark": 86.696,
+        "change_pct": 7.466,
+        "oi_usd": 179884244,
+        "vol_usd": 258039999,
+        "funding_annual_pct": 125.07,
+        "oi_change_pct": 54.19
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+      },
+      "asof": "2027-01-02T05:24:34.272221+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:market:overview",
+      "kind": "hl",
+      "category": "overview",
+      "summary": "Hyperliquid全体: 建玉合計10714591884USD, 24時間出来高合計6578991953USD, うちHIP-3市場1205153401USD, 上場銘柄数393。株式・商品（HIP-3）の建玉4445868404USDは、BTCとETHの建玉の合計3430121649USDを上回っている",
+      "fields": {
+        "total_oi": "約107.1億ドル",
+        "total_volume": "約65.8億ドル",
+        "hip3_volume": "約12.1億ドル",
+        "hip3_volume_share": "18.3%",
+        "hip3_oi": "約44.5億ドル",
+        "hip3_oi_change_pct": "+4.6%",
+        "btc_eth_oi": "約34.3億ドル",
+        "hip3_vs_btc_eth": "上回っている",
+        "hip3_oi_share": "41.5%",
+        "asof": "日本時間1/2(土) 14:24時点"
+      },
+      "raw": {
+        "total_oi": 10714591884,
+        "total_vol": 6578991953,
+        "hip3_vol": 1205153401,
+        "hip3_oi": 4445868404,
+        "btc_eth_oi": 3430121649,
+        "hip3_oi_change_pct": 4.64
+      },
+      "refresh": null,
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade"
+      },
+      "asof": "2027-01-02T05:24:34.273594+00:00",
+      "confidence": "confirmed",
+      "id": "f26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reuters・The Guardian・Fox News・The Japan Times",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade"
+    }
+  ],
+  "needs_human": false,
+  "model": "gemini-flash-latest"
+}
