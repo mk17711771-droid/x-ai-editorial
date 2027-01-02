@@ -1917,8 +1917,12 @@ def nisa_week_card(slot: dict, facts_by_id: dict) -> tuple[str, dict] | None:
     if not spy or not qqq or not fx:
         return None
     si, qi, xi = spy["id"], qqq["id"], fx["id"]
-    lines = [f"【新NISAの週末チェック】S&P500（${{{{{si}.symbol}}}}）は{{{{{si}.period}}}}で{{{{{si}.week_change_pct}}}}、"
-             f"ナスダック100（QQQ）は{{{{{qi}.week_change_pct}}}}。", "",
+    # 直近18時間に主役にした銘柄には「$」を付けない（1/2 12:07 10時の『12月の成績表』の $SPY と重なり「主役を直近に投稿済み」で枠を落とした）
+    recent = {t.lstrip("$").upper() for p in store.recent_posts(18) for t in checks.CASHTAG.findall(str(p.get("text", "")))}
+    s_tag = "SPY" if "SPY" in recent else f"${{{{{si}.symbol}}}}"
+    q_tag = f"${{{{{qi}.symbol}}}}" if "SPY" in recent and "QQQ" not in recent else "QQQ"
+    lines = [f"【新NISAの週末チェック】S&P500（{s_tag}）は{{{{{si}.period}}}}で{{{{{si}.week_change_pct}}}}、"
+             f"ナスダック100（{q_tag}）は{{{{{qi}.week_change_pct}}}}。", "",
              "新NISAで人気の、S&P500やナスダック100に連動する投資信託は、この指数の値動きとドル円の両方で動く。", "",
              f"・S&P500（SPY）：{{{{{si}.week_change_pct}}}}",
              f"・ナスダック100（QQQ）：{{{{{qi}.week_change_pct}}}}",

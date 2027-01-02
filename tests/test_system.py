@@ -6561,6 +6561,12 @@ def test_saturday_noon_nisa_week_card(isolated, monkeypatch):
     assert checks.weak_lead_errors(text, "card:1226w") == []
     # 材料がそろわなければ出さない（ほかの数字の並びで見出しと中身が合わない投稿にしない）
     assert pipeline.nisa_week_card(slot, {"f1": fx}) is None
+    # 10時の『12月の成績表』が $SPY を主役にした日は、SPY に「$」を付けず QQQ に付ける（1/2 12:07 枠を落とした）
+    monkeypatch.setattr(store, "recent_posts", lambda h: [{"text": "【12月の成績表】S&P500（$SPY）は12月に-1.30%。"}])
+    t2, u2 = pipeline.nisa_week_card(slot, fb)
+    line1 = checks.render(t2, u2).split("\n")[0]
+    assert "S&P500（SPY）" in line1 and "ナスダック100（$QQQ）" in line1
+    assert not any("直近に投稿済み" in e for e in checks.check_text(checks.render(t2, u2), "card:1226w", "long"))
 
 
 def test_note_article_drops_news_to_price_causation():
