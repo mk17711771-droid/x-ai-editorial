@@ -1,0 +1,140 @@
+{
+  "id": "20270102-1226w-2",
+  "slot_key": "20270102-1226w",
+  "slot_theme": "12:26 土曜の昼の定番『新NISAの週末チェック』（材料の数字だけ）: S&P500（SPY）・ナスダック100（QQQ）の5取引日の値動きと、いまのドル円",
+  "status": "posted",
+  "created_at": "2027-01-02T03:22:07.559091+00:00",
+  "text": "【新NISAの週末チェック】S&P500（SPY）は12/23(水)〜12/31(木)の終値で-1.50%、ナスダック100（$QQQ）は-2.18%。\n\n新NISAで人気の、S&P500やナスダック100に連動する投資信託は、この指数の値動きとドル円の両方で動く。\n\n・S&P500（SPY）：-1.50%\n・ナスダック100（QQQ）：-2.18%\n・ドル円：いまは1ドル＝162.98円\n\n円で持っている投資信託は、同じ期間に円安が進めば指数の動きより上に、円高が進めば下に動く。\n個人的には、週明けのドル円がどちらに動くかが気になる。\n毎週土曜の昼に、新NISAで人気の指数の値動きをこの形で出していく。",
+  "template": "【新NISAの週末チェック】S&P500（SPY）は{{f17.period}}で{{f17.week_change_pct}}、ナスダック100（${{f18.symbol}}）は{{f18.week_change_pct}}。\n\n新NISAで人気の、S&P500やナスダック100に連動する投資信託は、この指数の値動きとドル円の両方で動く。\n\n・S&P500（SPY）：{{f17.week_change_pct}}\n・ナスダック100（QQQ）：{{f18.week_change_pct}}\n・ドル円：いまは{{f41.rate}}\n\n円で持っている投資信託は、同じ期間に円安が進めば指数の動きより上に、円高が進めば下に動く。\n個人的には、週明けのドル円がどちらに動くかが気になる。\n毎週土曜の昼に、新NISAで人気の指数の値動きをこの形で出していく。",
+  "style": "新NISAの週末チェック",
+  "format": "long",
+  "topic_key": "card:1226w",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f17",
+    "f18",
+    "f41"
+  ],
+  "facts": [
+    {
+      "key": "stock:SPY:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "SPY 1週間の値動き-1.50%（12/23(水)→12/31(木)の終値）",
+      "fields": {
+        "symbol": "SPY",
+        "week_change_pct": "-1.50%",
+        "price": "$723.41",
+        "basis": "5取引日前の終値比",
+        "period": "12/23(水)〜12/31(木)の終値",
+        "asof": "米国12/31(木)終値"
+      },
+      "raw": {
+        "week_change_pct": -1.502
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/SPY"
+      },
+      "asof": "2027-01-02T03:22:07.471590+00:00",
+      "confidence": "confirmed",
+      "id": "f17"
+    },
+    {
+      "key": "stock:QQQ:week_change",
+      "kind": "stock",
+      "category": "week_change",
+      "summary": "QQQ 1週間の値動き-2.18%（12/23(水)→12/31(木)の終値）",
+      "fields": {
+        "symbol": "QQQ",
+        "week_change_pct": "-2.18%",
+        "price": "$662.52",
+        "basis": "5取引日前の終値比",
+        "period": "12/23(水)〜12/31(木)の終値",
+        "asof": "米国12/31(木)終値"
+      },
+      "raw": {
+        "week_change_pct": -2.176
+      },
+      "refresh": null,
+      "source": {
+        "name": "Finnhub",
+        "url": "https://finance.yahoo.com/quote/QQQ"
+      },
+      "asof": "2027-01-02T03:22:07.471631+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "hl:xyz:JPY:fx",
+      "kind": "hl",
+      "category": "fx",
+      "summary": "ドル円（為替の先物）: 1ドル＝162.98円, 24時間で-0.20%（円高）",
+      "fields": {
+        "coin": "JPY",
+        "symbol": "JPY",
+        "venue": "Hyperliquid",
+        "market": "為替の先物（HIP-3）",
+        "price": "1ドル＝162.98円",
+        "change_pct": "-0.20%",
+        "oi": "約2,826万ドル",
+        "volume": "約66万ドル",
+        "funding_annual": "+0.0%",
+        "asof": "日本時間1/2(土) 12:21時点",
+        "asof_short": "12:21時点",
+        "name": "ドル円",
+        "rate": "1ドル＝162.98円",
+        "yen_side": "円高",
+        "oi_change_pct": "-1.0%"
+      },
+      "raw": {
+        "mark": 162.98,
+        "change_pct": -0.202,
+        "oi_usd": 28263838,
+        "vol_usd": 658303,
+        "funding_annual_pct": 0.0,
+        "oi_change_pct": -1.04
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JPY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+      },
+      "asof": "2027-01-02T03:21:59.381440+00:00",
+      "confidence": "confirmed",
+      "id": "f41"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/SPY"
+    },
+    {
+      "name": "Finnhub",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "none",
+  "has_image": true,
+  "tweet_id": "2139200545738928194",
+  "posted_at": "2027-01-02T03:22:09.428343+00:00"
+}
