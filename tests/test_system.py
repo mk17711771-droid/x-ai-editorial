@@ -6676,3 +6676,34 @@ def test_new_development_of_old_story_goes_to_followups(isolated):
     assert len(rows) == 1 and "ホルムズ" in rows[0]["headline"]
     nw._skip(res, {"story_key": "b", "headline": "別", "new_development": False}, "初報から3時間超")
     assert len(store.read_jsonl("news/followups.jsonl")) == 1
+
+
+def test_note_promo_first_line_must_say_what_the_number_is(isolated):
+    """1/2 19:36 noteの紹介の1行目が「騰落率は-5.27%となっており、…」（何の騰落率か分からない）→ 削除。"""
+    from aiedit import note_check, store
+    store.write_json("note_articles/x/meta.json", {"id": "x", "title": "【株式先物の裏側】コインベースの申請"})
+    body = ("# t\n\n騰落率は-5.27%となっており、安値の$47,000を1/2に記録するなど、上値の重い展開が続いています。\n\n"
+            "## いま市場で何が起きているのか\n\n本文。\n\n## 株式の無期限先物とは？なぜ話題なのか\n\n本文。\n\n## 上位トレーダーの動きと偏りの正体\n\n本文。\n")
+    (store.DATA_DIR / "note_articles/x/article.md").write_text(body, encoding="utf-8")
+    text = note_check.promote_text(store.read_json("note_articles/x/meta.json"), "URL")
+    assert not text.startswith("騰落率")
+
+
+def test_delete_by_tweet_id_for_post_without_draft(monkeypatch, isolated):
+    from aiedit import pipeline, store, xapi
+    store.append_jsonl("posts.jsonl", {"tweet_id": "99", "slot_key": "20270102-note1936", "topic_key": "note:x",
+                                       "posted_at": "2027-01-02T10:36:15+00:00", "posted_at_jst": "2027-01-02 19:36", "text": "t"})
+    store.write_json("note_articles/x/meta.json", {"id": "x", "promoted": "2027-01-02T10:36:15+00:00"})
+    gone = []
+    monkeypatch.setattr(xapi, "delete", lambda tid: gone.append(tid))
+    assert pipeline.publish("99", "delete") == "deleted"
+    assert gone == ["99"] and store.posts(include_deleted=True)[-1].get("deleted")
+    assert not store.read_json("note_articles/x/meta.json").get("promoted")  # 次の夜に直した紹介を出し直す
+
+
+def test_poll_posts_are_paused_until_polls_are_confirmed(monkeypatch):
+    from aiedit import pipeline
+    monkeypatch.setattr(pipeline, "settings", lambda: {"x_polls_enabled": False})
+    slot = {"id": "1000", "poll": {"options": ["A", "B"], "minutes": 1440}}
+    errs = pipeline.template_problems(slot, ("【投票】A と B、どっち？", {}))
+    assert errs and "投票" in errs[0]

@@ -2081,6 +2081,10 @@ def template_problems(slot: dict, built: tuple[str, dict]) -> list[str]:
     if errors:
         return errors
     if slot.get("poll"):
+        # 1/1 10:36 の【投票】の投稿には投票が付いていなかった（24時間後の読み取りでも、投票だけの読み直しでも見つからない）。
+        # 投票が付くことを確かめるまで、投票の投稿は出さない（settings の x_polls_enabled）
+        if not settings().get("x_polls_enabled", False):
+            return ["投票が付くことを確かめるまで、投票の投稿は出さない（1/1 の【投票】に投票が付いていなかった）"]
         errors = poll_problems(slot["poll"])
         if errors:
             return errors
@@ -2344,8 +2348,29 @@ STATUS_JA = {
 }
 
 
+def delete_by_tweet_id(tweet_id: str) -> str:
+    """下書きのない投稿（noteの紹介など）を、投稿のIDで削除する（1/2 19:36 noteの紹介の1行目が何の数字か分からず、消す入口がなかった）。
+    noteの紹介なら、その記事を「まだ紹介していない」に戻し、次の夜の確認で直したコードの紹介を出し直す。"""
+    post = next((p for p in store.posts() if str(p.get("tweet_id")) == str(tweet_id)), None)
+    if not post:
+        raise ValueError(f"投稿 {tweet_id} が見つかりません")
+    xapi.delete(str(tweet_id))
+    store.mark_post_deleted(str(tweet_id))
+    topic = str(post.get("topic_key", ""))
+    if topic.startswith("note:"):
+        meta_path = f"note_articles/{topic.removeprefix('note:')}/meta.json"
+        meta = store.read_json(meta_path) or {}
+        if meta.get("promoted"):
+            meta["promoted_deleted"] = meta.pop("promoted")
+            store.write_json(meta_path, meta)
+    log.info("投稿 %s を削除しました（下書きなし）", tweet_id)
+    return "deleted"
+
+
 def publish(draft_id: str, action: str, decided_by: str = "admin") -> str:
     draft = store.load_draft(draft_id)
+    if not draft and action == "delete" and str(draft_id).isdigit():
+        return delete_by_tweet_id(str(draft_id))
     if not draft:
         raise ValueError(f"下書き {draft_id} が見つかりません")
     if action == "delete" and draft["status"] == "posted":

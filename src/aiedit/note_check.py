@@ -263,6 +263,12 @@ def promote_text(meta: dict, url: str) -> str:
         tk, _, nm = ln.partition("\t")
         if tk.strip() and nm.strip():
             names.setdefault(tk.strip().upper(), []).append(nm.strip())
+    # 何の数字か分からない1行目は使わない（1/2 19:36「騰落率は-5.27%となっており、…」: 主語のBTCが前の文にあり、1行目だけでは
+    # 何の騰落率か分からなかった → 削除）。銘柄・指数の名前がない文、「騰落率は」「価格は」のような数字の種類だけで始まる文は外す
+    name_pat = (r"[A-Z]{2,}|ビットコイン|イーサリアム|エヌビディア|ハイパーリキッド|Hyperliquid|S&P|ナスダック|日経|原油|ドル円|"
+                + "|".join(re.escape(n) for ns in names.values() for n in ns if len(n) >= 2))
+    numeric = [x for x in numeric if re.search(name_pat, x)
+               and not re.match(r"^(騰落率|価格|建玉|資金調達率|出来高|取引高|値動き|終値|始値|上昇率|下落率)(は|が|も)", x)]
     title_pats = [rf"(?<![A-Z]){re.escape(t)}(?![A-Z])" + "".join(f"|{re.escape(n)}" for n in names.get(t, [])) for t in title_syms]
     hook = next((x for x in numeric if any(re.search(rf"(?<![A-Z]){re.escape(t)}(?![A-Z])", x.upper()) for t in title_top)), "") or \
         next((x for x in numeric if any(re.search(pat, x) for pat in title_pats)), "") or \
