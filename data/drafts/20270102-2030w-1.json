@@ -1,0 +1,334 @@
+{
+  "id": "20270102-2030w-1",
+  "slot_key": "20270102-2030w",
+  "slot_theme": "20:47 週末の大きな出来事への、24時間動く先物の反応（1/2〜試み・判定 1/9）。出来事は点検で確かめた報道の材料だけ・数字は先物の材料だけ。出来事の評価・値動きの原因の断定・この先の予想は書かない",
+  "status": "posted",
+  "created_at": "2027-01-02T03:58:04.295709+00:00",
+  "text": "【週末に先物が先に反応】米国とイスラエルによるイランへの新たな攻撃が報じられた。米国の株式市場は日本時間の月曜の夜まで開かないが、24時間動く先物では、原油の先物（CL）が24時間で+6.98%。\n\n・原油（CL）：+6.98%\n・北海ブレント原油（BRENTOIL）：+5.77%\n・S&P500の先物：-0.87%\n・ナスダック100の先物：-1.39%\n・ビットコイン（BTC）：-3.88%\n・ドル円：いまは1ドル＝162.98円\n\n数字はどれも、Hyperliquidで取引されている先物などの24時間の値動き。\n月曜の取引を待たなくても、週末に動いている先物で、市場の受け止め方が先に見える。\n個人的には、月曜に米国の取引が始まったとき、株式の先物のこの数字からどこまで動くかが気になる。\n週末に大きな出来事があったときは、この形で先物の反応を出していく。",
+  "template": "【週末に先物が先に反応】{{f1.headline}}。米国の株式市場は日本時間の月曜の夜まで開かないが、24時間動く先物では、原油の先物（CL）が24時間で{{f6.change_pct}}。\n\n・原油（CL）：{{f6.change_pct}}\n・北海ブレント原油（BRENTOIL）：{{f11.change_pct}}\n・S&P500の先物：{{f20.change_pct}}\n・ナスダック100の先物：{{f18.change_pct}}\n・ビットコイン（BTC）：{{f2.change_pct}}\n・ドル円：いまは{{f23.rate}}\n\n数字はどれも、Hyperliquidで取引されている先物などの24時間の値動き。\n月曜の取引を待たなくても、週末に動いている先物で、市場の受け止め方が先に見える。\n個人的には、月曜に米国の取引が始まったとき、株式の先物のこの数字からどこまで動くかが気になる。\n週末に大きな出来事があったときは、この形で先物の反応を出していく。",
+  "style": "その日だけの定型",
+  "format": "long",
+  "topic_key": "card:weekend_event",
+  "angle": "",
+  "scores": {
+    "novelty": 0,
+    "interest": 0,
+    "evidence": 0,
+    "utility": 0,
+    "insight": 0
+  },
+  "total": 0,
+  "fact_ids": [
+    "f1",
+    "f6",
+    "f11",
+    "f20",
+    "f18",
+    "f2",
+    "f23"
+  ],
+  "facts": [
+    {
+      "key": "news:us-israel-new-strikes-iran-2027-01",
+      "kind": "news",
+      "asof": "2027-01-02T03:28:39.548634+00:00",
+      "expires_at": "2027-01-02T12:30:00+00:00",
+      "status": "context",
+      "first_reported_at": "2027-01-01T22:48:00Z",
+      "summary": "米国とイスラエルがイランへの新たな攻撃を始めたと、ロイター・ガーディアン・FOXニュース・ジャパンタイムズなど複数の報道機関が1/1（米国時間）夜に報じた。点検で確かめた材料（速報の枠では使わない）。",
+      "fields": {
+        "headline": "米国とイスラエルによるイランへの新たな攻撃が報じられた",
+        "what": "米国とイスラエルがイランへの新たな攻撃を始めたと複数の報道",
+        "who": "米国・イスラエル",
+        "status": "複数の報道機関の報道（被害・規模などの数字は使わない）"
+      },
+      "raw": {},
+      "source": {
+        "name": "Reuters・The Guardian・Fox News・The Japan Times",
+        "url": ""
+      },
+      "category": "breaking_news",
+      "refresh": null,
+      "confidence": "confirmed",
+      "id": "f1"
+    },
+    {
+      "key": "hl:xyz:CL:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: CL（HIP-3株式等先物） 24時間騰落率+6.98%, 価格86.375, 建玉179135094USD, 24時間出来高252068557USD, 資金調達率(年率)-131.8%",
+      "fields": {
+        "coin": "CL",
+        "symbol": "CL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$86.38",
+        "change_pct": "+6.98%",
+        "oi": "約1.8億ドル",
+        "volume": "約2.5億ドル",
+        "funding_annual": "-131.8%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "oi_change_pct": "+53.1%"
+      },
+      "raw": {
+        "mark": 86.375,
+        "change_pct": 6.981,
+        "oi_usd": 179135094,
+        "vol_usd": 252068557,
+        "funding_annual_pct": -131.76,
+        "oi_change_pct": 53.1
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:CL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+      },
+      "asof": "2027-01-02T03:58:03.979977+00:00",
+      "confidence": "confirmed",
+      "id": "f6"
+    },
+    {
+      "key": "hl:xyz:BRENTOIL:funding_extreme",
+      "kind": "hl",
+      "category": "funding_extreme",
+      "summary": "資金調達率が異常値・ショート過熱（ショートがロングに支払い）: BRENTOIL（HIP-3株式等先物） 24時間騰落率+5.77%, 価格95.389, 建玉202496634USD, 24時間出来高188027913USD, 資金調達率(年率)-108.7%",
+      "fields": {
+        "coin": "BRENTOIL",
+        "symbol": "BRENTOIL",
+        "venue": "Hyperliquid",
+        "market": "商品先物（HIP-3）",
+        "price": "$95.39",
+        "change_pct": "+5.77%",
+        "oi": "約2.0億ドル",
+        "volume": "約1.9億ドル",
+        "funding_annual": "-108.7%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "oi_change_pct": "+87.8%"
+      },
+      "raw": {
+        "mark": 95.389,
+        "change_pct": 5.769,
+        "oi_usd": 202496634,
+        "vol_usd": 188027913,
+        "funding_annual_pct": -108.75,
+        "oi_change_pct": 87.78
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:BRENTOIL",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:BRENTOIL"
+      },
+      "asof": "2027-01-02T03:58:03.980160+00:00",
+      "confidence": "confirmed",
+      "id": "f11"
+    },
+    {
+      "key": "hl:xyz:SP500:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: SP500（HIP-3株式等先物） 24時間騰落率-0.87%, 価格7192.5, 建玉549571100USD, 24時間出来高148897008USD, 資金調達率(年率)+6.6%",
+      "fields": {
+        "coin": "SP500",
+        "symbol": "SP500",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$7,192",
+        "change_pct": "-0.87%",
+        "oi": "約5.5億ドル",
+        "volume": "約1.5億ドル",
+        "funding_annual": "+6.6%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "oi_change_pct": "+4.9%"
+      },
+      "raw": {
+        "mark": 7192.5,
+        "change_pct": -0.867,
+        "oi_usd": 549571100,
+        "vol_usd": 148897008,
+        "funding_annual_pct": 6.59,
+        "oi_change_pct": 4.85
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:SP500",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+      },
+      "asof": "2027-01-02T03:58:03.980524+00:00",
+      "confidence": "confirmed",
+      "id": "f20"
+    },
+    {
+      "key": "hl:xyz:XYZ100:hip3_top",
+      "kind": "hl",
+      "category": "hip3_top",
+      "summary": "HIP-3市場（株式先物など）の出来高上位: XYZ100（HIP-3株式等先物） 24時間騰落率-1.39%, 価格26884.0, 建玉568112150USD, 24時間出来高213202719USD, 資金調達率(年率)-10.5%",
+      "fields": {
+        "coin": "XYZ100",
+        "symbol": "XYZ100",
+        "venue": "Hyperliquid",
+        "market": "株式先物（HIP-3）",
+        "price": "$26,884",
+        "change_pct": "-1.39%",
+        "oi": "約5.7億ドル",
+        "volume": "約2.1億ドル",
+        "funding_annual": "-10.5%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "oi_change_pct": "+10.2%"
+      },
+      "raw": {
+        "mark": 26884.0,
+        "change_pct": -1.39,
+        "oi_usd": 568112150,
+        "vol_usd": 213202719,
+        "funding_annual_pct": -10.48,
+        "oi_change_pct": 10.16
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:XYZ100",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+      },
+      "asof": "2027-01-02T03:58:03.980464+00:00",
+      "confidence": "confirmed",
+      "id": "f18"
+    },
+    {
+      "key": "hl:BTC:volume_top",
+      "kind": "hl",
+      "category": "volume_top",
+      "summary": "出来高上位: BTC（無期限先物） 24時間騰落率-3.88%, 価格47293.0, 建玉2502298639USD, 24時間出来高3322102322USD, 資金調達率(年率)-0.1%",
+      "fields": {
+        "coin": "BTC",
+        "symbol": "BTC",
+        "venue": "Hyperliquid",
+        "market": "無期限先物",
+        "price": "$47,293",
+        "change_pct": "-3.88%",
+        "oi": "約25.0億ドル",
+        "volume": "約33.2億ドル",
+        "funding_annual": "-0.1%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "oi_change_pct": "-8.3%"
+      },
+      "raw": {
+        "mark": 47293.0,
+        "change_pct": -3.88,
+        "oi_usd": 2502298639,
+        "vol_usd": 3322102322,
+        "funding_annual_pct": -0.06,
+        "oi_change_pct": -8.31
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "BTC",
+        "dex": ""
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/BTC"
+      },
+      "asof": "2027-01-02T03:58:03.979798+00:00",
+      "confidence": "confirmed",
+      "id": "f2"
+    },
+    {
+      "key": "hl:xyz:JPY:fx",
+      "kind": "hl",
+      "category": "fx",
+      "summary": "ドル円（為替の先物）: 1ドル＝162.98円, 24時間で-0.20%（円高）",
+      "fields": {
+        "coin": "JPY",
+        "symbol": "JPY",
+        "venue": "Hyperliquid",
+        "market": "為替の先物（HIP-3）",
+        "price": "1ドル＝162.98円",
+        "change_pct": "-0.20%",
+        "oi": "約2,826万ドル",
+        "volume": "約63万ドル",
+        "funding_annual": "+0.0%",
+        "asof": "日本時間1/2(土) 12:58時点",
+        "asof_short": "12:58時点",
+        "name": "ドル円",
+        "rate": "1ドル＝162.98円",
+        "yen_side": "円高",
+        "oi_change_pct": "-1.0%"
+      },
+      "raw": {
+        "mark": 162.98,
+        "change_pct": -0.196,
+        "oi_usd": 28263653,
+        "vol_usd": 633417,
+        "funding_annual_pct": 0.0,
+        "oi_change_pct": -1.04
+      },
+      "refresh": {
+        "type": "hl_coin",
+        "coin": "xyz:JPY",
+        "dex": "xyz"
+      },
+      "source": {
+        "name": "Hyperliquid公式API",
+        "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+      },
+      "asof": "2027-01-02T03:58:03.980803+00:00",
+      "confidence": "confirmed",
+      "id": "f23"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reuters・The Guardian・Fox News・The Japan Times",
+      "url": ""
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:CL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:BRENTOIL"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:SP500"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:XYZ100"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/BTC"
+    },
+    {
+      "name": "Hyperliquid公式API",
+      "url": "https://app.hyperliquid.xyz/trade/xyz:JPY"
+    }
+  ],
+  "needs_human": false,
+  "model": "none",
+  "has_image": true,
+  "tweet_id": "2139209599983190299",
+  "posted_at": "2027-01-02T03:58:08.137154+00:00"
+}
