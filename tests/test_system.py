@@ -6717,3 +6717,10 @@ def test_override_lead_symbol_is_always_collected(monkeypatch):
     monkeypatch.setattr(pipeline, "news_facts", lambda **k: [])
     pipeline.collect("hl", must={"CL"})
     assert seen["must"] == {"CL"}
+
+
+def test_event_cards_of_the_same_form_are_a_series():
+    # 1/3 テスラの『週末に先物が先に反応』が、前の日のイラン攻撃の回と形が同じで類似度0.45になった
+    from aiedit import checks
+    assert checks.CARD_SERIES.fullmatch("card:weekend_event") and checks.CARD_SERIES.fullmatch("card:weekend_event_tsla")
+    assert checks.CARD_SERIES.fullmatch("card:1830") and not checks.CARD_SERIES.fullmatch("card:qa")

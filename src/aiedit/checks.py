@@ -2252,7 +2252,9 @@ MACRO_CAUSE = re.compile(r"(を受けて|を受け、|の影響で|を背景に|
 
 
 # 毎日・毎週同じ形で出す数字の並び（card:1830『夕方の数字』・card:0730w『週末の朝の数字』など）
-CARD_SERIES = re.compile(r"card:\d{4}[a-z]?")
+# 毎回同じ形で出す定番のカード（card:<枠のid>）と、出来事のたびに同じ形で出すカード（card:weekend_event…。1/3 テスラの回が
+# 前の日の『週末に先物が先に反応』（イラン攻撃）と形が同じで類似度0.45になり、破棄されかけた）
+CARD_SERIES = re.compile(r"card:(\d{4}[a-z]?|weekend_event\w*|event_after\w*)")
 
 
 def max_similarity(text: str, series: str = "") -> tuple[float, str]:

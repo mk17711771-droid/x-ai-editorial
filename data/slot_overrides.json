@@ -167,5 +167,23 @@
     "CL"
    ]
   }
+ },
+ "2027-01-03": {
+  "0730s": {
+   "kind": "hl",
+   "card_kind": "weekend_event_tsla",
+   "lead_symbols": [
+    "TSLA"
+   ],
+   "theme": "週末の大きな出来事への、24時間動く先物の反応（2回目・1/3・判定 1/9）: テスラの納車の過去最高×テスラの先物",
+   "template_facts": {
+    "n": "news:tesla-deliveries-record-q4",
+    "i": "news:us-israel-strikes-iran-jan",
+    "t": "hl:xyz:TSLA:",
+    "q": "hl:xyz:XYZ100:",
+    "s": "hl:xyz:SP500:"
+   },
+   "template": "【週末に先物が先に反応】{{n.headline}}。米国の株式市場が開くのは日本時間の月曜の夜。それより先に、24時間動くテスラの先物（$TSLA）は24時間で{{t.change_pct}}。\n\n・テスラの先物：{{t.price}}（24時間で{{t.change_pct}}）\n・ナスダック100の先物：{{q.change_pct}}\n・S&P500の先物：{{s.change_pct}}\n\n数字はどれも、Hyperliquidで取引されている先物の24時間の値動き（{{t.asof_short}}）。この24時間には、米国とイスラエルによるイランへの新たな攻撃の報道のあとの値動きも入っている。\n月曜の取引を待たなくても、週末に動いている先物で、市場の受け止め方が先に見える。\n個人的には、月曜に米国の取引が始まったとき、テスラの株価がこの先物の数字にどこまで近づくかが気になる。\n週末に大きな出来事があったときは、この形で先物の反応を出していく。"
+  }
  }
 }
