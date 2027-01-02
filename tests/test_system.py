@@ -6663,3 +6663,16 @@ def test_measure_rereads_poll_once_when_24h_record_has_no_poll(monkeypatch, isol
     research.measure()
     rec = store.read_json("metrics.json")["1"]
     assert calls == ["1"] and rec["24h"]["poll"][0]["votes"] == 3
+
+
+def test_new_development_of_old_story_goes_to_followups(isolated):
+    """1/2 16:44 ホルムズ海峡の護衛停止: 前夜からのイラン攻撃の話題にまとめられ、時間で外れて点検の続報の候補にも残らなかった。"""
+    from aiedit import news_watch as nw, store
+    res = {}
+    st = {"story_key": "iran", "headline": "米軍、ホルムズ海峡の船舶の護衛を停止", "new_development": True, "sources": ["Bloomberg", "Reuters"]}
+    nw._skip(res, st, "初報から3時間超（x）")
+    nw._skip(res, st, "初報から3時間超（x）")
+    rows = store.read_jsonl("news/followups.jsonl")
+    assert len(rows) == 1 and "ホルムズ" in rows[0]["headline"]
+    nw._skip(res, {"story_key": "b", "headline": "別", "new_development": False}, "初報から3時間超")
+    assert len(store.read_jsonl("news/followups.jsonl")) == 1

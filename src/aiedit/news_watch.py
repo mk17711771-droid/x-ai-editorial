@@ -854,6 +854,16 @@ def _skip(result: dict, story: dict, why: str) -> None:
     どこで外れたかを後から確かめられなかった）。"""
     result.setdefault("skipped", []).append({"story_key": story.get("story_key"), "headline": str(story.get("headline", ""))[:60],
                                              "importance": story.get("importance"), "buzz_fit": story.get("buzz_fit"), "why": why})
+    # 続いている話題の新しい事実（AIが new_development を付けたもの）は、時間で外しても黙って捨てず、定期点検の続報の候補に残す
+    # （1/2 16:44 Bloomberg「米軍がホルムズ海峡の船舶の護衛を停止」: 前夜からのイラン攻撃の話題にまとめられ「初報から3時間超」で外れた）
+    if story.get("new_development") and "3時間" in why:
+        head = str(story.get("headline", ""))
+        done = {r.get("headline") for r in store.read_jsonl("news/followups.jsonl")[-50:]}
+        if head and head not in done:
+            store.append_jsonl("news/followups.jsonl", {
+                "at": now_utc().isoformat(), "story_key": story.get("story_key"), "headline": head,
+                "summary": str(story.get("summary_ja", ""))[:300], "sources": story.get("sources", []), "verified": _verified(story),
+                "note": "続いている話題の新しい事実（時間で外した）"})
 
 
 def run(payload: dict | None = None) -> dict:
