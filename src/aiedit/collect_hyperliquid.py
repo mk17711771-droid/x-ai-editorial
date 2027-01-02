@@ -320,7 +320,8 @@ def collect(must: set[str] | None = None) -> list[dict]:
         cands = [m for m in markets if display_name(m).upper() == name and m["vol_usd"] >= NEW_MARKET_VOL_USD]
         if cands:
             m = max(cands, key=lambda m: m["oi_usd"])
-            add(m, "prev_top_now", "先週いちばん読まれた投稿の主役の今の数字: " + desc(m))
+            # 『あの数字のその後』の主役と、枠の上書きで決めた主役（lead_symbols。1/3〜）のどちらにも使う
+            add(m, "prev_top_now", "この枠の主役に決めた銘柄の今の数字: " + desc(m))
 
     # 市場全体
     total_oi = sum(m["oi_usd"] for m in markets)

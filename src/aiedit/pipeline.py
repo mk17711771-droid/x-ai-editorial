@@ -250,12 +250,16 @@ def news_facts(pending_only: bool = False, weekly: bool = False) -> list[dict]:
     return out
 
 
-def collect(kind: str, weekly: bool = False, pending_news: bool = False, prev_top: bool = False) -> list[dict]:
+def collect(kind: str, weekly: bool = False, pending_news: bool = False, prev_top: bool = False,
+            must: set[str] | None = None) -> list[dict]:
     # 11/27〜 Xの投稿では上位トレーダーの集計を材料にしない（11/1〜の7件中6件が誤りで削除・残った1件も94表示で他と同じ。
     # 「合計…以上」「落ち込んだ」「利確」「2人のポジション」「1銘柄の平均レバレッジを全体のように」）。noteの記事では引き続き使う
     pt = prev_top_facts() if prev_top else []
     # 『あの数字のその後』の銘柄は、出来高が小さい週末でも今の数字を材料に入れる（12/27 10:48 SOXL の今の数字がなく、問いだけの投稿になった）
-    hl = (collect_hyperliquid.collect(must={f["fields"]["symbol"] for f in pt}) if pt else collect_hyperliquid.collect()) if kind != "stock" else []
+    # 枠の上書きで決めた主役（lead_symbols）も、出来高の順位に関係なく材料に入れる（1/2 23時『数字の読み方』: 主役を原油の先物（CL）に
+    # 決めたのに、その時点の材料の上位にCLがなく、SOXL で書かれた）
+    must_syms = {f["fields"]["symbol"] for f in pt} | {str(x).upper() for x in (must or set())}
+    hl = (collect_hyperliquid.collect(must=must_syms) if must_syms else collect_hyperliquid.collect()) if kind != "stock" else []
     raw = collect_stocks.collect() if kind == "stock" else hl + (traders.facts() if settings().get("x_use_traders", False) else [])
     if kind == "stock" or weekly:
         raw += collect_stocks.streak_facts()  # 記録の切り口（◯日続伸・◯/◯以来の高い終値。12/25〜。週の振り返りは12/26〜）
@@ -1376,7 +1380,8 @@ def generate(slot_id: str = "auto", force: bool = False) -> list[dict]:
     if ov:
         slot = {**slot, **{k: v for k, v in ov.items() if k in ("theme", "kind", "min_chars", "template", "template_facts", "card_kind", "year_facts", "calendar_days", "period_facts", "poll", "poll_result", "month_card", "lead_symbols")}}
         log.info("今日だけの枠の形を使います: %s", str(ov.get("theme", ""))[:60])
-    facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")))
+    facts = collect(slot["kind"], weekly=bool(slot.get("weekly")), pending_news=slot["id"] == "news", prev_top=bool(slot.get("prev_top")),
+                    must=set(slot.get("lead_symbols") or []))
     if us_close_stale():
         # 週末・祝日明けは米国株の日々の終値が2日以上前。今の24時間の数字と並べると期間の違う対比になるので材料から外す
         # （1週間の値動きは期間を書く前提なので残す。11/15 日曜の週末長文が「11/13の終値と今の24時間の対比」で全案破棄）

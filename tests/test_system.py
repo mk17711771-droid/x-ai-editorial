@@ -6707,3 +6707,13 @@ def test_poll_posts_are_paused_until_polls_are_confirmed(monkeypatch):
     slot = {"id": "1000", "poll": {"options": ["A", "B"], "minutes": 1440}}
     errs = pipeline.template_problems(slot, ("【投票】A と B、どっち？", {}))
     assert errs and "投票" in errs[0]
+
+
+def test_override_lead_symbol_is_always_collected(monkeypatch):
+    """1/2 23時: 上書きで主役を CL に決めたのに、材料の上位に CL がなく SOXL で書かれた。主役は必ず材料に入れる。"""
+    from aiedit import pipeline, collect_hyperliquid
+    seen = {}
+    monkeypatch.setattr(collect_hyperliquid, "collect", lambda must=None: seen.update(must=must) or [])
+    monkeypatch.setattr(pipeline, "news_facts", lambda **k: [])
+    pipeline.collect("hl", must={"CL"})
+    assert seen["must"] == {"CL"}
