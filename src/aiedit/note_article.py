@@ -201,6 +201,9 @@ def write(theme: str | None = None) -> dict | None:
         body_t, unsafe = checks.drop_unsafe_sentences(body_t, by_id)
         if unsafe:
             log.info("データ以外の数字などを含む文を外しました（%d文）: %s", len(unsafe), unsafe[:5])
+        body_t, caused = checks.drop_news_cause_sentences(body_t)
+        if caused:
+            log.info("報道と値動きの因果・材料のない「加速」を書いた文を外しました: %s", caused[:3])
         if attempt < 2 and len(dropped) + len(unsafe) >= 4:
             # 外した文が多いと、前後の文が宙に浮く（11/18「これらはロングの…」の「これら」が消えた文を指していた）
             errors = [f"差し込み記号の誤り・データ以外の数字で外した文が多い（{len(dropped) + len(unsafe)}文）。"

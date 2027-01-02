@@ -6561,3 +6561,14 @@ def test_saturday_noon_nisa_week_card(isolated, monkeypatch):
     assert checks.weak_lead_errors(text, "card:1226w") == []
     # 材料がそろわなければ出さない（ほかの数字の並びで見出しと中身が合わない投稿にしない）
     assert pipeline.nisa_week_card(slot, {"f1": fx}) is None
+
+
+def test_note_article_drops_news_to_price_causation():
+    # 1/2 土曜の記事: 「…合意に近づいたとの報道が、価格を押し上げる要因となりました」（図ではBTCは1週間で-5.27%）・「警戒する動きが加速」
+    from aiedit import checks
+    body = ("ビットコインでは、12/31に報道がありました。量子コンピューター対策の合意に近づいたとの報道が、価格を押し上げる要因となりました。ただ1週間では下げています。\n"
+            "上位トレーダーの間では、冷静に下方向を警戒する動きが加速しているようです。\n"
+            "コインベースの申請は1/1でした。")
+    out, dropped = checks.drop_news_cause_sentences(body)
+    assert len(dropped) == 2 and "押し上げる要因" not in out and "加速" not in out
+    assert "12/31に報道がありました。ただ1週間では下げています。" in out and "コインベースの申請は1/1でした。" in out

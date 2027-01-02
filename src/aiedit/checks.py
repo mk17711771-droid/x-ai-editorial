@@ -587,6 +587,27 @@ def drop_unsafe_sentences(template: str, facts: dict[str, dict]) -> tuple[str, l
     return "\n".join(lines), dropped
 
 
+# 報道・発表が値動きを動かしたという因果（材料にない。1/2 土曜の記事「量子コンピューター対策の合意に近づいたとの報道が、
+# 価格を押し上げる要因となりました」: 同じ記事の図ではBTCは1週間で-5.27%）・変化の材料のない「加速」
+NEWS_CAUSE = re.compile(r"(報道|ニュース|発表|申請|合意|決定|観測)[^。\n]{0,25}(押し上げ|押し下げ|要因と|要因に|追い風と|逆風と|支えと|引き金)"
+                        r"|(動き|流れ|傾向|姿勢|売り|買い)が加速")
+
+
+def drop_news_cause_sentences(text: str) -> tuple[str, list[str]]:
+    """報道と値動きの因果・材料のない「加速」を書いた文だけを外す（note記事用。記事は公開前に人が読むので全体は捨てない）。"""
+    dropped: list[str] = []
+    lines = []
+    for ln in text.split("\n"):
+        parts = re.split(r"(?<=[。！？])", ln)
+        keep = [p_ for p_ in parts if not NEWS_CAUSE.search(p_)]
+        dropped += [p_ for p_ in parts if NEWS_CAUSE.search(p_)]
+        new = "".join(keep)
+        if ln.strip() and not new.strip():
+            continue
+        lines.append(new)
+    return "\n".join(lines), dropped
+
+
 def headline_what_same(a: str, b: str) -> bool:
     """速報の見出しと説明がほぼ同じ内容か（2文字ずつの重なり。言い換えでも拾う）。"""
     ga, gb = {a[i:i + 2] for i in range(len(a) - 1)}, {b[i:i + 2] for i in range(len(b) - 1)}
