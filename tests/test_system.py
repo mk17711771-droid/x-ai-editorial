@@ -6620,3 +6620,12 @@ def test_news_watch_logs_why_a_story_was_skipped_and_does_not_merge_into_stale_r
     sk = out.get("skipped") or []
     assert sk and sk[0]["story_key"] == "us-israel-strike-iran"  # 40時間前の未投稿の噂にはまとめない
     assert "重要度" in sk[0]["why"]
+
+
+def test_slot_override_can_fix_the_lead_symbol():
+    # 1/2 23時『数字の読み方』を原油の先物（CL）で教える試み: 上書きで主役を決められず、試し書きが SOXL（建玉+1.4%）になった
+    import inspect
+    from aiedit import pipeline
+    src = inspect.getsource(pipeline.generate)
+    line = next(l for l in src.splitlines() if '"month_card"' in l and "ov.items()" in l)
+    assert '"lead_symbols"' in line
