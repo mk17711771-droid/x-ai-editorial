@@ -142,6 +142,11 @@ def announced_not_posted(actions: list[str]) -> list[dict]:
         # 「投稿済み」と記録された速報（別の話題として既に出したものを含む）は出し直さない。出し直すのは未投稿のままのものだけ
         if any(facts[k].get("status") in ("posted", "skipped", "deleted") for k in news_keys):  # 見送りにした話題も出し直さない
             continue
+        # 点検が通常の枠の材料として入れた話題（status: context）は速報ではないので触らない（1/2 点検が入れた
+        # news:us-israel-new-strikes-iran-2027-01 を、見張りの話題 us-israel-new-strikes-iran-2027 の続報の番号と読み、「見送り」にして材料から消した）
+        news_keys = [k for k in news_keys if facts[k].get("status") != "context"]
+        if not news_keys:
+            continue
         # 起動した時点で、最初に見つけてから3時間を過ぎていた話題は、投稿側が正しく見送っている（速報ではない）。
         # 見送りとして記録し、🔴にしない（12/17 Initia の件。見張り側は news_watch で同じ判定を入れた）
         seen = [t for t in (_iso(st.get("at")), *(_iso(facts[k].get("first_reported_at")) for k in news_keys)) if t]

@@ -6629,3 +6629,18 @@ def test_slot_override_can_fix_the_lead_symbol():
     src = inspect.getsource(pipeline.generate)
     line = next(l for l in src.splitlines() if '"month_card"' in l and "ov.items()" in l)
     assert '"lead_symbols"' in line
+
+
+def test_health_does_not_skip_context_news_added_by_inspection(isolated):
+    """1/2 点検が通常の枠の材料として入れた news:...-2027-01（status: context）を、見張りの話題の続報の番号と読んで
+    announced_not_posted が「見送り」にし、今夜の枠の材料から消した。"""
+    from aiedit import health, store
+    from datetime import timedelta
+    from aiedit.common import now_utc
+    t = now_utc() - timedelta(hours=1)
+    store.write_json("news/stories.json", {"us-strike-2027": {"at": t.isoformat(), "posts": 1, "last_post_at": t.isoformat()}})
+    store.write_json("news_facts.json", [{"key": "news:us-strike-2027-01", "status": "context", "asof": t.isoformat(),
+                                          "first_reported_at": (t - timedelta(hours=5)).isoformat(), "expires_at": (t + timedelta(hours=9)).isoformat(),
+                                          "fields": {"headline": "x"}}])
+    health.announced_not_posted([])
+    assert store.read_json("news_facts.json")[0]["status"] == "context"
